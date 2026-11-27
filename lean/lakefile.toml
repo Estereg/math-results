@@ -1,4 +1,4 @@
-name = "frankl_a"
+name = "math_results"
 version = "0.1.0"
 defaultTargets = ["FranklA", "FranklB", "FranklC", "FranklD", "FranklE", "FranklF", "FranklG", "FranklH", "EntIneq", "FranklI", "FranklJ", "Sharp1", "FranklK"]
 
@@ -45,3 +45,15 @@ name = "Sharp1"
 
 [[lean_lib]]
 name = "FranklK"
+
+[[lean_lib]]
+name = "LiuHead"
+
+[[lean_lib]]
+name = "Liu"
+
+[[lean_lib]]
+name = "Graffiti343"
+
+[[lean_lib]]
+name = "Kazazi"
