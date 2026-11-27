@@ -1,0 +1,61 @@
+class 0 (3, 1, 2, 0, 0): variants=8 open=0 depths={0: 4, 1: 4} tree-nodes=108 | split-checks: 4 splits, 0 witnesses | replays: 8 models, 4 GO nodes, 9 goal leaves | 0s
+class 1 (3, 1, 2, 0, 2): variants=8 open=0 depths={0: 8} tree-nodes=8 | split-checks: 0 splits, 0 witnesses | replays: 8 models, 0 GO nodes, 8 goal leaves | 0s
+class 2 (3, 1, 2, 0, 3): variants=12 open=0 depths={1: 12} tree-nodes=132 | split-checks: 12 splits, 0 witnesses | replays: 12 models, 12 GO nodes, 16 goal leaves | 0s
+class 3 (3, 1, 2, 2, 0): variants=12 open=0 depths={0: 12} tree-nodes=12 | split-checks: 0 splits, 0 witnesses | replays: 12 models, 0 GO nodes, 12 goal leaves | 0s
+class 4 (3, 1, 2, 2, 2): variants=8 open=0 depths={0: 7, 1: 1} tree-nodes=48 | split-checks: 1 splits, 0 witnesses | replays: 8 models, 1 GO nodes, 8 goal leaves | 0s
+class 5 (3, 1, 2, 2, 3): variants=18 open=0 depths={0: 18} tree-nodes=18 | split-checks: 0 splits, 0 witnesses | replays: 18 models, 0 GO nodes, 18 goal leaves | 0s
+class 6 (3, 1, 2, 3, 0): variants=18 open=0 depths={1: 18} tree-nodes=192 | split-checks: 18 splits, 0 witnesses | replays: 18 models, 18 GO nodes, 37 goal leaves | 0s
+class 7 (3, 1, 2, 3, 2): variants=12 open=0 depths={0: 6, 1: 6} tree-nodes=87 | split-checks: 6 splits, 0 witnesses | replays: 12 models, 6 GO nodes, 17 goal leaves | 0s
+OPEN class 8 (3, 1, 2, 3, 3) ('X', 'F', 'X')
+class 8 (3, 1, 2, 3, 3): variants=17 open=1 depths={0: 6, 1: 11} tree-nodes=130 | split-checks: 11 splits, 0 witnesses | replays: 17 models, 11 GO nodes, 20 goal leaves | 0s
+class 9 (3, 2, 1, 0, 0): variants=18 open=0 depths={0: 11, 1: 5, 2: 2} tree-nodes=261 | split-checks: 11 splits, 0 witnesses | replays: 17 models, 7 GO nodes, 23 goal leaves | 0s
+class 10 (3, 2, 1, 0, 1): variants=8 open=0 depths={0: 6, 1: 2} tree-nodes=68 | split-checks: 2 splits, 0 witnesses | replays: 8 models, 2 GO nodes, 11 goal leaves | 0s
+class 11 (3, 2, 1, 0, 3): variants=12 open=0 depths={0: 12} tree-nodes=12 | split-checks: 0 splits, 0 witnesses | replays: 12 models, 0 GO nodes, 12 goal leaves | 0s
+class 12 (3, 2, 1, 1, 0): variants=12 open=0 depths={0: 8, 1: 4} tree-nodes=120 | split-checks: 4 splits, 0 witnesses | replays: 12 models, 4 GO nodes, 19 goal leaves | 0s
+class 13 (3, 2, 1, 1, 1): variants=12 open=0 depths={0: 12} tree-nodes=12 | split-checks: 0 splits, 0 witnesses | replays: 12 models, 0 GO nodes, 12 goal leaves | 0s
+class 14 (3, 2, 1, 1, 3): variants=12 open=0 depths={0: 12} tree-nodes=12 | split-checks: 0 splits, 0 witnesses | replays: 12 models, 0 GO nodes, 12 goal leaves | 0s
+class 15 (3, 2, 1, 3, 0): variants=18 open=0 depths={0: 18} tree-nodes=18 | split-checks: 0 splits, 0 witnesses | replays: 18 models, 0 GO nodes, 18 goal leaves | 0s
+class 16 (3, 2, 1, 3, 1): variants=8 open=0 depths={0: 8} tree-nodes=8 | split-checks: 0 splits, 0 witnesses | replays: 8 models, 0 GO nodes, 8 goal leaves | 0s
+class 17 (3, 2, 1, 3, 3): variants=12 open=0 depths={0: 12} tree-nodes=12 | split-checks: 0 splits, 0 witnesses | replays: 12 models, 0 GO nodes, 12 goal leaves | 0s
+class 18 (4, 1, 2, 0, 3): variants=24 open=0 depths={0: 20, 1: 4} tree-nodes=238 | split-checks: 4 splits, 0 witnesses | replays: 24 models, 4 GO nodes, 24 goal leaves | 0s
+class 19 (4, 1, 2, 2, 3): variants=36 open=0 depths={0: 28, 1: 8} tree-nodes=332 | split-checks: 8 splits, 0 witnesses | replays: 36 models, 8 GO nodes, 50 goal leaves | 0s
+class 20 (4, 1, 2, 3, 0): variants=36 open=0 depths={0: 28, 1: 8} tree-nodes=340 | split-checks: 8 splits, 0 witnesses | replays: 36 models, 8 GO nodes, 50 goal leaves | 0s
+class 21 (4, 1, 2, 3, 2): variants=24 open=0 depths={0: 20, 1: 4} tree-nodes=192 | split-checks: 4 splits, 0 witnesses | replays: 24 models, 4 GO nodes, 24 goal leaves | 0s
+class 22 (4, 1, 2, 3, 3): variants=36 open=0 depths={0: 30, 1: 5, 2: 1} tree-nodes=923 | split-checks: 20 splits, 0 witnesses | replays: 36 models, 7 GO nodes, 45 goal leaves | 7s
+class 23 (4, 1, 2, 3, 4): variants=54 open=0 depths={0: 18, 1: 36} tree-nodes=567 | split-checks: 36 splits, 0 witnesses | replays: 54 models, 36 GO nodes, 88 goal leaves | 0s
+class 24 (4, 1, 2, 4, 3): variants=54 open=0 depths={0: 18, 1: 36} tree-nodes=537 | split-checks: 36 splits, 0 witnesses | replays: 54 models, 36 GO nodes, 100 goal leaves | 0s
+class 25 (4, 1, 3, 0, 1): variants=16 open=0 depths={0: 12, 1: 4} tree-nodes=180 | split-checks: 4 splits, 0 witnesses | replays: 16 models, 4 GO nodes, 19 goal leaves | 0s
+class 26 (4, 1, 3, 2, 0): variants=36 open=0 depths={0: 36} tree-nodes=36 | split-checks: 0 splits, 0 witnesses | replays: 36 models, 0 GO nodes, 36 goal leaves | 0s
+class 27 (4, 1, 3, 2, 1): variants=24 open=0 depths={0: 24} tree-nodes=24 | split-checks: 0 splits, 0 witnesses | replays: 24 models, 0 GO nodes, 24 goal leaves | 0s
+class 28 (4, 1, 3, 2, 3): variants=16 open=0 depths={0: 12, 1: 4} tree-nodes=188 | split-checks: 4 splits, 0 witnesses | replays: 16 models, 4 GO nodes, 21 goal leaves | 0s
+class 29 (4, 1, 3, 2, 4): variants=36 open=0 depths={0: 27, 1: 9} tree-nodes=214 | split-checks: 9 splits, 0 witnesses | replays: 36 models, 9 GO nodes, 55 goal leaves | 0s
+class 30 (4, 1, 3, 3, 1): variants=36 open=0 depths={0: 36} tree-nodes=36 | split-checks: 0 splits, 0 witnesses | replays: 36 models, 0 GO nodes, 36 goal leaves | 0s
+class 31 (4, 1, 3, 4, 1): variants=36 open=0 depths={0: 18, 1: 18} tree-nodes=354 | split-checks: 18 splits, 0 witnesses | replays: 36 models, 18 GO nodes, 70 goal leaves | 0s
+class 32 (4, 2, 1, 0, 3): variants=24 open=0 depths={0: 18, 1: 6} tree-nodes=252 | split-checks: 6 splits, 0 witnesses | replays: 24 models, 6 GO nodes, 32 goal leaves | 0s
+class 33 (4, 2, 1, 1, 3): variants=24 open=0 depths={0: 12, 1: 9, 2: 3} tree-nodes=636 | split-checks: 18 splits, 0 witnesses | replays: 24 models, 12 GO nodes, 39 goal leaves | 5s
+class 34 (4, 2, 1, 3, 0): variants=36 open=0 depths={0: 27, 1: 9} tree-nodes=390 | split-checks: 9 splits, 0 witnesses | replays: 36 models, 9 GO nodes, 53 goal leaves | 0s
+class 35 (4, 2, 1, 3, 1): variants=16 open=0 depths={0: 8, 1: 6, 2: 2} tree-nodes=563 | split-checks: 14 splits, 0 witnesses | replays: 16 models, 8 GO nodes, 20 goal leaves | 3s
+class 36 (4, 2, 1, 3, 3): variants=24 open=0 depths={0: 24} tree-nodes=24 | split-checks: 0 splits, 0 witnesses | replays: 24 models, 0 GO nodes, 24 goal leaves | 0s
+class 37 (4, 2, 1, 3, 4): variants=36 open=0 depths={0: 36} tree-nodes=36 | split-checks: 0 splits, 0 witnesses | replays: 36 models, 0 GO nodes, 36 goal leaves | 0s
+class 38 (4, 2, 1, 4, 3): variants=36 open=0 depths={0: 36} tree-nodes=36 | split-checks: 0 splits, 0 witnesses | replays: 36 models, 0 GO nodes, 36 goal leaves | 0s
+class 39 (4, 2, 3, 0, 2): variants=24 open=0 depths={0: 24} tree-nodes=24 | split-checks: 0 splits, 0 witnesses | replays: 24 models, 0 GO nodes, 24 goal leaves | 0s
+class 40 (4, 2, 3, 1, 0): variants=24 open=0 depths={0: 18, 1: 6} tree-nodes=276 | split-checks: 6 splits, 0 witnesses | replays: 24 models, 6 GO nodes, 33 goal leaves | 0s
+class 41 (4, 2, 3, 1, 2): variants=24 open=0 depths={0: 24} tree-nodes=24 | split-checks: 0 splits, 0 witnesses | replays: 24 models, 0 GO nodes, 24 goal leaves | 0s
+class 42 (4, 2, 3, 1, 3): variants=24 open=0 depths={0: 24} tree-nodes=24 | split-checks: 0 splits, 0 witnesses | replays: 24 models, 0 GO nodes, 24 goal leaves | 0s
+class 43 (4, 2, 3, 1, 4): variants=36 open=0 depths={0: 36} tree-nodes=36 | split-checks: 0 splits, 0 witnesses | replays: 36 models, 0 GO nodes, 36 goal leaves | 0s
+class 44 (4, 2, 3, 3, 2): variants=24 open=0 depths={0: 18, 1: 6} tree-nodes=278 | split-checks: 6 splits, 0 witnesses | replays: 24 models, 6 GO nodes, 34 goal leaves | 0s
+class 45 (4, 2, 3, 4, 2): variants=36 open=0 depths={0: 18, 1: 18} tree-nodes=345 | split-checks: 18 splits, 0 witnesses | replays: 36 models, 18 GO nodes, 48 goal leaves | 0s
+class 46 (4, 3, 1, 0, 2): variants=24 open=0 depths={0: 24} tree-nodes=24 | split-checks: 0 splits, 0 witnesses | replays: 24 models, 0 GO nodes, 24 goal leaves | 0s
+class 47 (4, 3, 1, 1, 2): variants=36 open=0 depths={0: 27, 1: 9} tree-nodes=396 | split-checks: 9 splits, 0 witnesses | replays: 36 models, 9 GO nodes, 45 goal leaves | 1s
+class 48 (4, 3, 1, 2, 0): variants=36 open=0 depths={0: 36} tree-nodes=36 | split-checks: 0 splits, 0 witnesses | replays: 36 models, 0 GO nodes, 36 goal leaves | 0s
+class 49 (4, 3, 1, 2, 1): variants=24 open=0 depths={0: 18, 1: 6} tree-nodes=268 | split-checks: 6 splits, 0 witnesses | replays: 24 models, 6 GO nodes, 35 goal leaves | 0s
+class 50 (4, 3, 1, 2, 2): variants=24 open=0 depths={0: 24} tree-nodes=24 | split-checks: 0 splits, 0 witnesses | replays: 24 models, 0 GO nodes, 24 goal leaves | 0s
+class 51 (4, 3, 1, 2, 4): variants=24 open=0 depths={0: 12, 1: 12} tree-nodes=264 | split-checks: 12 splits, 0 witnesses | replays: 24 models, 12 GO nodes, 33 goal leaves | 0s
+class 52 (4, 3, 1, 4, 2): variants=24 open=0 depths={0: 12, 1: 12} tree-nodes=252 | split-checks: 12 splits, 0 witnesses | replays: 24 models, 12 GO nodes, 44 goal leaves | 0s
+class 53 (4, 3, 2, 0, 1): variants=36 open=0 depths={0: 22, 1: 12, 2: 1, 3: 1} tree-nodes=1001 | split-checks: 30 splits, 0 witnesses | replays: 36 models, 14 GO nodes, 49 goal leaves | 39s
+class 54 (4, 3, 2, 1, 0): variants=54 open=0 depths={0: 29, 1: 21, 2: 4} tree-nodes=1096 | split-checks: 37 splits, 0 witnesses | replays: 54 models, 25 GO nodes, 74 goal leaves | 5s
+class 55 (4, 3, 2, 1, 1): variants=36 open=0 depths={0: 29, 1: 6, 2: 1} tree-nodes=805 | split-checks: 21 splits, 0 witnesses | replays: 36 models, 8 GO nodes, 49 goal leaves | 5s
+class 56 (4, 3, 2, 1, 2): variants=24 open=0 depths={0: 18, 1: 6} tree-nodes=266 | split-checks: 6 splits, 0 witnesses | replays: 24 models, 6 GO nodes, 33 goal leaves | 0s
+class 57 (4, 3, 2, 1, 4): variants=36 open=0 depths={0: 36} tree-nodes=36 | split-checks: 0 splits, 0 witnesses | replays: 36 models, 0 GO nodes, 36 goal leaves | 0s
+class 58 (4, 3, 2, 2, 1): variants=36 open=0 depths={0: 24, 1: 12} tree-nodes=456 | split-checks: 12 splits, 0 witnesses | replays: 36 models, 12 GO nodes, 46 goal leaves | 1s
+class 59 (4, 3, 2, 4, 1): variants=36 open=0 depths={0: 36} tree-nodes=36 | split-checks: 0 splits, 0 witnesses | replays: 36 models, 0 GO nodes, 36 goal leaves | 0s

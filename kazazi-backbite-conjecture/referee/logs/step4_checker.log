@@ -1,0 +1,6 @@
+all certificate nodes accepted: {'goal': 86866, 'go': 2102, 'cases': 88066, 'contradictory': 1622, 'moves': 601436, 'unused_children': 235}
+certificate files: 84 roots: 3304
+the 84 classes of the certificates are exactly the referee's 84 classes
+referee worlds: 3304 ; covered by a certified root: 3304 (identical hypotheses: 3304, root has fewer hypotheses: 0)
+certificate roots used: 3304 of 3304
+STEP 4 RESULT: every referee world is certified

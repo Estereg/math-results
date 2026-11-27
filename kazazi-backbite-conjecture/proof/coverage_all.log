@@ -1,0 +1,4 @@
+{'instances': 600, 'pairs': 52045, 'replayed': 52045, 'nocert': 0, 'go': 18254, 'goal': 111747} classes hit: 84 / 84, variants hit: 3209
+{'instances': 500, 'pairs': 131347, 'replayed': 131347, 'nocert': 0, 'go': 76412, 'goal': 455114} classes hit: 84 / 84, variants hit: 3013
+{'instances': 300, 'pairs': 152500, 'replayed': 152500, 'nocert': 0, 'go': 115775, 'goal': 717290} classes hit: 84 / 84, variants hit: 2830
+worlds hit by at least one concrete instance: 3237 / 3282

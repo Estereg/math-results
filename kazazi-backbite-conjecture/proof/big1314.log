@@ -1,0 +1,8 @@
+== struct 13
+read=2 tested=2 disconnected=0 noHP=0 maxHP=8380800
+== rand 13
+read=6 tested=6 disconnected=0 noHP=0 maxHP=6651863
+== struct 14
+read=11 tested=11 disconnected=0 noHP=0 maxHP=25401600
+== reg 14
+read=4 tested=4 disconnected=0 noHP=0 maxHP=14771458

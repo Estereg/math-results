@@ -1,0 +1,7 @@
+delete_child             rejected 40 / 40   (accepted 0)
+delete_chain_step        rejected 40 / 40   (accepted 0)
+swap_c_c2                rejected 34 / 40   (accepted 6)
+spurious_edge_in_child   rejected 40 / 40   (accepted 0)
+delete_edge_in_goal      rejected 14 / 40   (accepted 26)
+perturb_Xp_in_goal       rejected 40 / 40   (accepted 0)
+perturb_Y                rejected 36 / 40   (accepted 4)

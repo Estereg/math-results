@@ -1,0 +1,16 @@
+n<=3: configurations=2 worlds hit=2 of 3304
+n<=4: configurations=26 worlds hit=26 of 3304
+n<=5: configurations=134 worlds hit=132 of 3304
+n<=6: configurations=454 worlds hit=410 of 3304
+n<=7: configurations=1204 worlds hit=916 of 3304
+n<=8: configurations=2716 worlds hit=1600 of 3304
+n<=9: configurations=5460 worlds hit=2302 of 3304
+n<=10: configurations=10068 worlds hit=2848 of 3304
+n<=11: configurations=17358 worlds hit=3160 of 3304
+n<=12: configurations=28358 worlds hit=3280 of 3304
+n<=13: configurations=44330 worlds hit=3304 of 3304
+n<=14: configurations=66794 worlds hit=3304 of 3304
+n<=15: configurations=97552 worlds hit=3304 of 3304
+n<=16: configurations=138712 worlds hit=3304 of 3304
+worlds never hit: []
+every configuration type maps to a world; all assertions passed

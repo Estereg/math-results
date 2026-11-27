@@ -1,0 +1,5 @@
+graphs=604 ordered_nonadjacent_pairs=11206 paths_in_Pe(with orientation role)=55893164 exits=247293836 (P,j)_pairs=296418452 exit_pairs_checked=6057937152
+max_components_R(F)=1 graphs_with_R(F)_disconnected=0
+FAIL counts: prop4=0 keylemma=0 lemma3(no exit)=0 exit_not_ham_path_of_F=0 mirror=0 remark=0 Pprime_not_in_Pe=0
+RESULT: ALL CHECKS PASSED
+exit=0 seconds=347

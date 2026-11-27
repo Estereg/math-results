@@ -1,0 +1,47 @@
+FAILGRAPH F?re_ mindeg=1 compsF=2 prop4fail=3 keyfail=4
+FAILGRAPH F?reo mindeg=1 compsF=2 prop4fail=7 keyfail=4
+FAILGRAPH F?reg mindeg=1 compsF=2 prop4fail=3 keyfail=4
+FAILGRAPH F?rew mindeg=1 compsF=2 prop4fail=7 keyfail=4
+FAILGRAPH F?qto mindeg=1 compsF=2 prop4fail=16 keyfail=28
+FAILGRAPH F?qtg mindeg=1 compsF=2 prop4fail=14 keyfail=36
+FAILGRAPH F?qtw mindeg=1 compsF=2 prop4fail=16 keyfail=36
+FAILGRAPH F?rmw mindeg=1 compsF=2 prop4fail=7 keyfail=4
+FAILGRAPH F?q|w mindeg=1 compsF=2 prop4fail=16 keyfail=36
+FAILGRAPH F?zcw mindeg=1 compsF=2 prop4fail=16 keyfail=28
+FAILGRAPH F?zew mindeg=1 compsF=2 prop4fail=36 keyfail=68
+FAILGRAPH F?zVO mindeg=1 compsF=2 prop4fail=36 keyfail=80
+FAILGRAPH F?zUo mindeg=1 compsF=2 prop4fail=36 keyfail=66
+FAILGRAPH F?zUW mindeg=1 compsF=2 prop4fail=7 keyfail=4
+FAILGRAPH F?zVW mindeg=1 compsF=2 prop4fail=36 keyfail=82
+FAILGRAPH F?zmw mindeg=1 compsF=2 prop4fail=36 keyfail=84
+FAILGRAPH FCRf_ mindeg=1 compsF=2 prop4fail=18 keyfail=40
+FAILGRAPH FCRfG mindeg=1 compsF=2 prop4fail=5 keyfail=4
+FAILGRAPH FCRbg mindeg=1 compsF=2 prop4fail=16 keyfail=44
+FAILGRAPH FCRfg mindeg=1 compsF=2 prop4fail=18 keyfail=48
+FAILGRAPH FCRV_ mindeg=1 compsF=2 prop4fail=9 keyfail=4
+FAILGRAPH FCRVg mindeg=1 compsF=2 prop4fail=9 keyfail=4
+FAILGRAPH FCQuo mindeg=1 compsF=2 prop4fail=22 keyfail=8
+FAILGRAPH FCQug mindeg=1 compsF=2 prop4fail=8 keyfail=4
+FAILGRAPH FCQuw mindeg=1 compsF=2 prop4fail=22 keyfail=8
+FAILGRAPH FCRv_ mindeg=1 compsF=2 prop4fail=40 keyfail=72
+FAILGRAPH FCRvg mindeg=1 compsF=2 prop4fail=40 keyfail=88
+FAILGRAPH FCpeO mindeg=1 compsF=2 prop4fail=8 keyfail=4
+FAILGRAPH FCpeW mindeg=1 compsF=3 prop4fail=18 keyfail=16
+FAILGRAPH FCpV? mindeg=1 compsF=2 prop4fail=16 keyfail=36
+FAILGRAPH FCpV_ mindeg=1 compsF=2 prop4fail=20 keyfail=68
+FAILGRAPH FCreW mindeg=1 compsF=3 prop4fail=18 keyfail=16
+FAILGRAPH FCrVG mindeg=1 compsF=2 prop4fail=20 keyfail=78
+FAILGRAPH FCrLW mindeg=1 compsF=2 prop4fail=5 keyfail=4
+FAILGRAPH FCrNW mindeg=1 compsF=4 prop4fail=27 keyfail=24
+FAILGRAPH FCqnW mindeg=1 compsF=2 prop4fail=60 keyfail=88
+FAILGRAPH FCXf? mindeg=1 compsF=2 prop4fail=14 keyfail=28
+FAILGRAPH FCXf_ mindeg=2 compsF=2 prop4fail=44 keyfail=56
+FAILGRAPH FCZf? mindeg=1 compsF=2 prop4fail=36 keyfail=64
+FAILGRAPH FCZMW mindeg=1 compsF=4 prop4fail=27 keyfail=24
+FAILGRAPH FCXkw mindeg=2 compsF=2 prop4fail=44 keyfail=72
+FAILGRAPH FCf\w mindeg=1 compsF=6 prop4fail=45 keyfail=36
+FAILGRAPH FCusw mindeg=1 compsF=6 prop4fail=45 keyfail=36
+graphs=853 ordered_nonadjacent_pairs=16722 paths_in_Pe(with orientation role)=522032 exits=970524 (P,j)_pairs=1636980 exit_pairs_checked=8343138
+max_components_R(F)=6 graphs_with_R(F)_disconnected=43
+FAIL counts: prop4=946 keylemma=1542 lemma3(no exit)=185761 exit_not_ham_path_of_F=0 mirror=0 remark=0 Pprime_not_in_Pe=0
+RESULT: (negative-control mode)

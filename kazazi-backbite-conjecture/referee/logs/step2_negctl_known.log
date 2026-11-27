@@ -1,0 +1,6 @@
+FAILGRAPH F?zew mindeg=1 compsF=2 prop4fail=36 keyfail=68
+FAILGRAPH GCRUVK mindeg=1 compsF=2 prop4fail=90 keyfail=216
+graphs=2 ordered_nonadjacent_pairs=50 paths_in_Pe(with orientation role)=1056 exits=672 (P,j)_pairs=2528 exit_pairs_checked=1252
+max_components_R(F)=2 graphs_with_R(F)_disconnected=2
+FAIL counts: prop4=126 keylemma=284 lemma3(no exit)=1684 exit_not_ham_path_of_F=0 mirror=0 remark=0 Pprime_not_in_Pe=0
+RESULT: (negative-control mode)
