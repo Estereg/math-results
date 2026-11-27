@@ -1,4 +1,4 @@
-# Math results: union-closed families, Liu's PSD hypothesis, Graffiti.pc 343
+# Math results: union-closed families, Liu's PSD hypothesis, Graffiti.pc 343, Kazazi 7.8
 
 Machine-checked and refereed results from an AI-assisted research campaign (November 2026).
 The mathematics, code and reports in this repository were produced by AI agents (Claude models),
@@ -16,6 +16,7 @@ been peer reviewed by humans. Read each folder's report before relying on anythi
 | [`frankl-lean/`](frankl-lean/) | Monotone-weighted union-closed bound with constant (3 − √5)/2 (Lean 4) | kernel-checked, audited, independent kernel replay | unweighted bound known since 2022; weighted form likely folklore; no other complete formalization found | small (verification) |
 | [`liu-psd-hypothesis/`](liu-psd-hypothesis/) | Proof of the positive-semidefiniteness hypothesis of J. Liu, arXiv:2306.08824, Section V-A | written proof + exact arithmetic (finite part in Lean), independent referee: CORRECT | none found | modest |
 | [`graffiti-343/`](graffiti-343/) | Proof of *Written on the Wall II* (Graffiti.pc) Conjecture 343 | written proof, independent referee: CORRECT | none found before 2026-11-28 | low |
+| [`kazazi-backbite-conjecture/`](kazazi-backbite-conjecture/) | Proof of Kazazi's Conjecture 7.8 (arXiv:2610.05068): δ(G) ≥ n/2 ⇒ backbite graph of Hamiltonian paths connected | computer-assisted (3304 certificates), independent AI referee: CORRECT; no human review, not formalised | only the asymptotic version δ ≥ (1/2+γ)n found elsewhere (2026-11-26); exact statement open as of 2026-11-27 | modest |
 | [`already-solved-by-others/`](already-solved-by-others/) | Independent proofs of OEIS A402341, A400778 (rows 2–6), A401159 and a misread variant of Graffiti.pc 344 | correct, but **not first** | A402341 and A400778 were proved publicly on 2026-11-26; Graffiti.pc 342/344 on 2026-11-25 | kept for reference only |
 
 ## Details
