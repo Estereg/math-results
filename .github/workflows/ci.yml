@@ -1,0 +1,53 @@
+name: verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  lean:
+    name: Lean 4 build and axiom audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Build every library
+        working-directory: lean
+        run: lake build
+      - name: No sorry, no extra axioms
+        run: scripts/check_lean_hygiene.sh
+  certificates:
+    name: Kazazi 7.8 certificates (two independent checkers)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Author's verifier
+        working-directory: kazazi-backbite-conjecture/proof
+        run: python3 verify.py --roots
+      - name: Referee's independent checker
+        working-directory: kazazi-backbite-conjecture/referee
+        run: bash run_all.sh ci
+  papers:
+    name: LaTeX papers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tectonic
+        run: |
+          curl -sSfL https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.15.0/tectonic-0.15.0-x86_64-unknown-linux-musl.tar.gz | tar xz
+          sudo mv tectonic /usr/local/bin/
+      - name: Build
+        run: |
+          shopt -s nullglob
+          for f in papers/*/*.tex; do (cd "$(dirname "$f")" && tectonic "$(basename "$f")"); done
+      - uses: actions/upload-artifact@v4
+        with: { name: papers, path: papers/**/*.pdf }
