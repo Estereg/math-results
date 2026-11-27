@@ -1,0 +1,15 @@
+n=3: 1 trees, every proof step verified; {'diam 2': 1}
+n=4: 2 trees, every proof step verified; {'diam 2': 1, 'diam 3': 1}
+n=5: 3 trees, every proof step verified; {'3A-i P5': 2, 'diam 2': 1, 'diam 3': 1}
+n=6: 6 trees, every proof step verified; {'1': 1, '3A-i P6': 2, '3B': 1, 'diam 2': 1, 'diam 3': 2}
+n=7: 11 trees, every proof step verified; {'1': 4, '1 [T-prime exceptional]': 1, '2': 1, '3A-i': 2, '3B': 1, 'diam 2': 1, 'diam 3': 2}
+n=8: 23 trees, every proof step verified; {'1': 13, '2': 1, '2 [T-prime exceptional]': 1, '3A-i': 2, '3A-ii-alpha [T-prime exceptional]': 2, '3B': 1, '3B [T-prime exceptional]': 1, 'diam 2': 1, 'diam 3': 3}
+n=9: 47 trees, every proof step verified; {'1': 33, '2': 4, '3A-i': 3, '3A-ii-alpha': 1, '3A-ii-gamma [T-prime exceptional]': 2, '3B': 3, 'diam 2': 1, 'diam 3': 3}
+n=10: 106 trees, every proof step verified; {'1': 80, '2': 8, '3A-i': 1, '3A-i [T-prime exceptional]': 5, '3A-ii-alpha': 5, '3A-ii-beta': 6, '3A-ii-gamma': 1, '3B': 6, 'diam 2': 1, 'diam 3': 4}
+n=11: 235 trees, every proof step verified; {'1': 190, '1 [T-prime exceptional]': 1, '2': 15, '3A-i': 12, '3A-ii-alpha': 12, '3A-ii-beta': 2, '3A-ii-gamma': 4, '3B': 12, 'diam 2': 1, 'diam 3': 4}
+n=12: 551 trees, every proof step verified; {'1': 463, '2': 30, '2 [T-prime exceptional]': 1, '3A-i': 26, '3A-ii-alpha': 17, '3A-ii-alpha [T-prime exceptional]': 1, '3A-ii-beta': 10, '3A-ii-gamma': 6, '3B': 25, '3B [T-prime exceptional]': 1, 'diam 2': 1, 'diam 3': 5}
+n=13: 1301 trees, every proof step verified; {'1': 1128, '2': 63, '3A-i': 57, '3A-ii-alpha': 38, '3A-ii-beta': 20, '3A-ii-beta [T-prime exceptional]': 2, '3A-ii-gamma': 14, '3A-ii-gamma [T-prime exceptional]': 1, '3B': 54, 'diam 2': 1, 'diam 3': 5}
+n=14: 3159 trees, every proof step verified; {'1': 2792, '2': 135, '3A-i': 119, '3A-i [T-prime exceptional]': 7, '3A-ii-alpha': 89, '3A-ii-beta': 37, '3A-ii-gamma': 28, '3B': 117, 'diam 2': 1, 'diam 3': 6}
+n=15: 7741 trees, every proof step verified; {'1': 6967, '1 [T-prime exceptional]': 1, '2': 288, '3A-i': 268, '3A-ii-alpha': 175, '3A-ii-beta': 74, '3A-ii-gamma': 63, '3B': 252, 'diam 2': 1, 'diam 3': 6}
+n=16: 19320 trees, every proof step verified; {'1': 17620, '2': 629, '2 [T-prime exceptional]': 1, '3A-i': 608, '3A-ii-alpha': 395, '3A-ii-alpha [T-prime exceptional]': 1, '3A-ii-beta': 167, '3A-ii-gamma': 139, '3B': 559, '3B [T-prime exceptional]': 1, 'diam 2': 1, 'diam 3': 7}
+n=17: 48629 trees, every proof step verified; {'1': 44895, '2': 1382, '3A-i': 1368, '3A-ii-alpha': 870, '3A-ii-beta': 324, '3A-ii-beta [T-prime exceptional]': 2, '3A-ii-gamma': 309, '3A-ii-gamma [T-prime exceptional]': 1, '3B': 1244, 'diam 2': 1, 'diam 3': 7}

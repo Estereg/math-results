@@ -1,0 +1,22 @@
+(a) expanded Liu's integrand (78) to degree 41; O[3][3],O[3][4],O[4][4],O[2][2] = 211/48 -95/32 187/32 5/2
+    symmetric: True
+(b) Liu (79) == brute-force coefficients of log(1-(x+y-xy)/2): True
+    Liu (80) == brute-force coefficients of log(1-I): mismatches: 841 [(1, 1), (2, 2), (2, 3), (3, 2), (3, 3), (3, 4)]
+(c) my series W == report formula 1 == report formula 2 for 2<=m,n<=41: True
+    W[2][2], W[2][3], W[3][3] = 1/16 1/32 1/96
+(d) O[m][n] == W[m-1][n-1] + delta/(m(m-1)) + Gram[m][n] for 3<=m,n<=41: True
+    note O[2][n] rational here, O[2][2..5] = ['5/2', '-19/8', '5/12', '-5/192']
+(e) head (1/2)D+W, 2<=m,n<28: LDL^T all pivots >0: True; min pivot*m(m+1) = 0.453253
+(e) head (1/2)D+W, 2<=m,n<40: LDL^T all pivots >0: True; min pivot*m(m+1) = 0.453253
+(e) head (1/2)D+W, 2<=m,n<42: LDL^T all pivots >0: True; min pivot*m(m+1) = 0.453253
+    Sylvester: all 38 leading principal minors > 0: True  symmetric: True
+    head cD+W (L=40) is PD for c=0.171540, not PD for c=0.171539  => lambda_min(1+X_HH) ~ 0.828460
+(f) Liu's [O]_(3<=m,n<=41) positive definite by exact LDL^T: True  (pivots computed: 39)
+(f) Liu's [O]_(2<=m,n<=41) positive definite by exact LDL^T: True  (pivots computed: 40)
+(g) S(K)-S(K+1) == K(K+1) x0^K for K<200: True
+    B = 169/25  M = 7092/175 = 40.52571428571429 ; M == 7092/175: True
+    L=28: eps1^2 <= 1.4741e-01, eps2^2 <= 2.2527e-07; eps1^2<=1/10000: False; eps1^2<1/4: True
+    L=30: eps1^2 <= 4.3731e-02, eps2^2 <= 1.9826e-08; eps1^2<=1/10000: False; eps1^2<1/4: True
+    L=40: eps1^2 <= 9.0591e-05, eps2^2 <= 8.5080e-14; eps1^2<=1/10000: True; eps1^2<1/4: True
+    max |W[m][n]| (7/5)^(m+n) / M over 2<=m,n<=NMAX = 0.005924633389734912
+    actual sum_{m<40<=n<=NMAX} X_mn^2 = 1.0573145727883292e-15

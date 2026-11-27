@@ -1,0 +1,22 @@
+n=2: T(n,1..12) computed in 0s; states seen: 2
+  b-file comparison: 12 entries, mismatches: []
+  Krylov dim D=1; integer relation c=[-4, 1]; c_D=1; exact on all 2 coords: True
+  T(2,k)==4^(k-1) for k<= 12 True
+  T: [1, 4, 16, 64, 256, 1024, 4096, 16384]
+n=3: T(n,1..14) computed in 0s; states seen: 6
+  b-file comparison: 14 entries, mismatches: []
+  Krylov dim D=2; integer relation c=[16, -16, 1]; c_D=1; exact on all 6 coords: True
+  T(3,k)==4^(k-1)*A001353(k) for k<= 14 True
+  T: [1, 16, 240, 3584, 53504, 798720, 11923456, 177995776]
+n=4: T(n,1..16) computed in 0s; states seen: 24
+  b-file comparison: 13 entries, mismatches: []
+  Krylov dim D=3; integer relation c=[-1024, 640, -66, 1]; c_D=1; exact on all 24 coords: True
+  residuals k=4..6 all zero: True; all computed k>=4 zero: True
+  residuals before k0: {3: 0}
+  T: [1, 64, 3584, 196608, 10747904, 587202560, 32078036992, 1752346656768]
+n=5: T(n,1..24) computed in 0s; states seen: 120
+  b-file comparison: 12 entries, mismatches: []
+  Krylov dim D=8; integer relation c=[41943040, -30932992, -2097152, -741376, 1450112, -282712, 16405, -274, 1]; c_D=1; exact on all 120 coords: True
+  residuals k=6..13 all zero: True; all computed k>=6 zero: True
+  residuals before k0: {5: 0}
+  T: [1, 256, 53504, 10747904, 2138112000, 424279015424, 84137889234944, 16682408891908096]

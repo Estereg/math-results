@@ -1,0 +1,94 @@
+# Addenda (2026-11-25): constants, FC-families, searches
+
+**Partial research; the union-closed sets conjecture itself remains open.** Everything here concerns the
+monotone-weighted form (weighted FUNC, "MWF") and its hereditary dual ("HW") from [PROOF.md](PROOF.md).
+None of the statements below is formalized in Lean. Sections 1–3 were re-derived and attacked by an
+independent Claude Fable 5.2 referee agent (no error found; its corrections to scope and wording are
+incorporated). The numbers in Section 4 are computational evidence, not theorems.
+
+W(c): for every finite union-closed family F and every monotone weight ω: F → ℝ≥0 that is positive on a
+nonempty member, some element x satisfies Σ_{A∋x} ω(A) ≥ c·Σ_A ω(A). (W(1/2) is weighted FUNC.)
+
+## 1. Entropy bounds transfer to monotone weights
+
+**Theorem C.** Let 0 < c ≤ 1. Suppose that for every probability distribution P on 2^[n] with H(P) > 0 whose
+marginals are all at most some u < c there is a coupling (A, B) with both marginals P and H(A ∪ B) > H(A).
+Then W(c) holds.
+
+*Proof.* Let V = {ω > 0}. By monotonicity V is an up-set of F, hence union-closed, and it has a nonempty
+member. Put Z = Σ_V ω and P = ω/Z on V; the marginal of x under P is its weight share. Assume every share is
+< c. P is not a point mass (a point mass sits on one nonempty set, whose elements have share 1), so H(P) > 0.
+Take the coupling from the hypothesis and let Q be the law of A ∪ B, a distribution on V. Since A ∪ B ⊇ A and
+both are in V, ω(A ∪ B) ≥ ω(A) surely, so E_Q[log ω] ≥ E_P[log ω]. By the Gibbs identity on the finite set V,
+H(Q) + E_Q[log ω] = log Z − KL(Q‖P) ≤ log Z = H(P) + E_P[log ω]. Hence H(Q) ≤ H(P), a contradiction. ∎
+
+Only two facts about the coupling are used: both marginals equal P, and the entropy inequality is strict.
+
+**Corollary C1 (unconditional).** W((3−√5)/2) holds. Chain: Theorem C and Theorem 2 of W. Sawin,
+*An improved lower bound for the union-closed set conjecture*, arXiv:2211.11504, which is stated for independent
+samples A, B from an arbitrary distribution with marginals ≤ u and gives H(A∪B) ≥ H(A)·H(2u−u²)/H(u) for
+u ≤ (3−√5)/2, a factor > 1 when u < (3−√5)/2. By LP duality: there is a probability vector w on the ground
+set with Σ_{A∈V} w(A) ≥ ((3−√5)/2)·|V| for every up-set V of F.
+
+**Corollary C2 (conditional).** The couplings in Yu (arXiv:2212.00658), Cambie (arXiv:2212.12500), Liu
+(arXiv:2306.08824), Jiang (arXiv:2609.08291) and Costa–Sadhu (arXiv:2610.02295) are couplings of an arbitrary
+law with itself, so their constants transfer: W(0.38288525) holds if the computer-assisted proofs of the two
+2026 preprints are correct. We re-ran Jiang's verification program but did not audit its interval arithmetic.
+
+Prior art: a bounded search found no statement of weighted FUNC with an entropy constant.
+
+## 2. Optimal constants
+
+Let c* be the infimum, over union-closed families with a nonempty member, of the maximum element frequency.
+**Theorem B (hand proof).** If c* is attained by a family H₀, then W(c*) holds; hence, under that hypothesis,
+weighted FUNC and FUNC have the same optimal constant (W(c) ⇒ FUNC(c) is trivial: take ω ≡ 1).
+
+*Proof.* c* > 0 because H₀ has a nonempty member. ∅ ∈ H₀: otherwise H₀ ∪ {∅} is union-closed with every
+frequency multiplied by |H₀|/(|H₀|+1), contradicting the definition of c*. Let b = |H₀| and let g: F → ℕ be
+monotone with minimum 0. The extension has members A ∪ (S_1,…,S_{g(A)}) with S_j ∈ H₀ on disjoint copies of the
+ground set of H₀ and ∅ in the unused coordinates; it is union-closed (the coordinates beyond g(A) and g(A′)
+but within g(A ∪ A′) are ∅, which is where ∅ ∈ H₀ is used) and has Σ_A b^{g(A)} members. An old element has
+frequency equal to its share under the weight b^g. A new element (y, j) has frequency exactly
+f_{H₀}(y)·(share of {A : g(A) ≥ j}) ≤ c*(1 − δ) < c*, where δ > 0 is the share of the level g = 0. By the
+definition of c* some element has frequency ≥ c*, so it is an old one: W(c*) holds for the weights b^g. Lemma 2
+(symmetric power) is unchanged, and Lemma 3 holds with a = ⌊q·log_b(ω/ω_min)⌋ and b^{2/q} ≤ 1 + ε/3: its
+equidistribution step uses only that q is prime and a is not constant mod q, not the base. For a real monotone
+weight whose shares are all < c*, fix the approximation first (old shares stay < c*), then δ > 0 for that fixed
+g. ∎
+The non-attained case is open (one would need families within ε of c* with ε beating a dilution factor that
+decays with the size of the family).
+
+## 3. FC-families transfer
+
+A *certified configuration* is (X, 𝔅, c): 𝔅 ⊆ 2^X, c: X → ℝ≥0, c(X) > 0, such that every union-closed
+𝒢 ⊆ 2^X closed under union with the members of 𝔅 satisfies Σ_{A∈𝒢}(2c(A) − c(X)) ≥ 0 (Poonen's criterion).
+
+**Lemma.** If a union-closed family F contains every set of 𝔅 as a member and ω ≥ 0 is monotone on F, then
+Σ_{x∈X} c_x(2d_x − T) ≥ 0, where d_x = Σ_{A∋x} ω(A) and T = Σ_A ω(A). So weighted FUNC holds for every family
+containing an FC-family.
+
+*Proof.* Partition F by the part R = A∖X outside X. The trace class 𝒢_R = {A ∩ X : A∖X = R} is union-closed
+and closed under union with members of 𝔅, and ω_R(S) = ω(S ∪ R) is monotone on it. Each level set
+{S ∈ 𝒢_R : ω_R(S) ≥ θ} is an up-set of 𝒢_R, hence again union-closed and closed under union with 𝔅, so the
+criterion applies to it. Integrate over θ and sum over R. ∎
+
+## 4. Searches for a weighted counterexample (none found)
+
+A union-closed family with a monotone weight in which every element has share < 1/2 would disprove Frankl's
+conjecture. Searched, with no violation:
+
+| Region | Method | Extent |
+|---|---|---|
+| all families on ≤ 6 points | hereditary LP (floating point, tolerance 1e-9), isomorphism classes, size-1/2 reduction at n = 6 | exhaustive |
+| n = 7 | CP-SAT, integer weights ≤ 12; MILP with real weights (floating point) | exhaustive for those weights |
+| n = 8 | CP-SAT with FC-family exclusions (solver verdict, no DRAT proof checked; relies on the n ≤ 7 results for the twin-free reduction; support-6 certificates checked by two solvers, not by enumeration) | integer weights ≤ 4 only |
+| vertex-transitive families, n ≤ 24 | exact min-cut, uniform w | 1.63M families in exhaustive runs, 2.75M in partial/sampled runs (counts include repeats; families above a size cap were skipped) |
+| families with 2–3 point orbits, n ≤ 25, at most 598 members | exact min-cut certificate at a rational orbit weighting | 1.58M in exhaustive runs (larger closures skipped), 6.8M in partial runs |
+
+## 5. Vertex-transitive families
+
+The transitive case of Frankl's conjecture is open (Aaronson–Ellis–Leader, arXiv:2010.08795, settle one orbit
+of generators in an abelian group). Observed in about 0.6 million tests of transitive families (random draws, with repeats), with no
+failure: there is a bijection φ of the family with S ∪ φ(S) equal to the ground set (equivalently, a uniformly
+random member stochastically dominates the complement of a uniformly random member). Unproved. The analogous
+matching restricted to up-sets is false.

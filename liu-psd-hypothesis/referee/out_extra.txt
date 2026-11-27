@@ -1,0 +1,25 @@
+(i) identity with atoms at 1 and 0, only M1=M2=0 imposed
+   nodes ['1.0', '0.9', '0.5', '0.2', '0.0'] K=  100: L=0.926181480684  L-(Q*+Gram)_K=0.1024   M0=4.422  L/R=1.2854486
+   nodes ['1.0', '0.9', '0.5', '0.2', '0.0'] K=  400: L=0.926181480684  L-(Q*+Gram)_K=0.0256   M0=4.422  L/R=1.1602188
+   nodes ['1.0', '0.9', '0.5', '0.2', '0.0'] K= 1600: L=0.926181480684  L-(Q*+Gram)_K=0.0064   M0=4.422  L/R=1.1328856
+   nodes ['1.0', '0.999', '0.99', '0.3'] K=  100: L=216.011055227  L-(Q*+Gram)_K=201.44   M0=-0.9793  L/R=15.846911
+   nodes ['1.0', '0.999', '0.99', '0.3'] K=  400: L=216.011055227  L-(Q*+Gram)_K=163.62   M0=-0.9793  L/R=4.2073877
+   nodes ['1.0', '0.999', '0.99', '0.3'] K= 1600: L=216.011055227  L-(Q*+Gram)_K=84.947   M0=-0.9793  L/R=1.6611195
+   nodes ['0.7', '0.4', '0.1', '0.0'] K=  100: L=0.00597068025259  L-(Q*+Gram)_K=2.2526e-32   M0=-0.07143  L/R=5.4062782
+   nodes ['0.7', '0.4', '0.1', '0.0'] K=  400: L=0.00597068025259  L-(Q*+Gram)_K=4.5112e-48   M0=-0.07143  L/R=5.4062782
+   nodes ['0.7', '0.4', '0.1', '0.0'] K= 1600: L=0.00597068025259  L-(Q*+Gram)_K=4.5112e-48   M0=-0.07143  L/R=5.4062782
+(ii) growth of Liu's O_mn (exact, from brute-force expansion)
+   [x^10 y^10] G(I) = 6.8843e+02   |.|^(1/(2n)) = 1.3864
+   [x^20 y^20] G(I) = 2.2407e+07   |.|^(1/(2n)) = 1.5267
+   [x^30 y^30] G(I) = 1.5648e+12   |.|^(1/(2n)) = 1.5968
+   [x^40 y^40] G(I) = 1.4821e+17   |.|^(1/(2n)) = 1.6392
+   => coefficients grow geometrically (radius of convergence of the monomial expansion < 1): Liu's series sum O_mn x^m y^n
+      does NOT converge absolutely on [0,1]^2; e.g. sum_{m,n<=N} O_mn at x=y=1 :
+      N=10: partial sum of G(I)-coefficients at x=y=1 = 2.8969e+02   (true G(I(1,1)) = 1)
+      N=20: partial sum of G(I)-coefficients at x=y=1 = 9.4025e+06   (true G(I(1,1)) = 1)
+      N=30: partial sum of G(I)-coefficients at x=y=1 = 6.5669e+11   (true G(I(1,1)) = 1)
+      N=40: partial sum of G(I)-coefficients at x=y=1 = 6.2198e+16   (true G(I(1,1)) = 1)
+(iii) on the larger space {M0=0} the form is indefinite:
+   mu = delta_0.7 - delta_0.1:  -int int h(I) dmu dmu = -0.1813985
+   mu = delta_0.9 - delta_0.3:  -int int h(I) dmu dmu = 0.33395831
+   mu = delta_1.0 - delta_0.5:  -int int h(I) dmu dmu = 0.76520799

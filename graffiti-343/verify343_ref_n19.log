@@ -1,0 +1,17 @@
+n=3: 1 trees OK; with a degree-2 vertex: 1; equality in literal 343: 0
+n=4: 2 trees OK; with a degree-2 vertex: 1; equality in literal 343: 0
+n=5: 3 trees OK; with a degree-2 vertex: 2; equality in literal 343: 0
+n=6: 6 trees OK; with a degree-2 vertex: 4; equality in literal 343: 1
+n=7: 11 trees OK; with a degree-2 vertex: 9; equality in literal 343: 1
+n=8: 23 trees OK; with a degree-2 vertex: 19; equality in literal 343: 1
+n=9: 47 trees OK; with a degree-2 vertex: 42; equality in literal 343: 3
+n=10: 106 trees OK; with a degree-2 vertex: 96; equality in literal 343: 4
+n=11: 235 trees OK; with a degree-2 vertex: 221; equality in literal 343: 13
+n=12: 551 trees OK; with a degree-2 vertex: 525; equality in literal 343: 5
+n=13: 1301 trees OK; with a degree-2 vertex: 1259; equality in literal 343: 36
+n=14: 3159 trees OK; with a degree-2 vertex: 3081; equality in literal 343: 13
+n=15: 7741 trees OK; with a degree-2 vertex: 7609; equality in literal 343: 121
+n=16: 19320 trees OK; with a degree-2 vertex: 19071; equality in literal 343: 33
+n=17: 48629 trees OK; with a degree-2 vertex: 48184; equality in literal 343: 410
+n=18: 123867 trees OK; with a degree-2 vertex: 123025; equality in literal 343: 84
+n=19: 317955 trees OK; with a degree-2 vertex: 316394; equality in literal 343: 1315

@@ -1,0 +1,16 @@
+transfer matrix vs b-file: 65 entries compared (rows 2..6), mismatches: []
+(1, 1) brute force: 1 OEIS: 1 TM: 1 OK
+(1, 4) brute force: 1 OEIS: 1 TM: 1 OK
+(2, 2) brute force: 4 OEIS: 4 TM: 4 OK
+(2, 3) brute force: 16 OEIS: 16 TM: 16 OK
+(2, 4) brute force: 64 OEIS: 64 TM: 64 OK
+(2, 5) brute force: 256 OEIS: 256 TM: 256 OK
+(3, 2) brute force: 16 OEIS: 16 TM: 16 OK
+(3, 3) brute force: 240 OEIS: 240 TM: 240 OK
+(3, 4) brute force: 3584 OEIS: 3584 TM: 3584 OK
+(4, 3) brute force: 3584 OEIS: 3584 TM: 3584 OK
+(2, 6) brute force: 1024 OEIS: 1024 TM: 1024 OK
+(5, 2) brute force: 256 OEIS: 256 TM: 256 OK
+(3, 5) brute force: 53504 OEIS: 53504 TM: 53504 OK
+(4, 4) brute force: 196608 OEIS: 196608 TM: 196608 OK
+./venv/bin/python verify_independent.py  362,93s user 1,20s system 98% cpu 6:08,19 total

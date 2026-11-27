@@ -1,0 +1,8 @@
+n=1 graphs=1  A<floor(n/2): 0   A==floor(n/2): 0
+n=2 graphs=2  A<floor(n/2): 0   A==floor(n/2): 1
+n=3 graphs=8  A<floor(n/2): 0   A==floor(n/2): 1
+n=4 graphs=64  A<floor(n/2): 0   A==floor(n/2): 41
+n=5 graphs=1024  A<floor(n/2): 0   A==floor(n/2): 68
+n=6 graphs=32768  A<floor(n/2): 0   A==floor(n/2): 18071
+n=7 graphs=2097152  A<floor(n/2): 0   A==floor(n/2): 46319
+RESULT: no failure

@@ -1,0 +1,22 @@
+== verify_psd.py 40 1/2
+(A) series cross-check of the closed formula for Wt (m,n < 26): True
+(B) head 2 <= m,n < 40, eps = 1/2: all 38 LDL^T pivots positive: True
+    min over m of pivot_m * m(m+1) = 0.4532530737704918
+    M = 40.52571428571429  S(2) = 7.663764290438397  S(L) = 7.197503131801711e-09
+(C) eps1^2 = 9.059e-05  (need <= eps^2 = 2.500e-01): True
+    eps1^2 <= 1/10000 (so eps - eps1 >= 49/100 when eps = 1/2): True
+    eps2^2 = 8.508e-14;  eps1 <= 1/2 and eps2 <= 1/2: True
+    sanity: max |Wt[m][n]| r^(m+n) / M over the head = 0.005924633389734912 (must be <= 1)
+ALL CHECKS PASSED
+== verify_psd2.py 40
+third derivation agrees (2<=m,n<14): True
+all 38 leading principal minors of (1-eps)D + W (2<=m,n<40, eps=1/2) are > 0: True
+== check_O.py 16
+O[m][n] = Wt[m-1][n-1] + delta/(m(m-1)) + Gram[m][n] for 3 <= m,n < 16: True
+Liu's section [O]_(3 <= m,n < 16) positive definite (exact): True
+O[3][3], O[3][4], O[4][4] = 211/48 -95/32 187/32
+== check_identity.py
+trial 0: lhs=7.20439150823042  Q*=2.42691517425906  extra=4.77747633397136  lhs-(Q*+extra)=5.2098e-27
+trial 1: lhs=0.219906938043641  Q*=0.0567539243572006  extra=0.16315301368644  lhs-(Q*+extra)=1.4922e-29
+trial 2: lhs=0.0721219697920247  Q*=0.0357150602757117  extra=0.036406909516313  lhs-(Q*+extra)=4.7163e-32
+trial 3: lhs=7.46562968521662  Q*=1.14286726114066  extra=6.32276242407596  lhs-(Q*+extra)=2.5937e-54

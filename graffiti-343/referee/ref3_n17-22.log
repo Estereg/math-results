@@ -1,0 +1,7 @@
+n=17 rooted=634847(ok) free=48629(ok) | failB=0 fail343=0 fail343_nohyp=0 failFloorForm=0 failA>=n/2=0 A(Tbar)>A(T):0 bruteMismatch=0 | exceptional=0 (2gt=n+2: 0) eqB=52 minslackB=0 eq343=410 minslack343=0 noD2=445 floorVersionFails=52
+n=18 rooted=1721159(ok) free=123867(ok) | failB=0 fail343=0 fail343_nohyp=0 failFloorForm=0 failA>=n/2=0 A(Tbar)>A(T):0 bruteMismatch=0 | exceptional=1 (2gt=n+2: 1) eqB=83 minslackB=0 eq343=84 minslack343=0 noD2=842 floorVersionFails=1
+n=19 rooted=4688676(ok) free=317955(ok) | failB=0 fail343=0 fail343_nohyp=0 failFloorForm=0 failA>=n/2=0 A(Tbar)>A(T):0 bruteMismatch=0 | exceptional=0 (2gt=n+2: 0) eqB=138 minslackB=0 eq343=1315 minslack343=0 noD2=1561 floorVersionFails=138
+n=20 rooted=12826228(ok) free=823065(ok) | failB=0 fail343=0 fail343_nohyp=0 failFloorForm=0 failA>=n/2=0 A(Tbar)>A(T):0 bruteMismatch=0 | exceptional=0 (2gt=n+2: 0) eqB=235 minslackB=0 eq343=235 minslack343=0 noD2=2988 floorVersionFails=0
+n=21 rooted=35221832(ok) free=2144505(ok) | failB=0 fail343=0 fail343_nohyp=0 failFloorForm=0 failA>=n/2=0 A(Tbar)>A(T):0 bruteMismatch=0 | exceptional=0 (2gt=n+2: 0) eqB=386 minslackB=0 eq343=4311 minslack343=0 noD2=5671 floorVersionFails=386
+n=22 rooted=97055181(ok) free=5623756(ok) | failB=0 fail343=0 fail343_nohyp=0 failFloorForm=0 failA>=n/2=0 A(Tbar)>A(T):0 bruteMismatch=0 | exceptional=1 (2gt=n+2: 1) eqB=664 minslackB=0 eq343=665 minslack343=0 noD2=10981 floorVersionFails=1
+RESULT: no failure

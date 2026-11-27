@@ -1,0 +1,56 @@
+# Math results: union-closed families, Liu's PSD hypothesis, Graffiti.pc 343
+
+Machine-checked and refereed results from an AI-assisted research campaign (November 2026).
+The mathematics, code and reports in this repository were produced by AI agents (Claude models),
+directed by the repository owner. Each result was checked by an independent AI referee. None of it has
+been peer reviewed by humans. Read each folder's report before relying on anything.
+
+**Frankl's union-closed sets conjecture is NOT proved here.** The best constant reached is
+(3 − √5)/2 ≈ 0.382; the conjecture asks for 1/2.
+
+## Status at a glance
+
+| Folder | Result | Status | Prior art found | Importance |
+|---|---|---|---|---|
+| [`frankl-lean/`](frankl-lean/) | Frankl ⇔ monotone-weighted Frankl ⇔ hereditary form (Lean 4) | kernel-checked, audited, independent kernel replay | none for the equivalence (bounded search) | small |
+| [`frankl-lean/`](frankl-lean/) | Monotone-weighted union-closed bound with constant (3 − √5)/2 (Lean 4) | kernel-checked, audited, independent kernel replay | unweighted bound known since 2022; weighted form likely folklore; no other complete formalization found | small (verification) |
+| [`liu-psd-hypothesis/`](liu-psd-hypothesis/) | Proof of the positive-semidefiniteness hypothesis of J. Liu, arXiv:2306.08824, Section V-A | written proof + exact arithmetic (finite part in Lean), independent referee: CORRECT | none found | modest |
+| [`graffiti-343/`](graffiti-343/) | Proof of *Written on the Wall II* (Graffiti.pc) Conjecture 343 | written proof, independent referee: CORRECT | none found before 2026-11-28 | low |
+| [`already-solved-by-others/`](already-solved-by-others/) | Independent proofs of OEIS A402341, A400778 (rows 2–6), A401159 and a misread variant of Graffiti.pc 344 | correct, but **not first** | A402341 and A400778 were proved publicly on 2026-11-26; Graffiti.pc 342/344 on 2026-11-25 | kept for reference only |
+
+## Details
+
+### Frankl's conjecture (`frankl-lean/`)
+Lean 4 v4.35.0 + Mathlib v4.35.0. Build with `lake build` inside `frankl-lean/`; the axiom audit files are
+`Audit*.lean` and `Referee*.lean`. All main theorems depend only on `propext`, `Classical.choice`,
+`Quot.sound`; no `sorry`, no `native_decide`. See [`frankl-lean/README.md`](frankl-lean/README.md),
+the referee report [`frankl-lean/REFEREE.md`](frankl-lean/REFEREE.md), the replay and prior-art report
+[`frankl-lean/REPLAY_AND_PRIOR_ART.md`](frankl-lean/REPLAY_AND_PRIOR_ART.md), and the literature survey
+[`frankl-lean/notes/STATE_OF_THE_ART.md`](frankl-lean/notes/STATE_OF_THE_ART.md).
+
+Credits: Gilmer; Alweiss–Huang–Sellke; Chase–Lovett; Pebody; Sawin (entropy method); Boppana (the
+one-variable entropy inequality); Polymath11 (weighted FUNC).
+
+### Liu's positive-semidefiniteness hypothesis (`liu-psd-hypothesis/`)
+J. Liu, *Improving the Lower Bound for the Union-closed Sets Conjecture via Conditionally IID Coupling*,
+arXiv:2306.08824, states two numerically checked hypotheses behind his Theorem 13. This folder proves the
+first one (Section V-A, the case l = 1), in a slightly stronger form. It does **not** prove the second
+(global-minimizer) hypothesis, so Liu's Theorem 13 remains conditional, and it does not improve any known
+constant. The referee also points out a possible gap in Liu's Theorem 12 and an issue with his formula (80);
+see [`liu-psd-hypothesis/referee/REFEREE.md`](liu-psd-hypothesis/referee/REFEREE.md).
+
+### Graffiti.pc Conjecture 343 (`graffiti-343/`)
+Catalogue statement (E. DeLaViña, *Written on the Wall II*, entry 343, Feb. 18, 2009, status open):
+"If T is a tree on n > 2 vertices with degree 2 vertices, then γt ≤ A(T̄) + ⌈half of number of components
+of <D2>⌉, where D2 = {v | deg(v) = 2}", with A(T̄) the annihilation number of the complement of T.
+The proof uses a new elementary bound for trees, 2γt ≤ n + c(<D2>) except for the paths P_{4k+2}, plus
+A(G) ≥ ⌊n/2⌋. Verified on all trees with n ≤ 22 by two independent programs. A same-week unindexed proof
+by someone else cannot be excluded.
+
+### Already solved by others (`already-solved-by-others/`)
+Proofs written before we found that others had published first. They are correct (independent referee)
+but carry no priority claim. The Graffiti.pc 344 folder proves a variant that uses A(T) instead of the
+catalogue's A(T̄); it is **not** the catalogue statement.
+
+## License
+MIT (see [`LICENSE`](LICENSE)).

@@ -1,0 +1,24 @@
+n=3: 1 trees OK
+n=4: 2 trees OK
+n=5: 3 trees OK
+n=6: 6 trees OK
+n=7: 11 trees OK
+n=8: 23 trees OK
+n=9: 47 trees OK
+n=10: 106 trees OK
+n=11: 235 trees OK
+n=12: 551 trees OK
+n=13: 1301 trees OK
+n=14: 3159 trees OK
+n=15: 7741 trees OK
+n=16: 19320 trees OK
+n=17: 48629 trees OK
+n=18: 123867 trees OK
+n=19: 317955 trees OK
+total trees 522957 ; <S∪L> connected in 13887 ; gamma_t=A+1 in 46 ; equality in 344: 6
+  eq (3, '(()())', 2, 2, 1)
+  eq (4, '((())())', 2, 2, 1)
+  eq (6, '(((()))(()))', 4, 3, 2)
+  eq (10, '(((((()))))(((()))))', 6, 5, 2)
+  eq (14, '(((((((()))))))(((((()))))))', 8, 7, 2)
+  eq (18, '(((((((((()))))))))(((((((()))))))))', 10, 9, 2)

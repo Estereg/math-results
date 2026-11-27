@@ -1,0 +1,47 @@
+== 1. structured node sets (generalised Rayleigh quotient L/R minimised over ALL weights with M1=M2=0) ==
+  uniform grid (0,1]                                      N= 12  min L/R =    1.02921845324   min eig of projected kernel = 3.60496e-13
+  Chebyshev nodes on (0,1)                                N= 14  min L/R =    1.02144135428   min eig of projected kernel = 2.17674e-16
+  cluster at 1: 1 - j*1e-3                                N= 10  min L/R =    1.00027860652   min eig of projected kernel = 2.04959e-15
+  cluster at 1: 1 - j*1e-6                                N=  8  min L/R =    1.00000030885   min eig of projected kernel = 2.1413e-15
+  cluster at 1: 1 - 2^-j                                  N= 14  min L/R =    1.00005101861   min eig of projected kernel = 4.56727e-9
+  cluster at 0: j*1e-3                                    N= 10  min L/R =    3.76396394425   min eig of projected kernel = 4.17347e-51
+  cluster at 0: 2^-j                                      N= 12  min L/R =    1.18589966436   min eig of projected kernel = 3.74083e-40
+  cluster at 0 and at 1                                   N= 12  min L/R =    1.00072364145   min eig of projected kernel = 1.0305e-29
+  cluster at 0.69 (Liu's x*)                              N= 10  min L/R =    1.17091434718   min eig of projected kernel = 1.3099e-62
+  cluster at 0.5                                          N=  9  min L/R =    1.45253942644   min eig of projected kernel = 1.35777e-74
+  1, 0.999, + spread                                      N=  8  min L/R =    1.00210473308   min eig of projected kernel = 9.64118e-12
+== 2. same, on the smaller subspace M0=M1=M2=0 (Liu's subspace) ==
+  uniform grid (0,1] [+M0=0]                              N= 12  min L/R =    1.02966643821   min eig of projected kernel = 1.78161e-12
+  cluster at 1: 1 - j*1e-3 [+M0=0]                        N= 10  min L/R =    1.00027971053   min eig of projected kernel = 3.43086e-15
+  cluster at 0 and at 1 [+M0=0]                           N= 12  min L/R =    1.00072419234   min eig of projected kernel = 1.63905e-25
+== 3. random node sets ==
+  60 random node sets: smallest min L/R = 1.00007699842 at nodes ['0.1762', '0.2919', '0.6913', '0.9760', '0.9948', '0.9993', '0.9999', '1.0000']
+== 4. optimisation over node positions (Nelder-Mead, several starts) ==
+  N=3: best min L/R so far = 1.0000719750 at nodes ['0.46841', '0.99999', '1.00000']
+  N=4: best min L/R so far = 1.0000607294 at nodes ['0.15464', '0.78005', '0.99999', '1.00000']
+  N=5: best min L/R so far = 1.0000072184 at nodes ['0.36876', '0.37348', '0.99998', '0.99999', '1.00000']
+  N=6: best min L/R so far = 1.0000072184 at nodes ['0.36876', '0.37348', '0.99998', '0.99999', '1.00000']
+== 5. 3-atom scan (measure unique up to scale), fine grid ==
+  min L/R over 2300 three-atom measures = 1.03066570103 at (0.92, 0.96, 1.0)
+== 6. spectrum of 1+X (X_mn = W_mn sqrt(m(m+1)n(n+1)), m,n>=2): finite sections ==
+  section size  10: lambda_min(1+X) = 0.828470676, lambda_max = 1.603196
+  section size  38: lambda_min(1+X) = 0.828460353, lambda_max = 1.603197
+  section size  80: lambda_min(1+X) = 0.828460353, lambda_max = 1.603197
+  section size 128: lambda_min(1+X) = 0.828460353, lambda_max = 1.603197
+  true Hilbert-Schmidt sums:  ||X_HT||^2 (H=2..39, T=40..129) = 1.3061055799479242e-15   ||X_TT||^2 = 2.5374844981276673e-26
+  max_{m,n<130} |W_mn| (7/5)^(m+n) / M = 0.005924633389734911
+== 7. sup of |F| on the torus |a|=|b|=7/5 and holomorphy domain ==
+  max |F| on 1201x1201 grid = 7.15851473677094  (claimed bound M = 7092/175 = 40.52571428571429 )
+  min distance of 1+q from the cut (-inf,0] on the torus: min over grid of |Im|+max(Re,0) = 0.040925940679956495
+  r=1.4: min |Im(1+q)| over grid points with Re(1+q) <= 0 : 0.04093
+  r=1.41: min |Im(1+q)| over grid points with Re(1+q) <= 0 : 0.01237
+  r=1.4142: min |Im(1+q)| over grid points with Re(1+q) <= 0 : 0.00007
+  r=1.42: min |Im(1+q)| over grid points with Re(1+q) <= 0 : 0.00000
+  r=1.45: min |Im(1+q)| over grid points with Re(1+q) <= 0 : 0.00000
+== summary: smallest L/R seen anywhere ==
+  1.00000030885  (cluster at 1: 1 - j*1e-6)
+  1.00000721839  (optimised)
+  1.00005101861  (cluster at 1: 1 - 2^-j)
+  1.00007699842  (random)
+  1.00027860652  (cluster at 1: 1 - j*1e-3)
+  claimed lower bound: 0.49

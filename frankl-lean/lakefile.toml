@@ -1,0 +1,47 @@
+name = "frankl_a"
+version = "0.1.0"
+defaultTargets = ["FranklA", "FranklB", "FranklC", "FranklD", "FranklE", "FranklF", "FranklG", "FranklH", "EntIneq", "FranklI", "FranklJ", "Sharp1", "FranklK"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "FranklA"
+
+[[lean_lib]]
+name = "FranklB"
+
+[[lean_lib]]
+name = "FranklC"
+
+[[lean_lib]]
+name = "FranklD"
+
+[[lean_lib]]
+name = "FranklE"
+
+[[lean_lib]]
+name = "FranklF"
+
+[[lean_lib]]
+name = "FranklG"
+
+[[lean_lib]]
+name = "FranklH"
+
+[[lean_lib]]
+name = "EntIneq"
+
+[[lean_lib]]
+name = "FranklI"
+
+[[lean_lib]]
+name = "FranklJ"
+
+[[lean_lib]]
+name = "Sharp1"
+
+[[lean_lib]]
+name = "FranklK"
