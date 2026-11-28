@@ -1,0 +1,23 @@
+1  spectrum of 1+X
+   N=40: min eig 0.828460352854, max eig 1.6031970856
+   N=80: min eig 0.828460352854, max eig 1.6031970856
+   N=160: min eig 0.828460352854, max eig 1.6031970856
+   K=40: min Rayleigh quotient of D+W relative to D over 200 vectors on [K,K+30]: 0.999999999999956
+   K=100: min Rayleigh quotient of D+W relative to D over 200 vectors on [K,K+30]: 1.0
+   K=200: min Rayleigh quotient of D+W relative to D over 200 vectors on [K,K+30]: 1.0
+2  measure form, min L/R and min eig of L on {sum c = sum cx = sum cx^2 = 0}
+   uniform 14 nodes                     min eig L = 2.73327e-14   min L/R = 1.02585659
+   cluster at 1 (1-2^-j, j=0..11) + 0   min eig L = -5.76619e-204   min L/R = 1.000204676
+   cluster at 1 spacing 1e-4            min eig L = 1.63195e-16   min L/R = 1.000027766
+   cluster at 0 spacing 1e-3            min eig L = 2.4324e-47   min L/R = 1.23213259
+   cluster at 1 (1-2^-j, j=0..15) + 0   min eig L = -6.23113e-204   min L/R = 1.000012743
+   cluster at 0.69 + {0,1}              min eig L = 1.18558e-48   min L/R = 1.029043813
+   40 random node sets (4-11 atoms): min L/R = 1.00438075
+3  end-to-end identity (finite measure with atoms at 0 and 1)
+   M1, M2 = 0.0 -1.3364e-51
+   L = 0.013450536317196222168 ; Q*(truncated at m<220) + Gram = 0.012723266471168450964 ; difference 0.00072727
+   (the difference is the truncation of sum_m D_m M_{m+1}^2, which is O(1/Kx) because of the atom at 1)
+4  form on the mass-zero space only (relevant to Liu's Theorem 12)
+   mu = delta_0.7 - delta_0.1 (x-coordinates): -int int h(I) dmu dmu = -0.1813985
+   mu = delta_0.9 - delta_0.2 (x-coordinates): -int int h(I) dmu dmu = 0.26871276
+   mu = delta_0.5 - delta_0.0 (x-coordinates): -int int h(I) dmu dmu = -0.62108637

@@ -1,0 +1,77 @@
+def Liu.h : ℝ → ℝ :=
+fun t => -t * Real.log t - (1 - t) * Real.log (1 - t)
+def Liu.f : ℝ → ℝ :=
+fun x => x * (1 - x)
+def Liu.Pi00 : ℝ → ℝ → ℝ :=
+fun s t => (1 - s) * (1 - t) + f (1 - s) * f (1 - t)
+def Liu.negForm.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] s c => -∑ i, ∑ j, c i * c j * h (Pi00 (s i) (s j))
+def Liu.IsTangent.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → (ι → ℝ) → Prop :=
+fun {ι} [Fintype ι] s c =>
+  (∀ (i : ι), 0 ≤ s i ∧ s i ≤ 1) ∧ ∑ i, c i = 0 ∧ ∑ i, c i * s i = 0 ∧ ∑ i, c i * f (1 - s i) = 0
+def Liu.PSDHypothesis : Prop :=
+∀ (ι : Type) [inst : Fintype ι] (s c : ι → ℝ), IsTangent s c → 0 ≤ negForm s c
+def Liu.Phi.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] s p => ∑ i, ∑ j, p i * p j * h (Pi00 (s i) (s j))
+psd_hypothesis : PSDHypothesis
+@negForm_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] (s c : ι → ℝ), IsTangent s c → 0 ≤ negForm s c
+@lemma11_l1 : ∀ {ι : Type u_1} [inst : Fintype ι] (s p q : ι → ℝ),
+  (∀ (i : ι), 0 ≤ s i ∧ s i ≤ 1) →
+    ∑ i, p i = ∑ i, q i →
+      ∑ i, p i * s i = ∑ i, q i * s i →
+        ∑ i, p i * f (1 - s i) = ∑ i, q i * f (1 - s i) →
+          ∀ {t : ℝ}, 0 ≤ t → t ≤ 1 → (1 - t) * Phi s p + t * Phi s q ≤ Phi s fun i => (1 - t) * p i + t * q i
+@psd_x : ∀ {ι : Type u_1} [inst : Fintype ι] (x c : ι → ℝ),
+  (∀ (i : ι), 0 ≤ x i ∧ x i ≤ 1) → mom x c 1 = 0 → mom x c 2 = 0 → 0 ≤ -∑ i, ∑ j, c i * c j * h (Ixy (x i) (x j))
+@kernel_identity : ∀ {x y : ℝ},
+  0 ≤ x →
+    x ≤ 1 →
+      0 ≤ y →
+        y ≤ 1 →
+          -h (Ixy x y) =
+            Ixy x y * Real.log x + Ixy x y * Real.log y + f x * f y + x * y * φ ((1 - x) * (1 - y)) - Ixy x y +
+              G (Ixy x y)
+@gram_ge : ∀ {ι : Type u_1} [inst : Fintype ι] (x c : ι → ℝ),
+  (∀ (i : ι), 0 ≤ x i ∧ x i ≤ 1) →
+    ∑' (k : ℕ), mom x c (k + 2) ^ 2 / ((↑k + 2) * (↑k + 1)) ≤ ∑ i, ∑ j, c i * c j * G (Ixy (x i) (x j))
+@phi_part : ∀ {ι : Type u_1} [inst : Fintype ι] (x c : ι → ℝ),
+  (∀ (i : ι), 0 ≤ x i ∧ x i ≤ 1) →
+    mom x c 1 = 0 →
+      mom x c 2 = 0 →
+        ∑ i, ∑ j, c i * c j * (x i * x j * φ ((1 - x i) * (1 - x j))) =
+          ∑' (m : ℕ), mom x c (m + 3) * ∑' (n : ℕ), Wz m n * mom x c (n + 3)
+inf_form_nonneg : ∀ (v : ℕ → ℝ) (V : ℝ),
+  (∀ (i : ℕ), |v i| ≤ V) → 0 ≤ ∑' (i : ℕ), Dz i * v i ^ 2 + ∑' (i : ℕ), v i * ∑' (j : ℕ), Wz i j * v j
+section_psd : ∀ (N : ℕ),
+  38 ≤ N →
+    ∀ (v : ℕ → ℝ),
+      0 ≤ ∑ i ∈ Finset.range N, Dz i * v i ^ 2 + ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, v i * Wz i j * v j
+head_psd : ∀ (v : ℕ → ℝ),
+  0 ≤ ∑ i ∈ Finset.range 38, ∑ j ∈ Finset.range 38, v i * ((if i = j then Dz i / 2 else 0) + Wz i j) * v j
+elim_psd : ∀ (fuel : ℕ) (prev : ℤ) (M : List (List ℤ)) (n : ℕ),
+  0 < prev → IsSq n M → IsSym n M → elim fuel prev M = true → ∀ (v : ℕ → ℝ), 0 ≤ qf n (ent M) v
+B_eq : ∀ (i j : ℕ), i < 38 → j < 38 → ↑(B (i + 2) (j + 2)) = cc i * cc j * ((if i = j then Dz i / 2 else 0) + Wz i j)
+Nmn_eq_tc : ∀ k ≤ 38, ∀ n ≤ 39, ↑(Nmn (k + 1) n) = 2 ^ (k + n) * tc k n
+hasSum_Wfull : ∀ (m : ℕ) {b : ℝ},
+  0 ≤ b → b ≤ 1 → HasSum (fun n => Wfull m n * b ^ n) ((1 - b) ^ (m + 2) / (2 - b) ^ (m + 1) / ((↑m + 2) * (↑m + 1)))
+Wz_abs_le : ∀ (m n : ℕ), |Wz m n| ≤ 2 * κ ^ m * (5 / 7) ^ n
+tc_abs_le : ∀ (k n : ℕ), |tc k n| ≤ 9 * κ ^ k * (5 / 7) ^ n
+@phi_expand : ∀ {a b : ℝ},
+  0 ≤ a →
+    a ≤ 1 →
+      0 ≤ b →
+        b ≤ 1 →
+          HasSum (fun k => Acoef b k * a ^ (k + 2))
+            (φ ((1 - a) * (1 - b)) - ((2 - b) * Real.log (2 - b) - (1 - b)) + a * ((1 - b) * Real.log (2 - b)))
+@hasSum_G : ∀ {t : ℝ}, 0 ≤ t → t ≤ 1 → HasSum (gterm t) (G t)
+'Liu.psd_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.lemma11_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.head_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'head_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'head_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+1786655807363868939
+
+real	2m21,251s
+user	0m3,491s
+sys	0m1,175s
+exit=0

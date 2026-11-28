@@ -2,6 +2,13 @@
 
 Date: 2026-11-27. All computations that a proof relies on are exact (rationals / integers); floating point appears only in sanity checks, and is labelled as such.
 
+> **Note added 2026-11-28: superseded statements.** This report is kept as written on 2026-11-27. The current account is `liu-psd-hypothesis/paper/liu-psd.tex` and `VERIFICATION.md` (Sections 7–10). A second referee report, `review-2/REVIEW.md` (finding F5), found the following statements out of date or wrong:
+>
+> - **Section 4: "Not formalized in Lean: Steps 1, 2 and 5".** Superseded. The whole proof is now formalized in Lean 4 with Mathlib (library `lean/Liu/`), for all finite signed Borel measures on `[0,1]`. This includes the step from successful elimination to positive semidefiniteness (`elim_psd`, `head_psd`), and the constant 49/100, strict positivity and the zero set (`coercivity`, `strictPositivity`, `zeroSet`).
+> - **Section 7: "Liu's cardinality reduction (Theorem 12, three atoms per component) is now rigorous".** Wrong. The proof of Liu's Theorem 12 has a gap for mixture weights `0 < q < 1` that the hypothesis does not close (paper, section "Remarks on Liu's paper"). What is proved is a repaired reduction in the finitely supported case, with independently chosen weights for each component: 11 parameters instead of Liu's 9. It needs the extra hypothesis that some admissible pair exists, which the paper's first statement omitted. It is formalized in `lean/Liu/Repair.lean` (`VERIFICATION.md` Section 10).
+> - **Section 3, Remarks: "Row `m = 2` ... its entries involve `log 2`".** Wrong. Row 2 is rational; for example, `O_22 = 5/2` (`Ocoef_values` in Lean).
+> - **Section 2: "`[O_{mn}]_{m,n≥3}` positive semidefinite" as "a sufficient form".** Imprecise. Positive semidefiniteness of `[O]` does not give the hypothesis by term-by-term integration, because the monomial series diverges on part of `[0,1]²` (`liuO_not_summable`). Both statements are now proved, separately.
+
 ## 0. Summary
 
 | | Statement | Outcome | New? |

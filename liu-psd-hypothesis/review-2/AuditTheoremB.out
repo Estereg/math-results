@@ -1,0 +1,119 @@
+def Liu.Omega : ℝ → ℝ → ℝ :=
+fun x y =>
+  x * y * (1 + (1 - x) * (1 - y)) * Real.log (1 - (x + y - x * y) / 2) +
+    (1 - x * y * (1 + (1 - x) * (1 - y))) * Real.log (1 - x * y * (1 + (1 - x) * (1 - y)))
+def Liu.HasTaylorCoeffs : (ℝ → ℝ → ℝ) → (ℕ → ℕ → ℝ) → Prop :=
+fun F O => ∃ r, 0 < r ∧ ∀ (x y : ℝ), |x| < r → |y| < r → HasSum (fun p => O p.1 p.2 * x ^ p.1 * y ^ p.2) (F x y)
+def Liu.liuSection : (ℕ → ℕ → ℝ) → (L : ℕ) → Matrix (Fin (L - 2)) (Fin (L - 2)) ℝ :=
+fun O L => Matrix.of fun i j => O (↑i + 3) (↑j + 3)
+def Liu.Ocoef : ℕ → ℕ → ℝ :=
+fun m n => Wx m n + Pc m n + Gc m n
+def Liu.Pgram : ℕ → ℕ → ℝ :=
+fun m n =>
+  ∑ K ∈ Finset.range (m + 1),
+    ∑ i ∈ Finset.range K, gw K * ↑(K.choose (i + 1)) * γs (-1) K (i + 1) m * γs (-1) K (i + 1) n
+def Liu.cubic : ℝ → ℝ :=
+fun t => t ^ 3 - t ^ 2 + t + 1
+@theoremB : ∀ {O : ℕ → ℕ → ℝ}, HasTaylorCoeffs Omega O → ∀ (L : ℕ), 3 ≤ L → (liuSection O L).PosDef
+@theoremB_principal : ∀ {O : ℕ → ℕ → ℝ},
+  HasTaylorCoeffs Omega O → ∀ (S : Finset ℕ), (∀ m ∈ S, 3 ≤ m) → (Matrix.of fun i j => O ↑i ↑j).PosDef
+hasTaylorCoeffs_Omega : HasTaylorCoeffs Omega Ocoef
+@taylorCoeffs_unique : ∀ {F : ℝ → ℝ → ℝ} {O O' : ℕ → ℕ → ℝ}, HasTaylorCoeffs F O → HasTaylorCoeffs F O' → O = O'
+@taylorCoeffs_Omega_eq : ∀ {O : ℕ → ℕ → ℝ}, HasTaylorCoeffs Omega O → O = Ocoef
+Ocoef_symm : ∀ (m n : ℕ), Ocoef m n = Ocoef n m
+Ocoef_shift : ∀ (i j : ℕ), Ocoef (i + 3) (j + 3) = (if i = j then Dz i else 0) + Wz i j + Pgram (i + 3) (j + 3)
+Ocoef_section_coercive : ∀ (N : ℕ) (v : ℕ → ℝ),
+  49 / 100 * ∑ i ∈ Finset.range N, Dz i * v i ^ 2 ≤
+    ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, v i * Ocoef (i + 3) (j + 3) * v j
+Ocoef_section_pos : ∀ (N : ℕ) (v : ℕ → ℝ),
+  (∃ i < N, v i ≠ 0) → 0 < ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, v i * Ocoef (i + 3) (j + 3) * v j
+Ocoef_values : Ocoef 2 2 = 5 / 2 ∧ Ocoef 3 3 = 211 / 48 ∧ Ocoef 3 4 = -95 / 32 ∧ Ocoef 4 4 = 187 / 32
+cubic_root_exists : ∃ t₀, cubic t₀ = 0 ∧ -11 / 20 < t₀ ∧ t₀ < -27 / 50
+@cubic_root_unique : ∀ {a b : ℝ}, cubic a = 0 → cubic b = 0 → a = b
+@liuO_unbounded : ∀ {O : ℕ → ℕ → ℝ},
+  HasTaylorCoeffs Omega O → ∀ {t₀ : ℝ}, cubic t₀ = 0 → ∀ {ρ : ℝ}, |t₀| < ρ → ∀ (C : ℝ), ∃ m n, C < |O m n| * ρ ^ (m + n)
+@liuO_not_summable : ∀ {O : ℕ → ℕ → ℝ},
+  HasTaylorCoeffs Omega O →
+    ∀ {t₀ : ℝ}, cubic t₀ = 0 → ∀ {ρ : ℝ}, |t₀| < ρ → ¬Summable fun p => O p.1 p.2 * ρ ^ p.1 * ρ ^ p.2
+@liuO_diverge_of_gt : ∀ {O : ℕ → ℕ → ℝ},
+  HasTaylorCoeffs Omega O →
+    ∀ {ρ : ℝ},
+      11 / 20 < ρ → (∀ (C : ℝ), ∃ m n, C < |O m n| * ρ ^ (m + n)) ∧ ¬Summable fun p => O p.1 p.2 * ρ ^ p.1 * ρ ^ p.2
+'Liu.powser_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.taylorCoeffs_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasSum_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasTaylorCoeffs_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.taylorCoeffs_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Omega_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.one_sub_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Omega_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasSum_G_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.summable_tc_mul_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasSum_tc_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasSum_Wfull_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.phi_expand_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasSum_lc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasSum_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasSum_Frow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.lc_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.sh_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.tc0_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Wall_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.summable_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasSum_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasSum_xyF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Pc_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasSum_Pc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.gw_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.gw_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.γs_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.γs_of_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.abs_γs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.γs_one_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.sum_choose_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.sum_γs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.gf_zero_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.sum_gf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasSum_gf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.abs_gf_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.gf_one_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasSum_gw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.abs_Ixy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasSum_GI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasTaylorCoeffs_Omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.taylorCoeffs_Omega_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Ocoef_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.γs_zero_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Gc_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.gw_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Ocoef_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Pgram_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.qf_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Pgram_qf_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.E_section_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Ocoef_section_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Ocoef_section_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.theoremB_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Ocoef_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.cubic_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.cubic_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.cubic_root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.cubic_root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.cubic_root_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.uD_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Omega_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.AD_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.analyticAt_BD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.analyticAt_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.continuous_uD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasSum_antidiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.mem_eball_of_abs_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.liuO_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.liuO_not_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.liuO_diverge_of_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	5m50,756s
+user	0m2,229s
+sys	0m1,476s
+exit=0

@@ -1,0 +1,102 @@
+=== LiuHead
+
+real	6m36,288s
+user	0m36,796s
+sys	0m3,401s
+exit=0
+=== Liu.Coeff
+
+real	3m24,061s
+user	0m1,680s
+sys	0m2,630s
+exit=0
+=== Liu.Coercive
+
+real	2m13,184s
+user	0m1,701s
+sys	0m2,929s
+exit=0
+=== Liu.Defs
+
+real	2m17,230s
+user	0m1,569s
+sys	0m2,753s
+exit=0
+=== Liu.Diverge
+
+real	4m48,437s
+user	0m1,776s
+sys	0m3,154s
+exit=0
+=== Liu.HeadData
+
+real	5m0,503s
+user	0m17,411s
+sys	0m3,460s
+exit=0
+=== Liu.Head
+
+real	4m53,352s
+user	0m1,565s
+sys	0m2,658s
+exit=0
+=== Liu.HeadPSD
+
+real	5m14,466s
+user	0m1,565s
+sys	0m2,606s
+exit=0
+=== Liu.Lemma11Measure
+
+real	1m23,803s
+user	0m1,608s
+sys	0m2,909s
+exit=0
+=== Liu.Main
+
+real	1m21,771s
+user	0m1,714s
+sys	0m2,616s
+exit=0
+=== Liu.Measure
+
+real	3m35,886s
+user	0m1,820s
+sys	0m2,710s
+exit=0
+=== Liu.OExpand
+
+real	3m22,543s
+user	0m1,866s
+sys	0m2,650s
+exit=0
+=== Liu.OValues
+
+real	3m26,131s
+user	0m1,648s
+sys	0m2,716s
+exit=0
+=== Liu.PowSeries2
+
+real	3m17,316s
+user	0m1,483s
+sys	0m2,664s
+exit=0
+=== Liu.Series
+
+real	6m52,922s
+user	0m1,677s
+sys	0m2,994s
+exit=0
+=== Liu.Tail
+
+real	4m24,476s
+user	0m1,818s
+sys	0m2,820s
+exit=0
+=== Liu.TheoremB
+
+real	0m4,334s
+user	0m1,675s
+sys	0m2,585s
+exit=0

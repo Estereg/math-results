@@ -17,3 +17,5 @@ frankl-lean/checks/*.bin
 frankl-lean/checks/enum
 frankl-lean/checks/enum_min
 frankl-lean/checks/*.out
+# third-party downloads made by reviewers
+liu-psd-hypothesis/review-2/dl-*/

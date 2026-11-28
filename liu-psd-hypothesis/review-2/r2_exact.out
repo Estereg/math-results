@@ -1,0 +1,30 @@
+1. W: p-route vs paper closed form, 2<=m<45, 0<=n<45: mismatches = 0
+   W22, W23, W33 = 1/16 1/32 1/96
+   decay bound violations (2<=m,n<=60): 0 ; max |W|/theta^(m+n-4) = 0.0625 at (2, 2)
+2. head (1/2)D+W, m,n in 2..39: all 38 pivots > 0: True ; min m(m+1)*pivot = 0.4532530737704918
+   head size 25 (m< 27 ): pd = True
+   head size 26 (m< 28 ): pd = True
+   head size 27 (m< 29 ): pd = True
+   head size 28 (m< 30 ): pd = True
+   Lean B(m,n) == c_m c_n H_mn on 2..39: True
+   head_row_num inequality, m=2..39: True
+3. S(2) <= 2x0/(1-x0)^3 = 8.684172453703704 =120050/13824: True
+   S(40) partial(40..399) = 7.197503131801711e-09 <= bound 7.208014851920912e-09 True
+   eps1^2 <= 3.6951186560929935e-06 (<4e-6: True )  eps2^2 <= 3.0670130394945152e-15 (<1e-14: True )
+   gluing needs eps1 <= 1/100 and eps1+eps2 <= 51/100: True
+   15926/625 == 4+9rho+rho^2: True ; 15926/225 < 81: True ; 9*k*th^2/2 = 1350/833 ; 6/5-3/7*rho = 9/25 ; 1428/5-1020/7*rho = 0
+4. O22, O33, O34, O44 = 5/2 211/48 -95/32 187/32
+   O = W(shift)+diag+Gram for 3<=m,n<=41: mismatches = 0
+   [O]_{3..10} pd: True
+   [O]_{2..10} pd: True
+   [O]_{3..20} pd: True
+   [O]_{2..20} pd: True
+   [O]_{3..29} pd: True
+   [O]_{2..29} pd: True
+   [O]_{3..41} pd: True
+   [O]_{2..41} pd: True
+   [x^n y^n] G(I) for n=10,20,30,40: ['688', '2.24e+07', '1.56e+12', '1.48e+17']
+5. (79) vs log(1-(x+y-xy)/2), 1<=m,n<=15: mismatches 0
+   (80) vs log(1-I): mismatches 113 /225 ; (80) vs log(1-f(x)f(y)): mismatches 0 ; (80)(1,1) = -1 true [xy]log(1-I) = -2
+   frankl7.m-type matrix, m,n in 3..27: entries differing from true O = 337 / 625 ; pd = True
+6. cubic(-11/20) = -151/8000 < 0 < 1367/125000 = cubic(-27/50); discriminant = -44

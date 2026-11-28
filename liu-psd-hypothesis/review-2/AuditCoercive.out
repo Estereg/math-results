@@ -1,0 +1,100 @@
+def Liu.negFormX : MeasureTheory.Measure ↑I01 → MeasureTheory.Measure ↑I01 → ℝ :=
+fun νp νm => -sint νp νm fun x => sint νp νm fun y => h (Ixy ↑x ↑y)
+def Liu.momX : MeasureTheory.Measure ↑I01 → MeasureTheory.Measure ↑I01 → ℕ → ℝ :=
+fun νp νm k => sint νp νm fun x => ↑x ^ k
+def Liu.coerNormX : MeasureTheory.Measure ↑I01 → MeasureTheory.Measure ↑I01 → ℝ :=
+fun νp νm => ∑' (k : ℕ), momX νp νm (k + 3) ^ 2 / ((↑k + 3) * (↑k + 2))
+def Liu.xZero : ↑I01 :=
+⟨0, xZero._proof_1⟩
+def Liu.Coercivity : Prop :=
+∀ (νp νm : MeasureTheory.Measure ↑I01) [MeasureTheory.IsFiniteMeasure νp] [MeasureTheory.IsFiniteMeasure νm],
+  momX νp νm 1 = 0 → momX νp νm 2 = 0 → 49 / 100 * coerNormX νp νm ≤ negFormX νp νm
+def Liu.StrictPositivity : Prop :=
+∀ (νp νm : MeasureTheory.Measure ↑I01) [MeasureTheory.IsFiniteMeasure νp] [MeasureTheory.IsFiniteMeasure νm],
+  momX νp νm 0 = 0 → momX νp νm 1 = 0 → momX νp νm 2 = 0 → νp ≠ νm → 0 < negFormX νp νm
+def Liu.ZeroSet : Prop :=
+∀ (νp νm : MeasureTheory.Measure ↑I01) [MeasureTheory.IsFiniteMeasure νp] [MeasureTheory.IsFiniteMeasure νm],
+  momX νp νm 1 = 0 →
+    momX νp νm 2 = 0 →
+      (negFormX νp νm = 0 ↔
+        νp + (-momX νp νm 0).toNNReal • MeasureTheory.Measure.dirac xZero =
+          νm + (momX νp νm 0).toNNReal • MeasureTheory.Measure.dirac xZero)
+coercivity : Coercivity
+strictPositivity : StrictPositivity
+zeroSet : ZeroSet
+coercivity_signed : ∀ (σ : MeasureTheory.SignedMeasure ↑I01),
+  momX σ.toJordanDecomposition.posPart σ.toJordanDecomposition.negPart 1 = 0 →
+    momX σ.toJordanDecomposition.posPart σ.toJordanDecomposition.negPart 2 = 0 →
+      49 / 100 * coerNormX σ.toJordanDecomposition.posPart σ.toJordanDecomposition.negPart ≤
+        negFormX σ.toJordanDecomposition.posPart σ.toJordanDecomposition.negPart
+@summable_coerNormX : ∀ {νp νm : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure νp]
+  [MeasureTheory.IsFiniteMeasure νm], Summable fun k => momX νp νm (k + 3) ^ 2 / ((↑k + 3) * (↑k + 2))
+@lemma11_l1_measure_strict : ∀ {P Q : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure P]
+  [MeasureTheory.IsFiniteMeasure Q],
+  ∫ (x : ↑I01), 1 ∂P = ∫ (x : ↑I01), 1 ∂Q →
+    ∫ (s : ↑I01), ↑s ∂P = ∫ (s : ↑I01), ↑s ∂Q →
+      ∫ (s : ↑I01), f (1 - ↑s) ∂P = ∫ (s : ↑I01), f (1 - ↑s) ∂Q →
+        P ≠ Q → ∀ {u : ℝ}, 0 < u → u < 1 → (1 - u) * PhiM P + u * PhiM Q < PhiM (segM P Q u)
+@negForm_coercive : ∀ {ι : Type u_1} [inst : Fintype ι] (s c : ι → ℝ),
+  (∀ (i : ι), 0 ≤ s i ∧ s i ≤ 1) →
+    ∑ i, c i * (1 - s i) = 0 →
+      ∑ i, c i * (1 - s i) ^ 2 = 0 →
+        49 / 100 * ∑' (k : ℕ), (∑ i, c i * (1 - s i) ^ (k + 3)) ^ 2 / ((↑k + 3) * (↑k + 2)) ≤ negForm s c
+@negForm_pos : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ℝ] (s c : ι → ℝ),
+  (∀ (i : ι), 0 ≤ s i ∧ s i ≤ 1) →
+    ∑ i, c i = 0 →
+      ∑ i, c i * (1 - s i) = 0 → ∑ i, c i * (1 - s i) ^ 2 = 0 → (∃ t, ∑ i with s i = t, c i ≠ 0) → 0 < negForm s c
+def Liu.coerNormM : MeasureTheory.Measure ↑I01 → MeasureTheory.Measure ↑I01 → ℝ :=
+fun μp μm => ∑' (k : ℕ), momM μp μm (k + 3) ^ 2 / ((↑k + 3) * (↑k + 2))
+def Liu.sOne : ↑I01 :=
+⟨1, sOne._proof_1⟩
+@negFormM_coercive : ∀ {μp μm : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure μp]
+  [MeasureTheory.IsFiniteMeasure μm], momM μp μm 1 = 0 → momM μp μm 2 = 0 → 49 / 100 * coerNormM μp μm ≤ negFormM μp μm
+@negFormM_pos : ∀ {μp μm : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure μp]
+  [MeasureTheory.IsFiniteMeasure μm],
+  momM μp μm 0 = 0 → momM μp μm 1 = 0 → momM μp μm 2 = 0 → μp ≠ μm → 0 < negFormM μp μm
+@negFormM_eq_zero_iff : ∀ {μp μm : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure μp]
+  [MeasureTheory.IsFiniteMeasure μm],
+  momM μp μm 1 = 0 →
+    momM μp μm 2 = 0 →
+      (negFormM μp μm = 0 ↔
+        μp + (-momM μp μm 0).toNNReal • MeasureTheory.Measure.dirac sOne =
+          μm + (momM μp μm 0).toNNReal • MeasureTheory.Measure.dirac sOne)
+@negFormM_map : ∀ {νp νm : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure νp]
+  [MeasureTheory.IsFiniteMeasure νm],
+  negFormM (MeasureTheory.Measure.map Liu.refl νp) (MeasureTheory.Measure.map Liu.refl νm) = negFormX νp νm
+@momM_map : ∀ {νp νm : MeasureTheory.Measure ↑I01} (k : ℕ),
+  momM (MeasureTheory.Measure.map Liu.refl νp) (MeasureTheory.Measure.map Liu.refl νm) k = momX νp νm k
+section_coercive : ∀ (N : ℕ),
+  38 ≤ N →
+    ∀ (v : ℕ → ℝ),
+      49 / 100 * ∑ i ∈ Finset.range N, Dz i * v i ^ 2 ≤
+        ∑ i ∈ Finset.range N, Dz i * v i ^ 2 + ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, v i * Wz i j * v j
+inf_form_coercive : ∀ (v : ℕ → ℝ) (V : ℝ),
+  (∀ (i : ℕ), |v i| ≤ V) →
+    49 / 100 * ∑' (i : ℕ), Dz i * v i ^ 2 ≤ ∑' (i : ℕ), Dz i * v i ^ 2 + ∑' (i : ℕ), v i * ∑' (j : ℕ), Wz i j * v j
+tendsto_sections : ∀ (v : ℕ → ℝ) (V : ℝ),
+  (∀ (i : ℕ), |v i| ≤ V) →
+    Filter.Tendsto
+      (fun N => ∑ i ∈ Finset.range N, Dz i * v i ^ 2 + ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, v i * Wz i j * v j)
+      Filter.atTop (nhds (∑' (i : ℕ), Dz i * v i ^ 2 + ∑' (i : ℕ), v i * ∑' (j : ℕ), Wz i j * v j))
+absorb : ∀ (N i : ℕ), rowS N i + colS N i ≤ if i < 38 then Dz i / 50 else Dz i
+@sint_eq_of_moments : ∀ {μp μm : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure μp]
+  [MeasureTheory.IsFiniteMeasure μm],
+  (∀ (k : ℕ), 1 ≤ k → momM μp μm k = 0) → ∀ {g : ↑I01 → ℝ}, Continuous g → sint μp μm g = momM μp μm 0 * g sOne
+'Liu.coercivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.strictPositivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.zeroSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.coercivity_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.summable_coerNormX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.lemma11_l1_measure_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.negForm_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.negForm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.negFormM_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.negFormM_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.negFormM_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	6m17,286s
+user	0m2,162s
+sys	0m1,516s
+exit=0

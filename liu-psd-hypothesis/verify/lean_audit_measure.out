@@ -1,0 +1,72 @@
+@[reducible] def Liu.I01 : Set ℝ :=
+Set.Icc 0 1
+def Liu.sint : MeasureTheory.Measure ↑I01 → MeasureTheory.Measure ↑I01 → (↑I01 → ℝ) → ℝ :=
+fun μp μm g => ∫ (s : ↑I01), g s ∂μp - ∫ (s : ↑I01), g s ∂μm
+def Liu.negFormM : MeasureTheory.Measure ↑I01 → MeasureTheory.Measure ↑I01 → ℝ :=
+fun μp μm => -sint μp μm fun s => sint μp μm fun t => h (Pi00 ↑s ↑t)
+def Liu.IsTangentM : MeasureTheory.Measure ↑I01 → MeasureTheory.Measure ↑I01 → Prop :=
+fun μp μm => (sint μp μm fun x => 1) = 0 ∧ (sint μp μm fun s => ↑s) = 0 ∧ (sint μp μm fun s => f (1 - ↑s)) = 0
+def Liu.PSDHypothesisMeasure : Prop :=
+∀ (μp μm : MeasureTheory.Measure ↑I01) [MeasureTheory.IsFiniteMeasure μp] [MeasureTheory.IsFiniteMeasure μm],
+  IsTangentM μp μm → 0 ≤ negFormM μp μm
+psd_hypothesis_measure : PSDHypothesisMeasure
+@negFormM_nonneg : ∀ {μp μm : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure μp]
+  [MeasureTheory.IsFiniteMeasure μm], IsTangentM μp μm → 0 ≤ negFormM μp μm
+psd_hypothesis_signed : ∀ (σ : MeasureTheory.SignedMeasure ↑I01),
+  IsTangentM σ.toJordanDecomposition.posPart σ.toJordanDecomposition.negPart →
+    0 ≤ negFormM σ.toJordanDecomposition.posPart σ.toJordanDecomposition.negPart
+sint_one_signed : ∀ (σ : MeasureTheory.SignedMeasure ↑I01),
+  (sint σ.toJordanDecomposition.posPart σ.toJordanDecomposition.negPart fun x => 1) = σ Set.univ
+@negFormM_eq_prod : ∀ {μp μm : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure μp]
+  [MeasureTheory.IsFiniteMeasure μm],
+  negFormM μp μm =
+    -(∫ (z : ↑I01 × ↑I01), Kh z ∂μp.prod μp - ∫ (z : ↑I01 × ↑I01), Kh z ∂μp.prod μm -
+          ∫ (z : ↑I01 × ↑I01), Kh z ∂μm.prod μp +
+        ∫ (z : ↑I01 × ↑I01), Kh z ∂μm.prod μm)
+psdHypothesis_of_measure : PSDHypothesisMeasure → PSDHypothesis
+psd_hypothesis' : PSDHypothesis
+def Liu.PhiM : MeasureTheory.Measure ↑I01 → ℝ :=
+fun P => ∫ (s : ↑I01), ∫ (t : ↑I01), h (Pi00 ↑s ↑t) ∂P ∂P
+def Liu.segM : MeasureTheory.Measure ↑I01 → MeasureTheory.Measure ↑I01 → ℝ → MeasureTheory.Measure ↑I01 :=
+fun P Q u => (1 - u).toNNReal • P + u.toNNReal • Q
+@lemma11_l1_measure : ∀ {P Q : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure P]
+  [MeasureTheory.IsFiniteMeasure Q],
+  ∫ (x : ↑I01), 1 ∂P = ∫ (x : ↑I01), 1 ∂Q →
+    ∫ (s : ↑I01), ↑s ∂P = ∫ (s : ↑I01), ↑s ∂Q →
+      ∫ (s : ↑I01), f (1 - ↑s) ∂P = ∫ (s : ↑I01), f (1 - ↑s) ∂Q →
+        ∀ {u : ℝ}, 0 ≤ u → u ≤ 1 → (1 - u) * PhiM P + u * PhiM Q ≤ PhiM (segM P Q u)
+@PhiM_segment : ∀ {P Q : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure P] [MeasureTheory.IsFiniteMeasure Q]
+  {u : ℝ}, 0 ≤ u → u ≤ 1 → PhiM (segM P Q u) - ((1 - u) * PhiM P + u * PhiM Q) = u * (1 - u) * negFormM Q P
+@negFormM_split : ∀ {μp μm : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure μp]
+  [MeasureTheory.IsFiniteMeasure μm],
+  momM μp μm 1 = 0 →
+    (sint μp μm fun s => f (X s)) = 0 →
+      negFormM μp μm =
+        (sint μp μm fun s => sint μp μm fun t => X s * X t * φ ((1 - X s) * (1 - X t))) +
+          sint μp μm fun s => sint μp μm fun t => G (Ixy (X s) (X t))
+@gram_geM : ∀ {μp μm : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure μp]
+  [MeasureTheory.IsFiniteMeasure μm],
+  ∑' (k : ℕ), momM μp μm (k + 2) ^ 2 / ((↑k + 2) * (↑k + 1)) ≤
+    sint μp μm fun s => sint μp μm fun t => G (Ixy (X s) (X t))
+@phi_partM : ∀ {μp μm : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure μp]
+  [MeasureTheory.IsFiniteMeasure μm],
+  momM μp μm 1 = 0 →
+    momM μp μm 2 = 0 →
+      (sint μp μm fun s => sint μp μm fun t => X s * X t * φ ((1 - X s) * (1 - X t))) =
+        ∑' (m : ℕ), momM μp μm (m + 3) * ∑' (n : ℕ), Wz m n * momM μp μm (n + 3)
+@hasSum_sint : ∀ {μp μm : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure μp]
+  [MeasureTheory.IsFiniteMeasure μm] {F : ℕ → ↑I01 → ℝ} {g : ↑I01 → ℝ},
+  (∀ (n : ℕ), Continuous (F n)) →
+    ∀ {B : ℕ → ℝ},
+      (∀ (n : ℕ) (s : ↑I01), |F n s| ≤ B n) →
+        Summable B → (∀ (s : ↑I01), HasSum (fun n => F n s) (g s)) → HasSum (fun n => sint μp μm (F n)) (sint μp μm g)
+@continuous_sint : ∀ {μp μm : MeasureTheory.Measure ↑I01} [MeasureTheory.IsFiniteMeasure μp]
+  [MeasureTheory.IsFiniteMeasure μm] {K : ↑I01 → ↑I01 → ℝ},
+  Continuous (Function.uncurry K) → Continuous fun s => sint μp μm (K s)
+@sint_atoms : ∀ {ι : Type u_1} [inst : Fintype ι] (s : ι → ℝ) (hs : ∀ (i : ι), 0 ≤ s i ∧ s i ≤ 1) (c : ι → ℝ)
+  {g : ↑I01 → ℝ}, Continuous g → sint (posAtoms s hs c) (posAtoms s hs (-c)) g = ∑ i, c i * g ⟨s i, ⋯⟩
+'Liu.psd_hypothesis_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.psd_hypothesis_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.negFormM_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.psd_hypothesis'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.lemma11_l1_measure' depends on axioms: [propext, Classical.choice, Quot.sound]

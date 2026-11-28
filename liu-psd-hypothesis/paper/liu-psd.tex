@@ -1,0 +1,902 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyvrb}
+\usepackage{xurl}
+\usepackage{newunicodechar}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+% Unicode characters that occur in the verbatim Lean output (Section 8)
+\newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}
+\newunicodechar{ℕ}{\ensuremath{\mathbb{N}}}
+\newunicodechar{ℤ}{\ensuremath{\mathbb{Z}}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∑}{\ensuremath{\Sigma}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{ι}{\ensuremath{\iota}}
+\newunicodechar{κ}{\ensuremath{\kappa}}
+\newunicodechar{φ}{\ensuremath{\varphi}}
+\newunicodechar{↑}{\ensuremath{\uparrow}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{⟩}{\ensuremath{\rangle}}
+\newunicodechar{⟨}{\ensuremath{\langle}}
+\newunicodechar{∂}{\ensuremath{\partial}}
+\newunicodechar{∫}{\ensuremath{\int}}
+\newunicodechar{•}{\ensuremath{\bullet}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{ν}{\ensuremath{\nu}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{₀}{\ensuremath{{}_0}}
+\newunicodechar{¬}{\ensuremath{\neg}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{∉}{\ensuremath{\notin}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{hypothesis}{Hypothesis}
+\renewcommand{\thehypothesis}{PSD}
+
+\newcommand{\bx}{\bar{x}}
+\newcommand{\by}{\bar{y}}
+\newcommand{\bs}{\bar{s}}
+\newcommand{\bt}{\bar{t}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\fn}[1]{\nolinkurl{#1}}
+
+\title[Liu's positive-semidefiniteness hypothesis]{A proof of Liu's positive-semidefiniteness hypothesis for conditionally i.i.d.\ couplings in the union-closed sets problem}
+
+\author{Estereg (direction) and AI systems}
+\address{Repository \texttt{math-results}, directory \texttt{liu-psd-hypothesis}}
+\thanks{This work was produced by AI systems (Claude models, Anthropic) directed by the repository owner (Estereg). It has \emph{not} been peer reviewed. See Section~\ref{sec:limitations}.}
+
+\date{27 November 2026}
+
+\begin{document}
+
+\begin{abstract}
+In arXiv:2306.08824 Liu improves the entropy method for Frankl's union-closed sets conjecture with \emph{conditionally i.i.d.}\ couplings. His constant $\approx 0.38271$ is stated under two numerically checked hypotheses. We prove the first of them, the positive-semidefiniteness hypothesis of his Section~V-A. Let $I(x,y)=xy\bigl(1+(1-x)(1-y)\bigr)$, let $h$ be the binary entropy, and put $M_k=\int x^k\dd\mu$. We show that
+\[
+-\iint h(I(x,y))\dd\mu(x)\dd\mu(y)\;\ge\;\frac{49}{100}\sum_{k\ge3}\frac{M_k^2}{k(k-1)}
+\]
+for every finite signed Borel measure $\mu$ on $[0,1]$ with $M_1=M_2=0$. The left side is strictly positive if also $M_0=0$ and $\mu\ne0$. Hence Liu's Lemma~11 holds at $l=1$, $p(x)=1-x$, with strict concavity. The proof has three steps. It discards a Gram term. It writes the rest as the diagonal $1/(m(m+1))$ plus the Taylor matrix of $\varphi((1-a)(1-b))$, $\varphi(q)=(1+q)\log(1+q)-q$, whose entries decay geometrically by an elementary weighted-$\ell^2$ argument. Finally, it checks a $38\times38$ rational head matrix in exact arithmetic. The whole of this theorem is formalized in Lean~4 with Mathlib for all finite signed Borel measures on $[0,1]$: the constant $49/100$, strict positivity, and the exact zero set $\{M_0\delta_0\}$ of the form on $\{M_1=M_2=0\}$. So is Lemma~11 at $l=1$ with strict concavity.
+
+We also prove that every finite section of Liu's coefficient matrix $[O_{mn}]_{m,n\ge3}$ is positive definite. It does not yield the hypothesis by termwise integration, because the monomial series diverges on part of $[0,1]^2$. Both facts, the positive definiteness and the divergence, are also formalized in Lean. We point out a gap in the proof of Liu's Theorem~12, where concavity fails for mixture weights $0<q<1$, and prove, also in Lean, a finitely supported repair with $11$ instead of $9$ parameters. We also point out an error in his formula~(80). We do not improve any bound for the conjecture. The constant of Liu's Theorem~13 has already been proved, by a different route, by Costa and Sadhu.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Background}
+The union-closed sets conjecture, usually attributed to Frankl, asserts that every finite union-closed family of sets that contains a nonempty set has an element that belongs to at least half of its members; see the survey of Bruhn and Schaudt~\cite{BS}. Gilmer~\cite{Gilmer} obtained the first constant lower bound for this proportion, $0.01$, by an entropy argument. Let $X$, $Y$ be i.i.d.\ uniform on the family. If every element is rare, the entropy of $X\cup Y$ is too large for $X\cup Y$ to lie in the family. Alweiss, Huang and Sellke~\cite{AHS}, Chase and Lovett~\cite{CL} and Sawin~\cite{Sawin} independently sharpened Gilmer's inequality and reached the constant $(3-\sqrt5)/2\approx0.38197$, the best possible for i.i.d.\ coupling. Sawin~\cite{Sawin} showed that this constant can be strictly improved by mixing the i.i.d.\ coupling with a maximal-entropy coupling. Cambie~\cite{Cambie} and Yu~\cite{Yu} evaluated that approach at about $0.38234$.
+
+Liu~\cite{Liu} introduced \emph{conditionally i.i.d.}\ couplings, in which the two random sets are i.i.d.\ given an auxiliary random variable. He proved analytically that the constant $c^*\approx0.3823455$ can be strictly improved~\cite[Theorem~6]{Liu}. He then reduced the problem, under additional assumptions, to a $9$-dimensional optimization and concluded:
+
+\begin{quote}
+\emph{Theorem 13.} ``Under the positive-semidefiniteness hypothesis in Section~V-A and the hypothesis of the global minimizer structure in Section~V-B, the constant in the union-closed sets conjecture can be improved to $c'$ in (93).''
+\end{quote}
+Here $c'\approx0.382709087918741$~\cite[(93)]{Liu}. Both hypotheses are supported in~\cite{Liu} by numerical computation only. The abstract of~\cite{Liu} describes the constant as obtained ``under numerically verified hypotheses''. We prove the first hypothesis.
+
+\subsection{The hypothesis}
+We follow the notation of~\cite{Liu} and use the equation numbers of its arXiv version~1. Liu's Example~5 is a conditionally i.i.d.\ protocol with
+\[
+\Pi_{s,t}(0,0)=\bs\bt+f(\bs)f(\bt),\qquad \bs:=1-s,
+\]
+where $f$ is measurable with $0\le f(\bs)\le s\wedge\bs$. His Lemma~11 reads:
+
+\begin{quote}
+``Fix $p(\cdot)$ a polynomial satisfying $p(1)=0$. Consider $\Pi$ in Example 5, with $f(x)=lxp(x)$. For sufficiently small $l>0$, the following holds: For any $c,d\in[0,1]$, the map $\mu\mapsto\int h(\Pi_{s,r}(0,0))\mu(ds)\mu(dt)$ restricted to the set of probability measures satisfying $E_\mu(S)=c$; (48) $E_\mu[f(\bar S)]=d$, (49) is concave.''
+\end{quote}
+
+\noindent In Section~V, Liu specializes to ``a basic instance of Example 5, $f(x)=x\bar x$''. That is $l=1$ and $p(x)=1-x$, a value of $l$ that his proof of Lemma~11 does not reach. Section~V-A of~\cite{Liu} then says:
+
+\begin{quote}
+``Theorem 12 is based on Lemma 11, which states that the quadratic form $\mu\mapsto-\int h(\Pi_{s,r}(0,0))\mu(ds)\mu(dt)$ is positive semidefinite in the codimension-2 subspace specified by (48)-(49), if $f(x)=lxp(x)$, $l$ is sufficiently small, and $p$ is a polynomial with $p(1)=0$. For $l=1$, we verify the positive semidefiniteness of this quadratic form by numerically computing the eigenvalues of the matrix $[-h(\Pi_{s,r}(0,0))]_{s,t\in\mathcal G}$ on the codimension-2 subspace, where $\mathcal G$ is a grid on $[0,1]$ with separation $0.0004$.''
+\end{quote}
+
+\noindent The smallest computed eigenvalue was $-2.3685\times10^{-14}$, which Liu attributes to rounding. The proof of Lemma~11 in~\cite{Liu} states the quadratic-form version explicitly. One must show $-\int h(I)\,\mu(dx)\mu(dy)\ge0$ for signed $\mu$ with $\int\dd\mu=\int x\dd\mu=\int f(x)\dd\mu=0$, where $x=\bs$. Throughout, $\log$ is the natural logarithm. Liu's base-$2$ logarithm changes $h$ by a positive factor, which does not matter here. We write
+\[
+h(t)=-t\log t-(1-t)\log(1-t)\qquad(0\log0:=0),\qquad f(x)=x(1-x).
+\]
+
+\begin{hypothesis}[Liu~{\cite[Section~V-A]{Liu}}, formalized]\label{hyp}
+For every finite signed Borel measure $\mu$ on $[0,1]$ with
+\[
+\int\dd\mu=0,\qquad \int s\dd\mu(s)=0,\qquad \int f(\bs)\dd\mu(s)=0,
+\]
+one has $-\iint h\bigl(\Pi_{s,t}(0,0)\bigr)\dd\mu(s)\dd\mu(t)\ge0$, where $\Pi_{s,t}(0,0)=\bs\bt+f(\bs)f(\bt)$.
+\end{hypothesis}
+
+The three conditions are exactly those satisfied by the difference of two probability measures that both satisfy (48)--(49). So the Hypothesis is equivalent to the concavity of Lemma~11 at $l=1$, $p(x)=1-x$ (Corollary~\ref{cor:lemma11} below). In the variable $x=\bs$ we have
+\[
+\Pi_{s,t}(0,0)=I(x,y):=xy+f(x)f(y)=xy\,(1+\bx\by),\qquad x=\bs,\ y=\bt,
+\]
+and, with $M_k:=\int x^k\dd\mu$, the three conditions read $M_0=M_1=M_2=0$, because $f(x)=x-x^2$.
+
+Liu also proposes a matrix form (Section~V-A, after (78)): if the integrand of (78) is expanded as $\sum_{m,n}O_{mn}x^my^n$, ``the required condition is that $[O_{mn}]_{m,n\ge3}$ is a positive semidefinite matrix''. He checked sections of this matrix numerically. We prove a statement about this matrix as well (Theorem~\ref{thm:O}). In Section~\ref{sec:matrix} we show that Hypothesis~\ref{hyp} cannot be deduced from it by integrating the series term by term.
+
+\subsection{Results}
+
+\begin{mainthm}\label{thm:main}
+Let $\mu$ be a finite signed Borel measure on $[0,1]$ with $M_1=M_2=0$. Then
+\begin{equation}\label{eq:main}
+-\iint h\bigl(I(x,y)\bigr)\dd\mu(x)\dd\mu(y)\;\ge\;\frac{49}{100}\sum_{k\ge3}\frac{M_k^2}{k(k-1)}\;\ge\;0 .
+\end{equation}
+If moreover $M_0=0$ and $\mu\ne0$, the left side of \eqref{eq:main} is strictly positive. More precisely, under $M_1=M_2=0$ the left side of \eqref{eq:main} vanishes if and only if $\mu=M_0\,\delta_0$.
+\end{mainthm}
+
+Theorem~\ref{thm:main} implies Hypothesis~\ref{hyp}. It is stronger in three ways: it needs only $M_1=M_2=0$, it is quantitative, and it gives strict positivity.
+
+\begin{maincor}[Lemma~11 of~\cite{Liu} at $l=1$]\label{cor:lemma11}
+Let $f(x)=x(1-x)$, and for a Borel probability measure $P$ on $[0,1]$ put
+\[
+\Phi(P):=\iint h(\Pi_{s,t}(0,0))\dd P(s)\dd P(t).
+\]
+Let $c,d\in[0,1]$. On the convex set of Borel probability measures $P$ on $[0,1]$ with $E_P[S]=c$ and $E_P[f(\bar S)]=d$, the functional $\Phi$ is strictly concave: for $P\neq Q$ in this set and $0<t<1$,
+\[
+\Phi\bigl((1-t)P+tQ\bigr)>(1-t)\Phi(P)+t\Phi(Q).
+\]
+\end{maincor}
+
+\begin{mainthm}\label{thm:O}
+Let $O_{mn}$ be the Taylor coefficient of $x^my^n$ at the origin of the integrand of~\cite[(78)]{Liu}. Then for every $L\ge3$ the matrix $[O_{mn}]_{3\le m,n\le L}$ is positive definite.
+\end{mainthm}
+
+For comparison, the i.i.d.\ coupling has $\Pi_{s,t}(0,0)=\bs\bt$. Its positive semidefiniteness was proved by Alweiss, Huang and Sellke~\cite{AHS}. In the present notation it is the identity
+\[
+-\iint h(xy)\dd\mu(x)\dd\mu(y)=\sum_{k\ge2}\frac{M_k^2}{k(k-1)}\qquad\text{whenever }M_1=0,
+\]
+which follows from the computation of Section~\ref{sec:kernel} with $f\equiv0$. Theorem~\ref{thm:main} is the analogue for Liu's kernel, with a constant $49/100$ in place of $1$.
+
+\subsection{What this does and does not do}
+\begin{itemize}[leftmargin=1.5em]
+\item It proves Hypothesis~\ref{hyp}, the first of the two hypotheses of Liu's Theorem~13, and Lemma~11 for the instance $f(x)=x\bx$ that Liu uses in his numerics.
+\item It does \emph{not} prove Liu's Theorem~13. That theorem also needs the global-minimizer hypothesis of Section~V-B, which we do not address. It also needs the reduction of Theorem~12. We show in Section~\ref{sec:liu} that the proof of Theorem~12 has a gap for mixture weights $0<q<1$, which the Hypothesis does not close. We prove a repair in the finitely supported case (Proposition~\ref{prop:repair}, formalized in Lean) that leads to an $11$-parameter problem instead of Liu's $9$-parameter one. We have not solved that problem.
+\item It does \emph{not} improve any known bound for the union-closed sets conjecture. Costa and Sadhu~\cite{CS} have proved $c_{\mathrm{UC}}\ge c_{\mathrm L}>0.382709087918735$, where $c_{\mathrm L}$ is Liu's conjectured threshold, and the stronger bound $c_{\mathrm{UC}}\ge0.3828852549667978$. They combine different protocols within Liu's framework, so their proof does not use Hypothesis~\ref{hyp}. Jiang~\cite{Jiang} also gives a computer-assisted proof of the bound $0.38288525$, and describes Liu's value as obtained under numerically verified hypotheses. What remains of interest is the hypothesis itself: it confirms that Liu's grid eigenvalue computation reflects a true fact, and it makes Lemma~11 rigorous at $l=1$.
+\end{itemize}
+
+We found no earlier proof of the hypothesis. Our searches, up to 27 November 2026, covered arXiv (only version~1 of~\cite{Liu} exists), the papers citing~\cite{Liu} that we could identify, the full text of~\cite{CS}, which does not contain the word ``semidefinite'', and public research logs that list the hypothesis as unproved. We cannot exclude an unindexed proof.
+
+\subsection{Method}
+The proof uses Liu's own idea of reducing to a coefficient matrix, but avoids expanding the full integrand. Section~\ref{sec:kernel} splits $-h(I)$ into four kinds of terms: terms that vanish under $M_1=M_2=0$, a Gram term $\sum(\int x^k\bx^{\,i}\dd\mu)^2\ge0$, the function $G(xy)$ with $G(t)=(1-t)\log(1-t)+t$, and $xy\,\varphi(\bx\by)$ with $\varphi(q)=(1+q)\log(1+q)-q$. The singular behaviour of $h$ at $I=1$ is contained in the Gram term. What remains is a quadratic form $\sum E_{mn}M_{m+1}M_{n+1}$. Here $E=D+W$, $D=\operatorname{diag}(1/(m(m+1)))$, and $W$ is the Taylor matrix of $F(a,b)=\varphi((1-a)(1-b))$ (Section~\ref{sec:coeff}). The entries of $W$ decay like $(5/7)^{m+n}$, while $D$ decays only like $m^{-2}$, so the tail of $E$ is dominated by its diagonal. An exact computation on the first $38$ indices completes the proof (Sections~\ref{sec:head}--\ref{sec:proof}).
+
+\section{The kernel and a first reduction}\label{sec:kernel}
+
+Throughout, $\mu$ is a finite signed Borel measure on $[0,1]$, $\|\mu\|$ is its total variation, and $M_k=\int x^k\dd\mu(x)$, so $|M_k|\le\|\mu\|$. If $g$ is a bounded Borel function on $[0,1]^2$, then $\iint g\dd\mu\dd\mu$ is well defined. Fubini's theorem applies to it, through the Jordan decomposition of $\mu$. A uniformly convergent series of bounded Borel functions may be integrated term by term against $\mu$ or $\mu\otimes\mu$. Put
+\[
+\varphi(q)=(1+q)\log(1+q)-q\ (q>-1),\qquad G(t)=(1-t)\log(1-t)+t\ (t\le1),
+\]
+with $G(1)=1$.
+
+\begin{lemma}\label{lem:G}
+For $t\in[0,1]$, $G(t)=\sum_{k\ge2}t^k/(k(k-1))$, and the series converges uniformly on $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+For $|t|<1$ the identity follows from $\log(1-t)=-\sum_{k\ge1}t^k/k$:
+\[
+(1-t)\log(1-t)+t=-\sum_{k\ge1}\frac{t^k}{k}+\sum_{k\ge2}\frac{t^k}{k-1}+t=\sum_{k\ge2}t^k\Bigl(\frac1{k-1}-\frac1k\Bigr).
+\]
+The terms are bounded by $1/(k(k-1))$, which is summable, so the series converges uniformly on $[0,1]$ to a continuous function. That function equals $G$ on $[0,1)$. Since $G$ is continuous at $1$, it equals $G$ at $t=1$ as well.
+\end{proof}
+
+\begin{lemma}[kernel identity]\label{lem:kernel}
+For $x,y\in[0,1]$, with $I=I(x,y)$ and the convention $I\log x:=0$ when $x=0$,
+\begin{equation}\label{eq:kernel}
+-h(I)=I\log x+I\log y+f(x)f(y)+xy\,\varphi(\bx\by)-I+G(I).
+\end{equation}
+Each term on the right is a bounded continuous function on $[0,1]^2$.
+\end{lemma}
+
+\begin{proof}
+We have $0\le I\le xy+\bx\by\le1$. If $x=0$ or $y=0$, both sides vanish. Let $x,y>0$ and $w=\bx\by\in[0,1]$. Then $\log I=\log x+\log y+\log(1+w)$. Since $xy\,w=f(x)f(y)$,
+\[
+I\log(1+w)=xy(1+w)\log(1+w)=xy\bigl(w+\varphi(w)\bigr)=f(x)f(y)+xy\,\varphi(w).
+\]
+Also $(1-I)\log(1-I)=G(I)-I$. Adding $I\log I$ and $(1-I)\log(1-I)$ gives \eqref{eq:kernel}. For boundedness, note $I\log x=(x\log x)\,y+(f(x)\log x)\,f(y)$, and $x\log x$ and $f(x)\log x=\bx\,x\log x$ extend continuously by $0$ at $x=0$. The other terms are clearly continuous on $[0,1]^2$.
+\end{proof}
+
+\begin{proposition}[first reduction]\label{prop:reduction}
+Let $M_1=M_2=0$. Then
+\begin{equation}\label{eq:reduction}
+-\iint h(I)\dd\mu\dd\mu=\iint xy\,\varphi(\bx\by)\dd\mu(x)\dd\mu(y)+\sum_{k\ge2}\frac{M_k^2}{k(k-1)}+\Gamma(\mu),
+\end{equation}
+where
+\[
+\Gamma(\mu)=\sum_{k\ge2}\sum_{i=1}^{k}\frac{\binom ki}{k(k-1)}\Bigl(\int x^k\bx^{\,i}\dd\mu(x)\Bigr)^2\;\ge\;0,
+\]
+and all series converge.
+\end{proposition}
+
+\begin{proof}
+Integrate \eqref{eq:kernel} against $\mu\otimes\mu$. Since $f(x)=x-x^2$, we have $\int f\dd\mu=M_1-M_2=0$. The first two terms vanish:
+\[
+\iint I\log x\dd\mu\dd\mu=M_1\int x\log x\dd\mu+(M_1-M_2)\int f(x)\log x\dd\mu(x)=0,
+\]
+and similarly in $y$. Also $\iint f(x)f(y)\dd\mu\dd\mu=(M_1-M_2)^2=0$ and $\iint I\dd\mu\dd\mu=M_1^2+(M_1-M_2)^2=0$. By Lemma~\ref{lem:G}, $G(I)=\sum_{k\ge2}I^k/(k(k-1))$ uniformly on $[0,1]^2$. Moreover
+\[
+I^k=(xy)^k(1+\bx\by)^k=\sum_{i=0}^k\binom ki\,(x^k\bx^{\,i})(y^k\by^{\,i}),
+\]
+so $\iint I^k\dd\mu\dd\mu=\sum_{i=0}^k\binom ki(\int x^k\bx^{\,i}\dd\mu)^2$. The term $i=0$ is $M_k^2$. Integrating term by term gives \eqref{eq:reduction}.
+\end{proof}
+
+$M_0$ plays no role in Proposition~\ref{prop:reduction}. It remains to show that the first two terms on the right of \eqref{eq:reduction} together dominate $\frac{49}{100}\sum_{k\ge3}M_k^2/(k(k-1))$. Because $M_2=0$, the $k=2$ term of the middle sum vanishes.
+
+\section{The Taylor coefficients of \texorpdfstring{$\varphi((1-a)(1-b))$}{phi((1-a)(1-b))}}\label{sec:coeff}
+
+Let $F(a,b)=\varphi((1-a)(1-b))$ for $a,b\in[0,1]$, and put $\theta=5/7$ and $\kappa=12/17$. Note that $\kappa<\theta$.
+
+\subsection{Expansion in \texorpdfstring{$a$}{a}}
+\begin{lemma}\label{lem:aexp}
+For $a,b\in[0,1]$,
+\begin{equation}\label{eq:aexp}
+F(a,b)=\bigl((2-b)\log(2-b)-(1-b)\bigr)-a(1-b)\log(2-b)+\sum_{m\ge2}a^m A_m(b),
+\end{equation}
+where $A_m(b)=\dfrac{(1-b)^m}{m(m-1)(2-b)^{m-1}}$. The series converges uniformly on $[0,1]^2$, since $0\le a^mA_m(b)\le 2^{1-m}/(m(m-1))$.
+\end{lemma}
+
+\begin{proof}
+Let $u=a(1-b)/(2-b)\in[0,\frac12]$. Then $1+(1-a)(1-b)=(2-b)(1-u)$. Hence
+\[
+F=(2-b)(1-u)\bigl(\log(2-b)+\log(1-u)\bigr)-(1-a)(1-b).
+\]
+Now use $(1-u)\log(1-u)=G(u)-u$, together with $(2-b)u=a(1-b)$ and $(2-b)(1-u)=(2-b)-a(1-b)$:
+\[
+F=(2-b)\log(2-b)-a(1-b)\log(2-b)+(2-b)G(u)-a(1-b)-(1-a)(1-b).
+\]
+The last two terms add up to $-(1-b)$. By Lemma~\ref{lem:G},
+\[
+(2-b)G(u)=\sum_{m\ge2}(2-b)\frac{u^m}{m(m-1)}=\sum_{m\ge2}a^mA_m(b).
+\]
+The bound on $a^mA_m(b)$ follows from $(1-b)/(2-b)\le\frac12$ and $1-b\le1$.
+\end{proof}
+
+\subsection{The coefficients}
+For $k\ge0$ let $t^{(k)}_n=[b^n]\,(1-b)^{k+1}(2-b)^{-k}$. These are the Taylor coefficients at $0$ of a rational function that is holomorphic on $|b|<2$, so
+\begin{equation}\label{eq:tseries}
+\sum_{n\ge0}t^{(k)}_nb^n=\frac{(1-b)^{k+1}}{(2-b)^k}\qquad(|b|<2).
+\end{equation}
+For $m\ge2$ and $n\ge0$ define
+\[
+W_{mn}:=\frac{t^{(m-1)}_n}{m(m-1)}=[b^n]A_m(b).
+\]
+By \eqref{eq:aexp}, $W_{mn}=[a^mb^n]F$ is the Taylor coefficient of $F$, and $W_{mn}=W_{nm}$ because $F$ is symmetric. The identity $(2-b)\cdot(1-b)^{k+2}(2-b)^{-(k+1)}=(1-b)\cdot(1-b)^{k+1}(2-b)^{-k}$ gives, with $t^{(k)}_{-1}:=0$, the recursion
+\begin{equation}\label{eq:rec}
+2t^{(k+1)}_n-t^{(k+1)}_{n-1}=t^{(k)}_n-t^{(k)}_{n-1}\qquad(n\ge0),\qquad t^{(0)}=(1,-1,0,0,\dots).
+\end{equation}
+Expanding $(1-b)^m(2-b)^{-(m-1)}$ by the binomial series gives the closed form
+\[
+W_{mn}=\frac{1}{m(m-1)}\sum_{i=0}^{\min(m,n)}(-1)^i\binom mi\binom{n-i+m-2}{n-i}2^{-(n-i+m-1)}\qquad(m\ge2).
+\]
+For example, $W_{22}=\frac1{16}$, $W_{23}=\frac1{32}$ and $W_{33}=\frac1{96}$. In exact arithmetic the closed form agrees with \eqref{eq:rec} for $2\le m<45$, $0\le n<45$ (script \fn{check_paper_numbers.py}).
+
+\subsection{Geometric decay by a weighted \texorpdfstring{$\ell^2$}{l2} contraction}
+The following argument avoids complex analysis. It is the one formalized in Lean (Section~\ref{sec:lean}). Fix $\rho=r^2$ with $r=7/5$, so $\rho=49/25$. For a real sequence $(s_n)_{n\ge0}$, put $s_{-1}:=0$, and for $N\ge1$ put
+\[
+S_N(s)=\sum_{n<N}s_n^2\rho^n,\quad S'_N(s)=\sum_{n<N}s_{n-1}^2\rho^n,\quad C_N(s)=\sum_{n<N}s_ns_{n-1}\rho^n,
+\]
+\[
+E_N(s)=\sum_{n<N}(2s_n-s_{n-1})^2\rho^n,\qquad F_N(s)=\sum_{n<N}(s_n-s_{n-1})^2\rho^n .
+\]
+Here $E_N$ and $F_N$ are the truncated weighted norms of the coefficients of $(2-b)s(b)$ and $(1-b)s(b)$. On $|b|=r$ one has $|2-b|\ge2-r$ and $|1-b|\le\frac{1+r}{2+r}|2-b|=\kappa|2-b|$. The next lemma is the coefficient version of these two inequalities.
+
+\begin{lemma}\label{lem:contract}
+For every real sequence $s$ and every $N\ge1$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $E_N(s)\ge\frac{9}{25}S_N(s)$;
+\item $F_N(s)\le\kappa^2E_N(s)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $S,S',C$ for $S_N(s),S'_N(s),C_N(s)$. Then $E_N=4S-4C+S'$ and $F_N=S-2C+S'$. Since $s_{-1}=0$, we have $S'=\rho S_{N-1}(s)\le\rho S$. Termwise $2|s_ns_{n-1}|\le\frac75s_n^2+\frac57s_{n-1}^2$, so $2|C|\le\frac75S+\frac57S'$.
+(i) $E_N\ge4S-\frac{14}5S-\frac{10}7S'+S'=\frac65S-\frac37S'\ge\bigl(\frac65-\frac37\cdot\frac{49}{25}\bigr)S=\frac9{25}S$.
+(ii) Since $\kappa^2=144/289$,
+\[
+289(\kappa^2E_N-F_N)=287S+2C-145S'\ge\Bigl(287-\frac75\Bigr)S-\Bigl(145+\frac57\Bigr)S'=\frac{1428}{5}S-\frac{1020}{7}S'.
+\]
+With $S'\le\frac{49}{25}S$ this is at least $\bigl(\frac{1428}5-\frac{7140}{25}\bigr)S=0$.
+\end{proof}
+
+\begin{proposition}[decay]\label{prop:decay}
+For all $k,n\ge0$, $|t^{(k)}_n|\le9\,\kappa^k\theta^n$. Consequently, for all $m,n\ge2$,
+\begin{equation}\label{eq:Wdecay}
+|W_{mn}|\le2\,\kappa^{m-2}\theta^{n-2}\le2\,\theta^{m+n-4}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:rec}, $E_N(t^{(k+1)})=F_N(t^{(k)})\le\kappa^2E_N(t^{(k)})$ by Lemma~\ref{lem:contract}(ii). Hence $E_N(t^{(k)})\le\kappa^{2k}E_N(t^{(0)})$. The sequence $2t^{(0)}_n-t^{(0)}_{n-1}$ is $(2,-3,1,0,0,\dots)$, so $E_N(t^{(0)})\le4+9\rho+\rho^2=15926/625$. By Lemma~\ref{lem:contract}(i),
+\[
+(t^{(k)}_n)^2\rho^n\le S_{n+1}(t^{(k)})\le\tfrac{25}9E_{n+1}(t^{(k)})\le\tfrac{15926}{225}\kappa^{2k},
+\]
+and $\sqrt{15926/225}<9$. Since $\rho^{-1/2}=\theta$, this proves the first claim. For $m,n\ge2$,
+\[
+|W_{mn}|=\frac{|t^{(m-1)}_n|}{m(m-1)}\le\frac{9\kappa\theta^2}{2}\,\kappa^{m-2}\theta^{n-2}=\frac{1350}{833}\,\kappa^{m-2}\theta^{n-2},
+\]
+and $1350/833<2$. Finally $\kappa\le\theta$.
+\end{proof}
+
+The bound \eqref{eq:Wdecay} is far from sharp. Over $2\le m,n\le60$ the largest value of $|W_{mn}|/\theta^{m+n-4}$ is $W_{22}=1/16$.
+
+\begin{proposition}[the $\varphi$-part as a moment form]\label{prop:phipart}
+Let $M_1=M_2=0$. Then
+\begin{equation}\label{eq:phipart}
+\iint xy\,\varphi(\bx\by)\dd\mu(x)\dd\mu(y)=\sum_{m\ge2}\sum_{n\ge2}W_{mn}M_{m+1}M_{n+1},
+\end{equation}
+and the double series converges absolutely, with $\sum_{m,n\ge2}|W_{mn}M_{m+1}M_{n+1}|\le\frac{49}2\|\mu\|^2$.
+\end{proposition}
+
+\begin{proof}
+Fix $y\in[0,1]$. By Lemma~\ref{lem:aexp} with $(a,b)=(x,y)$, the series converges uniformly in $x$. Integrating term by term against $x\dd\mu(x)$, and using $M_1=M_2=0$, gives
+\[
+\int xF(x,y)\dd\mu(x)=\sum_{m\ge2}M_{m+1}A_m(y),
+\]
+again uniformly in $y$. By \eqref{eq:tseries}, $A_m(y)=\sum_{n\ge0}W_{mn}y^n$. Proposition~\ref{prop:decay} gives $|W_{mn}|\le9\kappa^{m-1}\theta^n$, so this series converges uniformly for $y\in[0,1]$. Integrating against $y\dd\mu(y)$ and using $M_1=M_2=0$ once more,
+\[
+\int yA_m(y)\dd\mu(y)=\sum_{n\ge2}W_{mn}M_{n+1}.
+\]
+By Fubini, $\iint xyF\dd\mu\dd\mu=\int y\bigl(\int xF\dd\mu(x)\bigr)\dd\mu(y)$, and \eqref{eq:phipart} follows. Absolute convergence follows from \eqref{eq:Wdecay}: $\sum_{m,n\ge2}2\theta^{m+n-4}=2(1-\theta)^{-2}=\frac{49}2$.
+\end{proof}
+
+\begin{remark}[an alternative route via Cauchy estimates]\label{rem:cauchy}
+The earlier version of this work obtained geometric decay from complex analysis instead. If $|u-1|<\sqrt2$ and $|v-1|<\sqrt2$, then $1+uv\notin(-\infty,0]$. Indeed, suppose $uv=-\lambda$ with $\lambda\ge1$. Put $w_0=-1/u$, so that $v=\lambda w_0$. The condition $|u|^2-2\operatorname{Re}u-1<0$ gives $|w_0|^2-2\operatorname{Re}w_0-1=-(|u|^2-2\operatorname{Re}u-1)/|u|^2>0$. The convex function $g(\lambda)=\lambda^2|w_0|^2-2\lambda\operatorname{Re}w_0-1=|v-1|^2-2$ satisfies $g(0)=-1<0<g(1)$, hence $g(\lambda)>0$ for all $\lambda\ge1$, contradicting $|v-1|^2<2$. So $F$, defined with the principal logarithm, is holomorphic on the bidisc $|a|,|b|<\sqrt2$. On the torus $|a|=|b|=7/5$ we have $|q|\le(12/5)^2$ and $|1+q|\le B:=169/25$. From $|\Log z|\le|\log|z||+\pi$, $t|\log t|\le1/e$ for $t\in(0,1]$, $\log B<2$ and $\pi<22/7$ we get $|F|\le2B+\frac{22}7B+\frac{144}{25}=\frac{7092}{175}$. Cauchy's inequality then gives $|W_{mn}|\le\frac{7092}{175}\theta^{m+n}$. This bound is weaker than \eqref{eq:Wdecay}, but it would also suffice in Section~\ref{sec:proof}: there it gives $\varepsilon_1^2\le9.1\cdot10^{-5}$.
+\end{remark}
+
+\section{The head: an exact finite computation}\label{sec:head}
+
+Let $D_m=1/(m(m+1))$ for $m\ge2$, and let $\mathcal H=\{2,3,\dots,39\}$, a set of $38$ indices.
+
+\begin{lemma}[head]\label{lem:head}
+The $38\times38$ rational matrix $\mathsf H=\bigl(\tfrac12D_m\delta_{mn}+W_{mn}\bigr)_{m,n\in\mathcal H}$ is positive definite.
+\end{lemma}
+
+\begin{proof}[Proof (computer-assisted, exact arithmetic)]
+The entries are explicit rationals, given by \eqref{eq:rec} or the closed form above. Symmetric Gaussian elimination ($LDL^{\mathsf T}$) over $\mathbb Q$ produces $38$ pivots, all positive. The smallest value of $m(m+1)\cdot(\text{$m$-th pivot})$ is $0.45325\ldots$. A symmetric real matrix with positive $LDL^{\mathsf T}$ pivots is positive definite. The computation has been carried out independently four times:
+\begin{enumerate}[label=(\alph*)]
+\item exact $LDL^{\mathsf T}$ with Python's \texttt{Fraction};
+\item exact determinants of all $38$ leading principal minors with python-flint, from an independent derivation of $W$;
+\item in the Lean~4 kernel, by fraction-free (Bareiss) elimination of the integer matrix with entries $c_mc_n\mathsf H_{mn}$, where $c_m=m(m-1)(m+1)2^m$, together with a formal proof that successful elimination implies positive semidefiniteness and that the integer matrix equals $c_mc_n\mathsf H_{mn}$ (Section~\ref{sec:lean});
+\item in \fn{check_paper_numbers.py}, which accompanies this paper.\qedhere
+\end{enumerate}
+\end{proof}
+
+Only positive semidefiniteness of $\mathsf H$ is used below. Numerically, the smallest eigenvalue of the normalized matrix $(D_mD_n)^{-1/2}(D_m\delta_{mn}+W_{mn})$ is $0.82846\ldots$ on every section of size $38$ to $158$. So the method of Section~\ref{sec:proof} cannot give a constant above about $0.83$.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection{The infinite matrix}
+Let $E=(E_{mn})_{m,n\ge2}$ with $E_{mn}=D_m\delta_{mn}+W_{mn}$, and let $X_{mn}=W_{mn}\sqrt{m(m+1)n(n+1)}$, so that $E=D^{1/2}(\mathbf 1+X)D^{1/2}$. Split the indices into the head $\mathcal H=\{2,\dots,39\}$ and the tail $\mathcal T=\{m\ge40\}$. Put $x_0=\theta^2=25/49$ and
+\[
+S(K)=\sum_{n\ge K}n(n+1)x_0^n .
+\]
+
+\begin{lemma}[tail]\label{lem:tail}
+The Hilbert--Schmidt norms
+\[
+\varepsilon_1^2:=\sum_{m\in\mathcal H,\,n\in\mathcal T}X_{mn}^2,\qquad
+\varepsilon_2^2:=\sum_{m,n\in\mathcal T}X_{mn}^2
+\]
+satisfy $\varepsilon_1^2<4\cdot10^{-6}$ and $\varepsilon_2^2<10^{-14}$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:Wdecay}, $X_{mn}^2\le4\theta^{-8}\,m(m+1)x_0^m\cdot n(n+1)x_0^n$. Hence $\varepsilon_1^2\le4\theta^{-8}S(2)S(40)$ and $\varepsilon_2^2\le4\theta^{-8}S(40)^2$. Here $\theta^{-8}=(2401/625)^2<14.76$. Since $\sum_{n\ge0}n(n+1)x^n=2x/(1-x)^3$, we get $S(2)\le2x_0/(1-x_0)^3=120050/13824<8.69$. For $n\ge40$ the ratio of consecutive terms of $S(40)$ is $\frac{n+2}{n}x_0\le\frac{21}{20}\cdot\frac{25}{49}=\frac{15}{28}$, so $S(40)\le\frac{28}{13}\cdot1640\,x_0^{40}<3533\,x_0^{40}$. Also $x_0^{40}<2.1\cdot10^{-12}$, since $40\log_{10}(49/25)>11.69$. Thus $S(40)<7.5\cdot10^{-9}$, and
+\[
+\varepsilon_1^2<4\cdot14.76\cdot8.69\cdot7.5\cdot10^{-9}<4\cdot10^{-6},\qquad \varepsilon_2^2<4\cdot14.76\cdot(7.5\cdot10^{-9})^2<10^{-14}.
+\]
+Evaluated exactly, the bounds $4\theta^{-8}S(2)S(40)$ and $4\theta^{-8}S(40)^2$ are about $3.26\cdot10^{-6}$ and $3.06\cdot10^{-15}$ (see \fn{check_paper_numbers.py}).
+\end{proof}
+
+\begin{lemma}[gluing]\label{lem:glue}
+For every finitely supported real sequence $(v_m)_{m\ge2}$,
+\[
+\sum_{m,n\ge2}E_{mn}v_mv_n\;\ge\;\frac{49}{100}\sum_{m\ge2}D_mv_m^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $u_m=D_m^{1/2}v_m$, and split $u=(u_{\mathcal H},u_{\mathcal T})$. Then $\sum E_{mn}v_mv_n=|u|^2+u^{\mathsf T}Xu$, where all sums are finite. By Lemma~\ref{lem:head},
+\[
+|u_{\mathcal H}|^2+u_{\mathcal H}^{\mathsf T}X_{\mathcal H\mathcal H}u_{\mathcal H}=v_{\mathcal H}^{\mathsf T}\mathsf Hv_{\mathcal H}+\tfrac12\textstyle\sum_{m\in\mathcal H}D_mv_m^2\ge\tfrac12|u_{\mathcal H}|^2 .
+\]
+By Cauchy--Schwarz and Lemma~\ref{lem:tail}, $|2u_{\mathcal H}^{\mathsf T}X_{\mathcal H\mathcal T}u_{\mathcal T}|\le2\varepsilon_1|u_{\mathcal H}||u_{\mathcal T}|\le\varepsilon_1(|u_{\mathcal H}|^2+|u_{\mathcal T}|^2)$ and $|u_{\mathcal T}^{\mathsf T}X_{\mathcal T\mathcal T}u_{\mathcal T}|\le\varepsilon_2|u_{\mathcal T}|^2$. The cross terms $\mathcal H\mathcal T$ and $\mathcal T\mathcal H$ are equal because $X$ is symmetric. Therefore
+\[
+|u|^2+u^{\mathsf T}Xu\ge\bigl(\tfrac12-\varepsilon_1\bigr)|u_{\mathcal H}|^2+(1-\varepsilon_1-\varepsilon_2)|u_{\mathcal T}|^2\ge\tfrac{49}{100}|u|^2,
+\]
+since $\varepsilon_1<2.1\cdot10^{-3}$ and $\varepsilon_2<10^{-7}$.
+\end{proof}
+
+\subsection{Conclusion}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $M_1=M_2=0$ and $v_m=M_{m+1}$ for $m\ge2$. Then $|v_m|\le\|\mu\|$. Substituting $k=m+1$ gives $\sum_{k\ge2}M_k^2/(k(k-1))=\sum_{m\ge1}D_mM_{m+1}^2$. The $m=1$ term vanishes because $M_2=0$, so this sum equals $\sum_{m\ge2}D_mv_m^2$. By Propositions~\ref{prop:reduction} and~\ref{prop:phipart},
+\[
+-\iint h(I)\dd\mu\dd\mu=\sum_{m,n\ge2}E_{mn}v_mv_n+\Gamma(\mu),
+\]
+where the double series converges absolutely because $\sum_mD_m<\infty$ and by Proposition~\ref{prop:phipart}. Apply Lemma~\ref{lem:glue} to the truncation $v^{(N)}=(v_m\mathbf 1_{m<N})_m$:
+\[
+\sum_{m,n<N}E_{mn}v_mv_n\ge\frac{49}{100}\sum_{2\le m<N}D_mv_m^2 .
+\]
+Let $N\to\infty$. By absolute convergence, the left side tends to $\sum_{m,n\ge2}E_{mn}v_mv_n$. Since $\Gamma(\mu)\ge0$,
+\[
+-\iint h(I)\dd\mu\dd\mu\ge\frac{49}{100}\sum_{m\ge2}D_mM_{m+1}^2=\frac{49}{100}\sum_{k\ge3}\frac{M_k^2}{k(k-1)} .
+\]
+
+\emph{Strictness.} Suppose the left side vanishes. Then $M_k=0$ for all $k\ge3$, and $M_1=M_2=0$ by assumption. So the finite signed measure $\nu$ with $\dd\nu=x\dd\mu$ annihilates every polynomial. By the Weierstrass approximation theorem it annihilates every continuous function, so $\nu=0$. Hence $\mu$ is concentrated on $\{0\}$, that is, $\mu=c\,\delta_0$ with $c=M_0$. If $M_0=0$, then $\mu=0$. Conversely, $\mu=c\,\delta_0$ satisfies $M_1=M_2=0$, and $I(0,0)=0$ gives $-\iint h(I)\dd\mu\dd\mu=-c^2h(0)=0$.
+\end{proof}
+
+\begin{remark}[sharpness]\label{rem:sharp}
+The constant $49/100$ is what this method gives with a head of size $38$. Adversarial high-precision experiments, which are not part of the proof, find the ratio of the two sides of \eqref{eq:main} always above $1$. They minimized this ratio over the weights for many node sets, at $40$ to $200$ digits. The infimum appears to be $1$, approached by measures concentrated near $x=1$. We do not prove this.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:lemma11}]
+Let $P,Q$ be in the given set and $\delta=Q-P$. In the variable $x=\bs$, the measure $\delta$ satisfies $M_0=0$ and $M_1=\int\bs\dd\delta=0$. It also satisfies $M_1-M_2=\int f(\bs)\dd\delta=0$, so $M_2=0$. Let $\Phi(\cdot,\cdot)$ be the symmetric bilinear form with $\Phi(\nu,\nu)=\iint h(\Pi)\dd\nu\dd\nu$. Expanding the bilinear form gives the identity
+\[
+\Phi\bigl((1-t)P+tQ\bigr)-(1-t)\Phi(P)-t\Phi(Q)=t(1-t)\bigl(-\Phi(\delta,\delta)\bigr).
+\]
+By Theorem~\ref{thm:main}, $-\Phi(\delta,\delta)>0$ when $P\neq Q$.
+\end{proof}
+
+\section{Liu's coefficient matrix}\label{sec:matrix}
+
+Liu's identity (78) states that, when $M_0=M_1=M_2=0$,
+\[
+-\iint h(I)\dd\mu\dd\mu=\iint\Bigl[I\log\Bigl(1-\frac{x+y-xy}{2}\Bigr)+(1-I)\log(1-I)\Bigr]\dd\mu\dd\mu .
+\]
+Let $\Omega(x,y)$ denote the integrand. Since $1-\frac{x+y-xy}2=\frac{1+\bx\by}2$, Lemma~\ref{lem:kernel}'s computation gives
+\begin{equation}\label{eq:Omega}
+\Omega=xy\,\varphi(\bx\by)+f(x)f(y)-(1+\log2)\,I+G(I).
+\end{equation}
+$\Omega$ is real-analytic near the origin. Let $O_{mn}$ be its Taylor coefficients there.
+
+\begin{proof}[Proof of Theorem~\ref{thm:O}]
+We compute in the ring of formal power series in $x,y$. Since $I$ has no constant term, $I^k$ has order at least $2k$. So $G(I)=\sum_{k\ge2}I^k/(k(k-1))$ is a well-defined formal power series and equals the Taylor series of $G(I)$. Expanding $I^k$ as in Proposition~\ref{prop:reduction},
+\[
+G(I)=\sum_{k\ge2}\frac{(xy)^k}{k(k-1)}+\sum_{k\ge2}\sum_{i=1}^k\frac{\binom ki}{k(k-1)}\,g_{k,i}(x)g_{k,i}(y),\qquad g_{k,i}(x)=x^k(1-x)^i .
+\]
+The terms $f(x)f(y)$ and $I$ have degree at most $2$ in $x$, so they do not contribute to $O_{mn}$ for $m\ge3$. The coefficient of $x^my^n$ in $xy\,\varphi(\bx\by)=xyF(x,y)$ is $W_{m-1,n-1}$. Hence, for $m,n\ge3$,
+\[
+O_{mn}=E_{m-1,n-1}+P_{mn},\qquad P_{mn}=\sum_{k=2}^{\min(m,n)}\sum_{i=1}^k\frac{\binom ki}{k(k-1)}[x^m]g_{k,i}\cdot[x^n]g_{k,i},
+\]
+since $D_{m-1}=1/(m(m-1))$ and $[x^m]g_{k,i}=0$ for $m<k$. Fix $L\ge3$. The section $[P_{mn}]_{3\le m,n\le L}$ equals $\sum_{k=2}^{L}\sum_{i=1}^k\frac{\binom ki}{k(k-1)}\gamma_{k,i}\gamma_{k,i}^{\mathsf T}$, where $\gamma_{k,i}=([x^m]g_{k,i})_{3\le m\le L}$. So it is positive semidefinite. The section $[E_{m-1,n-1}]_{3\le m,n\le L}$ is positive definite by Lemma~\ref{lem:glue}: for $v\neq0$ supported in $\{2,\dots,L-1\}$, $v^{\mathsf T}Ev\ge\frac{49}{100}\sum D_mv_m^2>0$. The sum of a positive definite and a positive semidefinite matrix is positive definite.
+\end{proof}
+
+The identity for $O_{mn}$ was also confirmed against a brute-force expansion of $\Omega$ for $3\le m,n\le41$, with exact rationals, for example $O_{33}=211/48$, $O_{34}=-95/32$ and $O_{44}=187/32$. The sections $[O_{mn}]_{3\le m,n\le41}$ and $[O_{mn}]_{2\le m,n\le41}$ were found positive definite by exact $LDL^{\mathsf T}$. Row $m=2$ is rational; for example, $O_{22}=5/2$.
+
+\subsection{The matrix form does not give the hypothesis termwise}
+To deduce Hypothesis~\ref{hyp} from the positive semidefiniteness of $[O_{mn}]_{m,n\ge3}$, one would integrate $\sum O_{mn}x^my^n$ term by term against $\mu\otimes\mu$. This requires convergence of the series on the support of $\mu\otimes\mu$, and convergence fails.
+
+\begin{proposition}\label{prop:diverge}
+Let $t_0\approx-0.5436890$ be the real root of $t^3-t^2+t+1$. For every $\rho>|t_0|$, the numbers $O_{mn}\rho^{m+n}$ ($m,n\ge0$) are unbounded. In particular the series $\sum_{m,n}O_{mn}x^my^n$ diverges at $(x,y)=(\rho,\rho)$ for every $\rho\in(|t_0|,1]$.
+\end{proposition}
+
+\begin{proof}
+On the diagonal, $I(t,t)=t^2(1+(1-t)^2)$, and
+\[
+I(t,t)-1=t^4-2t^3+2t^2-1=(t-1)(t^3-t^2+t+1).
+\]
+The cubic has discriminant $-44<0$, hence a single real root $t_0\in(-0.55,-0.54)$. Since $\frac{d}{dt}I(t,t)=2t(2-3t+2t^2)<0$ for $t<0$, the function $I(t,t)$ increases strictly from $0$ to $1$ as $t$ decreases from $0$ to $t_0$, and $t_0$ is a simple root of $I(t,t)-1$. On $(t_0,0]$, the function $\omega(t)=\Omega(t,t)$ is real-analytic: $I\in[0,1)$ there, and $\bx\by=(1-t)^2>0$. As $t\downarrow t_0$, $\omega''(t)\to+\infty$, because
+\[
+\frac{d^2}{dt^2}G(I)=\frac{(I')^2}{1-I}-\log(1-I)\,I'',
+\]
+and the first term dominates as $1-I\to0^+$. The other terms of \eqref{eq:Omega} are smooth near $t_0$. Now suppose $|O_{mn}|\rho^{m+n}\le C$ for some $\rho>|t_0|$. For $|t_0|<\rho'<\rho$, the series $\sum O_{mn}x^my^n$ converges absolutely on the closed bidisc of radius $\rho'$, so it defines a holomorphic function there. Its restriction to the diagonal is holomorphic on $|t|<\rho'$ and agrees with $\omega$ near $0$. By the identity theorem it agrees with $\omega$ on $(t_0,0]$. That contradicts the unboundedness of $\omega''$ near $t_0$.
+\end{proof}
+
+So Theorem~\ref{thm:O} cannot be turned into a proof of Hypothesis~\ref{hyp} by integrating the series term by term; it is a statement about Liu's matrix. Exact computation confirms the growth: $[x^ny^n]\,G(I)$ is about $6.9\cdot10^2$, $2.2\cdot10^7$, $1.6\cdot10^{12}$ and $1.5\cdot10^{17}$ for $n=10,20,30,40$. Our proof of Theorem~\ref{thm:main} never expands $\Omega$ in monomials. It expands only $F$, which is analytic on a neighbourhood of $[0,1]^2$, and $G(xy)$, whose series converges uniformly on $[0,1]^2$. The part of $G(I)$ that is singular at $I=1$ is kept as the Gram term $\Gamma(\mu)$.
+
+\section{Remarks on Liu's paper}\label{sec:liu}
+
+We record two points about~\cite{Liu}. Neither affects Hypothesis~\ref{hyp} or its proof. Both concern the path from Lemma~11 to Theorem~13. We state them because anyone who wants to complete that path will need them.
+
+\subsection{A gap in the proof of Theorem~12}
+Theorem~12 of~\cite{Liu} considers the optimization (43) over couplings of the form (45), $P_{SR_2}=qP_1\otimes P_1+\bar qP_0\otimes P_0$, with $c,\beta,q$ fixed. Writing $\Psi(P)=\iint h(\bs\bt)\dd P\dd P$ and $\Phi$ as in Corollary~\ref{cor:lemma11}, the objective is
+\[
+J(P_0,P_1)=\bar\beta\,\Psi(\bar qP_0+qP_1)+\beta\bigl(\bar q\,\Phi(P_0)+q\,\Phi(P_1)\bigr)-\int h\dd(\bar qP_0+qP_1).
+\]
+The theorem asserts that the optimum is attained with $P_0,P_1$ of the form (74)--(75): three atoms each, with \emph{shared} weights $a_1,a_2,a_3$. The proof restricts to the pairs $(P_0,P_1)$ that satisfy (76)--(77). These constraints fix $E[S]$ and $E[f(\bar S)]$ of the \emph{mixture} $\bar qP_0+qP_1$ only. The proof then states: ``From Lemma 11, we see that this is a concave functional on a convex set.''
+
+This inference fails when $0<q<1$. Let $\delta$ be a signed measure of total mass $0$, and consider the segment $(P_0+\tau\delta,\;P_1-\tau\frac{\bar q}{q}\delta)$. It keeps the mixture fixed, so it preserves (76)--(77), the $\Psi$-term and the linear term. Along it,
+\[
+\frac{d^2}{d\tau^2}J=2\beta\Bigl(\bar q+\frac{\bar q^2}{q}\Bigr)\Phi(\delta,\delta)=\frac{2\beta\bar q}{q}\,\Phi(\delta,\delta).
+\]
+Lemma~11 controls $\Phi(\delta,\delta)$ only when $\delta$ also has vanishing first two moments, and here $\delta$ is constrained only by $\int\dd\delta=0$. On that larger space the form is indefinite. For $f(x)=x\bx$ and $\delta=\delta_{x=0.7}-\delta_{x=0.1}$ (in the variable $x=\bs$),
+\[
+\Phi(\delta,\delta)=h(I(0.7,0.7))+h(I(0.1,0.1))-2h(I(0.7,0.1))\approx0.18140>0 .
+\]
+For $\delta=\delta_{x=0.9}-\delta_{x=0.3}$ the same expression is $\Phi(\delta,\delta)\approx-0.33396<0$, so the form takes both signs. A concrete admissible configuration, for any $c>0$, is $P_0=P_1=(1-2\eta)\delta_{x=1}+\eta(\delta_{x=0.7}+\delta_{x=0.1})$ with $0<\eta\le5c/6$; its mean of $S=1-x$ is $6\eta/5\le c$, and the segment stays admissible for $|\tau|$ small. For every $q\in(0,1)$ and $\beta>0$, $J$ is strictly convex along this segment for small $|\tau|$, so $J$ is not concave on the constraint set. For each fixed polynomial $p$, the same holds for $f(x)=lxp(x)$ and every sufficiently small $l>0$, which is the range in which Theorem~12 is stated. As $l\to0$, $\Phi(\delta,\delta)\to h(0.49)+h(0.01)-2h(0.07)\approx0.24167>0$, and the value depends continuously on $l$. These numbers are floating-point evaluations of closed-form expressions (\fn{check_paper_numbers.py}). Liu's ``alternative argument'' in the same proof applies the signature bound of Lemma~11 to $\mu=\bar qP_0+qP_1$ and has the same difficulty.
+
+This is a gap in the proof, not a counterexample to the conclusion of Theorem~12. For $q\in\{0,1\}$ only one component is present and the argument goes through. Liu's conjectured minimizer in Section~V-B has $q=0$. But the $9$-dimensional problem (81)--(82) ranges over all $q\in[0,1]$, and the reduction to it is used for every $q$.
+
+\begin{proposition}[a repair, finitely supported case]\label{prop:repair}
+Let $f(x)=x\bx$, and fix $c,\beta\in[0,1]$, $q\in[0,1]$ and a finite set $A\subset[0,1]$ with $\min A\le c$. Among pairs $(P_0,P_1)$ of probability measures supported on $A$ with $E_{\bar qP_0+qP_1}[S]\le c$, the infimum of $J$ is attained at a pair in which each of $P_0$ and $P_1$ has at most three atoms, with weights chosen independently.
+\end{proposition}
+
+\begin{proof}
+The feasible set is nonempty: if $a\in A$ and $a\le c$, then $P_0=P_1=\delta_a$ is admissible. It is compact and $J$ is continuous, so the infimum is attained. Let $(P_0^*,P_1^*)$ be a minimizer, and fix the four numbers $c_j=E_{P_j^*}[S]$ and $d_j=E_{P_j^*}[f(\bar S)]$, $j=0,1$. The set $K_j$ of probability vectors on $A$ with these two moments is a polytope. Its vertices have at most $3$ nonzero entries, because a vertex is a basic feasible solution of a system with $3$ equality constraints. On $K_0\times K_1$, the map $J$ is concave. Along a segment in $K_0\times K_1$ with directions $(\delta_0,\delta_1)$, each $\delta_j$ satisfies $M_0=M_1=M_2=0$, so $\Phi(P_j)$ is concave there by Corollary~\ref{cor:lemma11}. The mixture direction $\nu=\bar q\delta_0+q\delta_1$ has $\int\dd\nu=\int s\dd\nu=0$, so $\Psi$ is concave there by the result of Alweiss, Huang and Sellke (the identity recalled after Theorem~\ref{thm:O}, applied with $M_1=0$). The remaining term is linear, and all of $K_0\times K_1$ satisfies the constraint on $E[S]$. A concave function on a polytope attains its minimum at a vertex. So the minimum over $K_0\times K_1$, which equals $J(P_0^*,P_1^*)$, is attained at a pair of vertices.
+\end{proof}
+
+The hypothesis $\min A\le c$ says exactly that some pair is admissible: if every atom exceeds $c$, so does every mean. It cannot be dropped. For $A=\{1\}$ and $c=\tfrac12$ no pair is admissible, so no infimum is attained. The hypothesis $c\le1$ is not used. Proposition~\ref{prop:repair}, the necessity of $\min A\le c$ and this counterexample are formalized in Lean (Section~\ref{sec:lean-repair}). The Lean proof removes one atom at a time instead of passing to a vertex. At a minimizer where $P_0$ has at least four atoms, it picks a nonzero signed measure $v$ on those atoms with $\int\dd v=\int s\dd v=\int f(\bs)\dd v=0$. Along $P_0+\tau v$, the function $J$ is a quadratic in $\tau$ with leading coefficient $\le0$, so one end of the admissible segment is again a minimizer, with fewer atoms.
+
+The resulting family has $P_0=\sum_{i\le3}a_i\delta_{b_i}$ and $P_1=\sum_{i\le3}a'_i\delta_{b'_i}$. It has $2+2$ free weights, $3+3$ atoms and $q$: $11$ parameters, against $9$ in~\cite[(74)--(75)]{Liu}. Passing from finitely supported to general $(P_0,P_1)$ needs an approximation argument, which Liu sketches in the proof of Theorem~12 by reference to~\cite[Lemma~6]{AHS} (numbering of the arXiv version). We have not checked that step. We have not attempted the $11$-parameter global minimization either. Liu's conjectured minimizer has $q=0$ and also lies in the larger family. So Liu's route to Theorem~13 would need the global-minimizer hypothesis to hold on the larger family.
+
+\subsection{Formula (80)}
+Liu's formula (80) is presented as the coefficient of $x^my^n$ in $\log(1-I)$:
+\[
+(-1)^{m+n+1}\sum_{k=\lceil\frac{m\vee n}2\rceil}^{m\wedge n}\frac1k\sum_{d=(m+n-3k)\vee0}^{m\wedge n-k}\binom{k}{d+3k-m-n}\binom{m+n-d-2k}{m-k-d}\binom{n-k}{d}.
+\]
+At $(m,n)=(1,1)$ this gives $-1$. But $I=2xy-x^2y-xy^2+x^2y^2$, so $[xy]\log(1-I)=-2$. In exact arithmetic, the formula as printed agrees, for all $1\le m,n\le15$, with the coefficients of $\log(1-xy\,\bx\by)$, that is, of $\log(1-f(x)f(y))$. It does not agree with those of $\log(1-I)$: $113$ of the $225$ entries differ. So (80) appears to have been derived with $f(x)f(y)$ in place of $I$. Formula (79), for the coefficients of $\log(1-\frac{x+y-xy}2)$, agrees with a brute-force expansion in the referee's exact check.
+
+Liu's posted Matlab code \url{https://jingbol.web.illinois.edu/frankl7.m}, which~\cite{Liu} cites, implements (80) as printed. We read a downloaded copy and transcribed it into exact rational arithmetic (\fn{liu-psd-hypothesis/verify/check_frankl7.py}). For $1\le m,n\le27$ its array \texttt{D} is the coefficient array of $\log(1-f(x)f(y))$ and its array \texttt{C} is that of $\log(1-\frac{x+y-xy}2)$. The code then assembles the coefficients of $I\cdot\texttt{C}+(1-I)\cdot\texttt{D}$. It sets \texttt{Dim=27} (its comments mention $60$ and $90$) and tests the block \texttt{O(3:Dim,3:Dim)}, that is, $3\le m,n\le27$. Liu's text states the range $2\le m,n\le L$ with $L=29$. This block differs from the true $[O_{mn}]_{3\le m,n\le27}$ in $337$ of its $625$ entries, so the matrix examined numerically in~\cite{Liu} is not $[O_{mn}]$. By exact $LDL^{\mathsf T}$, both the code's block and the true section are positive definite. None of this affects Hypothesis~\ref{hyp}, which concerns the measure form, or our proof.
+
+\section{Machine verification}\label{sec:lean}
+
+\subsection{What is formalized}
+The repository contains a Lean~4 development~\cite{Lean4} using Mathlib~\cite{Mathlib}: Lean \fn{v4.35.0}, Mathlib tag \fn{v4.35.0}, library \texttt{Liu} in \fn{lean/Liu/}, about $4000$ lines. Together with the pre-existing kernel computation \fn{lean/LiuHead.lean}, which uses core Lean only and \lean{decide +kernel}, it proves Hypothesis~\ref{hyp}, Theorem~\ref{thm:main} and Corollary~\ref{cor:lemma11} for all finite signed Borel measures on $[0,1]$ (Section~\ref{sec:lean-measure}), Theorem~\ref{thm:O} and Proposition~\ref{prop:diverge} (Section~\ref{sec:lean-O}), and Proposition~\ref{prop:repair} (Section~\ref{sec:lean-repair}). The first statement to be formalized was the finitely supported case, for signed measures $\mu=\sum_ic_i\delta_{s_i}$. It is in \fn{Liu/Defs.lean}: We omit the implicit arguments \lean{\{ι : Type*\} [Fintype ι]} of \lean{negForm} and \lean{IsTangent} and shorten the comments.
+\begin{Verbatim}[fontsize=\small]
+def h (t : ℝ) : ℝ := -t * log t - (1 - t) * log (1 - t)   -- Real.log, log 0 = 0
+def f (x : ℝ) : ℝ := x * (1 - x)
+def Pi00 (s t : ℝ) : ℝ := (1 - s) * (1 - t) + f (1 - s) * f (1 - t)
+def negForm (s c : ι → ℝ) : ℝ := -∑ i, ∑ j, c i * c j * h (Pi00 (s i) (s j))
+def IsTangent (s c : ι → ℝ) : Prop :=
+  (∀ i, 0 ≤ s i ∧ s i ≤ 1) ∧ ∑ i, c i = 0 ∧ ∑ i, c i * s i = 0
+    ∧ ∑ i, c i * f (1 - s i) = 0
+def PSDHypothesis : Prop :=
+  ∀ (ι : Type) [Fintype ι] (s c : ι → ℝ), IsTangent s c → 0 ≤ negForm s c
+\end{Verbatim}
+Repeated atoms are allowed, so this covers every finitely supported signed measure on $[0,1]$, and in particular Liu's grid computation. The main results, as printed by \lean{\#check} in \fn{Liu/Audit.lean} (we reproduce the output recorded in \fn{liu-psd-hypothesis/verify/lean_audit.out}; line breaks adjusted):
+\begin{Verbatim}[fontsize=\footnotesize]
+psd_hypothesis : PSDHypothesis
+@negForm_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] (s c : ι → ℝ),
+  IsTangent s c → 0 ≤ negForm s c
+@lemma11_l1 : ∀ {ι : Type u_1} [inst : Fintype ι] (s p q : ι → ℝ),
+  (∀ (i : ι), 0 ≤ s i ∧ s i ≤ 1) → ∑ i, p i = ∑ i, q i →
+  ∑ i, p i * s i = ∑ i, q i * s i →
+  ∑ i, p i * f (1 - s i) = ∑ i, q i * f (1 - s i) →
+  ∀ {t : ℝ}, 0 ≤ t → t ≤ 1 →
+    (1 - t) * Phi s p + t * Phi s q ≤ Phi s fun i => (1 - t) * p i + t * q i
+@psd_x : ∀ {ι : Type u_1} [inst : Fintype ι] (x c : ι → ℝ),
+  (∀ (i : ι), 0 ≤ x i ∧ x i ≤ 1) → mom x c 1 = 0 → mom x c 2 = 0 →
+    0 ≤ -∑ i, ∑ j, c i * c j * h (Ixy (x i) (x j))
+@gram_ge : ∀ {ι : Type u_1} [inst : Fintype ι] (x c : ι → ℝ),
+  (∀ (i : ι), 0 ≤ x i ∧ x i ≤ 1) →
+    ∑' (k : ℕ), mom x c (k + 2) ^ 2 / ((↑k + 2) * (↑k + 1))
+      ≤ ∑ i, ∑ j, c i * c j * G (Ixy (x i) (x j))
+@phi_part : ∀ {ι : Type u_1} [inst : Fintype ι] (x c : ι → ℝ),
+  (∀ (i : ι), 0 ≤ x i ∧ x i ≤ 1) → mom x c 1 = 0 → mom x c 2 = 0 →
+    ∑ i, ∑ j, c i * c j * (x i * x j * φ ((1 - x i) * (1 - x j))) =
+      ∑' (m : ℕ), mom x c (m + 3) * ∑' (n : ℕ), Wz m n * mom x c (n + 3)
+inf_form_nonneg : ∀ (v : ℕ → ℝ) (V : ℝ), (∀ (i : ℕ), |v i| ≤ V) →
+  0 ≤ ∑' (i : ℕ), Dz i * v i ^ 2 + ∑' (i : ℕ), v i * ∑' (j : ℕ), Wz i j * v j
+section_psd : ∀ (N : ℕ), 38 ≤ N → ∀ (v : ℕ → ℝ),
+  0 ≤ ∑ i ∈ Finset.range N, Dz i * v i ^ 2
+      + ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, v i * Wz i j * v j
+head_psd : ∀ (v : ℕ → ℝ),
+  0 ≤ ∑ i ∈ Finset.range 38, ∑ j ∈ Finset.range 38,
+        v i * ((if i = j then Liu.Dz i / 2 else 0) + Liu.Wz i j) * v j
+elim_psd : ∀ (fuel : ℕ) (prev : ℤ) (M : List (List ℤ)) (n : ℕ),
+  0 < prev → IsSq n M → IsSym n M → elim fuel prev M = true →
+    ∀ (v : ℕ → ℝ), 0 ≤ qf n (ent M) v
+B_eq : ∀ (i j : ℕ), i < 38 → j < 38 → ↑(B (i + 2) (j + 2)) =
+  cc i * cc j * ((if i = j then Dz i / 2 else 0) + Wz i j)
+Nmn_eq_tc : ∀ k ≤ 38, ∀ n ≤ 39, ↑(Nmn (k + 1) n) = 2 ^ (k + n) * tc k n
+hasSum_Wfull : ∀ (m : ℕ) {b : ℝ}, 0 ≤ b → b ≤ 1 →
+  HasSum (fun n => Wfull m n * b ^ n)
+    ((1 - b) ^ (m + 2) / (2 - b) ^ (m + 1) / ((↑m + 2) * (↑m + 1)))
+Wz_abs_le : ∀ (m n : ℕ), |Wz m n| ≤ 2 * κ ^ m * (5 / 7) ^ n
+tc_abs_le : ∀ (k n : ℕ), |tc k n| ≤ 9 * κ ^ k * (5 / 7) ^ n
+\end{Verbatim}
+In the Lean files, indices are shifted: $\lean{Wz}\ i\ j=W_{i+2,j+2}$, $\lean{Dz}\ i=D_{i+2}$, $\lean{mom}\ x\ c\ k=M_k$, $\lean{tc}\ k\ n=t^{(k)}_n$, and $\kappa=12/17$. The axiom report is:
+\begin{Verbatim}[fontsize=\footnotesize]
+'Liu.psd_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.lemma11_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.head_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'head_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'head_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{Verbatim}
+These are the three standard axioms of Lean's foundations. A search of \fn{lean/Liu/}, \fn{lean/Liu.lean} and \fn{lean/LiuHead.lean} finds no \lean{sorry}, \lean{admit}, \lean{native\_decide} or \lean{axiom}. The theorem \lean{lemma11\_l1} allows arbitrary real weight vectors $p,q$ with equal mass and equal constrained moments, which covers probability vectors.
+
+The Lean proof follows Sections~\ref{sec:kernel}--\ref{sec:coeff} of this paper: the decay estimate is Lemma~\ref{lem:contract} and Proposition~\ref{prop:decay}. It differs in the gluing (Lemma~\ref{lem:glue}). Instead of Hilbert--Schmidt norms, \lean{section\_coercive} absorbs every entry outside the head into the diagonal by a Schur (row-sum) test, using $2|v_iv_j|\le v_i^2+v_j^2$ and $|W_{mn}|\le2\kappa^{m-2}\theta^{n-2}$. The head (Lemma~\ref{lem:head}) keeps $\frac12D_m$ on each head row. For a head row $m$, the off-head entries of row and column $m$ sum to at most $7\kappa^{m-2}\theta^{38}+\frac{34}5\kappa^{38}\theta^{m-2}$. Lean checks, index by index for $2\le m\le39$, that this is at most $D_m/50$ (\lean{head\_row\_num}), so these entries cost at most $D_m/100$. For a tail row $m\ge40$ they cost at most $D_m/2$. What remains is at least $(\frac12-\frac1{100})D_m$ on the head and $\frac12D_m$ on the tail, which gives the constant $49/100$ of Lemma~\ref{lem:glue} for every section $N\ge38$. The limit $N\to\infty$ is \lean{inf\_form\_coercive}.
+
+\subsection{General measures and Theorem~A}\label{sec:lean-measure}
+The files \fn{Liu/Measure.lean}, \fn{Liu/Lemma11Measure.lean} and \fn{Liu/Coercive.lean} treat general measures. The interval $[0,1]$ is \lean{I01 := Set.Icc (0:ℝ) 1}, with the subspace topology and its Borel $\sigma$-algebra. A finite signed Borel measure is a pair $(\nu_+,\nu_-)$ of finite Borel measures on \lean{I01}, read as $\mu=\nu_+-\nu_-$, and $\int g\dd\mu:=\int g\dd\nu_+-\int g\dd\nu_-$ (\lean{sint}). Every finite signed Borel measure on $[0,1]$ has this form, by the Jordan decomposition, and every theorem below holds for every pair, so the choice of pair does not matter. Accordingly, $\mu\neq0$ is $\nu_+\neq\nu_-$, and $\mu=c\,\delta_0$ is $\nu_++c^-\delta_0=\nu_-+c^+\delta_0$. The double integral is the iterated integral. For the form in Liu's variable, \lean{negFormM\_eq\_prod} shows that it equals the integral against $\mu\otimes\mu=\nu_+\otimes\nu_+-\nu_+\otimes\nu_--\nu_-\otimes\nu_++\nu_-\otimes\nu_-$. No integrability hypothesis is needed, because every integrand is continuous on a compact space.
+
+Theorem~\ref{thm:main} is stated in the variable $x$ of this paper, with exactly the hypotheses of the theorem: $M_1=M_2=0$ for the bound and the zero set, and in addition $M_0=0$ and $\mu\ne0$ for strict positivity. The sum $\sum_{k\ge3}M_k^2/(k(k-1))$ is written with \lean{k + 3} in place of $k$; \lean{summable\_coerNormX} shows that it converges, so the value of \lean{tsum} is the true sum. The source definitions, with \lean{MeasureTheory.} omitted, are:
+\begin{Verbatim}[fontsize=\footnotesize]
+def sint (μp μm : Measure I01) (g : I01 → ℝ) : ℝ := (∫ s, g s ∂μp) - ∫ s, g s ∂μm
+def Ixy (x y : ℝ) : ℝ := x * y * (1 + (1 - x) * (1 - y))
+def negFormX (νp νm : Measure I01) : ℝ :=
+  -sint νp νm (fun x => sint νp νm (fun y => h (Ixy x y)))
+def momX (νp νm : Measure I01) (k : ℕ) : ℝ := sint νp νm (fun x => (x : ℝ) ^ k)
+def coerNormX (νp νm : Measure I01) : ℝ :=
+  ∑' k : ℕ, momX νp νm (k + 3) ^ 2 / (((k : ℝ) + 3) * ((k : ℝ) + 2))
+def xZero : I01 := ⟨0, le_rfl, zero_le_one⟩
+def Coercivity : Prop :=
+  ∀ (νp νm : Measure I01) [IsFiniteMeasure νp] [IsFiniteMeasure νm],
+    momX νp νm 1 = 0 → momX νp νm 2 = 0 → 49 / 100 * coerNormX νp νm ≤ negFormX νp νm
+def StrictPositivity : Prop :=
+  ∀ (νp νm : Measure I01) [IsFiniteMeasure νp] [IsFiniteMeasure νm],
+    momX νp νm 0 = 0 → momX νp νm 1 = 0 → momX νp νm 2 = 0 → νp ≠ νm →
+      0 < negFormX νp νm
+def ZeroSet : Prop :=
+  ∀ (νp νm : Measure I01) [IsFiniteMeasure νp] [IsFiniteMeasure νm],
+    momX νp νm 1 = 0 → momX νp νm 2 = 0 →
+      (negFormX νp νm = 0 ↔
+        νp + (-momX νp νm 0).toNNReal • Measure.dirac xZero =
+          νm + (momX νp νm 0).toNNReal • Measure.dirac xZero)
+theorem coercivity : Coercivity
+theorem strictPositivity : StrictPositivity
+theorem zeroSet : ZeroSet
+\end{Verbatim}
+Hypothesis~\ref{hyp} is stated in Liu's variable $s$, with exactly his three constraints. In \fn{Liu/Measure.lean} it reads:
+\begin{Verbatim}[fontsize=\footnotesize]
+def negFormM (μp μm : Measure I01) : ℝ :=
+  -sint μp μm (fun s => sint μp μm (fun t => h (Pi00 s t)))
+def IsTangentM (μp μm : Measure I01) : Prop :=
+  sint μp μm (fun _ => 1) = 0 ∧ sint μp μm (fun s => s) = 0
+    ∧ sint μp μm (fun s => f (1 - s)) = 0
+def PSDHypothesisMeasure : Prop :=
+  ∀ (μp μm : Measure I01) [IsFiniteMeasure μp] [IsFiniteMeasure μm],
+    IsTangentM μp μm → 0 ≤ negFormM μp μm
+theorem psd_hypothesis_measure : PSDHypothesisMeasure
+\end{Verbatim}
+In Lean, the proof of Theorem~\ref{thm:main} runs in the variable $s$, in the theorems \lean{negFormM\_coercive}, \lean{negFormM\_pos} and \lean{negFormM\_eq\_zero\_iff}. It is transported to $x$ by the reflection $s\mapsto1-s$, in \lean{negFormM\_map} and \lean{momM\_map}. The zero set uses the Weierstrass theorem of Mathlib (\lean{sint\_eq\_of\_moments}): if $M_k=0$ for all $k\ge1$, then $\int g\dd\mu=M_0\,g(0)$ for every continuous $g$. Two finite Borel measures with the same integrals of bounded continuous functions are equal. Corollary~\ref{cor:lemma11} is \lean{lemma11\_l1\_measure\_strict}, for finite Borel measures $P\ne Q$ with equal mass, equal $\int s$ and equal $\int f(\bar s)$, which covers probability measures. The finitely supported cases \lean{negForm\_coercive} and \lean{negForm\_pos} are derived from the measure statements. In \lean{negForm\_pos}, $\mu=\sum_ic_i\delta_{s_i}\ne0$ is expressed as: some point $t$ carries nonzero total weight $\sum_{s_i=t}c_i$. Atoms may repeat. The output of \lean{\#check} in \fn{Liu/AuditCoercive.lean}, recorded in \fn{liu-psd-hypothesis/verify/lean_audit_coercive.out} (line breaks adjusted, \lean{MeasureTheory.} omitted), is:
+\begin{Verbatim}[fontsize=\footnotesize]
+@lemma11_l1_measure_strict : ∀ {P Q : Measure ↑I01} [IsFiniteMeasure P]
+  [IsFiniteMeasure Q],
+  ∫ (x : ↑I01), 1 ∂P = ∫ (x : ↑I01), 1 ∂Q →
+    ∫ (s : ↑I01), ↑s ∂P = ∫ (s : ↑I01), ↑s ∂Q →
+      ∫ (s : ↑I01), f (1 - ↑s) ∂P = ∫ (s : ↑I01), f (1 - ↑s) ∂Q →
+        P ≠ Q → ∀ {u : ℝ}, 0 < u → u < 1 →
+          (1 - u) * PhiM P + u * PhiM Q < PhiM (segM P Q u)
+@negForm_coercive : ∀ {ι : Type u_1} [inst : Fintype ι] (s c : ι → ℝ),
+  (∀ (i : ι), 0 ≤ s i ∧ s i ≤ 1) →
+    ∑ i, c i * (1 - s i) = 0 → ∑ i, c i * (1 - s i) ^ 2 = 0 →
+      49 / 100 * ∑' (k : ℕ), (∑ i, c i * (1 - s i) ^ (k + 3)) ^ 2
+          / ((↑k + 3) * (↑k + 2)) ≤ negForm s c
+@negForm_pos : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ℝ]
+  (s c : ι → ℝ), (∀ (i : ι), 0 ≤ s i ∧ s i ≤ 1) → ∑ i, c i = 0 →
+    ∑ i, c i * (1 - s i) = 0 → ∑ i, c i * (1 - s i) ^ 2 = 0 →
+      (∃ t, ∑ i with s i = t, c i ≠ 0) → 0 < negForm s c
+section_coercive : ∀ (N : ℕ), 38 ≤ N → ∀ (v : ℕ → ℝ),
+  49 / 100 * ∑ i ∈ Finset.range N, Dz i * v i ^ 2 ≤
+    ∑ i ∈ Finset.range N, Dz i * v i ^ 2
+      + ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, v i * Wz i j * v j
+inf_form_coercive : ∀ (v : ℕ → ℝ) (V : ℝ), (∀ (i : ℕ), |v i| ≤ V) →
+  49 / 100 * ∑' (i : ℕ), Dz i * v i ^ 2 ≤
+    ∑' (i : ℕ), Dz i * v i ^ 2 + ∑' (i : ℕ), v i * ∑' (j : ℕ), Wz i j * v j
+\end{Verbatim}
+The axiom report for the new theorems is:
+\begin{Verbatim}[fontsize=\footnotesize]
+'Liu.coercivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.strictPositivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.zeroSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.lemma11_l1_measure_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.negForm_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.negForm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.psd_hypothesis_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.lemma11_l1_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{Verbatim}
+The script \fn{scripts/lean_forbidden.py} finds no \lean{sorry}, \lean{admit}, \lean{axiom}, \lean{native\_decide}, \lean{implemented\_by}, \lean{unsafe} or \lean{opaque} in \fn{lean/}.
+
+\subsection{Theorem~\ref{thm:O} and Proposition~\ref{prop:diverge}}\label{sec:lean-O}
+The files \fn{Liu/PowSeries2.lean}, \fn{Liu/OExpand.lean}, \fn{Liu/TheoremB.lean}, \fn{Liu/OValues.lean} and \fn{Liu/Diverge.lean} formalize Section~\ref{sec:matrix}.
+
+\emph{Liu's coefficients.} Lean does not define $O_{mn}$ by differentiation. \lean{HasTaylorCoeffs F O} says that the double series $\sum_{m,n\ge0}O_{mn}x^my^n$ converges unconditionally, which for real series means absolutely, to $F(x,y)$ on a square $|x|,|y|<r$ with $r>0$. By \lean{taylorCoeffs\_unique}, at most one array has this property. The integrand of~(78) is transcribed literally as \lean{Omega}. An explicit array \lean{Ocoef} follows \eqref{eq:Omega}: it is the sum of the coefficients of $xyF(x,y)$, of the polynomial $f(x)f(y)-(1+\log2)I$ and of $G(I)$. The theorem \lean{hasTaylorCoeffs\_Omega} proves that \lean{Ocoef} is the Taylor array of \lean{Omega}, with $r=1/4$. Theorem~\ref{thm:O} is stated for every array \lean{O} with \lean{HasTaylorCoeffs Omega O}, so its statement does not depend on the explicit formula. Liu indexes $O_{mn}$ by $m,n\ge0$, and his condition concerns $m,n\ge3$. Accordingly \lean{liuSection O L} is the matrix $[O_{mn}]_{3\le m,n\le L}$, indexed by \lean{Fin (L - 2)} with $m=i+3$. \lean{Matrix.PosDef} is Mathlib's positive definiteness: the matrix is symmetric and $v^{\mathsf T}Av>0$ for every $v\ne0$. The definitions and the main statements, as printed in \fn{liu-psd-hypothesis/verify/lean_audit_theoremB.out} (line breaks adjusted), are:
+\begin{Verbatim}[fontsize=\footnotesize]
+def Omega (x y : ℝ) : ℝ :=
+  x * y * (1 + (1 - x) * (1 - y)) * log (1 - (x + y - x * y) / 2) +
+    (1 - x * y * (1 + (1 - x) * (1 - y))) * log (1 - x * y * (1 + (1 - x) * (1 - y)))
+def HasTaylorCoeffs (F : ℝ → ℝ → ℝ) (O : ℕ → ℕ → ℝ) : Prop :=
+  ∃ r, 0 < r ∧ ∀ (x y : ℝ), |x| < r → |y| < r →
+    HasSum (fun p => O p.1 p.2 * x ^ p.1 * y ^ p.2) (F x y)
+def liuSection (O : ℕ → ℕ → ℝ) (L : ℕ) : Matrix (Fin (L - 2)) (Fin (L - 2)) ℝ :=
+  Matrix.of fun i j => O (↑i + 3) (↑j + 3)
+def cubic (t : ℝ) : ℝ := t ^ 3 - t ^ 2 + t + 1
+@theoremB : ∀ {O : ℕ → ℕ → ℝ}, HasTaylorCoeffs Omega O →
+  ∀ (L : ℕ), 3 ≤ L → (liuSection O L).PosDef
+@theoremB_principal : ∀ {O : ℕ → ℕ → ℝ}, HasTaylorCoeffs Omega O →
+  ∀ (S : Finset ℕ), (∀ m ∈ S, 3 ≤ m) → (Matrix.of fun i j => O ↑i ↑j).PosDef
+hasTaylorCoeffs_Omega : HasTaylorCoeffs Omega Ocoef
+@taylorCoeffs_unique : ∀ {F : ℝ → ℝ → ℝ} {O O' : ℕ → ℕ → ℝ},
+  HasTaylorCoeffs F O → HasTaylorCoeffs F O' → O = O'
+Ocoef_shift : ∀ (i j : ℕ), Ocoef (i + 3) (j + 3) =
+  (if i = j then Dz i else 0) + Wz i j + Pgram (i + 3) (j + 3)
+Ocoef_section_coercive : ∀ (N : ℕ) (v : ℕ → ℝ),
+  49 / 100 * ∑ i ∈ Finset.range N, Dz i * v i ^ 2 ≤
+    ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, v i * Ocoef (i + 3) (j + 3) * v j
+Ocoef_values : Ocoef 2 2 = 5 / 2 ∧ Ocoef 3 3 = 211 / 48 ∧ Ocoef 3 4 = -95 / 32
+  ∧ Ocoef 4 4 = 187 / 32
+cubic_root_exists : ∃ t₀, cubic t₀ = 0 ∧ -11 / 20 < t₀ ∧ t₀ < -27 / 50
+@cubic_root_unique : ∀ {a b : ℝ}, cubic a = 0 → cubic b = 0 → a = b
+@liuO_unbounded : ∀ {O : ℕ → ℕ → ℝ}, HasTaylorCoeffs Omega O →
+  ∀ {t₀ : ℝ}, cubic t₀ = 0 → ∀ {ρ : ℝ}, |t₀| < ρ →
+    ∀ (C : ℝ), ∃ m n, C < |O m n| * ρ ^ (m + n)
+@liuO_not_summable : ∀ {O : ℕ → ℕ → ℝ}, HasTaylorCoeffs Omega O →
+  ∀ {t₀ : ℝ}, cubic t₀ = 0 → ∀ {ρ : ℝ}, |t₀| < ρ →
+    ¬Summable fun p => O p.1 p.2 * ρ ^ p.1 * ρ ^ p.2
+@liuO_diverge_of_gt : ∀ {O : ℕ → ℕ → ℝ}, HasTaylorCoeffs Omega O →
+  ∀ {ρ : ℝ}, 11 / 20 < ρ → (∀ (C : ℝ), ∃ m n, C < |O m n| * ρ ^ (m + n)) ∧
+    ¬Summable fun p => O p.1 p.2 * ρ ^ p.1 * ρ ^ p.2
+\end{Verbatim}
+In the definitions, \lean{Real.} is omitted and the arguments are named as in the source files. The other lines are the output of \lean{\#check}. Indices are shifted as before: \lean{Dz i} $=D_{i+2}$ and \lean{Wz i j} $=W_{i+2,j+2}$. The Lean names \lean{theoremB} and \fn{Liu/AuditTheoremB.lean} refer to Theorem~\ref{thm:O} of this paper, which the repository's notes (\fn{liu-psd-hypothesis/VERIFICATION.md}) call Theorem~B.
+
+\emph{The relation to $E$.} \lean{Ocoef\_shift} is the identity $O_{mn}=E_{m-1,n-1}+P_{mn}$ ($m,n\ge3$) of the proof of Theorem~\ref{thm:O}, with shifted indices $m=i+3$, $n=j+3$ and $P=$\,\lean{Pgram}. \lean{Pgram\_qf\_nonneg} writes the quadratic form of $P$ as a sum of squares. Padding with zeros extends \lean{section\_coercive} to sections of every size. The result, \lean{Ocoef\_section\_coercive}, is a quantitative form of Theorem~\ref{thm:O}: $\sum_{i,j<N}v_iO_{i+3,j+3}v_j\ge\frac{49}{100}\sum_{i<N}D_{i+2}v_i^2$ for every $N$ and every $v$. The symmetry $O_{mn}=O_{nm}$ (\lean{Ocoef\_symm}) follows from uniqueness and $\Omega(x,y)=\Omega(y,x)$. \lean{theoremB\_principal} extends Theorem~\ref{thm:O} to every principal submatrix $[O_{mn}]_{m,n\in S}$ with $S\subset\{3,4,\dots\}$ finite. As a check of the definition against the brute-force expansion of Section~\ref{sec:matrix}, \lean{Ocoef\_values} evaluates $O_{22}=5/2$, $O_{33}=211/48$, $O_{34}=-95/32$ and $O_{44}=187/32$.
+
+\emph{Divergence.} The number $t_0$ enters only through the equation $t_0^3-t_0^2+t_0+1=0$. By \lean{cubic\_root\_unique} and \lean{cubic\_root\_exists}, this equation has exactly one real solution, and $-11/20<t_0<-27/50$. No numerical value of $t_0$ is used. \lean{liuO\_unbounded} is the first claim of Proposition~\ref{prop:diverge}, for every $\rho>|t_0|$. \lean{liuO\_not\_summable} is the second: the double series is not summable in Mathlib's sense, that is, not absolutely convergent. It holds for every $\rho>|t_0|$, not only for $\rho\le1$. \lean{liuO\_diverge\_of\_gt} states both claims for every $\rho>11/20$. The Lean proof makes two changes to the written one. It applies Mathlib's identity theorem for real-analytic functions of one variable to $D(t)=\sum_N\bigl(\sum_{m+n=N}O_{mn}\bigr)t^N$ instead of working on a bidisc. It also reaches the contradiction through the first derivative instead of the second. $D$ is differentiable at $t_0$, but the difference quotient of $\omega$ at $t_0$ contains $u\log u/(t-t_0)$, where $u=1-I(t,t)=(1-t)(t-t_0)Q(t)$ and $Q(t_0)>0$. This term tends to $-\infty$ as $t\downarrow t_0$.
+
+The axiom report for the main new theorems is:
+\begin{Verbatim}[fontsize=\footnotesize]
+'Liu.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.theoremB_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.hasTaylorCoeffs_Omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.taylorCoeffs_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Ocoef_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Ocoef_section_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Ocoef_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.liuO_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.liuO_not_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.liuO_diverge_of_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{Verbatim}
+The audit file prints the axioms of all $73$ new theorems and lemmas. Each depends on exactly \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+\subsection{Proposition~\ref{prop:repair}}\label{sec:lean-repair}
+The file \fn{Liu/Repair.lean} formalizes Proposition~\ref{prop:repair}. A probability measure supported on the finite set $A$ is $\sum_{a\in A}p(a)\,\delta_a$, so it is a probability vector \lean{p : A → ℝ}, and the atoms are the elements of $A$. The objective $J$ of Section~\ref{sec:liu}, the admissible pairs and the statements are, from the source (\lean{h}, \lean{f} and \lean{Pi00} as in Section~\ref{sec:lean}; implicit arguments omitted):
+\begin{Verbatim}[fontsize=\footnotesize]
+def IsProb (p : ι → ℝ) : Prop := (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1
+def Phi (s p : ι → ℝ) : ℝ := ∑ i, ∑ j, p i * p j * h (Pi00 (s i) (s j))
+def Psi (s p : ι → ℝ) : ℝ := ∑ i, ∑ j, p i * p j * h ((1 - s i) * (1 - s j))
+def mix (q : ℝ) (p0 p1 : ι → ℝ) : ι → ℝ := fun i => (1 - q) * p0 i + q * p1 i
+def Jobj (β q : ℝ) (s p0 p1 : ι → ℝ) : ℝ :=
+  (1 - β) * Psi s (mix q p0 p1) + β * ((1 - q) * Phi s p0 + q * Phi s p1)
+    - ∑ i, mix q p0 p1 i * h (s i)
+def RepairFeasible (c q : ℝ) (s p0 p1 : ι → ℝ) : Prop :=
+  IsProb p0 ∧ IsProb p1 ∧ ∑ i, mix q p0 p1 i * s i ≤ c
+def AtMostThreeAtoms (p : ι → ℝ) : Prop :=
+  ∃ T : Finset ι, T.card ≤ 3 ∧ ∀ i, i ∉ T → p i = 0
+def RepairStatement : Prop :=
+  ∀ (c β q : ℝ), 0 ≤ c → c ≤ 1 → 0 ≤ β → β ≤ 1 → 0 ≤ q → q ≤ 1 →
+  ∀ A : Finset ℝ, (∀ a ∈ A, 0 ≤ a ∧ a ≤ 1) → (∃ a ∈ A, a ≤ c) →
+    ∃ p0 p1 : A → ℝ, RepairFeasible c q (fun a : A => (a : ℝ)) p0 p1 ∧
+      AtMostThreeAtoms p0 ∧ AtMostThreeAtoms p1 ∧
+      ∀ p0' p1' : A → ℝ, RepairFeasible c q (fun a : A => (a : ℝ)) p0' p1' →
+        Jobj β q (fun a : A => (a : ℝ)) p0 p1 ≤ Jobj β q (fun a : A => (a : ℝ)) p0' p1'
+\end{Verbatim}
+\lean{RepairAsPrinted} is the same statement without the hypothesis \lean{∃ a ∈ A, a ≤ c}. The output of \lean{\#check} in \fn{Liu/AuditRepair.lean}, recorded in \fn{liu-psd-hypothesis/verify/lean_audit_repair.out} (line breaks adjusted), is:
+\begin{Verbatim}[fontsize=\footnotesize]
+repair : RepairStatement
+not_repairAsPrinted : ¬RepairAsPrinted
+@repair_feasible_iff : ∀ {c q : ℝ}, 0 ≤ q → q ≤ 1 → ∀ (A : Finset ℝ),
+  (∃ p0 p1, RepairFeasible c q (fun a => ↑a) p0 p1) ↔ ∃ a ∈ A, a ≤ c
+@Psi_nonpos : ∀ {ι : Type u_1} [inst : Fintype ι] (s v : ι → ℝ),
+  (∀ (i : ι), 0 ≤ s i ∧ s i ≤ 1) → ∑ i, v i = 0 → ∑ i, v i * s i = 0 →
+    Psi s v ≤ 0
+\end{Verbatim}
+\lean{repair\_general} proves the same conclusion for atoms $s_i\in[0,1]$ indexed by any finite type, with repetitions allowed. \lean{Psi\_nonpos} is the inequality $\Psi(\nu)\le0$ for finitely supported $\nu$ with $\int\dd\nu=\int s\dd\nu=0$, which the proof takes from Alweiss, Huang and Sellke. Lean proves it from the series of $G$ and the Gram argument of Section~\ref{sec:kernel}. The concavity of $\Phi$ comes from \lean{negForm\_nonneg}, that is, from Hypothesis~\ref{hyp}. The axiom report is:
+\begin{Verbatim}[fontsize=\footnotesize]
+'Liu.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.not_repairAsPrinted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.repair_feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.repair_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Psi_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{Verbatim}
+
+\subsection{What is not formalized}
+\begin{enumerate}[label=(\arabic*)]
+\item The Hilbert--Schmidt estimate of Lemma~\ref{lem:tail} and the Cauchy-estimate route of Remark~\ref{rem:cauchy}. Lean replaces both by the row-sum test described above.
+\item \emph{Section~\ref{sec:liu}}, apart from Proposition~\ref{prop:repair}: Liu's Theorems~12 and~13, the numbers that show the gap in the proof of Theorem~12, the passage from finitely supported to general $(P_0,P_1)$, the count of $11$ parameters, and the remarks on formula~(80) and on Liu's code. Proposition~\ref{prop:repair} is formalized (Section~\ref{sec:lean-repair}). Its proof uses the identity of Alweiss, Huang and Sellke only in the form of an inequality for finitely supported measures, and Lean proves that inequality (\lean{Psi\_nonpos}).
+\item The numerical remarks of Section~\ref{sec:matrix}: the growth of $[x^ny^n]\,G(I)$, the exact $LDL^{\mathsf T}$ checks of $[O_{mn}]_{3\le m,n\le41}$ and $[O_{mn}]_{2\le m,n\le41}$, and the positive definiteness of sections that contain the row $m=2$. Theorem~\ref{thm:O} concerns $m,n\ge3$ only, as does Liu's condition.
+\item Remark~\ref{rem:sharp} (sharpness), which is experimental.
+\end{enumerate}
+
+\subsection{Other checks}
+Exact-arithmetic scripts in the repository recompute $W$ in three independent ways and check the head matrix by $LDL^{\mathsf T}$ and by Sylvester's criterion. They also verify that the Lean integer matrix equals $c_mc_n\mathsf H_{mn}$, by matching a hash between Python and Lean \lean{\#eval}, and they check the identity for $O_{mn}$. High-precision floating-point experiments, which play no role in the proofs, test \eqref{eq:main} on many signed measures, including measures concentrated near $0$, near $1$ and near Liu's $x^*\approx0.69$. No violation was found (Remark~\ref{rem:sharp}). One early run reported a ratio of $0.179$. This was a $0/0$ artifact of inverting an ill-conditioned matrix, and it disappeared when the computation was redone with whitening.
+
+\subsection{How to reproduce}
+From the repository root:
+\begin{Verbatim}[fontsize=\small]
+python3 -I liu-psd-hypothesis/verify/exact_checks.py   # stdlib only, ~2 s
+python3 -I liu-psd-hypothesis/paper/check_paper_numbers.py           # stdlib only, <1 s
+liu-psd-hypothesis/verify/build_lean.sh                # Lean + Mathlib, a few minutes
+\end{Verbatim}
+The last command compiles \texttt{LiuHead} and the \texttt{Liu} modules one at a time and runs \fn{Liu/Audit.lean}, \fn{Liu/AuditMeasure.lean}, \fn{Liu/AuditCoercive.lean}, \fn{Liu/AuditTheoremB.lean} and \fn{Liu/AuditRepair.lean}. It assumes a built Mathlib in \fn{lean/.lake}. The script \fn{liu-psd-hypothesis/verify/numeric_checks.py} (mpmath, about ten minutes) runs the adversarial floating-point tests.
+
+\section{Limitations and provenance}\label{sec:limitations}
+\begin{itemize}[leftmargin=1.5em]
+\item This work was produced by AI systems (Claude models by Anthropic), directed by the repository owner Estereg. The proof was found by one agent and checked by two further independent agents, one of which also formalized it in Lean. This text was written by a further agent from those reports, and we re-derived each step of the proof while writing it. The paper has \emph{not} been peer reviewed, and no human mathematician has checked it.
+\item Lean checks Theorem~\ref{thm:main} in full (the constant $49/100$, strict positivity and the zero set), Hypothesis~\ref{hyp} and Corollary~\ref{cor:lemma11}, for all finite signed Borel measures on $[0,1]$, and the finitely supported cases. It also checks Theorem~\ref{thm:O}, with $O_{mn}$ defined as the Taylor coefficients of the integrand of~(78), and Proposition~\ref{prop:diverge}, with $t_0$ defined as the real root of $t^3-t^2+t+1$. Lean also checks Proposition~\ref{prop:repair}. The rest of Section~\ref{sec:liu} rests on the written arguments here and on exact computer arithmetic.
+\item The head (Lemma~\ref{lem:head}) is a computer-assisted step. It is checked in exact arithmetic by several independent programs and in the Lean kernel.
+\item The numbers in Section~\ref{sec:liu} that exhibit indefiniteness are floating-point evaluations of explicit closed-form expressions. They are far from rounding level.
+\item We take Liu's formulation from arXiv:2306.08824v1. We did not consult the CISS 2024 proceedings version. If that version states the hypothesis differently, the correspondence should be rechecked. Theorem~\ref{thm:main} requires only $M_1=M_2=0$, which is weaker than Liu's constraints.
+\item Our novelty claim rests on literature and web searches up to 27 November 2026, not on a complete review.
+\item Our discussion of Theorem~12 identifies a gap in a proof. It does not show that the conclusion of Theorem~12 is false. Proposition~\ref{prop:repair} covers the finitely supported case only.
+\end{itemize}
+
+\subsection*{Acknowledgements}
+We thank J.~Liu for a clear paper with explicit statements of its hypotheses, and for making his code public.
+
+\begin{thebibliography}{99}
+
+\bibitem{AHS}
+R.~Alweiss, B.~Huang and M.~Sellke,
+\emph{Improved lower bound for Frankl's union-closed sets conjecture},
+Electron.\ J.\ Combin.\ \textbf{31}(3) (2024), Paper No.\ P3.35, doi:10.37236/12232.
+Preprint arXiv:2211.11731, 2022 (version~1 titled \emph{Improved lower bound for the union-closed sets conjecture}).
+
+\bibitem{BS}
+H.~Bruhn and O.~Schaudt,
+\emph{The journey of the union-closed sets conjecture},
+Graphs Combin.\ \textbf{31} (2015), 2043--2074.
+
+\bibitem{Cambie}
+S.~Cambie,
+\emph{Better bounds for the union-closed sets conjecture using the entropy approach},
+arXiv:2212.12500, 2022.
+
+\bibitem{CL}
+Z.~Chase and S.~Lovett,
+\emph{Approximate union closed conjecture},
+arXiv:2211.11689, 2022.
+
+\bibitem{CS}
+S.~Costa and A.~Sadhu,
+\emph{Beyond Liu's $0.382709$ threshold for the union-closed sets conjecture},
+arXiv:2610.02295, 2026.
+An earlier Zenodo record by the same authors, dated 7~September 2026, has the different title \emph{Near-optimal mean-weighted product bounds for the union-closed sets conjecture}; doi:\nolinkurl{10.5281/zenodo.22640479}.
+
+\bibitem{Gilmer}
+J.~Gilmer,
+\emph{A constant lower bound for the union-closed sets conjecture},
+arXiv:2211.09055, 2022.
+
+\bibitem{Jiang}
+Y.~Jiang,
+\emph{Entropy bounds and global couplings for union-closed families},
+arXiv:2609.08291, 2026.
+
+\bibitem{Liu}
+J.~Liu,
+\emph{Improving the lower bound for the union-closed sets conjecture via conditionally IID coupling},
+arXiv:2306.08824v1, 2023.
+
+\bibitem{Lean4}
+L.~de Moura and S.~Ullrich,
+\emph{The Lean~4 theorem prover and programming language},
+in: Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ \textbf{12699}, Springer, 2021, 625--635.
+
+\bibitem{Mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, 367--381.
+
+\bibitem{Sawin}
+W.~Sawin,
+\emph{An improved lower bound for the union-closed set conjecture},
+arXiv:2211.11504, 2022.
+
+\bibitem{Yu}
+L.~Yu,
+\emph{Dimension-free bounds for the union-closed sets conjecture},
+Entropy \textbf{25} (2023), no.~5, 767; arXiv:2212.00658.
+
+\end{thebibliography}
+
+\end{document}

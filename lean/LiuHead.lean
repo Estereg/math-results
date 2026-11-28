@@ -1,7 +1,9 @@
 /-
 Kernel-checked exact arithmetic for the proof of Liu's positive-semidefiniteness hypothesis
-(arXiv:2306.08824, Section V-A).  Core Lean 4 only (no Mathlib, no `native_decide`, no axioms beyond the kernel's
-built-in natural-number arithmetic).
+(arXiv:2306.08824, Section V-A).  Core Lean 4 only (no Mathlib, no `native_decide`).  The checks run by
+`decide +kernel`, that is, by kernel evaluation with its built-in natural-number arithmetic.  `#print axioms`
+reports `[propext, Classical.choice, Quot.sound]` for `head_pd` and `head_symm`
+(`liu-psd-hypothesis/verify/lean_audit.out`).
 
 What is checked here (see ../REPORT.md, Part A, Steps 4 and 5):
 
@@ -13,9 +15,14 @@ What is checked here (see ../REPORT.md, Part A, Steps 4 and 5):
 * `head_symm`: the matrix is symmetric.
 * `tail1`, `tail2` : `ε₁² = M² S(2) S(40) ≤ 1/4` and `ε₂² = M² S(40)² ≤ 1/4`, where `M = 7092/175`,
                `S(K) = Σ_{n ≥ K} n(n+1) x^n = 25^K T(K) / (13824 · 49^K)`, `x = 25/49`.
+               These are the bounds of the Cauchy-estimate route of REPORT.md; no formalized theorem uses them.
 
-What is NOT formalized: the analysis (power series of the kernel, Cauchy's estimate, the passage from the matrix
-to measures).  The definitions below are plain computations; their relation to the mathematics is by inspection.
+Relation to the mathematics (updated 2026-11-28): this is proved in Lean, in `Liu/Head.lean`, `Liu/HeadData.lean` and
+`Liu/HeadPSD.lean`, not checked by inspection.  `elim_psd` shows that success of `elim` on a square symmetric
+integer matrix makes its real quadratic form nonnegative.  `Nmn_eq_tc` and `B_eq` identify `B (i+2) (j+2)` with
+`c_i c_j ((if i = j then D_{i+2}/2 else 0) + W_{i+2,j+2})`, where `W` is the Taylor array of `φ((1-a)(1-b))`.
+Together they give `Liu.head_psd`.  The analysis (kernel decomposition, decay, tail, general measures) is formalized
+in the `Liu` library (`lean/Liu/`); see `liu-psd-hypothesis/VERIFICATION.md`.
 -/
 
 def fact : Nat → Nat

@@ -71,6 +71,19 @@ jobs:
           python3 test_mincut.py fam4.bin
           python3 tensor_check.py
           python3 hw.py c5
+  liu:
+    name: Liu PSD hypothesis - exact checks and the numbers quoted in the paper
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Exact rational checks (output must match the recorded one)
+        working-directory: liu-psd-hypothesis/verify
+        run: python3 -I exact_checks.py | diff - exact_checks.expected
+      - name: Numbers quoted in the paper (output must match the recorded one)
+        run: python3 -I liu-psd-hypothesis/paper/check_paper_numbers.py | diff - liu-psd-hypothesis/paper/check_paper_numbers.expected
   graffiti-343:
     name: Graffiti 343 - exhaustive check (all trees n <= 16) and paper
     runs-on: ubuntu-latest

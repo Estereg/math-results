@@ -1,0 +1,107 @@
+def Liu.Psi.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] s p => ∑ i, ∑ j, p i * p j * h ((1 - s i) * (1 - s j))
+def Liu.Phi.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] s p => ∑ i, ∑ j, p i * p j * h (Pi00 (s i) (s j))
+def Liu.Pi00 : ℝ → ℝ → ℝ :=
+fun s t => (1 - s) * (1 - t) + f (1 - s) * f (1 - t)
+def Liu.f : ℝ → ℝ :=
+fun x => x * (1 - x)
+def Liu.h : ℝ → ℝ :=
+fun t => -t * Real.log t - (1 - t) * Real.log (1 - t)
+def Liu.mix.{u_1} : {ι : Type u_1} → ℝ → (ι → ℝ) → (ι → ℝ) → ι → ℝ :=
+fun {ι} q p0 p1 i => (1 - q) * p0 i + q * p1 i
+def Liu.Jobj.{u_1} : {ι : Type u_1} → [Fintype ι] → ℝ → ℝ → (ι → ℝ) → (ι → ℝ) → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] β q s p0 p1 =>
+  (1 - β) * Psi s (mix q p0 p1) + β * ((1 - q) * Phi s p0 + q * Phi s p1) - ∑ i, mix q p0 p1 i * h (s i)
+def Liu.IsProb.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → Prop :=
+fun {ι} [Fintype ι] p => (∀ (i : ι), 0 ≤ p i) ∧ ∑ i, p i = 1
+def Liu.RepairFeasible.{u_1} : {ι : Type u_1} → [Fintype ι] → ℝ → ℝ → (ι → ℝ) → (ι → ℝ) → (ι → ℝ) → Prop :=
+fun {ι} [Fintype ι] c q s p0 p1 => IsProb p0 ∧ IsProb p1 ∧ ∑ i, mix q p0 p1 i * s i ≤ c
+def Liu.AtMostThreeAtoms.{u_1} : {ι : Type u_1} → (ι → ℝ) → Prop :=
+fun {ι} p => ∃ T, T.card ≤ 3 ∧ ∀ i ∉ T, p i = 0
+def Liu.RepairAsPrinted : Prop :=
+∀ (c β q : ℝ),
+  0 ≤ c →
+    c ≤ 1 →
+      0 ≤ β →
+        β ≤ 1 →
+          0 ≤ q →
+            q ≤ 1 →
+              ∀ (A : Finset ℝ),
+                (∀ a ∈ A, 0 ≤ a ∧ a ≤ 1) →
+                  ∃ p0 p1,
+                    RepairFeasible c q (fun a => ↑a) p0 p1 ∧
+                      AtMostThreeAtoms p0 ∧
+                        AtMostThreeAtoms p1 ∧
+                          ∀ (p0' p1' : ↥A → ℝ),
+                            RepairFeasible c q (fun a => ↑a) p0' p1' →
+                              Jobj β q (fun a => ↑a) p0 p1 ≤ Jobj β q (fun a => ↑a) p0' p1'
+def Liu.RepairStatement : Prop :=
+∀ (c β q : ℝ),
+  0 ≤ c →
+    c ≤ 1 →
+      0 ≤ β →
+        β ≤ 1 →
+          0 ≤ q →
+            q ≤ 1 →
+              ∀ (A : Finset ℝ),
+                (∀ a ∈ A, 0 ≤ a ∧ a ≤ 1) →
+                  (∃ a ∈ A, a ≤ c) →
+                    ∃ p0 p1,
+                      RepairFeasible c q (fun a => ↑a) p0 p1 ∧
+                        AtMostThreeAtoms p0 ∧
+                          AtMostThreeAtoms p1 ∧
+                            ∀ (p0' p1' : ↥A → ℝ),
+                              RepairFeasible c q (fun a => ↑a) p0' p1' →
+                                Jobj β q (fun a => ↑a) p0 p1 ≤ Jobj β q (fun a => ↑a) p0' p1'
+repair : RepairStatement
+not_repairAsPrinted : ¬RepairAsPrinted
+@repair_feasible_iff : ∀ {c q : ℝ},
+  0 ≤ q → q ≤ 1 → ∀ (A : Finset ℝ), (∃ p0 p1, RepairFeasible c q (fun a => ↑a) p0 p1) ↔ ∃ a ∈ A, a ≤ c
+@repair_general : ∀ {ι : Type u_1} [inst : Fintype ι] {c β q : ℝ} {s : ι → ℝ},
+  (∀ (i : ι), 0 ≤ s i ∧ s i ≤ 1) →
+    0 ≤ β →
+      β ≤ 1 →
+        0 ≤ q →
+          q ≤ 1 →
+            (∃ p0 p1, RepairFeasible c q s p0 p1) →
+              ∃ p0 p1,
+                RepairFeasible c q s p0 p1 ∧
+                  AtMostThreeAtoms p0 ∧
+                    AtMostThreeAtoms p1 ∧
+                      ∀ (p0' p1' : ι → ℝ), RepairFeasible c q s p0' p1' → Jobj β q s p0 p1 ≤ Jobj β q s p0' p1'
+@Psi_nonpos : ∀ {ι : Type u_1} [inst : Fintype ι] (s v : ι → ℝ),
+  (∀ (i : ι), 0 ≤ s i ∧ s i ≤ 1) → ∑ i, v i = 0 → ∑ i, v i * s i = 0 → Psi s v ≤ 0
+@Jobj_line : ∀ {ι : Type u_1} [inst : Fintype ι] (β q : ℝ) (s p0 p1 w : ι → ℝ),
+  ∃ B,
+    ∀ (τ : ℝ),
+      Jobj β q s (fun i => p0 i + τ * w i) p1 =
+        Jobj β q s p0 p1 + τ * B + τ ^ 2 * (((1 - β) * Psi s fun i => (1 - q) * w i) + β * ((1 - q) * Phi s w))
+@reduce0 : ∀ {ι : Type u_1} [inst : Fintype ι] {c β q : ℝ} {s p0 p1 : ι → ℝ},
+  (∀ (i : ι), 0 ≤ s i ∧ s i ≤ 1) →
+    0 ≤ β →
+      β ≤ 1 →
+        q ≤ 1 →
+          RepairFeasible c q s p0 p1 →
+            (∀ (p0' p1' : ι → ℝ), RepairFeasible c q s p0' p1' → Jobj β q s p0 p1 ≤ Jobj β q s p0' p1') →
+              3 < {i | p0 i ≠ 0}.card →
+                ∃ p0',
+                  RepairFeasible c q s p0' p1 ∧
+                    (∀ (p0'' p1'' : ι → ℝ), RepairFeasible c q s p0'' p1'' → Jobj β q s p0' p1 ≤ Jobj β q s p0'' p1'') ∧
+                      {i | p0' i ≠ 0}.card < {i | p0 i ≠ 0}.card
+@exists_minimizer : ∀ {ι : Type u_1} [inst : Fintype ι] {c β q : ℝ} {s : ι → ℝ},
+  (∃ p0 p1, RepairFeasible c q s p0 p1) →
+    ∃ p0 p1,
+      RepairFeasible c q s p0 p1 ∧
+        ∀ (p0' p1' : ι → ℝ), RepairFeasible c q s p0' p1' → Jobj β q s p0 p1 ≤ Jobj β q s p0' p1'
+'Liu.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.not_repairAsPrinted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.repair_feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.repair_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Psi_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.Jobj_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.reduce0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.exists_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.isClosed_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu.continuous_Jobj' depends on axioms: [propext, Classical.choice, Quot.sound]

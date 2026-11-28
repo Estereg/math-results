@@ -1,0 +1,8 @@
+frankl7.m block O(3:Dim,3:Dim), Dim=27: size 25 x 25
+entries differing from true [O_mn]_{3<=m,n<=27}: 337 / 625
+D == [x^m y^n] log(1 - f(x)f(y)), 1<=m,n<=27: True
+D == [x^m y^n] log(1 - I),        1<=m,n<=27: False
+C == [x^m y^n] log(1 - u),        1<=m,n<=27: True
+frankl7.m block positive definite (exact LDL^T): True
+true [O_mn]_{3..27} positive definite (exact LDL^T): True
+true O_22, O_33, O_34, O_44: 5/2 211/48 -95/32 187/32

@@ -1,0 +1,30 @@
+W(recursion) == closed formula, 2<=m<45, 0<=n<45: True
+symmetric 2<=m,n<60: True
+W22, W23, W33 = 1/16 1/32 1/96
+|W_mn| <= 2 kappa^(m-2) theta^(n-2), 2<=m,n<=90: True
+max_{2<=m,n<=60} |W_mn| / theta^(m+n-4) = 0.062500  (bound used: 2)
+head: 38 pivots, all positive: True
+head: min pivot*m(m+1) = 0.453253 (float)
+S(K)-S(K+1) == K(K+1)x0^K for K<100: True
+eps1^2 <= 4 theta^-8 S(2) S(40) = 3.2562e-06 ; <= 1/10^4: True
+eps2^2 <= 4 theta^-8 S(40)^2   = 3.0581e-15 ; <= 1/10^4: True
+theta^-4 = 2401/625  S(2) = 7.663764290438397  S(40) = 7.1975e-09
+S(40) <= 41*42*x0^40/(1-x0)^3: True
+S(2)  <= 6/(1-x0)^3: True 51.06293402777778
+real root t0 of t^3-t^2+t+1 in (-0.5436890127, -0.5436890127) (float display)
+g(-0.55) < 0 < g(-0.54): True
+cubic discriminant (negative => one real root): -44
+I(t,t) strictly decreasing on [-0.55,0] (grid of 1100): True
+dI/dt at t0 (float): -4.591195485044169
+float: -intint h(I) d delta d delta for delta_x=0.7 - delta_x=0.1: -0.18140
+float: -intint h(I) d delta d delta for delta_x=0.5 - delta_x=0.0: -0.62109
+float: -intint h(I) d delta d delta for delta_x=0.9 - delta_x=0.3: 0.33396
+float: l -> 0 limit, delta_0.7 - delta_0.1: intint h(xy) = 0.24167
+   l=0.00: intint h(Pi_l) d delta d delta = 0.24167
+   l=0.25: intint h(Pi_l) d delta d delta = 0.23799
+   l=0.50: intint h(Pi_l) d delta d delta = 0.22687
+   l=0.75: intint h(Pi_l) d delta d delta = 0.20811
+   l=1.00: intint h(Pi_l) d delta d delta = 0.18140
+[xy] log(1-I) = -2 ; Liu (80) at (1,1) = -1
+(80) == [x^m y^n] log(1 - x y xbar ybar) for 1<=m,n<=15: True
+(80) == [x^m y^n] log(1 - I): number of mismatches for 1<=m,n<=15: 113
