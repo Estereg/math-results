@@ -1,3 +1,27 @@
+> **Correction note (2026-11-28).** A later independent audit, `../review/REVIEW.md` (findings F2, F4, F5, F8),
+> found these errors in this report. The mathematical verdicts ("CORRECT") stand.
+>
+> - **WOWII 344, "Matches original statement: yes" (verdict table and §4): wrong.** The live catalogue states 344
+>   with A(T̄), the complement. The report under review (`conj/repo/REPORT.md`, now
+>   `graffiti-344-AT-reading/REPORT.md`) proves the A(T) variant, which is a different and weaker statement. The
+>   catalogue form was proved first by `vjdad4m/maths` in Lean (`graffiti-344/Proof344.lean`, 2026-11-25 23:59:23 UTC).
+>   For the same reason, the entry "`repo/REPORT.md`: no error found" in the error list is wrong.
+> - **A401159, "no prior proof found" (verdict table and §3): wrong.** Three public Lean proofs predate ours:
+>   `Cameron-Lyons/formal-math-lab` (2026-11-23 06:01:26 UTC, T(n,3)), `nktkt/math` (2026-11-25 13:55:02 UTC, T(n,3))
+>   and `s66lem/conjectures` (2026-11-26 12:19:25 UTC, both conjectures).
+> - **trureturing issue #34493 timestamp (§2): wrong by 40 minutes.** The GitHub API gives 2026-11-26 13:08:58 UTC,
+>   not 13:48 UTC.
+> - **A402341 prior art (§1): incomplete.** `s66lem/conjectures` (Lean, first commit 2026-11-26 07:15:15 UTC) predates
+>   the trureturing PR #34439 (merged 09:47:14 UTC) that this report calls decisive. The verdict "not new" is unchanged.
+>
+> The paths `conj/…` and `dl/` named below are not in the repository. `mirror_cert.py`, `shtab_check.py` and
+> `a402341_ref.py` read b-files from `dl/`, so they need those files downloaded from OEIS first. `shtab_check.py`
+> also needs mpmath.
+>
+> The original report follows unchanged.
+
+---
+
 # Referee report — `conj/oeis/REPORT.md` and `conj/repo/REPORT.md`
 
 Date: 2026-11-27. Independent adversarial check. Nothing was submitted anywhere; the files under review were not modified.

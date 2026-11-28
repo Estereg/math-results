@@ -1,0 +1,12 @@
+3 1 {'trees': 1, 'variant_fail': 0, 'catalogue_fail': 0, 'dhh_fail': 0, 'lemma_fail': 0, 'cmp_fail': 0, 'variant_eq': 1, 'catalogue_eq': 1, 'c1': 1}
+4 2 {'trees': 3, 'variant_fail': 0, 'catalogue_fail': 0, 'dhh_fail': 0, 'lemma_fail': 0, 'cmp_fail': 0, 'variant_eq': 2, 'catalogue_eq': 3, 'c1': 3}
+5 3 {'trees': 6, 'variant_fail': 0, 'catalogue_fail': 0, 'dhh_fail': 0, 'lemma_fail': 0, 'cmp_fail': 0, 'variant_eq': 2, 'catalogue_eq': 3, 'c1': 5}
+6 6 {'trees': 12, 'variant_fail': 0, 'catalogue_fail': 0, 'dhh_fail': 0, 'lemma_fail': 0, 'cmp_fail': 0, 'variant_eq': 3, 'catalogue_eq': 5, 'c1': 9}
+7 11 {'trees': 23, 'variant_fail': 0, 'catalogue_fail': 0, 'dhh_fail': 0, 'lemma_fail': 0, 'cmp_fail': 0, 'variant_eq': 3, 'catalogue_eq': 6, 'c1': 14}
+8 23 {'trees': 46, 'variant_fail': 0, 'catalogue_fail': 0, 'dhh_fail': 0, 'lemma_fail': 0, 'cmp_fail': 0, 'variant_eq': 3, 'catalogue_eq': 8, 'c1': 24}
+9 47 {'trees': 93, 'variant_fail': 0, 'catalogue_fail': 0, 'dhh_fail': 0, 'lemma_fail': 0, 'cmp_fail': 0, 'variant_eq': 3, 'catalogue_eq': 10, 'c1': 38}
+10 106 {'trees': 199, 'variant_fail': 0, 'catalogue_fail': 0, 'dhh_fail': 0, 'lemma_fail': 0, 'cmp_fail': 0, 'variant_eq': 4, 'catalogue_eq': 14, 'c1': 65}
+11 235 {'trees': 434, 'variant_fail': 0, 'catalogue_fail': 0, 'dhh_fail': 0, 'lemma_fail': 0, 'cmp_fail': 0, 'variant_eq': 4, 'catalogue_eq': 17, 'c1': 108}
+12 551 {'trees': 985, 'variant_fail': 0, 'catalogue_fail': 0, 'dhh_fail': 0, 'lemma_fail': 0, 'cmp_fail': 0, 'variant_eq': 4, 'catalogue_eq': 23, 'c1': 190}
+13 1301 {'trees': 2286, 'variant_fail': 0, 'catalogue_fail': 0, 'dhh_fail': 0, 'lemma_fail': 0, 'cmp_fail': 0, 'variant_eq': 4, 'catalogue_eq': 28, 'c1': 330}
+14 3159 {'trees': 5445, 'variant_fail': 0, 'catalogue_fail': 0, 'dhh_fail': 0, 'lemma_fail': 0, 'cmp_fail': 0, 'variant_eq': 5, 'catalogue_eq': 40, 'c1': 599}

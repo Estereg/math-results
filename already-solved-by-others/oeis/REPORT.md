@@ -1,3 +1,24 @@
+> **Not-first notice (2026-11-28).** The proofs in this report are correct, but others proved every result here
+> before we did. We claim no priority. The report's "No existing proof found" statements (§1.6, §2, §3) are wrong.
+> The sources below come from the audit in `../review/REVIEW.md` §2.
+>
+> | Entry | First public proofs (UTC) |
+> |---|---|
+> | A402341 | `s66lem/conjectures`, Lean, `lean/Conjectures/HussainA402341.lean`, first commit 2026-11-26 07:15:15. Then `the-omega-institute/trureturing` PR #34439, merged 2026-11-26 09:47:14. |
+> | A400778 | C. Shtabtsovsky, Zenodo, DOI 10.5281/zenodo.24546586, registered 2026-11-26 01:22:01. It gives a closed product formula for all n and k. Its corollaries cover the five row conjectures and the inequality T(n,k) ≤ 4^((n−1)(k−1)) with its equality case (Corollary 3). |
+> | A401159 | `Cameron-Lyons/formal-math-lab`, Lean, 2026-11-23 06:01:26 (T(n,3)). `nktkt/math`, Lean, 2026-11-25 13:55:02 (T(n,3)). `s66lem/conjectures`, Lean, 2026-11-26 12:19:25 (both conjectures). |
+>
+> **The A400778 inequality is already proved.** The report lists it below as "open in general" (summary table,
+> §1.5, §4, §6). Shtabtsovsky's Corollary 3 proves it for all n and k.
+>
+> Reproducing: the scripts need Python 3 with numpy and scipy (`mirror_tm.py`, `build6.py`, `prove_rows.py`,
+> `krylov_dim.py`, `verify_independent.py`). `cache/` and `venv/` are not in the repository. Run `python3` in place
+> of `./venv/bin/python`. `verify_independent.py` reads `cache/b400778.txt`, which you must download from OEIS first.
+> `prove_rows.py 6` needs `M6.npz`, which `build6.py 6` writes. `a402341_proof.py`, `a401159_check.py` and
+> `a400778_bound.py` use only the standard library.
+
+---
+
 # OEIS conjectures: harvest, triage, and three resolutions
 
 All OEIS data quoted here was fetched on 2026-11-27 (JSON search API, cached in `cache/`).
@@ -10,7 +31,7 @@ Nothing was submitted to OEIS or anywhere else.
 | A400778 | five row formulas/recurrences T(2,k) … T(6,k) for single-loop mirror curves | **proved** (exact transfer-matrix certificate) | moderate |
 | A402341 | v_2(a(n)) = A000120(15n/2) for even n | **proved** (2-adic argument + finite exact check) | moderate |
 | A401159 | T(n,2) = A086601(n); T(n,3) = degree-6 polynomial | **proved** (elementary inclusion–exclusion) | trivial |
-| A400778 | T(n,k) <= 4^((n-1)(k-1)), equality iff n <= 2 or k <= 2 | **open in general**; proved only when min(n,k) <= 6 | — |
+| A400778 | T(n,k) <= 4^((n-1)(k-1)), equality iff n <= 2 or k <= 2 | **open in general**; proved only when min(n,k) <= 6. *[2026-11-28: already proved for all n,k by Shtabtsovsky, Corollary 3; see notice above.]* | — |
 | A001008 | Bala's general-m harmonic identity | already proved in the literature (arXiv:2604.23206, linked in the entry); not claimed | — |
 
 These are minor results: recent, low-traffic entries whose conjectures were posted days to weeks ago.
@@ -120,7 +141,10 @@ Run: `./venv/bin/python prove_rows.py 2 3 4 5` (seconds), `./venv/bin/python bui
   encoding; the entry offers no proof of the row formulas (they are labelled conjectures, "hold for k <= 22").
 * Indexing: offset 1 in both n and k; T(n,1) = 1 reproduced.
 
-### 1.5 The sixth conjecture (bound) — not resolved
+### 1.5 The sixth conjecture (bound) — not resolved here
+
+*[2026-11-28: already proved for all n and k, with the equality case, by Shtabtsovsky (Zenodo,
+DOI 10.5281/zenodo.24546586, Corollary 3). See the notice at the top.]*
 
 From the proved recurrences and exact initial values, a ratio induction (`a400778_bound.py`) gives
 T(n,k) < 4^((n-1)(k-1)) for 3 <= n <= 6 and all k >= 3; with T(1,k) = 1, T(2,k) = 4^(k-1) and the symmetry

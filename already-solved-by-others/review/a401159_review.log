@@ -1,0 +1,4 @@
+b-file triangle entries: 48 rows up to 10
+brute force = b-file for all entries with nm <= 20
+T(n,2) = A086601(n) and T(n,3) = conjectured polynomial = proof's expression, n = 1..12
+polynomial identity checked at 50 integer points (degree 6)

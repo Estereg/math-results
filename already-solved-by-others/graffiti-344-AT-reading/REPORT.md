@@ -1,3 +1,25 @@
+> **Correction notice (2026-11-28). Read this before the report below.**
+>
+> - **This report proves a variant, not the catalogue statement.** It proves a variant of WOWII 344, and discusses
+>   343, with **A(T)**. The live catalogue (`…/wowii/files/conjectures.json`, fetched 2026-11-28) states 344 with
+>   **A(T̄)**, the annihilation number of the complement. Entries 342 and 343 also use T̄. The text below quotes
+>   the statements without the overline, so its "Theorem 1 (WOWII 344)" and "Corollary (WOWII 343)" are the
+>   A(T)-variants, not catalogue conjectures. Its claims of "resolved", "status correction" and "no resolution found"
+>   (§0, §4, §6, §7) do not hold for the catalogue statements.
+> - **Others proved the catalogue form first.** `vjdad4m/maths` proved the catalogue form of 344 in Lean
+>   (`graffiti-344/Proof344.lean`, commit 2026-11-25 23:59:23 UTC).
+> - **The variant follows from that proof.** This repository's Lean theorem `Graffiti343.half_le_compl_le_tree`
+>   gives ⌊n/2⌋ ≤ A(T̄) ≤ A(T) for trees with n > 2, so the catalogue form implies the A(T) variant.
+> - **WOWII 372 (§5) is also not ours first.** J. J. Gebendorfer published that result, DOI 10.13140/RG.2.2.25035.55849
+>   (registered 2026-10-28). formal-conjectures PR #8305 is **still open, not merged**. It proposes to mark 372
+>   solved; §5's "marks it solved" is wrong on this point.
+> - **We claim no priority** for anything in this folder. The mathematics below is correct; the audit is
+>   `../review/REVIEW.md` (§1.4, §1.5, §2, findings F1 and F7).
+>
+> The original report follows unchanged, as history.
+
+---
+
 # Campaign report: one conjecture resolved by proof (Graffiti.pc / WOWII Conjecture 344)
 
 Date: 2026-11-27. Nothing was posted or submitted anywhere. No git commits.

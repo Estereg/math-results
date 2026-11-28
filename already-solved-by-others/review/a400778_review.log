@@ -1,0 +1,6 @@
+b-file entries: 136  symmetric: OK
+brute-force mismatches: 0
+row conjectures hold on 52 applicable b-file entries
+earlier starting indices (4,3), (5,5), (6,5): OK
+product formula vs b-file: mismatches 0 of 136
+bound conjecture and equality case hold on all b-file entries
