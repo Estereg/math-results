@@ -1,0 +1,61 @@
+Kazazi.kazazi_conjecture_7_8_via_L3 vs Kazazi.kazazi_conjecture_7_8: syntactically equal after level renaming = true; levels [u] [u]
+Kazazi.kazazi_ore_via_L3 vs Kazazi.kazazi_ore: syntactically equal after level renaming = true; levels [u] [u_1]
+kazazi_conjecture_7_8 : ∀ (V : Type u_1) [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj],
+  (∀ (v : V), Fintype.card V ≤ 2 * G.degree v) → ∀ (P Q : List V), IsHamPath G P → IsHamPath G Q → Reach G P Q
+kazazi_ore : ∀ (V : Type u_1) [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+  (∀ (x y : V), x ≠ y → ¬G.Adj x y → Fintype.card V ≤ G.degree x + G.degree y) →
+    ∀ (P Q : List V), IsHamPath G P → IsHamPath G Q → Reach G P Q
+def Kazazi.Conjecture78.{u} : Prop :=
+∀ (V : Type u) [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+  (∀ (v : V), Fintype.card V ≤ 2 * G.degree v) → ∀ (P Q : List V), IsHamPath G P → IsHamPath G Q → Reach G P Q
+def Kazazi.ConjectureOre.{u} : Prop :=
+∀ (V : Type u) [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+  (∀ (x y : V), x ≠ y → ¬G.Adj x y → Fintype.card V ≤ G.degree x + G.degree y) →
+    ∀ (P Q : List V), IsHamPath G P → IsHamPath G Q → Reach G P Q
+def Kazazi.Dirac.{u} : {V : Type u} → [Fintype V] → SimpleGraph V → Prop :=
+fun {V} [Fintype V] F => ∀ (v : V), Fintype.card V ≤ 2 * (F.neighborSet v).ncard
+def Kazazi.Ore.{u} : {V : Type u} → [Fintype V] → SimpleGraph V → Prop :=
+fun {V} [Fintype V] F =>
+  ∀ (x y : V), x ≠ y → ¬F.Adj x y → Fintype.card V ≤ (F.neighborSet x).ncard + (F.neighborSet y).ncard
+def Kazazi.IsHamPath.{u} : {V : Type u} → [Fintype V] → SimpleGraph V → List V → Prop :=
+fun {V} [Fintype V] G P => P.Nodup ∧ (∀ (x : V), x ∈ P) ∧ List.IsChain G.Adj P
+def Kazazi.Reach.{u} : {V : Type u} → SimpleGraph V → List V → List V → Prop :=
+fun {V} G => Relation.ReflTransGen (BBStep G)
+inductive Kazazi.BBStep.{u} : {V : Type u} → SimpleGraph V → List V → List V → Prop
+number of parameters: 3
+constructors:
+Kazazi.BBStep.front : ∀ {V : Type u} {G : SimpleGraph V} (P : List V) (k : ℕ) (hk : 3 ≤ k) (hkn : k ≤ P.length),
+  G.Adj P[0] P[k - 1] → BBStep G P (backbiteFront P k)
+Kazazi.BBStep.back : ∀ {V : Type u} {G : SimpleGraph V} (P : List V) (i : ℕ) (hi : 1 ≤ i) (hin : i + 2 ≤ P.length),
+  G.Adj P[P.length - 1] P[i - 1] → BBStep G P (backbiteBack P i)
+Kazazi.BBStep.reverse : ∀ {V : Type u} {G : SimpleGraph V} (P : List V), BBStep G P P.reverse
+def Kazazi.backbiteFront.{u} : {V : Type u} → List V → ℕ → List V :=
+fun {V} P k => (List.take (k - 1) P).reverse ++ List.drop (k - 1) P
+def Kazazi.backbiteBack.{u} : {V : Type u} → List V → ℕ → List V :=
+fun {V} P i => List.take i P ++ (List.drop i P).reverse
+def Kazazi.KeyLemmaAt.{u} : {V : Type u} → SimpleGraph V → Prop :=
+fun {V} F =>
+  ∀ (u v : V),
+    ¬F.Adj u v →
+      ∀ (L R : List V),
+        (L ++ R).Nodup →
+          (∀ (x : V), x ∈ L ++ R) →
+            List.IsChain F.Adj L →
+              List.IsChain F.Adj R →
+                L.getLast? = some u →
+                  R.head? = some v →
+                    ∀ (A B : List V) (a b : V),
+                      L ++ R = A ++ B →
+                        A.head? = some a →
+                          B.head? = some b →
+                            A.length ≠ L.length →
+                              F.Adj a b →
+                                ∀ (E E' : List V),
+                                  ExitOf F u v (L ++ R) E → ExitOf F u v (A.reverse ++ B) E' → Reach F E E'
+def Kazazi.Calc.Mode.Holds.{u} : {V : Type u} → [Fintype V] → SimpleGraph V → Calc.Mode → Prop :=
+fun {V} [Fintype V] F x =>
+  match x with
+  | Calc.Mode.none => True
+  | Calc.Mode.dirac => Dirac F
+  | Calc.Mode.ore => Ore F

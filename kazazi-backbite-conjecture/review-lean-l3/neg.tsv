@@ -1,0 +1,16 @@
+case	corruption	copy	exit	seconds	first error
+A-table	tableA chain of class <3,1,2,0,0>: (1,false) -> (1,true)	unmodified	0	7	
+A-table	tableA chain of class <3,1,2,0,0>: (1,false) -> (1,true)	corrupted	1	27	NegA_corrupted.lean:119:2: error: Tactic `decide` proved that the proposition   (tableA.all fun p => checkA 3 3 (toWorld (gworld p.1)) p.2) = true is false
+A-complete	delete the tableA entry of class <3,1,2,0,0>	unmodified	0	9	
+A-complete	delete the tableA entry of class <3,1,2,0,0>	corrupted	1	21	NegAc_corrupted.lean:112:2: error: Tactic `decide` proved that the proposition   ∀ k < 6,     ∀ e < 6,
+Step1-moves	Step1.P00 t2: backbite target 2 -> 3	unmodified	0	15	
+Step1-moves	Step1.P00 t2: backbite target 2 -> 3	corrupted	1	53	NegS1_corrupted.lean:22:45: error: Tactic `decide` proved that the proposition   checkM Mode.none 0 [] (pureW 2 [(0, false), (1, true)]) t2 = true is false
+Step2D-chain	Step2D.P00 c0: first chain, 2nd arrangement (1,false)->(1,true)	unmodified	0	72	
+Step2D-chain	Step2D.P00 c0: first chain, 2nd arrangement (1,false)->(1,true)	corrupted	0	81	
+Step1-cover	Step1 certList entry 3 (2,[(0,true),(1,false)]) -> duplicate of entry 1	unmodified	0	39	
+Step1-cover	Step1 certList entry 3 (2,[(0,true),(1,false)]) -> duplicate of entry 1	corrupted	1	39	NegC1_corrupted.lean:27:2: error: Tactic `decide` proved that the proposition   ∀ t < 3, 1 ≤ t → ∀ π ∈ signedPerms t, (t, π) ∈ certList ∨ (t, flipAll π) ∈ certList is false
+Step3D-cover	Step3D certList entry 220 (last t=4 orbit) -> duplicate of entry 29	unmodified	0	56	
+Step3D-cover	Step3D certList entry 220 (last t=4 orbit) -> duplicate of entry 29	corrupted	1	43	NegC3_corrupted.lean:259:2: error: (kernel) application type mismatch   id (Eq.refl true) argument has type
+case	corruption	copy	exit	seconds	first error
+Step2D-chain	Step2D.P00 c0: a chain arrangement with items 1 and 5 swapped (invalid junction)	unmodified	0	54	
+Step2D-chain	Step2D.P00 c0: a chain arrangement with items 1 and 5 swapped (invalid junction)	corrupted	1	60	NegS2_corrupted.lean:14:47: error: Tactic `decide` proved that the proposition   checkM Mode.dirac 1 [] x0 c0 = true is false

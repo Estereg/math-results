@@ -1,0 +1,32 @@
+Kazazi.L3.Theorem: 87 modules in closure, 76 local
+forbidden hits: ['Kazazi.Calc.Check']
+   Kazazi.Basic
+   Kazazi.Calc.Check
+   Kazazi.Calc.Defs
+   Kazazi.Calc.Leaf
+   Kazazi.Calc.Replace
+   Kazazi.Calc.Sem
+   Kazazi.Calc.Split
+   Kazazi.Complete
+   Kazazi.Defs
+   Kazazi.Exits
+   Kazazi.KL.Aligned
+   Kazazi.KL.Bounds
+   Kazazi.KL.ClassWorld
+   Kazazi.KL.Facts
+   Kazazi.KL.Main
+   Kazazi.KL.Pieces
+   Kazazi.KL.Reduce
+   Kazazi.L3.Calc
+   Kazazi.L3.Chain
+   Kazazi.L3.ClassesA
+   Kazazi.L3.CorB
+   Kazazi.L3.Defs
+   Kazazi.L3.Pure
+   Kazazi.L3.Theorem
+   Kazazi.L3.ThmA
+   Kazazi.Lemma1
+   Kazazi.Ore.Basic
+   Kazazi.Ore.Calc
+   Kazazi.Ore.Reduction
+   Kazazi.Reduction

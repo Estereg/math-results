@@ -157,3 +157,25 @@ jobs:
         run: lake build Kazazi.Ore.Theorem
       - name: Axiom audit
         run: HYGIENE_ONLY='^\./Kazazi/AuditOre\.lean$' scripts/check_lean_hygiene.sh
+  kazazi-lean-l3:
+    name: Kazazi - third Lean proof via (L3) (about 40 min)
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Certificate modules, one at a time
+        working-directory: lean
+        # chunk modules first, the Index modules (which import all chunks of a step) last
+        run: for m in $(cd Kazazi/L3Cert && { find . -name '*.lean' ! -name Index.lean | sed 's#^\./##; s#\.lean$##; s#/#.#g' | sort; find . -name Index.lean | sed 's#^\./##; s#\.lean$##; s#/#.#g' | sort; }); do lake build Kazazi.L3Cert.$m; done
+      - name: Main theorems
+        working-directory: lean
+        run: lake build Kazazi.L3.Theorem
+      - name: Axiom audit
+        run: HYGIENE_ONLY='^\./Kazazi/AuditL3\.lean$' scripts/check_lean_hygiene.sh

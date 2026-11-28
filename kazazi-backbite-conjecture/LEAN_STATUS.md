@@ -374,9 +374,247 @@ The machine was shared with other Lean jobs during the build, so the times are u
 | peak memory | 5.65 GB (K82), under the 7 GB cap. No module was split further than the Dirac translator does (threshold 300 moves). |
 | `lake build Kazazi.Ore.Theorem` after the certificates | 6 s (`ClassesOre` 4.4 s); `AuditOre.lean` 1.5 s |
 
+## Third proof via (L3) (paper §10: Theorems A, C and Corollary B)
+
+> Independent review: [`review-lean-l3/REVIEW.md`](review-lean-l3/REVIEW.md). Both final theorems are faithful; all 54 modules were replayed by `leanchecker` (0 failures); 6 negative controls were rejected. The three Lean proofs share no certificate, but they do share the hand-written parts (the reduction, exits, Lemma 1 and the split rules), so an error there would affect all three.
+
+**Result: Theorems A and C and Corollary B of the paper's §10 are proved in Lean.** This gives a third
+Lean proof of Conjecture 7.8 and a second Lean proof of the Ore form. The final theorems do not load
+any module `Kazazi.KLCerts.*` or `Kazazi.KLCertsOre.*`, nor `Kazazi.KL.Classes` or
+`Kazazi.KL.ClassesOre`. The audit counts the modules in the environment of `Kazazi.L3.Theorem`: 0
+`KLCerts`, 0 `KLCertsOre`, 46 `L3Cert`. No definition of `Defs.lean` and no existing file was changed.
+The new files are `Kazazi/L3/*`, `Kazazi/L3Cert/*`, `Kazazi/AuditL3.lean` and
+`Kazazi/tools/translate_l3.py`.
+
+### Definitions (`#print`, `lake env lean Kazazi/AuditL3.lean`)
+
+```
+def Kazazi.edgeDist : {V : Type u} → List V → List V → ℕ :=
+fun {V} P Q => {e | e ∈ pathEdges P ∧ e ∉ pathEdges Q}.ncard
+def Kazazi.Lk : {V : Type u} → [Fintype V] → SimpleGraph V → ℕ → Prop :=
+fun {V} [Fintype V] F k => ∀ (P Q : List V), IsHamPath F P → IsHamPath F Q → edgeDist P Q ≤ k → Reach F P Q
+def Kazazi.L3 : {V : Type u} → [Fintype V] → SimpleGraph V → Prop :=
+fun {V} [Fintype V] F => Lk F 3
+Kazazi.DChain.refl : IsHamPath F P → DChain F k 0 P P
+Kazazi.DChain.step : IsHamPath F P → edgeDist P Q ≤ k → DChain F k r Q R → DChain F k (r + 1) P R
+```
+
+`pathEdges (w₁,…,wₙ) = [s(w₁,w₂), …, s(wₙ₋₁,wₙ)]` is a list of unordered pairs (`Sym2 V`). So
+`edgeDist P Q = |E(P) ∖ E(Q)|` with `E(P)` the set of undirected edges, as in §10.1. `DChain F k r P R`
+says that there are Hamiltonian paths `P = Z₀, …, Z_r = R` of `F` with `d(Z_{i-1}, Z_i) ≤ k`.
+
+### The statements (`#check` output)
+
+```
+thmA : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V} {u v : V},
+  ¬F.Adj u v → ∀ {L R : List V}, (L ++ R).Nodup → (∀ (x : V), x ∈ L ++ R) →
+  List.IsChain F.Adj L → List.IsChain F.Adj R → L.getLast? = some u → R.head? = some v →
+  ∀ {A B : List V} {a b : V}, L ++ R = A ++ B → A.head? = some a → B.head? = some b →
+  A.length ≠ L.length → F.Adj a b → ∀ {E E' : List V},
+  ExitOf F u v (L ++ R) E → ExitOf F u v (A.reverse ++ B) E' → ∃ r ≤ 3, DChain F 3 r E E'
+keyLemmaAt_of_L3 : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V}, L3 F → KeyLemmaAt F
+corB_dirac : Conjecture78 ↔ ∀ (V : Type u_1) [inst : Fintype V] (F : SimpleGraph V), Dirac F → L3 F
+corB_ore : ConjectureOre ↔ ∀ (V : Type u_1) [inst : Fintype V] (F : SimpleGraph V), Ore F → L3 F
+lk_zero : ∀ {V : Type u_1} [inst : Fintype V] (F : SimpleGraph V), Lk F 0
+lk_one : ∀ {V : Type u_1} [inst : Fintype V] (F : SimpleGraph V), Lk F 1
+l2_of_l1_dirac : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V}, Dirac F → Lk F 1 → Lk F 2
+l3_of_l2_dirac : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V}, Dirac F → Lk F 2 → L3 F
+l2_of_l1_ore : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V}, Ore F → Lk F 1 → Lk F 2
+l3_of_l2_ore : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V}, Ore F → Lk F 2 → L3 F
+l3_dirac : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V}, Dirac F → L3 F
+l3_ore : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V}, Ore F → L3 F
+kazazi_conjecture_7_8_via_L3 : ∀ (V : Type u_1) [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj],
+  (∀ (v : V), Fintype.card V ≤ 2 * G.degree v) → ∀ (P Q : List V), IsHamPath G P → IsHamPath G Q → Reach G P Q
+kazazi_ore_via_L3 : ∀ (V : Type u_1) [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj],
+  (∀ (x y : V), x ≠ y → ¬G.Adj x y → Fintype.card V ≤ G.degree x + G.degree y) →
+    ∀ (P Q : List V), IsHamPath G P → IsHamPath G Q → Reach G P Q
+```
+
+* `thmA` has the hypotheses of `KeyLemmaAt F` (a Key Lemma configuration) and **no degree
+  condition**. Its conclusion is Theorem A: a chain of `r ≤ 3` steps, each of edge distance `≤ 3`.
+* `corB_dirac` and `corB_ore` are Corollary B in both directions. `Conjecture78` and `ConjectureOre`
+  are the unchanged statements of `Defs.lean` and `Ore/Reduction.lean`.
+* `lk_one` is Theorem C (i), in every graph. `l2_of_l1_*` and `l3_of_l2_*` are Theorem C (ii) and
+  (iii), with the hypotheses as in the paper.
+* The two final theorems have exactly the statements of `kazazi_conjecture_7_8` and `kazazi_ore`.
+
+### How each part is proved
+
+| file | content | lines |
+|---|---|---|
+| `L3/Defs.lean` | `pathEdges`, `edgeDist`, `Lk`, `L3`, `DChain`; edges of appends and reversals; `DChain.reach : Lk F k → DChain F k r P R → Reach F P R` | 185 |
+| `L3/Chain.lean` | valid arrangements, junction distance, `checkChain`. Lemma `lem:ports`: `validArr_ham` (a valid arrangement is a Hamiltonian path) and `edgeDist_le_jdist` (edge distance ≤ junction distance), in every graph; `checkChain_sound` | 198 |
+| `L3/Calc.lean` | the calculus M_k: `Mode` (none / dirac / ore), `ValidM mode k W`, certificates `MCert` with chain leaves, the move leaves of §6, the naming rule, the Lemma-1 split (Dirac) or the Ore split, `.hyp`; **`checkM_sound`**. Theorem A certificates `ACert`, `checkA`, **`checkA_sound`** | 212 |
+| `L3/ClassesA.lean` (generated) | the 88 chains of Appendix A, one entry per class; `classListA_complete` (the same completeness check as `classList_complete`, in a file that does not import the old certificates); `tableA_ok` (kernel check of all entries) | 126 |
+| `L3/ThmA.lean` | **`thmA`** from `Kazazi.KL.reduce`; `keyLemmaAt_of_L3` | 54 |
+| `L3/CorB.lean` | **`corB_dirac`**, **`corB_ore`**, through `main_of` | 44 |
+| `L3/Pure.lean` | signed permutations; the pure world `pureW t π` (`t` segments, `X' = π`, no facts); `decomp`; `lk_zero`; **`lk_succ`** | 423 |
+| `L3Cert/Step1`, `Step2D`, `Step2O`, `Step3D`, `Step3O` (generated) | certificates of the steps `(L0)⇒(L1)` (mode none), `(L1)⇒(L2)` and `(L2)⇒(L3)` (Dirac and Ore); each `Index.lean` has `certList`, `cover`, `valid`, `step` | 46 files, 12 MB |
+| `L3/Theorem.lean` | `lk_one`, the steps, `l3_dirac`, `l3_ore`, the two final theorems | 76 |
+| `AuditL3.lean` | `#print`, `#check`, `#print axioms`, module count | 70 |
+| `tools/translate_l3.py` | untrusted translator | 592 |
+
+About 1200 lines of hand-written Lean.
+
+**Theorem A.** The reduction of §5 (`Kazazi.KL.reduce`) uses no degree condition. It makes every
+configuration a model of the class world `toWorld (gworld d)` of its class `d`. The 88 chains of
+`research-k3/tables/KL_piece_chains.txt` are written in the coordinates of these class worlds. For the
+classes 60, 61, 82 and 83 the certificate first applies the naming rule to the segment of the piece
+that starts at `w = p_j`. This gives the two cases `|K| = 1` and `K = (w, K°)` of the paper. `checkA 3 3`
+checks every arrangement (each item once, each junction known), each step (junction distance ≤ 3) and
+the length (≤ 4 arrangements). `validArr_ham` and `edgeDist_le_jdist` turn this into `DChain F 3 r`
+in every model, in every graph. This is Lemma `lem:ports` of the paper. A size-1 piece is covered
+because its two atoms are then the same vertex, which can only lower the edge distance. If the exit
+of `P'` comes out reversed, the last path of the chain is replaced by its reversal, which has the same
+edges (`DChain.rev_end`). All 88 chains passed unchanged.
+
+**The pure cover is proved, not computed.** `research-k3` checks by computer that every pair at edge
+distance `k` is a model of one of its pure worlds, up to symmetry (Lemma 4.1 of `REPORT.md`). In
+Lean this is a theorem, `decomp`, for any two Hamiltonian paths:
+* cut `X` at every edge that `X'` lacks (`List.splitBy`), which gives `t ≤ d(X,X') + 1` blocks;
+* every block is traversed by `X'` contiguously, in one direction (`chain_infix`);
+* so `X' = peval τ π` for a signed permutation `π` of the blocks (`assemble`).
+
+Then `(X, X')` is a model of `pureW t π`, through the existing `model_toWorld`. `lk_succ` needs, for
+every `t ≤ k + 2` and every signed permutation `π`, that `pureW t π` or `pureW t (flipAll π)` (X'
+reversed) is valid in M_k. Each `Index.lean` checks this cover by kernel evaluation over all signed
+permutations (`cover`). The certificate of `pureW t π` applies the naming rule to every block end that
+is an endpoint of a junction of `X` or `X'`. This gives the block shapes of `research-k3/pure.py`
+(X, FL, FSL, F, FS, L, SL, S). Shape worlds whose junction distance is already `≤ k` get the
+one-step chain `[X, X']`. They are the worlds that `pure.py` drops because single-vertex blocks re-glue,
+and also all patterns with fewer than `k + 2` blocks or with a junction of `X` kept. The other shape worlds
+receive the author's certificate for the certified pure world of their orbit. The pickles hold one
+world per orbit under reversal of `X`, reversal of `X'` and exchange of `X` and `X'`. The translator
+moves the certificate to the other members of the orbit by relabelling the items (`sym_relabel`,
+`sym_tree`), and the kernel re-checks the result. No symmetry is assumed in Lean.
+
+**Theorem C (i).** `lk_zero` (`(L0)` in every graph) follows from `decomp`, since edge distance 0
+gives one block. `(L0) ⇒ (L1)` is `lk_succ` in mode `none`, with the move leaves of §6 (backbite and
+rotation, `checkLeaf`) found by a breadth-first search in the translator. So `lk_one` holds in every
+graph.
+
+**Split rules.** Mode `dirac` uses `l1Children` and `l1_sound`, and mode `ore` uses `oreChildren` and
+`ore_sound`. These are the existing rules of `Calc/Split.lean` and `Ore/Calc.lean`, unchanged.
+
+### Axioms (`lake env lean Kazazi/AuditL3.lean`)
+
+```
+'Kazazi.kazazi_conjecture_7_8_via_L3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.kazazi_ore_via_L3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.thmA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.keyLemmaAt_of_L3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.corB_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.corB_ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.lk_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.lk_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.l2_of_l1_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.l3_of_l2_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.l2_of_l1_ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.l3_of_l2_ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.l3_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.l3_ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.lk_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.checkM_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.checkA_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.checkChain_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.edgeDist_le_jdist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.validArr_ham' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.KL.classListA_complete' depends on axioms: [propext]
+'Kazazi.KL.tableA_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.L3Cert.Step1.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.L3Cert.Step2D.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.L3Cert.Step3D.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.L3Cert.Step2O.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.L3Cert.Step3O.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kazazi.KLCerts.*: 0, Kazazi.KLCertsOre.*: 0
+Kazazi.KL.Classes: false, Kazazi.KL.ClassesOre: false
+Kazazi.L3Cert.*: 46
+```
+
+`Lean.ofReduceBool` does not appear (0 occurrences). `python3 -I scripts/lean_forbidden.py lean`
+exits with status 0.
+
+### The certificates
+
+* **Input:** `research-k3/out_pure_L2.pkl`, `out_pure_L3.pkl`, `out_pure_L2_ore.pkl`,
+  `out_pure_L3_ore.pkl`, read by `translate_l3.py` with a restricted unpickler that accepts only
+  `set`, `frozenset`, `tuple`, `list` and `dict`. Theorem A reads `research-k3/tables/KL_piece_chains.txt`.
+* **Translator:** `tools/translate_l3.py`, untrusted. It reuses the Python mirror of the Lean calculus
+  in `tools/translate.py`. Its output is deterministic: a second run gave byte-identical files.
+
+| step | mode | representatives `π` | modules | chain leaves / steps | splits | naming nodes | one-step chains | moves |
+|---|---|---|---|---|---|---|---|---|
+| `(L0)⇒(L1)` `Step1` | none | 5 | 1 | 0 / 0 | 0 | 21 | 10 | 16 |
+| `(L1)⇒(L2)` `Step2D` | dirac | 29 | 3 | 991 / 4021 | 22 | 1061 | 270 | 0 |
+| `(L1)⇒(L2)` `Step2O` | ore | 29 | 3 | 902 / 3707 | 22 | 1019 | 270 | 0 |
+| `(L2)⇒(L3)` `Step3D` | dirac | 221 | 17 | 10 766 / 25 255 | 133 | 16 271 | 7112 | 0 |
+| `(L2)⇒(L3)` `Step3O` | ore | 221 | 17 | 10 458 / 24 809 | 133 | 16 128 | 7112 | 0 |
+
+These counts are larger than those of the paper's Table `tab:L3stats`, for two reasons. Every member
+of an orbit gets its own copy of the certificate. A split that occurs in several shape worlds is
+counted once per occurrence. No shape world was left without a certificate. A separate script run
+over all signed permutations found that every certified pure world (65 and 1014, Dirac and Ore) is
+matched by at least one shape world.
+
+* **Negative controls,** all decided by `decide +kernel` (scratch file, not in the repository):
+  * the Theorem A table is rejected by `checkA 2 3` (some class needs a step of distance 3) and by
+    `checkA 3 2` (some chain has 4 arrangements);
+  * a Step2D certificate with a split (`Step2D.P00.c0`) is accepted in mode `dirac` at level 1, and
+    rejected in mode `none`, in mode `ore`, and at level 0;
+  * a Step3D certificate (`Step3D.P06.c1`) is accepted at level 2 and rejected at level 1;
+  * `cover` fails for Step2D when the first entry of `certList` is dropped;
+  * `checkChain` rejects a step of junction distance 2 at level 1 and accepts it at level 2.
+
+### How to rebuild
+
+```
+cd math-results/lean
+export PATH=$HOME/.elan/bin:$PATH
+R=../kazazi-backbite-conjecture/research-k3
+python3 -I Kazazi/tools/translate_l3.py thmA $R/tables/KL_piece_chains.txt Kazazi/L3/ClassesA.lean
+python3 -I Kazazi/tools/translate_l3.py pure 1 none - Kazazi/L3Cert/Step1
+python3 -I Kazazi/tools/translate_l3.py pure 2 dirac $R/out_pure_L2.pkl Kazazi/L3Cert/Step2D
+python3 -I Kazazi/tools/translate_l3.py pure 2 ore $R/out_pure_L2_ore.pkl Kazazi/L3Cert/Step2O
+python3 -I Kazazi/tools/translate_l3.py pure 3 dirac $R/out_pure_L3.pkl Kazazi/L3Cert/Step3D 6000
+python3 -I Kazazi/tools/translate_l3.py pure 3 ore $R/out_pure_L3_ore.pkl Kazazi/L3Cert/Step3O 6000
+# build the certificate modules ONE AT A TIME
+for d in Step1 Step2D Step2O Step3D Step3O; do
+  for m in $(ls Kazazi/L3Cert/$d | grep '^P' | sed 's/.lean//') Index; do lake build Kazazi.L3Cert.$d.$m; done
+done
+lake build Kazazi.L3.Theorem
+lake env lean Kazazi/AuditL3.lean
+```
+
+Every Lean command was run as `flock /tmp/mr-lake.lock systemd-run --user --scope -q -p
+MemoryMax=7G -p MemorySwapMax=0 <cmd>`. `Kazazi.lean` (the root of `lake build Kazazi`) does not
+import the new files.
+
+### Sizes and build times
+
+One Lean process at a time. Peak memory is the cgroup peak (`memory.peak`) of each `lake build`.
+
+| item | value |
+|---|---|
+| hand-written Lean, new | ≈ 1200 lines in 8 files; each builds in under 2 s |
+| generated | 47 files, 12 MB: 46 certificate modules (661 theorems, 651 `decide +kernel` calls) and `ClassesA.lean` |
+| `ClassesA.lean` (Theorem A, 88 chains) | 4.8 s, 0.7 GB |
+| `Step1` | 1.4 s |
+| `Step2D`, `Step2O` | 87 s and 84 s; peak 2.2 GB |
+| `Step3D`, `Step3O` | 936 s and 896 s; largest module 85 s; peak 3.4 GB (`Step3O.P03`) |
+| total kernel check of the second proof's certificates | ≈ 2010 s ≈ 34 min |
+| `lake build Kazazi.L3.Theorem` after the certificates | 1.6 s; `AuditL3.lean` 1.4 s |
+
+The first Step3D `Index.lean` failed: `simp` hit the recursion limit on a 221-way membership case
+split. The generator now writes `valid` as a nested `List.forall_mem_cons` term. Only the `Index`
+files changed, and all five were rebuilt.
+
 ## What is NOT proved
 
-* Nothing remains open for Conjecture 7.8 itself or for its Ore-type strengthening (see "Ore form").
+* Nothing remains open for Conjecture 7.8 itself or for its Ore-type strengthening (see "Ore form"),
+  nor for Theorems A and C and Corollary B of the paper's §10 (see "Third proof via (L3)").
 * Not formalized:
   * Conjecture (O) (§9.1);
   * the lemmas of §9.3;

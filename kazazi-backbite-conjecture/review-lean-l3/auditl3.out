@@ -1,0 +1,92 @@
+def Kazazi.pathEdges.{u} : {V : Type u} → List V → List (Sym2 V) :=
+fun {V} x => List.brecOn x pathEdges._f
+def Kazazi.edgeDist.{u} : {V : Type u} → List V → List V → ℕ :=
+fun {V} P Q => {e | e ∈ pathEdges P ∧ e ∉ pathEdges Q}.ncard
+def Kazazi.Lk.{u} : {V : Type u} → [Fintype V] → SimpleGraph V → ℕ → Prop :=
+fun {V} [Fintype V] F k => ∀ (P Q : List V), IsHamPath F P → IsHamPath F Q → edgeDist P Q ≤ k → Reach F P Q
+def Kazazi.L3.{u} : {V : Type u} → [Fintype V] → SimpleGraph V → Prop :=
+fun {V} [Fintype V] F => Lk F 3
+inductive Kazazi.DChain.{u} : {V : Type u} → [Fintype V] → SimpleGraph V → ℕ → ℕ → List V → List V → Prop
+number of parameters: 4
+constructors:
+Kazazi.DChain.refl : ∀ {V : Type u} [inst : Fintype V] {F : SimpleGraph V} {k : ℕ} {P : List V},
+  IsHamPath F P → DChain F k 0 P P
+Kazazi.DChain.step : ∀ {V : Type u} [inst : Fintype V] {F : SimpleGraph V} {k r : ℕ} {P Q R : List V},
+  IsHamPath F P → edgeDist P Q ≤ k → DChain F k r Q R → DChain F k (r + 1) P R
+@thmA : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V} {u v : V},
+  ¬F.Adj u v →
+    ∀ {L R : List V},
+      (L ++ R).Nodup →
+        (∀ (x : V), x ∈ L ++ R) →
+          List.IsChain F.Adj L →
+            List.IsChain F.Adj R →
+              L.getLast? = some u →
+                R.head? = some v →
+                  ∀ {A B : List V} {a b : V},
+                    L ++ R = A ++ B →
+                      A.head? = some a →
+                        B.head? = some b →
+                          A.length ≠ L.length →
+                            F.Adj a b →
+                              ∀ {E E' : List V},
+                                ExitOf F u v (L ++ R) E → ExitOf F u v (A.reverse ++ B) E' → ∃ r ≤ 3, DChain F 3 r E E'
+@keyLemmaAt_of_L3 : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V}, L3 F → KeyLemmaAt F
+corB_dirac : Conjecture78 ↔ ∀ (V : Type u_1) [inst : Fintype V] (F : SimpleGraph V), Dirac F → L3 F
+corB_ore : ConjectureOre ↔ ∀ (V : Type u_1) [inst : Fintype V] (F : SimpleGraph V), Ore F → L3 F
+@lk_zero : ∀ {V : Type u_1} [inst : Fintype V] (F : SimpleGraph V), Lk F 0
+@lk_one : ∀ {V : Type u_1} [inst : Fintype V] (F : SimpleGraph V), Lk F 1
+@l2_of_l1_dirac : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V}, Dirac F → Lk F 1 → Lk F 2
+@l3_of_l2_dirac : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V}, Dirac F → Lk F 2 → L3 F
+@l2_of_l1_ore : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V}, Ore F → Lk F 1 → Lk F 2
+@l3_of_l2_ore : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V}, Ore F → Lk F 2 → L3 F
+@l3_dirac : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V}, Dirac F → L3 F
+@l3_ore : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V}, Ore F → L3 F
+kazazi_conjecture_7_8_via_L3 : ∀ (V : Type u_1) [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj],
+  (∀ (v : V), Fintype.card V ≤ 2 * G.degree v) → ∀ (P Q : List V), IsHamPath G P → IsHamPath G Q → Reach G P Q
+kazazi_ore_via_L3 : ∀ (V : Type u_1) [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj],
+  (∀ (x y : V), x ≠ y → ¬G.Adj x y → Fintype.card V ≤ G.degree x + G.degree y) →
+    ∀ (P Q : List V), IsHamPath G P → IsHamPath G Q → Reach G P Q
+@lk_succ : ∀ {V : Type u_1} [inst : Fintype V] (mode : Mode) (k : ℕ),
+  (∀ t < k + 3, 1 ≤ t → ∀ π ∈ signedPerms t, ValidM mode k (pureW t π) ∨ ValidM mode k (pureW t (flipAll π))) →
+    ∀ {F : SimpleGraph V}, Mode.Holds F mode → Lk F k → Lk F (k + 1)
+checkM_sound : ∀ (mode : Mode) (k : ℕ) (hyps : List World),
+  (∀ H ∈ hyps, ValidM mode k H) → ∀ (c : MCert) (W : World), checkM mode k hyps W c = true → ValidM mode k W
+checkA_sound : ∀ (k r : ℕ) (c : ACert) (W : World), checkA k r W c = true → ChainOK k r W
+@checkChain_sound : ∀ {V : Type u_1} [inst : Fintype V] {F : SimpleGraph V} {W : World} {σ : Asg V},
+  Model F W σ →
+    ∀ {k : ℕ} {zs : List (List Item)},
+      checkChain W k zs = true → DChain F k (zs.length - 1) (σ.eval W W.xArr) (σ.eval W W.xp)
+'Kazazi.kazazi_conjecture_7_8_via_L3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.kazazi_ore_via_L3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.thmA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.keyLemmaAt_of_L3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.corB_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.corB_ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.lk_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.lk_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.l2_of_l1_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.l3_of_l2_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.l2_of_l1_ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.l3_of_l2_ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.l3_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.l3_ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.lk_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.checkM_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.checkA_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.checkChain_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.edgeDist_le_jdist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.validArr_ham' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.KL.classListA_complete' depends on axioms: [propext]
+'Kazazi.KL.tableA_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.L3Cert.Step1.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.L3Cert.Step2D.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.L3Cert.Step3D.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.L3Cert.Step2O.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.L3Cert.Step3O.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kazazi.KLCerts.*: 0, Kazazi.KLCertsOre.*: 0
+Kazazi.KL.Classes: false, Kazazi.KL.ClassesOre: false
+Kazazi.L3Cert.*: 46
+flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p  lak  1,04s user 0,59s system 107% cpu 1,516 total
