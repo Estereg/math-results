@@ -5,6 +5,22 @@ Date: 2026-11-26. Scope: `FranklK.union_closed_weighted`, `FranklK.union_closed_
 No `.lean` file was modified. Nothing was built or written inside the package except this file.
 Scratch files lived in a session scratch directory outside the package (`$S` below).
 
+> **Note added 2026-11-28 (literature audit, [`review-lit/REVIEW.md`](review-lit/REVIEW.md)).** Two
+> statements below are out of date, and one credit is incomplete.
+> * Conclusion item 4 ("no Lean, Isabelle or Coq formalization of the family-level `(3 − √5)/2`
+>   theorem") is superseded. The open-math-agents registry (github.com/lefttosolve2/open-math-agents,
+>   directory `proofs/`) merged a Lean proof of formal-conjectures' `Constant6a.c6a_lower_bound_first`,
+>   `(3 − √5)/2 ≤ C6a`, on 2026-11-27 (PR #2846, 05:23 UTC), and of larger constants up to
+>   `0.38273 ≤ C6a` (PR #2871, 17:05 UTC). nuki019/union-closed-03830 (created 2026-11-26) claims
+>   Lean proofs of larger constants. All of these are unweighted, and none was checked here. In the
+>   sources searched, no formalization of the *weighted* bound other than this package's was found.
+> * Poonen's FC-family theorem had been formalized in Isabelle/HOL before this package's
+>   `FranklPoonen`: Marić, Vučković and Živković, arXiv:1902.08765 (2019), Theorems 1 and 2.
+> * The question FUNC ⇒ weighted FUNC (relevant to Result 1) was first asked by W. T. Gowers on
+>   26 January 2016 (#comment-153830 on "Frankl's union-closed conjecture — a possible Polymath
+>   project?"), after a failed proof by T. Bloom (#comment-153807, 25 January 2016). Fritz's comment
+>   of 18 March 2016, quoted below, restates it.
+
 ## Summary
 
 * **Replay: passed.** The six modules replay through the Lean kernel (`leanchecker`, exit 0), and the
@@ -217,9 +233,12 @@ explicit entropy-method constant.
    specialist would be unsurprised by it. Calibrated label: *easy corollary of Sawin's Theorem 2 (or of
    the equivalent lemmas in Gilmer, Alweiss–Huang–Sellke, Chase–Lovett); likely folklore; not found
    written down*.
-4. **Formalization.** I found no Lean, Isabelle or Coq formalization of the family-level
-   `(3 − √5)/2` theorem, weighted or unweighted. Two partial Lean projects exist (below). Absence in a
-   bounded search is weak evidence.
+4. **Formalization.** ~~I found no Lean, Isabelle or Coq formalization of the family-level
+   `(3 − √5)/2` theorem, weighted or unweighted.~~ *Superseded 2026-11-28 (see the note at the top):
+   open-math-agents PR #2846 (merged 2026-11-27) is a Lean proof of the unweighted theorem, and
+   nuki019/union-closed-03830 claims Lean proofs of larger unweighted constants. For the weighted
+   theorem, none other was found in the sources searched.* Two partial Lean projects exist (below).
+   Absence in a bounded search is weak evidence.
 
 ### Sources, and what each states
 
@@ -255,7 +274,8 @@ of `union_closed_weighted`, with `1/2` in place of `(3 − √5)/2`.
 FUNC follows from FUNC, there now is a proof that weighted FUNC with every weight a power of 2 follows
 from Poonen's strong FUNC". So in March 2016 the implication FUNC ⇒ weighted FUNC was open in that
 discussion. This bears on Result 1 of this package (`frankl_iff_mwf`), not on Result 2; I did not
-search for later work on that implication.
+search for later work on that implication. *(2026-11-28: Gowers had asked the same question on
+26 January 2016, comment #153830 on the post that proposed Polymath11; see the note at the top.)*
 
 **Y. Wang, "The weighted union-set conjecture is false", arXiv:2609.25101 (Sept 2026)**,
 <https://arxiv.org/abs/2609.25101>. Disproves the *min* version: weights with `w(∅) = 0` and

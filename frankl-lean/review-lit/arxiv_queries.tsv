@@ -1,0 +1,4 @@
+S1	abs:"union-closed"
+S-late	all:"union-closed"
+S-late	all:"union closed" AND all:weight
+S-late	all:Frankl AND all:"union"

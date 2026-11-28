@@ -84,9 +84,40 @@ Also proved:
 
 This is an equivalence between two open statements. It does **not** prove Frankl's conjecture.
 
+**Credit and prior art (note added 2026-11-28, after the literature audit
+[`review-lit/REVIEW.md`](review-lit/REVIEW.md)).**
+
+* **The question.** W. T. Gowers asked first whether weighted FUNC follows from FUNC: comment
+  [#comment-153830](https://gowers.wordpress.com/2016/01/21/frankls-union-closed-conjecture-a-possible-polymath-project/#comment-153830)
+  of 26 January 2016 on the post "Frankl's union-closed conjecture — a possible Polymath project?"
+  ("I think it would be interesting to decide whether weighted FUNC follows from FUNC itself. I had
+  tried it too without getting anywhere."). He wrote it in reply to T. Bloom, who had recorded a failed
+  proof of the same implication the day before
+  ([#comment-153807](https://gowers.wordpress.com/2016/01/21/frankls-union-closed-conjecture-a-possible-polymath-project/#comment-153807),
+  25 January 2016). T. Fritz restated the question on 18 March 2016 under "FUNC4 — further variants"
+  ([#comment-155439](https://gowers.wordpress.com/2016/02/22/func4-further-variants/#comment-155439)).
+* **The construction.** The cube extension (`cube_extension`, Lemma 1) is Fritz's "fibre bundle"
+  construction with Boolean-algebra fibres. Fritz gave it in
+  [#comment-154199](https://gowers.wordpress.com/2016/01/29/func1-strengthenings-variants-potential-counterexamples/#comment-154199)
+  (5 February 2016) on "FUNC1 — strengthenings, variants, potential counterexamples", and Gowers
+  described it in "FUNC2 — more examples" (8 February 2016, section "More 'twisted' products"). The
+  Polymath wiki page *Lattice approach*, section "From strong FUNC to weighted FUNC"
+  ([Wayback snapshot](https://web.archive.org/web/20250715223130/http://michaelnielsen.org/polymath/index.php?title=Lattice_approach),
+  page last edited 21 March 2016), uses it to derive the power-of-two case from Poonen's *strong* FUNC.
+  Products and k-fold Cartesian powers are also Polymath11 tools (FUNC2, section "Products"; the wiki
+  page, section "General observations"). The step added here is the normalisation `min g = 0`. It makes
+  every new point of the extension strictly rarer than half, so plain FC replaces strong FUNC.
+* **Originality.** No prior proof of FC ⇒ weighted FUNC was found in the sources searched (the five
+  Polymath11 posts and their comments, the wiki, arXiv, zbMATH, OpenAlex, HAL, Zenodo, MathOverflow,
+  GitHub; see [`review-lit/QUERIES.md`](review-lit/QUERIES.md)). A search that finds nothing does not
+  prove novelty, and no human expert has been asked. Related: C. Harrafa, HAL
+  [hal-05727548](https://hal.science/hal-05727548v1) (26 August 2026), proves weighted FUNC with
+  constant 1/2 for strictly positive monotone weights under an additional "hereditary correlation
+  condition" (abstract read only).
+
 | file | content |
 |---|---|
-| `FranklA.lean` | `cube_extension` (Lemma 1), `symmetric_power` (Lemma 2) |
+| `FranklA.lean` | `cube_extension` (Lemma 1; Fritz's fibre-bundle construction, normalised), `symmetric_power` (Lemma 2) |
 | `FranklB.lean` | the path weights `T k c`, the ratio window `Bound`, one-step spreading (`step_improve`, `improve`), coverage of residues (`exists_steps`), contraction (`contract`) and `exists_tight_bound` |
 | `FranklC.lean` | `pair_bound` (marginals vs. weights in `q`-th powers), `weights_transfer`, tuple-sum identities (`sum_tuples`, `sum_tuples_filter`) |
 | `FranklD.lean` | rounding exponents `aExp`, `mwf_pos`, `frankl_imp_mwf`, `frankl_iff_mwf` |
@@ -178,7 +209,7 @@ FranklG ──► FranklH ──┐
 `FranklG.lean`, `FranklH.lean`, `FranklI.lean` and `FranklK.lean` were rewritten on 2026-11-26. The
 definitions and the statements that other files refer to are unchanged, with one exception: `FranklH.com`
 is now `∑ S with x ∉ S, P S` written out, where it used the auxiliary finset `FranklH.N x` (the same
-filter). The proofs and the auxiliary lemmas are new. `EntIneq.lean`, `FranklJ.lean`, `Sharp1.lean` and
+filter). The proofs and the auxiliary lemmas were replaced. `EntIneq.lean`, `FranklJ.lean`, `Sharp1.lean` and
 the audit and referee files were not changed.
 
 Naming: "sharp" appears only in `Sharp1.one_var_sharp`, where the one-variable inequality really is sharp
@@ -209,7 +240,10 @@ unknown, so this is a conditional theorem.
 * `hwr_of_small_member` (PROOF.md, Consequence 2): the hereditary form holds when the family has a
   member of size 1 or 2.
 
-`FranklPoonen.lean` proves Poonen's characterization of FC-families:
+`FranklPoonen.lean` is a Lean formalization of Poonen's characterization of FC-families. It is not the
+first formalization: Marić, Vučković and Živković formalized both certificate directions in
+Isabelle/HOL (arXiv:1902.08765, 2019, Theorems 1 and 2). The Lean version states the two directions
+as one equivalence, through a theorem of the alternative.
 
 * `poonen` (and `poonen_rat`): `𝔅` is an FC-family on `X` iff some weight `c` certifies `(X, 𝔅, c)`.
 * `weighted_of_fcFamily`: weighted FUNC, with an element of `X`, for every union-closed family that
@@ -278,7 +312,16 @@ unknown, so this is a conditional theorem.
     github.com/boonsuan/entropy-inequality).
   * The GitHub repository nuki019/union-closed-03830 (created 2026-11-26) claims Lean proofs of
     larger unweighted constants. These claims were not checked here.
-  * We found no other formalization of a *weighted* bound. See
+  * The open-math-agents registry (github.com/lefttosolve2/open-math-agents, directory `proofs/`)
+    merged on 2026-11-27 Lean proofs of the formal-conjectures statements
+    `Constant6a.c6a_lower_bound_first`, `(3 − √5)/2 ≤ C6a` (PR #2846, 05:23 UTC), and of larger
+    constants up to `c6a_lower_bound_improved`, `0.38272 < C6a`, proved as `0.38273 ≤ C6a` (PR #2871,
+    17:05 UTC). The statements are in formal-conjectures' `OptimizationConstants/6a.lean`. All are
+    unweighted. They were not checked here.
+  * Isabelle/HOL: Marić, Vučković and Živković (arXiv:1902.08765) formalized both directions of
+    Poonen's certificate criterion before `FranklPoonen`. See also the AFP entry *Transitive
+    Union-Closed Families* (Koutsoukou-Argyraki and Paulson).
+  * In the sources searched we found no other formalization of a *weighted* bound. See
     [VERIFICATION.md](VERIFICATION.md#originality-bibliographic).
 * **Computation.** The n ≤ 6 checks of notes/PROOF.md (Consequence 4) and the first row of
   notes/ADDENDA.md §4 are in [`checks/`](checks/) and were re-run on 2026-11-27: no violation among

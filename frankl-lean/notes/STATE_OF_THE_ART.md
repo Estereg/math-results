@@ -1,9 +1,13 @@
 # Frankl's union-closed sets conjecture: state of the art and assessment of R1–R4
 
-Date: 2026-11-27. Literature search and assessment only; no new proofs.
+Date: 2026-11-27. Literature search and assessment only; no new proofs. *Updated 2026-11-28 after the
+literature audit [`../review-lit/REVIEW.md`](../review-lit/REVIEW.md): credits for R1 (Gowers, Bloom,
+Fritz's fibre bundle), the earlier Isabelle proof of Poonen's theorem, and other Lean proofs of the
+unweighted (3−√5)/2 theorem. The superseded sentences are marked in place.*
 
-**Bottom line.** The conjecture is open. Nothing in R1–R4 moves the constant 1/2. R1 appears to be a
-new, small, genuine result (it answers a question left open in Polymath11 in 2016), R2 is an easy
+**Bottom line.** The conjecture is open. Nothing in R1–R4 moves the constant 1/2. R1 is a small, genuine
+result for which no prior proof was found in the sources searched (it answers a question Gowers asked in
+Polymath11 in January 2016), R2 is an easy
 corollary of published theorems, R3 is a narrow conditional statement, and R4 is an untested-by-others
 conjecture at least as hard as an open special case.
 
@@ -123,11 +127,19 @@ Koutsoukou-Argyraki–Paulson) describes the conjecture as open.
 * **Isabelle:** AFP entry "Transitive Union-Closed Families" (Jan 2025) and the paper
   Koutsoukou-Argyraki–Paulson 2609.20876 formalise the Aaronson–Ellis–Leader theorem [full, parts].
   Earlier Isabelle work verifies FC-families and small cases (Marić–Živković–Vučković; arXiv:1902.08765
-  [snip]).
+  [snip]). *(2026-11-28: arXiv:1902.08765, by Marić, Vučković and Živković, formalises both certificate
+  directions of Poonen's theorem in Isabelle/HOL, their Theorems 1 and 2 [full]. The campaign's
+  `FranklPoonen` is a Lean formalisation that comes after it.)*
 * **Lean:** Ho 2601.19327 (generalised Boppana inequality, formalised) [abs]; Hachimori–Kashiwabara
   2504.13454 (average rarity of ideal families) [abs]; a "ceiling" formalisation that assumes Gilmer's
-  reduction as a hypothesis [local, from the earlier prior-art search]. I found no formalisation of
-  the family-level (3−√5)/2 theorem other than this campaign's.
+  reduction as a hypothesis [local, from the earlier prior-art search]. ~~I found no formalisation of
+  the family-level (3−√5)/2 theorem other than this campaign's.~~ *Superseded 2026-11-28:* other Lean
+  proofs exist. The open-math-agents registry (github.com/lefttosolve2/open-math-agents, `proofs/`)
+  merged a proof of formal-conjectures' `Constant6a.c6a_lower_bound_first`, `(3−√5)/2 ≤ C6a`, on
+  2026-11-27 (PR #2846, 05:23 UTC), and proofs of larger constants up to `0.38273 ≤ C6a` (PR #2871,
+  17:05 UTC). nuki019/union-closed-03830 (created 2026-11-26) claims Lean proofs of 0.38288525 and
+  0.3830. All of these are unweighted. In the sources searched, no formalisation of a weighted bound
+  other than this campaign's was found.
 * **AI-assisted mathematics:** Jiang's preprint (Axiom Math; GPT-6 Astra acknowledged) [full];
   Costa–Sadhu disclose ChatGPT use [snip]; a public GitHub research log (wustep/maths) reports an
   AI-driven attempt that reached 0.38285 numerically in August 2026 and says plainly it is not a
@@ -148,7 +160,15 @@ no later answer.** Parts of it are known:
   [local, read by the campaign]. HW is the LP dual of that, so the equivalence weighted FUNC ⇔ HW
   "follows easily from known material".
 * *Known:* the power-of-two case of FUNC ⇒ weighted FUNC (Fritz, 18 March 2016, from Poonen's strong
-  form) [local].
+  form) [local]. *(2026-11-28: the proof is on the wiki page* Lattice approach*, section "From strong
+  FUNC to weighted FUNC", last edited 21 March 2016 [full]. It uses Fritz's "fibre bundle"
+  construction (FUNC1 #comment-154199, 5 Feb 2016; FUNC2, 8 Feb 2016), which is the cube extension of
+  R1's Lemma 1. What R1 adds is the normalisation min g = 0, which lets plain FUNC replace strong FUNC.
+  k-fold products are also from Polymath11.)*
+* *Known (added 2026-11-28):* the question itself. Gowers asked it on 26 January 2016
+  (#comment-153830 on "Frankl's union-closed conjecture — a possible Polymath project?"), in reply to
+  T. Bloom's failed proof of the same implication (#comment-153807, 25 January 2016). Fritz's remark of
+  18 March 2016 (FUNC4 #comment-155439) is a later restatement [full].
 * *New in this session:* the **Polymath wiki page** (archived copy, last modified 27 October 2016)
   [full]. It lists "Weighted FUNC" under "Conjectures that imply FUNC" and records only "uniform
   weighted FUNC implies weighted FUNC". No converse. It also lists a "fibre bundle construction" among
@@ -167,13 +187,15 @@ The up-set / hereditary form as a standalone statement: not found.
 
 ### R2. Monotone-weighted bound with constant (3−√5)/2, in Lean
 
-**Verdict: follows easily from known results; not found written down; the Lean formalisation appears to
-be new.** Sawin's Theorem 2 is stated for an arbitrary distribution, and the step from it to the
+**Verdict: follows easily from known results; not found written down. The Lean formalisation of the
+weighted form: none other found in the sources searched.** *(2026-11-28: the earlier wording "appears to
+be new" covered the unweighted theorem too, which open-math-agents also proved in Lean; see §1.5.)* Sawin's Theorem 2 is stated for an arbitrary distribution, and the step from it to the
 union-closed bound is "the union is supported on F, and uniform maximises entropy". Replacing the
 uniform law by a monotone weight needs one extra line (Gibbs' inequality). Sawin's Question 9 is
 already phrased for arbitrary measures, which shows specialists think in those terms. The honest
 description is "one-line corollary, likely folklore". The value of R2 is the kernel-checked proof of
-the (unweighted) (3−√5)/2 theorem, which I did not find formalised elsewhere.
+the (unweighted) (3−√5)/2 theorem, which I did not find formalised elsewhere. *(Superseded 2026-11-28:
+open-math-agents PR #2846 is another Lean proof of it, merged on 2026-11-27.)*
 
 ### R3. Theorem B (optimal weighted constant = optimal unweighted constant if the infimum is attained)
 
@@ -197,7 +219,9 @@ which is open, PM is a conjecture and not a result.
 * **None of R1–R4 is progress on the constant 1/2**, and none gives a new special case of the
   conjecture.
 * **R1 is the only item that others have not made, as far as this search shows.** It settles a
-  question two Polymath participants left open, with a machine-checked proof. Its significance is
+  question three Polymath participants left open (Gowers first, on 26 January 2016, after Bloom's
+  attempt; then Fritz, on 18 March 2016), with a machine-checked proof. No prior proof was found in the
+  sources searched. Its significance is
   modest: it is an equivalence between two open statements, the proof is a tensor-power argument, and
   the question drew little attention after 2016. Fair size: a short note. Two real uses: (i) with
   Wang's theorem it gives a clean dichotomy (monotone weights: equivalent to Frankl; min-type weights:
@@ -213,7 +237,10 @@ which is open, PM is a conjecture and not a result.
 * **Caveat on novelty.** The R1 priority check covers the Polymath11 posts, the wiki, the 2022–2026
   arXiv record and a handful of searches. It does not cover MathOverflow, unpublished notes, or
   Poonen's original text. Before any public claim, ask Fritz or Gowers directly. *(Note added 2026-11-28: this
-  has not been done. The repository and the paper state the result only as one that "may be new".)*
+  has not been done. The repository and the paper now state only that no prior proof of FC ⇒ weighted
+  FUNC was found in the sources searched. The literature audit of 2026-11-28 added MathOverflow, HAL,
+  Zenodo, zbMATH, OpenAlex and GitHub to the search; Poonen 1992, Vaughan and Morris were still not
+  read.)*
 
 ---
 
