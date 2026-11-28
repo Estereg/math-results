@@ -1,0 +1,7 @@
+'Referee.freq_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.F2_conseq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.F3_conseq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Fc_conseq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.not_W_fin2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.not_TwoVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.not_OneVar' depends on axioms: [propext, Classical.choice, Quot.sound]

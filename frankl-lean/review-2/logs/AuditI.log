@@ -1,0 +1,10 @@
+'FranklI.union_closed_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklI.union_closed_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklI.union_closed_weighted : ∀ (α : Type) [Fintype α] [inst : DecidableEq α] (F : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    ∀ (ω : Finset α → ℝ),
+      (∀ A ∈ F, 0 ≤ ω A) →
+        (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+          (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → ∃ x, 8 / 25 * ∑ A ∈ F, ω A ≤ ∑ A ∈ F with x ∈ A, ω A
+FranklI.union_closed_freq : ∀ (α : Type) [Fintype α] [inst : DecidableEq α] (F : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) → (∃ A ∈ F, A.Nonempty) → ∃ x, 8 / 25 * ↑F.card ≤ ↑{A ∈ F | x ∈ A}.card

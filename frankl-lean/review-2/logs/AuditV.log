@@ -1,0 +1,191 @@
+def FranklA.UnionClosed : {β : Type} → [DecidableEq β] → Finset (Finset β) → Prop :=
+fun {β} [DecidableEq β] F => ∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F
+def FranklA.Frankl : Prop :=
+∀ (β : Type) [inst : DecidableEq β] (F : Finset (Finset β)),
+  FranklA.UnionClosed F → (∃ A ∈ F, A.Nonempty) → ∃ x, #F ≤ 2 * #({A ∈ F | x ∈ A})
+def FranklA.FormalConjecturesFrankl.{u} : Prop :=
+∀ (n : Type u) [inst : DecidableEq n] [Nonempty n] (A : Finset (Finset n)),
+  A ≠ {∅} → (∀ X ∈ A, ∀ Y ∈ A, X ∪ Y ∈ A) → ∃ i, 1 / 2 * ↑(#A) ≤ ↑(#({x ∈ A | i ∈ x}))
+def FranklA.MWF : Prop :=
+∀ (β : Type) [inst : DecidableEq β] (F : Finset (Finset β)) (ω : Finset β → ℕ),
+  FranklA.UnionClosed F →
+    (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+      (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → ∃ x, ∑ A ∈ F, ω A ≤ 2 * ∑ A ∈ F with x ∈ A, ω A
+def FranklA.MWFR : Prop :=
+∀ (β : Type) [inst : DecidableEq β] (F : Finset (Finset β)) (ω : Finset β → ℝ),
+  FranklA.UnionClosed F →
+    (∀ A ∈ F, 0 ≤ ω A) →
+      (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+        (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → ∃ x, ∑ A ∈ F, ω A ≤ 2 * ∑ A ∈ F with x ∈ A, ω A
+def FranklA.HW : Prop :=
+∀ (β : Type) [inst : DecidableEq β] (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    (∃ A ∈ F, A.Nonempty) →
+      ∃ w,
+        (∀ (x : β), 0 ≤ w x) ∧
+          ∑ x ∈ F.biUnion id, w x = 1 ∧ ∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, (2 * ∑ x ∈ A, w x - 1)
+def FranklA.HWR : Prop :=
+∀ (β : Type) [inst : DecidableEq β] (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    (∃ A ∈ F, A.Nonempty) →
+      ∃ w,
+        (∀ (x : β), 0 ≤ w x) ∧
+          ∑ x ∈ F.biUnion id, w x = 1 ∧ ∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, (2 * ∑ x ∈ A, w x - 1)
+def FranklA.IsKernel : {β : Type} → Finset (Finset β) → (β → ℚ) → (Finset β → Finset β → ℚ) → Prop :=
+fun {β} F w K =>
+  (∀ A ∈ F, ∀ B ∈ F, 0 ≤ K A B) ∧
+    (∀ A ∈ F, ∀ B ∈ F, K A B ≠ 0 → A ⊆ B) ∧ (∀ A ∈ F, ∑ B ∈ F, K A B = 1) ∧ ∀ B ∈ F, ∑ A ∈ F, K A B ≤ 2 * ∑ x ∈ B, w x
+def FranklA.KF : Prop :=
+∀ (β : Type) [inst : DecidableEq β] (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    (∃ A ∈ F, A.Nonempty) → ∃ w K, (∀ (x : β), 0 ≤ w x) ∧ ∑ x ∈ F.biUnion id, w x = 1 ∧ FranklA.IsKernel F w K
+def FranklA.Certified : {β : Type} → [DecidableEq β] → Finset β → Finset (Finset β) → (β → ℝ) → Prop :=
+fun {β} [DecidableEq β] X 𝔅 c =>
+  (∀ x ∈ X, 0 ≤ c x) ∧
+    0 < ∑ x ∈ X, c x ∧
+      (∀ B ∈ 𝔅, B ⊆ X) ∧
+        ∀ 𝒢 ⊆ X.powerset,
+          (∀ A ∈ 𝒢, ∀ A' ∈ 𝒢, A ∪ A' ∈ 𝒢) →
+            (∀ A ∈ 𝒢, ∀ B ∈ 𝔅, A ∪ B ∈ 𝒢) → 0 ≤ ∑ A ∈ 𝒢, (2 * ∑ x ∈ A, c x - ∑ x ∈ X, c x)
+def FranklOpt.FUNC : ℝ → Prop :=
+fun c =>
+  ∀ (β : Type) [inst : DecidableEq β] (F : Finset (Finset β)),
+    FranklA.UnionClosed F → (∃ A ∈ F, A.Nonempty) → ∃ x, c * ↑(#F) ≤ ↑(#({A ∈ F | x ∈ A}))
+def FranklOpt.WR : ℝ → Prop :=
+fun c =>
+  ∀ (β : Type) [inst : DecidableEq β] (F : Finset (Finset β)) (ω : Finset β → ℝ),
+    FranklA.UnionClosed F →
+      (∀ A ∈ F, 0 ≤ ω A) →
+        (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+          (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → ∃ x, c * ∑ A ∈ F, ω A ≤ ∑ A ∈ F with x ∈ A, ω A
+def FranklG.E : (α : Type) → [Fintype α] → [DecidableEq α] → ℝ → Prop :=
+fun α [Fintype α] [DecidableEq α] c =>
+  ∀ (P : Finset α → ℝ),
+    FranklG.IsDist α P →
+      0 < FranklG.ent α P →
+        (∀ (x : α), FranklG.marg α P x < c) →
+          ∃ π,
+            (∀ (ab : Finset α × Finset α), 0 ≤ π ab) ∧
+              (∀ (A : Finset α), ∑ B, π (A, B) = P A) ∧
+                (∀ (B : Finset α), ∑ A, π (A, B) = P B) ∧ FranklG.ent α P < FranklG.ent α (FranklG.unionLaw α π)
+def FranklG.W : (α : Type) → [DecidableEq α] → ℝ → Prop :=
+fun α [DecidableEq α] c =>
+  ∀ (F : Finset (Finset α)),
+    FranklG.UnionClosed α F →
+      ∀ (ω : Finset α → ℝ),
+        (∀ A ∈ F, 0 ≤ ω A) →
+          (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+            (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → ∃ x, c * ∑ A ∈ F, ω A ≤ ∑ A ∈ F with x ∈ A, ω A
+FranklA.frankl_iff_formalConjectures : FranklA.Frankl ↔ FranklA.FormalConjecturesFrankl
+FranklA.frankl_iff_mwf : FranklA.Frankl ↔ FranklA.MWF
+FranklA.mwf_iff_hw : FranklA.MWF ↔ FranklA.HW
+FranklA.frankl_iff_hw : FranklA.Frankl ↔ FranklA.HW
+FranklA.frankl_iff_mwfr : FranklA.Frankl ↔ FranklA.MWFR
+FranklA.frankl_iff_hwr : FranklA.Frankl ↔ FranklA.HWR
+@FranklA.weighted_iff_hereditary : ∀ {β : Type} [inst : DecidableEq β] (c : ℝ) (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    (∃ A ∈ F, A.Nonempty) →
+      ((∀ (ω : Finset β → ℝ),
+          (∀ A ∈ F, 0 ≤ ω A) →
+            (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+              (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → ∃ x, c * ∑ A ∈ F, ω A ≤ ∑ A ∈ F with x ∈ A, ω A) ↔
+        ∃ w,
+          (∀ (x : β), 0 ≤ w x) ∧
+            ∑ x ∈ F.biUnion id, w x = 1 ∧
+              ∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → c * ↑(#V) ≤ ∑ A ∈ V, ∑ x ∈ A, w x)
+@FranklA.kernel_iff_hereditary : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)) (w : β → ℚ),
+  (∀ x ∈ F.biUnion id, 0 ≤ w x) →
+    ((∃ K, FranklA.IsKernel F w K) ↔ ∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, (2 * ∑ x ∈ A, w x - 1))
+FranklA.frankl_iff_kf : FranklA.Frankl ↔ FranklA.KF
+@FranklA.upset_of_certified : ∀ {β : Type} [inst : DecidableEq β] {X : Finset β} {𝔅 : Finset (Finset β)} {c : β → ℝ},
+  FranklA.Certified X 𝔅 c →
+    ∀ (F : Finset (Finset β)),
+      FranklA.UnionClosed F →
+        𝔅 ⊆ F → ∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, (2 * ∑ x ∈ A ∩ X, c x - ∑ x ∈ X, c x)
+@FranklA.weighted_of_certified : ∀ {β : Type} [inst : DecidableEq β] {X : Finset β} {𝔅 : Finset (Finset β)} {c : β → ℝ},
+  FranklA.Certified X 𝔅 c →
+    ∀ (F : Finset (Finset β)),
+      FranklA.UnionClosed F →
+        𝔅 ⊆ F →
+          ∀ (ω : Finset β → ℝ),
+            (∀ A ∈ F, 0 ≤ ω A) →
+              (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) → 0 ≤ ∑ x ∈ X, c x * (2 * ∑ A ∈ F with x ∈ A, ω A - ∑ A ∈ F, ω A)
+@FranklA.exists_of_certified : ∀ {β : Type} [inst : DecidableEq β] {X : Finset β} {𝔅 : Finset (Finset β)} {c : β → ℝ},
+  FranklA.Certified X 𝔅 c →
+    ∀ (F : Finset (Finset β)),
+      FranklA.UnionClosed F →
+        𝔅 ⊆ F →
+          ∀ (ω : Finset β → ℝ),
+            (∀ A ∈ F, 0 ≤ ω A) →
+              (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) → ∃ x ∈ X, ∑ A ∈ F, ω A ≤ 2 * ∑ A ∈ F with x ∈ A, ω A
+@FranklA.certified_small : ∀ {β : Type} [inst : DecidableEq β] (X : Finset β),
+  X.Nonempty → #X ≤ 2 → FranklA.Certified X {X} fun x => 1
+@FranklA.hwr_of_small_member : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    ∀ X ∈ F,
+      X.Nonempty →
+        #X ≤ 2 →
+          ∃ w,
+            (∀ (x : β), 0 ≤ w x) ∧
+              ∑ x ∈ F.biUnion id, w x = 1 ∧
+                ∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, (2 * ∑ x ∈ A, w x - 1)
+FranklG.transfer : ∀ (α : Type) [inst : Fintype α] [inst_1 : DecidableEq α], ∀ c ≤ 1, FranklG.E α c → FranklG.W α c
+FranklK.union_closed_weighted : ∀ (α : Type) [Fintype α] [inst : DecidableEq α] (F : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    ∀ (ω : Finset α → ℝ),
+      (∀ A ∈ F, 0 ≤ ω A) →
+        (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+          (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → ∃ x, (3 - √5) / 2 * ∑ A ∈ F, ω A ≤ ∑ A ∈ F with x ∈ A, ω A
+FranklK.union_closed_freq : ∀ (α : Type) [Fintype α] [inst : DecidableEq α] (F : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) → (∃ A ∈ F, A.Nonempty) → ∃ x, (3 - √5) / 2 * ↑(#F) ≤ ↑(#({A ∈ F | x ∈ A}))
+FranklC1.hereditary_golden : ∀ (α : Type) [Fintype α] [inst : DecidableEq α] (F : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    (∃ A ∈ F, A.Nonempty) →
+      ∃ w,
+        (∀ (x : α), 0 ≤ w x) ∧
+          ∑ x ∈ F.biUnion id, w x = 1 ∧
+            ∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → (3 - √5) / 2 * ↑(#V) ≤ ∑ A ∈ V, ∑ x ∈ A, w x
+FranklC1.union_closed_freq_any : ∀ (n : Type u_1) [inst : DecidableEq n] [Nonempty n] (A : Finset (Finset n)),
+  A ≠ {∅} → (∀ X ∈ A, ∀ Y ∈ A, X ∪ Y ∈ A) → ∃ i, (3 - √5) / 2 * ↑(#A) ≤ ↑(#({x ∈ A | i ∈ x}))
+@FranklOpt.ext_of_attained : ∀ {γ : Type} [inst : DecidableEq γ] {H₀ : Finset (Finset γ)},
+  (∀ A ∈ H₀, ∀ B ∈ H₀, A ∪ B ∈ H₀) →
+    ∅ ∈ H₀ →
+      ∀ {m : ℕ},
+        0 < m →
+          (∀ (y : γ), #({A ∈ H₀ | y ∈ A}) ≤ m) →
+            (∀ (β : Type) [inst : DecidableEq β] (F : Finset (Finset β)),
+                FranklA.UnionClosed F → (∃ A ∈ F, A.Nonempty) → ∃ x, m * #F ≤ #H₀ * #({A ∈ F | x ∈ A})) →
+              FranklOpt.Ext m #H₀
+FranklOpt.theorem_B : ∀ (c : ℝ),
+  FranklOpt.FUNC c →
+    ∀ {γ : Type} [inst : DecidableEq γ] (H₀ : Finset (Finset γ)),
+      FranklA.UnionClosed H₀ →
+        (∃ A ∈ H₀, A.Nonempty) → (∀ (y : γ), ↑(#({A ∈ H₀ | y ∈ A})) ≤ c * ↑(#H₀)) → FranklOpt.WR c
+FranklOpt.theorem_B_optimal : ∀ (c : ℝ),
+  FranklOpt.FUNC c →
+    ∀ {γ : Type} [inst : DecidableEq γ] (H₀ : Finset (Finset γ)),
+      FranklA.UnionClosed H₀ →
+        (∃ A ∈ H₀, A.Nonempty) →
+          (∀ (y : γ), ↑(#({A ∈ H₀ | y ∈ A})) ≤ c * ↑(#H₀)) → FranklOpt.WR c ∧ ∀ (c' : ℝ), FranklOpt.WR c' → c' ≤ c
+'FranklA.frankl_iff_formalConjectures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.frankl_iff_mwf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.mwf_iff_hw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.frankl_iff_hw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.frankl_iff_mwfr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.frankl_iff_hwr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.weighted_iff_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.kernel_iff_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.frankl_iff_kf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.upset_of_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.weighted_of_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.exists_of_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.certified_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.hwr_of_small_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklG.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklK.union_closed_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklK.union_closed_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklC1.hereditary_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklC1.union_closed_freq_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklOpt.theorem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklOpt.theorem_B_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditV.frankl_imp_mwfr_via_B' depends on axioms: [propext, Classical.choice, Quot.sound]

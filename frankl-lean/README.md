@@ -3,16 +3,35 @@
 Toolchain `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0` (the pins of the repository's `lean/` package).
 No `sorry`, no custom axioms; every theorem named below depends only on `propext`, `Classical.choice`, `Quot.sound`.
 
-The package contains two independent results:
+**Frankl's conjecture is not proved here.** It remains open. The results below are equivalences between
+open statements, conditional statements, and a weighted bound with constant (3 − √5)/2 < 1/2.
 
-1. **FranklA–F**: Frankl's conjecture is equivalent to its monotone-weighted form and to a hereditary form.
-2. **FranklG–K, EntIneq, Sharp1**: every union-closed family has an element that carries at least
-   `(3 − √5)/2 ≈ 0.38197` of the total weight, for every monotone nonnegative weight; with constant
-   weights, an element in at least `(3 − √5)/2` of the members.
+Paper: [`paper/weighted-union-closed.pdf`](paper/weighted-union-closed.pdf) (LaTeX source alongside).
+Independent reviews: [`review-2/`](review-2/REVIEW.md) (all results), [`review-3/`](review-3/REVIEW.md)
+(Poonen, real kernel, any ground type).
 
-Neither result proves Frankl's conjecture. Read [What this is not](#what-this-is-not) before you cite anything here.
+The package contains three groups of results:
 
-## Result 1: Frankl's conjecture ⇔ its monotone-weighted form (FranklA–F)
+1. **FranklA–F, FranklLP, FranklDual, FranklKernel, FranklKernelR, FranklStatement**: Frankl's
+   conjecture is equivalent to its monotone-weighted form (natural-number and real weights), to a
+   hereditary form, and to a kernel form (rational and real).
+2. **FranklG–K, EntIneq, Sharp1, FranklC1, FranklC1Any**: every union-closed family has an element that carries
+   at least `(3 − √5)/2 ≈ 0.38197` of the total weight, for every monotone nonnegative weight; with
+   constant weights, an element in at least `(3 − √5)/2` of the members.
+3. **FranklOpt, FranklLocal, FranklPoonen**: Theorem B (if the optimal constant of the conjecture is
+   attained, the weighted form has the same optimal constant), the transfer of local (Poonen-type)
+   certificates to monotone weights, and Poonen's characterization of FC-families.
+
+`FranklKernelR`, `FranklC1Any` and `FranklPoonen` were added on 2026-11-28. They are separate
+`[[lean_lib]]` targets, built by default with every other library except `Kazazi`, and are documented in
+[VERIFICATION.md, F2 formalizations](VERIFICATION.md#f2-formalizations).
+
+None of these proves Frankl's conjecture. Read [What this is not](#what-this-is-not) before you cite
+anything here. [VERIFICATION.md](VERIFICATION.md) has the audit of 2026-11-27. It lists every
+statement as printed by `#check`, its axioms, whether it is faithful to the claim, the findings and
+fixes, the prior-art search, and what is still not formalized.
+
+## Result 1: Frankl's conjecture ⇔ its monotone-weighted form (FranklA–F, FranklLP, FranklDual, FranklKernel, FranklStatement)
 
 ```lean
 def FranklA.Frankl : Prop :=
@@ -27,8 +46,19 @@ def FranklA.MWF : Prop :=
 theorem FranklA.frankl_iff_mwf : Frankl ↔ MWF
 ```
 
-Also proved: `FranklA.mwf_iff_hw : MWF ↔ HW` and `FranklA.frankl_iff_hw : Frankl ↔ HW`
-(the duality `MWF → HW` goes through a self-contained Fourier-Motzkin proof of Ville's alternative over `ℚ`).
+Also proved:
+
+* `FranklA.mwf_iff_hw : MWF ↔ HW` and `FranklA.frankl_iff_hw : Frankl ↔ HW`. The duality `MWF → HW`
+  goes through a self-contained Fourier–Motzkin proof of Ville's alternative over `ℚ`.
+* Real weights: `FranklA.frankl_iff_mwfr : Frankl ↔ MWFR` and `FranklA.frankl_iff_hwr`. For one family
+  and any real constant `c`, `FranklA.weighted_iff_hereditary` (Ville's alternative over an ordered
+  field, `FranklLP.lean`).
+* The kernel form K: `FranklA.kernel_iff_hereditary` (Hall's marriage theorem) and
+  `FranklA.frankl_iff_kf : Frankl ↔ KF`, with rational `w` and `K`. With real `w` and `K`:
+  `FranklA.kernel_iff_hereditaryR` (rational approximation and compactness) and
+  `FranklA.frankl_iff_kfr : Frankl ↔ KFR`.
+* `FranklA.frankl_iff_formalConjectures`: `FranklA.Frankl` is equivalent, at every universe level, to
+  the statement `UnionClosed.union_closed` of google-deepmind/formal-conjectures.
 
 This is an equivalence between two open statements. It does **not** prove Frankl's conjecture.
 
@@ -40,10 +70,15 @@ This is an equivalence between two open statements. It does **not** prove Frankl
 | `FranklD.lean` | rounding exponents `aExp`, `mwf_pos`, `frankl_imp_mwf`, `frankl_iff_mwf` |
 | `FranklE.lean` | the hereditary form `HW`; `layer_cake`, `hw_imp_mwf`, `hw_imp_frankl` |
 | `FranklF.lean` | Fourier-Motzkin elimination over `ℚ`, Ville's theorem of the alternative (`LP.ville`), `mwf_imp_hw`, `mwf_iff_hw`, `frankl_iff_hw` |
+| `FranklLP.lean` | the same theorem of the alternative over any linearly ordered field (`LPF.ville_finset`) |
+| `FranklDual.lean` | layer cake for real weights, `real_of_nat` (rounding), `weighted_iff_hereditary`, `MWFR`, `HWR`, `frankl_iff_mwfr`, `frankl_iff_hwr` |
+| `FranklKernel.lean` | `IsKernel`, `kernel_iff_hereditary` (Hall), `KF`, `frankl_iff_kf` |
+| `FranklKernelR.lean` | `IsKernelR`, `kernel_iff_hereditaryR`, `KFR`, `hwr_iff_kfr`, `frankl_iff_kfr`, `kf_iff_kfr` |
+| `FranklStatement.lean` | transport of a family along a map injective on its ground set; `FormalConjecturesFrankl`, `frankl_iff_formalConjectures` |
 
 ### How the formal proof differs from the written one
 
-The written proof of Lemma 3 (THEOREM-A.md) uses equidistribution of a walk on ℤ/q and real exponents `2^(a/q)`. The Lean proof is finitary and rational:
+The written proof of Lemma 3 ([notes/PROOF.md](notes/PROOF.md)) uses equidistribution of a walk on ℤ/q and real exponents `2^(a/q)`. The Lean proof is finitary and rational:
 
 * `q = 2^(n+1)` and the exponent `a` is made odd at the top member, so one member generates all residues mod `q`; no primes are needed.
 * Instead of a limit, the ratios `T k (c+1) / T k c` are trapped in a window `[lo, hi]` that shrinks by a fixed factor every `q` steps (a Doeblin-type contraction, `contract`).
@@ -52,8 +87,8 @@ The written proof of Lemma 3 (THEOREM-A.md) uses equidistribution of a walk on �
 
 ### Not formalized
 
-* Real-valued weights (they follow from the natural-number case by scaling and density).
-* The kernel form K of THEOREM-A.md.
+* The written Lemma 3 itself. Its conclusion is formalized by the different argument above.
+* The remaining items are listed in [VERIFICATION.md](VERIFICATION.md#still-not-formalized).
 
 ## Result 2: the constant (3 − √5)/2, weighted and unweighted (FranklG–K)
 
@@ -125,6 +160,48 @@ Naming: "sharp" appears only in `Sharp1.one_var_sharp`, where the one-variable i
 (equality at `x = 1/φ`). The `_golden` names refer to the constant, not to optimality. `(3 − √5)/2` is the
 best this method gives; it is not claimed to be the optimal constant for union-closed families.
 
+## Result 3: Theorem B and local certificates (FranklOpt, FranklLocal, FranklC1)
+
+```lean
+theorem FranklOpt.theorem_B (c : ℝ) (hF : FUNC c) {γ : Type} [DecidableEq γ] (H₀ : Finset (Finset γ))
+    (hUC : UnionClosed H₀) (hne : ∃ A ∈ H₀, A.Nonempty)
+    (hatt : ∀ y : γ, ((H₀.filter (fun A => y ∈ A)).card : ℝ) ≤ c * H₀.card) : WR c
+```
+
+`FUNC c` says that every union-closed family with a nonempty member has an element of frequency at
+least `c`. `hatt` says that `H₀` has no element of frequency above `c`. Together they say that `c`
+is the optimal constant and that `H₀` attains it. `WR c` is the monotone-weighted statement with
+constant `c` and real weights. `theorem_B_optimal` adds that no larger constant works for `WR`. The
+proof is that of notes/ADDENDA.md §2: an `H₀`-extension in place of the cube extension, and the
+approximation of `FranklB`–`FranklD` redone in base `|H₀|`. Whether the optimum is attained is
+unknown, so this is a conditional theorem.
+
+`FranklLocal.lean` covers two statements:
+
+* `weighted_of_certified` and `exists_of_certified` (ADDENDA §3): a union-closed family that contains
+  a certified configuration satisfies weighted FUNC. A certified configuration is a family with a
+  Poonen weight.
+* `hwr_of_small_member` (PROOF.md, Consequence 2): the hereditary form holds when the family has a
+  member of size 1 or 2.
+
+`FranklPoonen.lean` proves Poonen's characterization of FC-families:
+
+* `poonen` (and `poonen_rat`): `𝔅` is an FC-family on `X` iff some weight `c` certifies `(X, 𝔅, c)`.
+* `weighted_of_fcFamily`: weighted FUNC, with an element of `X`, for every union-closed family that
+  contains an FC-family.
+* `poonen_theorem`: the Bruhn–Schaudt (Theorem 16) form with the condition `𝒦 = ℒ ⊎ 𝒦`. It needs
+  `∅ ∈ ℒ`. `poonen_eq_form_needs_empty` shows that without it the "=" form fails, for `ℒ = {{0,1,2}}`.
+  Poonen's 1992 paper was not consulted.
+
+`FranklC1.lean` covers two statements:
+
+* `hereditary_golden`: the LP-dual form of the `(3 − √5)/2` theorem.
+* `union_closed_freq_any`: the unweighted `(3 − √5)/2` theorem for any ground type, stated like
+  formal-conjectures.
+
+`FranklC1Any.lean` gives the weighted theorem and its dual form for any ground type in any universe:
+`FranklC1.union_closed_weighted_any` and `FranklC1.hereditary_golden_any`.
+
 ## What this is not
 
 * **It is not a proof of Frankl's conjecture.** The conjecture asks for the constant `1/2`. Result 2 gives
@@ -139,9 +216,29 @@ best this method gives; it is not claimed to be the optimal constant for union-c
 * **Trust base.** Mathlib and the Lean 4.35.0 kernel are trusted. An independent replay was run
   (`leanchecker` on the six chain modules, and the external checker `nanoda` on the dependency cone of the
   two final theorems; see `REPLAY_AND_PRIOR_ART.md`), using checker binaries shipped with the toolchain,
-  whose provenance was not verified. All of Mathlib was not replayed.
-* **Scope of the formal statements.** `α : Type` (universe 0) with `[Fintype α]`; nothing is stated for
-  infinite ground sets or infinite families.
+  whose provenance was not verified. All of Mathlib was not replayed. `leanchecker` was not run on
+  `FranklKernelR`, `FranklC1Any` and `FranklPoonen`.
+* **Scope of the formal statements.**
+  * `FranklK` uses `α : Type` (universe 0) with `[Fintype α]`. `FranklC1.union_closed_freq_any`
+    removes this restriction for the unweighted theorem, and `FranklC1.union_closed_weighted_any`
+    and `FranklC1.hereditary_golden_any` remove it for the weighted theorem and its dual form.
+  * Nothing is stated for infinite families.
+* **Other formalizations.**
+  * `Sharp1.one_var_sharp` (Boppana's inequality) is not the first Lean proof of it. B. S. Ho
+    formalized a generalization in January 2026 (arXiv:2601.19327,
+    github.com/boonsuan/entropy-inequality).
+  * The GitHub repository nuki019/union-closed-03830 (created 2026-11-26) claims Lean proofs of
+    larger unweighted constants. These claims were not checked here.
+  * We found no other formalization of a *weighted* bound. See
+    [VERIFICATION.md](VERIFICATION.md#originality-bibliographic).
+* **Computation.** The n ≤ 6 checks of notes/PROOF.md (Consequence 4) and the first row of
+  notes/ADDENDA.md §4 are in [`checks/`](checks/) and were re-run on 2026-11-27: no violation among
+  14,663 nontrivial classes on ≤ 5 points and 415,407 on 6 points. Since 2026-11-28 the HW verdict is exact:
+  `checks/exact_hw.py` gives every class a rational certificate w and verifies it by integer max-flow
+  (logs in `checks/logs/`). This is a computation, not a formal proof; it depends on the enumeration, the
+  orbit reduction and the max-flow code, not on Lean. The margin values in `checks/zero_margin.py` are still
+  floating-point. The other rows of ADDENDA §4 (n = 7, 8, transitive and orbit families) used scripts that are
+  not in this repository and were not re-run.
 
 ## Credits
 
@@ -155,7 +252,9 @@ best this method gives; it is not claimed to be the optimal constant for union-c
 
     export PATH="$HOME/.elan/bin:$PATH"
     lake exe cache get      # once, ~6 GB
-    lake build
+    lake build                # default targets (FranklA–K, EntIneq, Sharp1)
+    lake build FranklLP FranklDual FranklKernel FranklStatement FranklLocal FranklC1 FranklOpt
+    lake build FranklKernelR FranklC1Any FranklPoonen
 
     lake env lean Audit.lean       # FranklA–F: axioms and statements
     lake env lean AuditG.lean      # FranklG: transfer, E, W
@@ -163,6 +262,8 @@ best this method gives; it is not claimed to be the optimal constant for union-c
     lake env lean AuditK.lean      # FranklK: axioms and statements of the two final theorems
     lake env lean Referee1.lean    # axioms of the final and intermediate theorems, definitions
     lake env lean Referee2.lean    # non-vacuity, concrete instances, limits of the method
+    lake env lean AuditV.lean      # every headline theorem of all three groups (VERIFICATION.md)
+    lake env lean AuditF2.lean     # FranklKernelR, FranklC1Any, FranklPoonen (VERIFICATION.md, F2)
 
 Expected output of `AuditK.lean` for the axioms:
 

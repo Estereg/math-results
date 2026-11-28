@@ -45,12 +45,32 @@ jobs:
         run: |
           curl -sSfL https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.15.0/tectonic-0.15.0-x86_64-unknown-linux-musl.tar.gz | tar xz
           sudo mv tectonic /usr/local/bin/
-      - name: Build
+      - name: Build every paper
         run: |
           shopt -s nullglob
-          for f in papers/*/*.tex; do (cd "$(dirname "$f")" && tectonic "$(basename "$f")"); done
+          for f in */paper/*.tex; do (cd "$(dirname "$f")" && tectonic "$(basename "$f")"); done
       - uses: actions/upload-artifact@v4
-        with: { name: papers, path: papers/**/*.pdf }
+        with: { name: papers, path: '*/paper/*.pdf' }
+  frankl:
+    name: Union-closed families - exact hereditary check (<= 5 points) and numerical checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install numpy scipy
+      - name: Exact certificates and checks
+        working-directory: frankl-lean/checks
+        run: |
+          g++ -O2 -o enum enum.cpp
+          ./enum 5 > fam5.bin && ./enum 4 > fam4.bin
+          python3 canon_reps.py fam5.bin 5 fam5_reps.bin
+          python3 exact_hw.py fam5_reps.bin 5 0 1 | tee exact5.out
+          if grep -q PROBLEM exact5.out; then exit 1; fi
+          python3 test_mincut.py fam4.bin
+          python3 tensor_check.py
+          python3 hw.py c5
   graffiti-343:
     name: Graffiti 343 - exhaustive check (all trees n <= 16) and paper
     runs-on: ubuntu-latest

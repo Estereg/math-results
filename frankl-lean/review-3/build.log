@@ -1,0 +1,31 @@
+warning: FranklG.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FranklG.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2413/2429] Replayed EntIneq
+warning: EntIneq.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: EntIneq.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: EntIneq.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: EntIneq.lean: imports `Mathlib.Analysis.Convex.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: EntIneq.lean: imports `Mathlib.Analysis.Convex.SpecificFunctions.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: EntIneq.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: EntIneq.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: EntIneq.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: EntIneq.lean:240:0: 'EntIneq.two_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2414/2429] Replayed FranklJ
+info: FranklJ.lean:139:0: 'FranklJ.twoVar_of_oneVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FranklJ.lean:140:0: 'FranklJ.W_8_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FranklJ.lean:141:0: 'FranklJ.union_closed_freq_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FranklJ.lean:142:0: 'FranklJ.union_closed_weighted_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2421/2429] Replayed Sharp1
+warning: Sharp1.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.NegMulLog` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Sharp1.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Sharp1.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Sharp1.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Sharp1.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Sharp1.lean:500:0: 'Sharp1.one_var_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2423/2429] Replayed FranklStatement
+warning: FranklStatement.lean: imports `Mathlib.Data.Fintype.EquivFin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FranklStatement.lean: imports `Mathlib.Data.Fintype.Option` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FranklStatement.lean: imports `Mathlib.Algebra.Order.Field.Rat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FranklStatement.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2429 jobs).
+EXIT 0 0

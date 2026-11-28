@@ -1,6 +1,6 @@
 name = "math_results"
 version = "0.1.0"
-defaultTargets = ["FranklA", "FranklB", "FranklC", "FranklD", "FranklE", "FranklF", "FranklG", "FranklH", "EntIneq", "FranklI", "FranklJ", "Sharp1", "FranklK", "Graffiti343"]
+defaultTargets = ["FranklA", "FranklB", "FranklC", "FranklD", "FranklE", "FranklF", "FranklG", "FranklH", "EntIneq", "FranklI", "FranklJ", "Sharp1", "FranklK", "Graffiti343", "FranklLP", "FranklDual", "FranklKernel", "FranklStatement", "FranklLocal", "FranklC1", "FranklOpt", "FranklKernelR", "FranklC1Any", "FranklPoonen"]
 
 [[require]]
 name = "mathlib"
@@ -57,3 +57,33 @@ name = "Graffiti343"
 
 [[lean_lib]]
 name = "Kazazi"
+
+[[lean_lib]]
+name = "FranklLP"
+
+[[lean_lib]]
+name = "FranklDual"
+
+[[lean_lib]]
+name = "FranklKernel"
+
+[[lean_lib]]
+name = "FranklStatement"
+
+[[lean_lib]]
+name = "FranklLocal"
+
+[[lean_lib]]
+name = "FranklC1"
+
+[[lean_lib]]
+name = "FranklOpt"
+
+[[lean_lib]]
+name = "FranklKernelR"
+
+[[lean_lib]]
+name = "FranklC1Any"
+
+[[lean_lib]]
+name = "FranklPoonen"

@@ -1,0 +1,26 @@
+'FranklA.cube_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.symmetric_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.exists_tight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.frankl_imp_mwf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.frankl_iff_mwf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklA.frankl_imp_mwf : ∀ {α : Type} [inst : DecidableEq α],
+  FranklA.Frankl →
+    ∀ (F : Finset (Finset α)),
+      FranklA.UnionClosed F →
+        ∀ (ω : Finset α → ℕ),
+          (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+            (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → ∃ x, ∑ A ∈ F, ω A ≤ 2 * ∑ A ∈ F with x ∈ A, ω A
+FranklA.frankl_iff_mwf : FranklA.Frankl ↔ FranklA.MWF
+def FranklA.Frankl : Prop :=
+∀ (β : Type) [inst : DecidableEq β] (F : Finset (Finset β)),
+  FranklA.UnionClosed F → (∃ A ∈ F, A.Nonempty) → ∃ x, F.card ≤ 2 * {A ∈ F | x ∈ A}.card
+def FranklA.MWF : Prop :=
+∀ (β : Type) [inst : DecidableEq β] (F : Finset (Finset β)) (ω : Finset β → ℕ),
+  FranklA.UnionClosed F →
+    (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+      (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → ∃ x, ∑ A ∈ F, ω A ≤ 2 * ∑ A ∈ F with x ∈ A, ω A
+'FranklA.hw_imp_mwf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.hw_imp_frankl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.mwf_imp_hw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.mwf_iff_hw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.frankl_iff_hw' depends on axioms: [propext, Classical.choice, Quot.sound]

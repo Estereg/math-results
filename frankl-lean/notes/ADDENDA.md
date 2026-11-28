@@ -2,9 +2,21 @@
 
 **Partial research; the union-closed sets conjecture itself remains open.** Everything here concerns the
 monotone-weighted form (weighted FUNC, "MWF") and its hereditary dual ("HW") from [PROOF.md](PROOF.md).
-None of the statements below is formalized in Lean. Sections 1–3 were re-derived and attacked by an
+**Formalization (updated 2026-11-28, see [../VERIFICATION.md](../VERIFICATION.md)).** Theorem C is
+`FranklG.transfer`. Corollary C1 is `FranklK.union_closed_weighted`, with its dual form in
+`FranklC1.hereditary_golden`; for arbitrary ground types they are `FranklC1.union_closed_weighted_any`
+and `FranklC1.hereditary_golden_any`. Theorem B is `FranklOpt.theorem_B` and `theorem_B_optimal`. The
+Lemma of §3 is `FranklA.weighted_of_certified`, stated for certified configurations. Poonen's
+characterization of FC-families is `FranklPoonen.poonen`, so the conclusion of §3 for families
+containing an FC-family is `FranklPoonen.weighted_of_fcFamily`. The form of Poonen's condition in
+Bruhn–Schaudt, Theorem 16 (test families with 𝒦 = ℒ ⊎ 𝒦), agrees with the criterion of §3 only when
+∅ ∈ ℒ (`FranklPoonen.poonen_theorem`, `FranklPoonen.poonen_eq_form_needs_empty`). Poonen's paper was
+not consulted. Corollary C2 is conditional and is not formalized, and §§4–5 are not
+formalized. Sections 1–3 were
+re-derived and attacked by an
 independent Claude Fable 5.2 referee agent (no error found; its corrections to scope and wording are
-incorporated). The numbers in Section 4 are computational evidence, not theorems.
+incorporated). The numbers in Section 4 are computational, not formal. The first row of the table is an exact
+computation, checked by integer max-flow; the other rows are evidence only.
 
 W(c): for every finite union-closed family F and every monotone weight ω: F → ℝ≥0 that is positive on a
 nonempty member, some element x satisfies Σ_{A∋x} ω(A) ≥ c·Σ_A ω(A). (W(1/2) is weighted FUNC.)
@@ -30,10 +42,23 @@ samples A, B from an arbitrary distribution with marginals ≤ u and gives H(A�
 u ≤ (3−√5)/2, a factor > 1 when u < (3−√5)/2. By LP duality: there is a probability vector w on the ground
 set with Σ_{A∈V} w(A) ≥ ((3−√5)/2)·|V| for every up-set V of F.
 
-**Corollary C2 (conditional).** The couplings in Yu (arXiv:2212.00658), Cambie (arXiv:2212.12500), Liu
-(arXiv:2306.08824), Jiang (arXiv:2609.08291) and Costa–Sadhu (arXiv:2610.02295) are couplings of an arbitrary
-law with itself, so their constants transfer: W(0.38288525) holds if the computer-assisted proofs of the two
-2026 preprints are correct. We re-ran Jiang's verification program but did not audit its interval arithmetic.
+**Corollary C2 (conditional, unchecked).** Yu (arXiv:2212.00658), Cambie (arXiv:2212.12500), Liu
+(arXiv:2306.08824), Jiang (arXiv:2609.08291) and Costa–Sadhu (arXiv:2610.02295) prove unweighted constants up
+to 0.38288525. Theorem C transfers such a constant c to monotone weights, giving W(c), provided the
+underlying entropy inequality is proved in the form E(c): for an arbitrary law P with marginals < c, some
+self-coupling of P strictly increases entropy. We have not checked, paper by paper, that the published
+proofs give E(c). The abstracts leave this open. Jiang's abstract also describes a global coupling built by
+balancing inverse union multiplicities, which depends on the family and not only on the law. Yu states its
+general bounds in optimization form. Costa–Sadhu work within Liu's framework. So W(0.38288525) would need
+all of the following:
+
+1. each inequality used is proved in E(c) form, for arbitrary laws;
+2. the numerically verified hypotheses on which part of Liu's improvement rests (Liu's abstract: "Under
+   numerically verified hypotheses") hold, as far as Costa–Sadhu rely on them;
+3. the computer-assisted proofs of the two 2026 preprints are correct. We re-ran Jiang's verification program
+   but did not audit its interval arithmetic.
+
+None of this is formalized.
 
 Prior art: a bounded search found no statement of weighted FUNC with an entropy constant.
 
@@ -79,7 +104,7 @@ conjecture. Searched, with no violation:
 
 | Region | Method | Extent |
 |---|---|---|
-| all families on ≤ 6 points | hereditary LP (floating point, tolerance 1e-9), isomorphism classes, size-1/2 reduction at n = 6 | exhaustive |
+| all families on ≤ 6 points | exact rational HW certificates checked by integer max-flow (`../checks/exact_hw.py`), isomorphism classes, size-1/2 reduction at n = 6 | exhaustive |
 | n = 7 | CP-SAT, integer weights ≤ 12; MILP with real weights (floating point) | exhaustive for those weights |
 | n = 8 | CP-SAT with FC-family exclusions (solver verdict, no DRAT proof checked; relies on the n ≤ 7 results for the twin-free reduction; support-6 certificates checked by two solvers, not by enumeration) | integer weights ≤ 4 only |
 | vertex-transitive families, n ≤ 24 | exact min-cut, uniform w | 1.63M families in exhaustive runs, 2.75M in partial/sampled runs (counts include repeats; families above a size cap were skipped) |
@@ -87,8 +112,9 @@ conjecture. Searched, with no violation:
 
 ## 5. Vertex-transitive families
 
-The transitive case of Frankl's conjecture is open (Aaronson–Ellis–Leader, arXiv:2010.08795, settle one orbit
-of generators in an abelian group). Observed in about 0.6 million tests of transitive families (random draws, with repeats), with no
+The transitive case of Frankl's conjecture is open (Aaronson–Ellis–Leader, arXiv:2010.08795, prove it for the
+family generated by the cyclic translates of any fixed set, as the abstract says; their Theorem 2 covers all
+unions of translates of one nonempty set R in a finite abelian group). Observed in about 0.6 million tests of transitive families (random draws, with repeats), with no
 failure: there is a bijection φ of the family with S ∪ φ(S) equal to the ground set (equivalently, a uniformly
 random member stochastically dominates the complement of a uniformly random member). Unproved. The analogous
 matching restricted to up-sets is false.

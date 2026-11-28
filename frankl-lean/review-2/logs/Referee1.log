@@ -1,0 +1,100 @@
+'FranklK.union_closed_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklK.union_closed_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklK.oneVar_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp1.one_var_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp1.F_nonneg_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp1.F_nonneg_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp1.k_nonneg_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp1.F_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntIneq.G_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntIneq.G_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntIneq.one_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklJ.two_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklJ.twoVar_of_oneVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklJ.W_of_oneVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklJ.W_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklJ.union_closed_weighted_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklJ.union_closed_freq_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklH.pair_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklH.main_ind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklH.E_of_twoVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklH.weighted_of_twoVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklG.gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklG.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklG.W_imp_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklK.union_closed_weighted : ∀ (α : Type) [Fintype α] [inst : DecidableEq α] (F : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    ∀ (ω : Finset α → ℝ),
+      (∀ A ∈ F, 0 ≤ ω A) →
+        (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+          (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → ∃ x, (3 - √5) / 2 * ∑ A ∈ F, ω A ≤ ∑ A ∈ F with x ∈ A, ω A
+FranklK.union_closed_freq : ∀ (α : Type) [Fintype α] [inst : DecidableEq α] (F : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) → (∃ A ∈ F, A.Nonempty) → ∃ x, (3 - √5) / 2 * ↑F.card ≤ ↑{A ∈ F | x ∈ A}.card
+FranklK.union_closed_freq : ∀ (α : Type) [Fintype α] [inst : DecidableEq α] (F : Finset (Finset α)),
+  (∀ (A : Finset α),
+      @Membership.mem (Finset α) (Finset (Finset α))
+          (@SetLike.instMembership (Finset (Finset α)) (Finset α) (@Finset.instSetLike (Finset α))) F A →
+        ∀ (B : Finset α),
+          @Membership.mem (Finset α) (Finset (Finset α))
+              (@SetLike.instMembership (Finset (Finset α)) (Finset α) (@Finset.instSetLike (Finset α))) F B →
+            @Membership.mem (Finset α) (Finset (Finset α))
+              (@SetLike.instMembership (Finset (Finset α)) (Finset α) (@Finset.instSetLike (Finset α))) F
+              (@Union.union (Finset α) (@Finset.instUnion α inst) A B)) →
+    (∃ A,
+        And
+          (@Membership.mem (Finset α) (Finset (Finset α))
+            (@SetLike.instMembership (Finset (Finset α)) (Finset α) (@Finset.instSetLike (Finset α))) F A)
+          (@Finset.Nonempty α A)) →
+      ∃ x,
+        @LE.le Real Real.instLE
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+              (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+                (@OfNat.ofNat Real (nat_lit 3) (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast ⋯))
+                (Real.sqrt (@OfNat.ofNat Real (nat_lit 5) (@instOfNatAtLeastTwo Real (nat_lit 5) Real.instNatCast ⋯))))
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))
+            (@Nat.cast Real Real.instNatCast (@Finset.card (Finset α) F)))
+          (@Nat.cast Real Real.instNatCast
+            (@Finset.card (Finset α)
+              ({A ∈ F |
+                @Membership.mem α (Finset α) (@SetLike.instMembership (Finset α) α (@Finset.instSetLike α)) A x})))
+def FranklG.eta : ℝ → ℝ :=
+fun x => -(x * Real.log x)
+def FranklG.ent : (α : Type) → [Fintype α] → (Finset α → ℝ) → ℝ :=
+fun α [Fintype α] P => ∑ S, FranklG.eta (P S)
+def FranklG.IsDist : (α : Type) → [Fintype α] → (Finset α → ℝ) → Prop :=
+fun α [Fintype α] P => (∀ (S : Finset α), 0 ≤ P S) ∧ ∑ S, P S = 1
+def FranklG.marg : (α : Type) → [Fintype α] → [DecidableEq α] → (Finset α → ℝ) → α → ℝ :=
+fun α [Fintype α] [DecidableEq α] P x => ∑ S with x ∈ S, P S
+def FranklG.unionLaw : (α : Type) → [Fintype α] → [DecidableEq α] → (Finset α × Finset α → ℝ) → Finset α → ℝ :=
+fun α [Fintype α] [DecidableEq α] π T => ∑ ab with ab.1 ∪ ab.2 = T, π ab
+def FranklG.E : (α : Type) → [Fintype α] → [DecidableEq α] → ℝ → Prop :=
+fun α [Fintype α] [DecidableEq α] c =>
+  ∀ (P : Finset α → ℝ),
+    FranklG.IsDist α P →
+      0 < FranklG.ent α P →
+        (∀ (x : α), FranklG.marg α P x < c) →
+          ∃ π,
+            (∀ (ab : Finset α × Finset α), 0 ≤ π ab) ∧
+              (∀ (A : Finset α), ∑ B, π (A, B) = P A) ∧
+                (∀ (B : Finset α), ∑ A, π (A, B) = P B) ∧ FranklG.ent α P < FranklG.ent α (FranklG.unionLaw α π)
+def FranklG.W : (α : Type) → [DecidableEq α] → ℝ → Prop :=
+fun α [DecidableEq α] c =>
+  ∀ (F : Finset (Finset α)),
+    FranklG.UnionClosed α F →
+      ∀ (ω : Finset α → ℝ),
+        (∀ A ∈ F, 0 ≤ ω A) →
+          (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+            (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → ∃ x, c * ∑ A ∈ F, ω A ≤ ∑ A ∈ F with x ∈ A, ω A
+def FranklG.bin : ℝ → ℝ :=
+fun p => FranklG.eta p + FranklG.eta (1 - p)
+def FranklH.TwoVar : ℝ → Prop :=
+fun K => ∀ (x y : ℝ), 0 ≤ x → x ≤ 1 → 0 ≤ y → y ≤ 1 → K * (x * FranklG.bin y + y * FranklG.bin x) ≤ FranklG.bin (x * y)
+def FranklH.proj : {α : Type} → [DecidableEq α] → α → (Finset α → ℝ) → Finset α → ℝ :=
+fun {α} [DecidableEq α] a P A => if a ∈ A then 0 else P A + P (insert a A)
+def FranklH.com : {α : Type} → [Fintype α] → [DecidableEq α] → (Finset α → ℝ) → α → ℝ :=
+fun {α} [Fintype α] [DecidableEq α] P x => ∑ S with x ∉ S, P S
+def FranklH.Supp : {α : Type} → Finset α → (Finset α → ℝ) → Prop :=
+fun {α} s P => ∀ (A : Finset α), ¬A ⊆ s → P A = 0
+def FranklJ.OneVar : ℝ → Prop :=
+fun lam => ∀ (x : ℝ), 0 < x → x < 1 → lam * (x * FranklG.bin x) ≤ FranklG.bin (x ^ 2)

@@ -1,7 +1,6 @@
 /-
 The hereditary form HW implies the monotone-weighted form MWF (the easy half of the LP duality),
-hence HW implies Frankl's conjecture.  The converse MWF → HW (minimax / LP duality) is not
-formalized.
+hence HW implies Frankl's conjecture.  The converse MWF → HW (LP duality) is in `FranklF.lean`.
 -/
 import FranklD
 

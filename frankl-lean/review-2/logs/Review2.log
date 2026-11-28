@@ -1,0 +1,63 @@
+../frankl-lean/review-2/Review2.lean:30:9: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../frankl-lean/review-2/Review2.lean:30:15: warning: Variable name `A` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _A
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Review2.frankl_iff_fcVerbatim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review2.frankl_iff_func_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.frankl_iff_mwf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.frankl_iff_mwfr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.mwf_iff_hw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.frankl_iff_hw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.frankl_iff_hwr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.weighted_iff_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.kernel_iff_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.frankl_iff_kf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.weighted_of_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.exists_of_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.hwr_of_small_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklG.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklK.union_closed_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklK.union_closed_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklC1.hereditary_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklC1.union_closed_freq_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklOpt.theorem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklOpt.theorem_B_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklOpt.ext_of_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.cube_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.symmetric_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklA.cube_extension : ∀ {α : Type} [inst : DecidableEq α],
+  FranklA.Frankl →
+    ∀ (K : Finset (Finset α)),
+      FranklA.UnionClosed K →
+        (∃ A ∈ K, A.Nonempty) →
+          ∀ (g : Finset α → ℕ),
+            (∀ A ∈ K, ∀ B ∈ K, A ⊆ B → g A ≤ g B) →
+              (∃ A ∈ K, g A = 0) → ∃ e, ∑ A ∈ K, 2 ^ g A ≤ 2 * ∑ A ∈ K with e ∈ A, 2 ^ g A
+@FranklA.symmetric_power : ∀ {α : Type} [inst : DecidableEq α],
+  FranklA.Frankl →
+    ∀ (F : Finset (Finset α)),
+      FranklA.UnionClosed F →
+        (∃ A ∈ F, A.Nonempty) →
+          ∀ (k : ℕ) (G : (Fin (k + 1) → Finset α) → ℕ),
+            (∀ A ∈ Fintype.piFinset fun x => F,
+                ∀ B ∈ Fintype.piFinset fun x => F, (∀ (i : Fin (k + 1)), A i ⊆ B i) → G A ≤ G B) →
+              (∀ (σ : Equiv.Perm (Fin (k + 1))) (A : Fin (k + 1) → Finset α), G (A ∘ ⇑σ) = G A) →
+                (∃ A ∈ Fintype.piFinset fun x => F, G A = 0) →
+                  ∃ x,
+                    ∑ A ∈ Fintype.piFinset fun x => F, 2 ^ G A ≤
+                      2 * ∑ A ∈ Fintype.piFinset fun x => F with x ∈ A 0, 2 ^ G A
+@FranklA.frankl_imp_mwf : ∀ {α : Type} [inst : DecidableEq α],
+  FranklA.Frankl →
+    ∀ (F : Finset (Finset α)),
+      FranklA.UnionClosed F →
+        ∀ (ω : Finset α → ℕ),
+          (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+            (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → ∃ x, ∑ A ∈ F, ω A ≤ 2 * ∑ A ∈ F with x ∈ A, ω A

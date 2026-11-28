@@ -1,0 +1,3 @@
+# 2026-11-28: ./enum 4 > fam4.bin; python test_mincut.py fam4.bin
+min-cut == brute force on 7437 random instances over 2480 families
+negative control rejected

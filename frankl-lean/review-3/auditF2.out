@@ -1,0 +1,93 @@
+def FranklPoonen.FCFamily : {α : Type} → Finset α → Finset (Finset α) → Prop :=
+fun {α} X 𝔅 =>
+  ∀ (γ : Type) [inst : DecidableEq γ] (e : α → γ),
+    Function.Injective e →
+      ∀ (F : Finset (Finset γ)),
+        FranklA.UnionClosed F → (∀ B ∈ 𝔅, Finset.image e B ∈ F) → ∃ x ∈ X, F.card ≤ 2 * {A ∈ F | e x ∈ A}.card
+def FranklA.Certified : {β : Type} → [DecidableEq β] → Finset β → Finset (Finset β) → (β → ℝ) → Prop :=
+fun {β} [DecidableEq β] X 𝔅 c =>
+  (∀ x ∈ X, 0 ≤ c x) ∧
+    0 < ∑ x ∈ X, c x ∧
+      (∀ B ∈ 𝔅, B ⊆ X) ∧
+        ∀ 𝒢 ⊆ X.powerset,
+          (∀ A ∈ 𝒢, ∀ A' ∈ 𝒢, A ∪ A' ∈ 𝒢) →
+            (∀ A ∈ 𝒢, ∀ B ∈ 𝔅, A ∪ B ∈ 𝒢) → 0 ≤ ∑ A ∈ 𝒢, (2 * ∑ x ∈ A, c x - ∑ x ∈ X, c x)
+def FranklPoonen.uplus : {α : Type} → [DecidableEq α] → Finset (Finset α) → Finset (Finset α) → Finset (Finset α) :=
+fun {α} [DecidableEq α] ℒ 𝒦 => Finset.image (fun p => p.1 ∪ p.2) (ℒ ×ˢ 𝒦)
+def FranklPoonen.PoonenWeights : {α : Type} → [DecidableEq α] → Finset (Finset α) → (α → ℝ) → Prop :=
+fun {α} [DecidableEq α] ℒ c =>
+  (∀ i ∈ ℒ.biUnion id, 0 ≤ c i) ∧
+    ∑ i ∈ ℒ.biUnion id, c i = 1 ∧
+      ∀ 𝒦 ⊆ (ℒ.biUnion id).powerset,
+        FranklA.UnionClosed 𝒦 →
+          𝒦 = FranklPoonen.uplus ℒ 𝒦 → 1 / 2 * ↑𝒦.card ≤ ∑ i ∈ ℒ.biUnion id, c i * ↑{K ∈ 𝒦 | i ∈ K}.card
+def FranklA.IsKernelR : {β : Type} → Finset (Finset β) → (β → ℝ) → (Finset β → Finset β → ℝ) → Prop :=
+fun {β} F w K =>
+  (∀ A ∈ F, ∀ B ∈ F, 0 ≤ K A B) ∧
+    (∀ A ∈ F, ∀ B ∈ F, K A B ≠ 0 → A ⊆ B) ∧ (∀ A ∈ F, ∑ B ∈ F, K A B = 1) ∧ ∀ B ∈ F, ∑ A ∈ F, K A B ≤ 2 * ∑ x ∈ B, w x
+def FranklA.KFR : Prop :=
+∀ (β : Type) [inst : DecidableEq β] (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    (∃ A ∈ F, A.Nonempty) → ∃ w K, (∀ (x : β), 0 ≤ w x) ∧ ∑ x ∈ F.biUnion id, w x = 1 ∧ FranklA.IsKernelR F w K
+@FranklPoonen.poonen : ∀ {α : Type} [inst : DecidableEq α] (X : Finset α) (𝔅 : Finset (Finset α)),
+  (∀ B ∈ 𝔅, B ⊆ X) → (FranklPoonen.FCFamily X 𝔅 ↔ ∃ c, FranklA.Certified X 𝔅 c)
+@FranklPoonen.poonen_rat : ∀ {α : Type} [inst : DecidableEq α] (X : Finset α) (𝔅 : Finset (Finset α)),
+  (∀ B ∈ 𝔅, B ⊆ X) → (FranklPoonen.FCFamily X 𝔅 ↔ ∃ c, FranklA.Certified X 𝔅 fun x => ↑(c x))
+@FranklPoonen.poonen_theorem : ∀ {α : Type} [inst : DecidableEq α] (ℒ : Finset (Finset α)),
+  ∅ ∈ ℒ → (FranklPoonen.FCFamily (ℒ.biUnion id) ℒ ↔ ∃ c, FranklPoonen.PoonenWeights ℒ c)
+FranklPoonen.not_fcFamily_triangle : ¬FranklPoonen.FCFamily {0, 1, 2} {{0, 1, 2}}
+FranklPoonen.poonen_eq_form_needs_empty : (FranklPoonen.PoonenWeights {{0, 1, 2}} fun x => 1 / 3) ∧
+  ¬FranklPoonen.FCFamily {0, 1, 2} {{0, 1, 2}}
+@FranklPoonen.weighted_of_fcFamily : ∀ {α : Type} [inst : DecidableEq α] {X : Finset α} {𝔅 : Finset (Finset α)},
+  (∀ B ∈ 𝔅, B ⊆ X) →
+    FranklPoonen.FCFamily X 𝔅 →
+      ∀ (F : Finset (Finset α)),
+        FranklA.UnionClosed F →
+          𝔅 ⊆ F →
+            ∀ (ω : Finset α → ℝ),
+              (∀ A ∈ F, 0 ≤ ω A) →
+                (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) → ∃ x ∈ X, ∑ A ∈ F, ω A ≤ 2 * ∑ A ∈ F with x ∈ A, ω A
+@FranklPoonen.certified_map : ∀ {α : Type} [inst : DecidableEq α] {γ : Type} [inst_1 : DecidableEq γ] (e : α → γ),
+  Function.Injective e →
+    ∀ {X : Finset α} {𝔅 : Finset (Finset α)} {c : α → ℝ},
+      FranklA.Certified X 𝔅 c →
+        FranklA.Certified (Finset.image e X) (Finset.image (Finset.image e) 𝔅) fun y => ∑ x ∈ X with e x = y, c x
+@FranklA.hereditary_of_kernelR : ∀ {β : Type} (F : Finset (Finset β)) (w : β → ℝ) (K : Finset β → Finset β → ℝ),
+  FranklA.IsKernelR F w K → ∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, (2 * ∑ x ∈ A, w x - 1)
+@FranklA.kernel_of_hereditaryR : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)) (w : β → ℝ),
+  (∀ x ∈ F.biUnion id, 0 ≤ w x) →
+    (∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, (2 * ∑ x ∈ A, w x - 1)) → ∃ K, FranklA.IsKernelR F w K
+@FranklA.kernel_iff_hereditaryR : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)) (w : β → ℝ),
+  (∀ x ∈ F.biUnion id, 0 ≤ w x) →
+    ((∃ K, FranklA.IsKernelR F w K) ↔ ∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, (2 * ∑ x ∈ A, w x - 1))
+FranklA.hwr_iff_kfr : FranklA.HWR ↔ FranklA.KFR
+FranklA.frankl_iff_kfr : FranklA.Frankl ↔ FranklA.KFR
+FranklA.kf_iff_kfr : FranklA.KF ↔ FranklA.KFR
+@FranklC1.union_closed_weighted_any : ∀ {α : Type u_1} [inst : DecidableEq α] (F : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    ∀ (ω : Finset α → ℝ),
+      (∀ A ∈ F, 0 ≤ ω A) →
+        (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+          (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → ∃ x ∈ F.biUnion id, (3 - √5) / 2 * ∑ A ∈ F, ω A ≤ ∑ A ∈ F with x ∈ A, ω A
+@FranklC1.hereditary_golden_any : ∀ {α : Type u_1} [inst : DecidableEq α] (F : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    (∃ A ∈ F, A.Nonempty) →
+      ∃ w,
+        (∀ (x : α), 0 ≤ w x) ∧
+          ∑ x ∈ F.biUnion id, w x = 1 ∧
+            ∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → (3 - √5) / 2 * ↑V.card ≤ ∑ A ∈ V, ∑ x ∈ A, w x
+'FranklPoonen.poonen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklPoonen.poonen_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklPoonen.poonen_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklPoonen.not_fcFamily_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklPoonen.poonen_eq_form_needs_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklPoonen.weighted_of_fcFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklPoonen.certified_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.hereditary_of_kernelR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.kernel_of_hereditaryR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.kernel_iff_hereditaryR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.hwr_iff_kfr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.frankl_iff_kfr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.kf_iff_kfr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklC1.union_closed_weighted_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklC1.hereditary_golden_any' depends on axioms: [propext, Classical.choice, Quot.sound]

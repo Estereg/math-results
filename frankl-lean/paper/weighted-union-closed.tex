@@ -1,0 +1,699 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{corC1}{Corollary C1}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{Z}_{\ge 0}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\FC}{\mathrm{FC}}
+\newcommand{\FUNC}{\mathrm{FUNC}}
+\newcommand{\Wc}{\mathrm{W}}
+\newcommand{\HW}{\mathrm{HW}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\.}\makeatother
+\newcommand{\psistar}{\psi}
+
+\title[Frankl's conjecture and its monotone-weighted form]{Frankl's union-closed sets conjecture is equivalent to its monotone-weighted form}
+
+\author{Estereg (direction) and AI systems}
+\address{Repository \texttt{math-results}, directories \texttt{frankl-lean} and \texttt{lean}}
+\thanks{This work was produced by AI systems (Claude models, Anthropic) directed by the repository owner (Estereg). It has \emph{not} been peer reviewed. See Section~\ref{sec:limitations}.}
+
+\date{27 November 2026}
+
+\begin{document}
+
+\begin{abstract}
+Frankl's union-closed sets conjecture (FC) says that every finite union-closed family with a nonempty member has an element contained in at least half of its members. During Polymath11 (2016) Gowers formulated \emph{weighted FUNC}, in which the members carry nonnegative weights that are monotone under inclusion and one asks for an element carrying at least half of the total weight. Weighted FUNC implies FC, and T.~Fritz asked whether the converse holds. We prove that it does. \textbf{We do not prove Frankl's conjecture}; our main result is an equivalence between open statements.
+
+\emph{Theorem A:} FC is equivalent to weighted FUNC with real (or integer) weights, to a hereditary form (some probability vector on the ground set gives every up-set of the family average weight at least $1/2$), and to a kernel form. The new direction, FC $\Rightarrow$ weighted FUNC, applies FC to an explicit extension of a symmetric power of the family. A finitary mixing lemma replaces a limit argument. The other directions are linear-programming duality and a flow argument. \emph{Theorem B:} if the optimal constant $c^*$ of the union-closed problem is attained by some family, then weighted FUNC holds with constant $c^*$, so the weighted and unweighted optimal constants coincide. \emph{Theorem C} and \emph{Corollary C1} are short corollaries of known entropy theorems: every monotone weight has an element carrying at least $(3-\sqrt5)/2$ of the total weight. We also show that local (Poonen-type) certificates transfer to monotone weights. With Poonen's characterisation of FC-families, which we formalise, it follows that weighted FUNC holds for every union-closed family that contains an FC-family. We also check the hereditary form on every union-closed family with at most six points, with exact rational certificates verified by integer max-flow. This check is a computation: it depends on our enumeration and max-flow programs, and it is not formalised.
+
+The statements of Theorems A, B, C and Corollary C1, of the local certificates and of Poonen's characterisation are formalised in Lean~4 with Mathlib. This includes the kernel form with rational and with real $w$ and $K$, and the weighted form of Corollary C1 for an arbitrary ground type. The Lean proofs use only the standard axioms.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A family $\cF$ of finite sets is \emph{union-closed} if $A\cup B\in\cF$ whenever $A,B\in\cF$. Frankl's union-closed sets conjecture, which Frankl dates to 1979 (see the account in~\cite{BS15}), asserts:
+% BS15, Introduction: "following Frankl [26] date it to 1979"; first appearance in print a report by
+% D. Duffus in I. Rival (ed.), Graphs and Order (1985). Not cited separately here.
+
+\begin{conjecture}[FC]\label{conj:FC}
+Every finite union-closed family $\cF$ with a nonempty member has an element $x$ that lies in at least $|\cF|/2$ members of $\cF$.
+\end{conjecture}
+
+The survey of Bruhn and Schaudt~\cite{BS15} describes its history and the many special cases in which it is known. In 2022 Gilmer~\cite{Gil22} introduced an entropy method and proved the first constant lower bound: some element lies in at least $0.01|\cF|$ members. Within days, Alweiss, Huang and Sellke~\cite{AHS22}, Chase and Lovett~\cite{CL22}, Sawin~\cite{Saw22} and Pebody~\cite{Peb22} improved the constant to $\psistar:=(3-\sqrt5)/2\approx 0.38197$. Alweiss, Huang and Sellke reduce the bound to the inequality $h(x^2)\ge\varphi\,x\,h(x)$ on $[1/\varphi,1]$, $\varphi=(1+\sqrt5)/2$, which they check with computer assistance. They note that it had appeared earlier in Boppana's work on Boolean formulas~\cite{Bop85}, and Boppana later gave a short analytic proof~\cite{Bop23}. Slightly larger constants were obtained later; see Cambie's survey~\cite{Cam23} and the references in Section~\ref{sec:entropy}. The conjecture with constant $1/2$ remains open.
+
+\subsection*{Weighted FUNC and Fritz's question}
+In the Polymath11 project on the conjecture, Gowers proposed several strengthenings~\cite{Gow16a,Gow16c,Gow16d}. One of them, \emph{weighted FUNC}~\cite{Gow16d}, starts from a weight $\omega\ge0$ on the subsets of a ground set satisfying a geometric-mean condition. A.~Edgington observed that this condition is equivalent to: the support $\cF=\{\omega>0\}$ is union-closed, and $\omega$ is monotone on it, that is, $\omega(A)\le\omega(B)$ whenever $A\subseteq B$ are members of~$\cF$. Weighted FUNC asks for an element $x$ with
+\[
+  \sum_{A\in\cF,\ x\in A}\omega(A)\ \ge\ \tfrac12\sum_{A\in\cF}\omega(A).
+\]
+Taking $\omega\equiv1$ gives FC. Gowers called weighted FUNC ``a genuine strengthening'' of FC, because the uniform weight is not always the one that minimises the largest weighted frequency~\cite{Gow16d}. On 18 March 2016 T.~Fritz wrote~\cite{Fri16}: ``While I still don't know whether weighted FUNC follows from FUNC, there now is a proof that weighted FUNC with every weight a power of 2 follows from Poonen's strong FUNC''. The Polymath wiki~\cite{PolyWiki} lists weighted FUNC among the conjectures that imply FUNC. Its ``relationships'' section gives no converse implication.
+
+\subsection*{Results}
+All families below are finite families of finite sets. Precise definitions are in Section~\ref{sec:defs}.
+
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Theorem A} (Section~\ref{sec:A}). FC is equivalent to each of: weighted FUNC with real weights; weighted FUNC with integer weights; the \emph{hereditary form} HW (for every nontrivial union-closed $\cF$ there is a probability vector $w$ on the ground set with $\sum_{A\in\cV}(2w(A)-1)\ge0$ for every up-set $\cV$ of $\cF$); and the \emph{kernel form} K.
+\item \textbf{Theorem B} (Section~\ref{sec:B}). Let $c^*$ be the infimum, over nontrivial union-closed families, of the largest element frequency. If some family attains $c^*$, then weighted FUNC holds with constant $c^*$. In that case the weighted and unweighted problems have the same optimal constant.
+\item \textbf{Theorem C and Corollary C1} (Section~\ref{sec:entropy}). Entropy inequalities proved for arbitrary distributions transfer to monotone weights. In particular every monotone weight has an element carrying at least $\psistar$ of the total weight. This is a few lines on top of published theorems, and we regard it as folklore level.
+\item \textbf{Local certificates} (Section~\ref{sec:local}). A Poonen-type weight certificate for a subconfiguration of $\cF$ implies HW for $\cF$, and hence weighted FUNC for $\cF$. In particular HW holds when $\cF$ has a member of size $1$ or $2$. We also formalise Poonen's characterisation of FC-families by such certificates, so weighted FUNC holds for every union-closed family that contains an FC-family.
+\item \textbf{Computation} (Section~\ref{sec:evidence}). HW holds for every union-closed family on at most $6$ points. Each case is certified by an exact rational $w$, verified by integer max-flow. The check relies on our enumeration and max-flow programs and is not formalised.
+\end{itemize}
+
+\subsection*{What is and is not new}
+\begin{itemize}[leftmargin=1.5em]
+\item The statement of weighted FUNC is Gowers'~\cite{Gow16d}. The implication weighted FUNC $\Rightarrow$ FC is trivial.
+\item The equivalences weighted FUNC $\Leftrightarrow$ HW $\Leftrightarrow$ K for a fixed family are routine: LP duality (essentially the LP formulation recorded in~\cite{Gow16d}) and max-flow/min-cut. We include proofs for completeness.
+\item The implication \textbf{FC $\Rightarrow$ weighted FUNC} for all monotone weights is the part that may be new. A bounded literature search (Section~\ref{sec:prior}) did not find it. The power-of-two case is close to Fritz's 2016 remark, which derived it from Poonen's \emph{strong} FUNC. Our argument uses plain FC. The new ingredients are a normalisation (the exponent vanishes somewhere), a symmetric-power construction, and a finitary approximation (mixing) lemma.
+\item Theorem B: we found no source discussing attainment of the optimal constant, but our search for this point was minimal.
+\item Corollary C1 is an easy corollary of the entropy theorems of~\cite{AHS22,CL22,Saw22}, which hold for arbitrary distributions.
+\end{itemize}
+A bounded search that finds nothing is not proof of novelty, and this paper has not been refereed.
+
+\subsection*{Machine verification}
+The statements listed in Section~\ref{sec:lean} are proved in Lean~4 (toolchain and Mathlib v4.35.0) with axioms \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound} only. The modules of the main development were also replayed by Lean's kernel checker; the three later modules \lean{FranklPoonen}, \lean{FranklKernelR} and \lean{FranklC1Any} were compiled but not replayed (Section~\ref{sec:lean}). The Lean proof of FC $\Rightarrow$ weighted FUNC follows the argument of Section~\ref{sec:A}. An earlier written version of the approximation step, which used equidistribution modulo a prime, is \emph{not} the one formalised, and we do not use it here.
+
+\section{Definitions and statements}\label{sec:defs}
+
+A \emph{family} is a finite set $\cF$ of finite sets. Its \emph{ground set} is $U(\cF)=\bigcup\cF$. The family is \emph{nontrivial} if it has a nonempty member, and \emph{union-closed} (UC) if $A\cup B\in\cF$ for all $A,B\in\cF$. A nonempty UC family has a greatest member, namely $U(\cF)$. Order $\cF$ by inclusion. An \emph{up-set} of $\cF$ is a subfamily $\cV\subseteq\cF$ such that $A\in\cV$, $B\in\cF$ and $A\subseteq B$ imply $B\in\cV$. The empty subfamily is an up-set. Every nonempty up-set of a UC family contains $U(\cF)$ and is itself union-closed.
+
+For $\cG\subseteq\cF$ and an element $x$ write $\cG_x=\{A\in\cG:x\in A\}$. A \emph{weight} on $\cF$ is a function $\omega:\cF\to\RR_{\ge0}$. It is \emph{monotone} if $\omega(A)\le\omega(B)$ whenever $A\subseteq B$ are in $\cF$. Write
+\[
+  |\omega|=\sum_{A\in\cF}\omega(A),\qquad d_x(\omega)=\sum_{A\in\cF_x}\omega(A),
+\]
+and call $d_x(\omega)/|\omega|$ the \emph{share} of $x$. For a function $w$ on the ground set and a set $A$ put $w(A)=\sum_{x\in A}w(x)$, and for a subfamily $\cV$ put $w[\cV]=\sum_{A\in\cV}w(A)$. A \emph{probability vector on $U$} is $w:U\to\RR_{\ge0}$ with $w(U)=1$.
+
+\begin{definition}\label{def:statements}
+Let $c\in\RR$.
+\begin{enumerate}[label=(\roman*)]
+\item $\FUNC(c)$: every nontrivial UC family $\cF$ has an element $x$ with $|\cF_x|\ge c|\cF|$. Frankl's conjecture is $\FC=\FUNC(1/2)$.
+\item $\Wc_\cF(c)$, for a nontrivial UC family $\cF$: every monotone weight $\omega$ on $\cF$ that is positive on some nonempty member has an element $x\in U(\cF)$ with $d_x(\omega)\ge c|\omega|$. $\Wc(c)$ means that $\Wc_\cF(c)$ holds for all nontrivial UC $\cF$. $\Wc_{\NN}(c)$ is the same with integer-valued weights. \emph{Weighted FUNC} is $\Wc(1/2)$.
+\item $\HW_\cF(c)$: there is a probability vector $w$ on $U(\cF)$ with $w[\cV]\ge c|\cV|$ for every up-set $\cV$ of $\cF$. HW means that $\HW_\cF(1/2)$ holds for every nontrivial UC family $\cF$, that is, $\sum_{A\in\cV}(2w(A)-1)\ge0$ for every up-set $\cV$.
+\item A \emph{kernel} for $(\cF,w)$ is a function $K:\cF\times\cF\to\RR_{\ge0}$ such that $K(A,B)>0$ implies $A\subseteq B$, $\sum_{B}K(A,B)=1$ for every $A$, and $\sum_{A}K(A,B)\le2w(B)$ for every $B$. \emph{K} means: every nontrivial UC family $\cF$ admits a probability vector $w$ on $U(\cF)$ and a kernel for $(\cF,w)$.
+\end{enumerate}
+\end{definition}
+
+The hypothesis ``positive on a nonempty member'' in (ii) excludes only $\omega\equiv0$, for which no element can carry a positive share. (For a monotone weight on a nontrivial $\cF$, $\omega(\emptyset)>0$ forces $\omega>0$ on every member, so weights supported on $\{\emptyset\}$ do not occur.) Zero weights are allowed elsewhere, as in~\cite{Gow16d}. In a kernel, $K(A,\cdot)$ is a probability distribution on the members containing $A$. The column condition says that the resulting transport of the counting measure upwards is dominated by $2w$.
+
+\begin{theoremA}
+The following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+\item Frankl's conjecture $\FC$;
+\item weighted FUNC with integer weights, $\Wc_{\NN}(1/2)$;
+\item weighted FUNC with real weights, $\Wc(1/2)$;
+\item the hereditary form HW, which may be required with rational $w$;
+\item the kernel form K, which may be required with rational $w$ and $K$.
+\end{enumerate}
+Moreover, for each fixed nontrivial UC family $\cF$ and each $c\in\RR$, $\Wc_\cF(c)\Leftrightarrow\HW_\cF(c)$, and $\HW_\cF(1/2)$ holds with a given $w$ if and only if a kernel for $(\cF,w)$ exists.
+\end{theoremA}
+
+The only implication that is not routine is (a)$\Rightarrow$(c). It applies FC to families much larger than $\cF$, so it gives nothing for a single family: knowing FC for $\cF$ alone does not give $\Wc_\cF(1/2)$. Conversely, for a fixed family, $\Wc_\cF(1/2)$ implies FC for $\cF$ and for each of its nontrivial up-sets $\cV$: take $\omega=1_\cV$. This remark is not formalised.
+
+\section{Fixed-family dualities}\label{sec:dual}
+
+\begin{lemma}[layer cake]\label{lem:layer}
+A weight $\omega$ on $\cF$ is monotone if and only if $\omega=\sum_{i=1}^r\lambda_i1_{\cV_i}$ with $\lambda_i\ge0$ and up-sets $\cV_i$ of $\cF$. One may take $\cV_i=\{A:\omega(A)\ge\theta_i\}$, where $0=\theta_0<\theta_1<\dots<\theta_r$ are $0$ and the positive values of $\omega$, and $\lambda_i=\theta_i-\theta_{i-1}$.
+\end{lemma}
+
+\begin{proof}
+A nonnegative combination of indicators of up-sets is monotone. Conversely, the sets $\{\omega\ge\theta\}$ are up-sets when $\omega$ is monotone, and $\omega(A)=\sum_{i:\theta_i\le\omega(A)}(\theta_i-\theta_{i-1})$.
+\end{proof}
+
+\begin{proposition}[weighted $\Leftrightarrow$ hereditary]\label{prop:WH}
+Let $\cF$ be a nontrivial UC family and $c\in\RR$. Then $\Wc_\cF(c)\Leftrightarrow\HW_\cF(c)$.
+\end{proposition}
+
+\begin{proof}
+Let $U=U(\cF)$.
+
+($\Leftarrow$) Let $w$ be as in $\HW_\cF(c)$ and let $\omega$ be monotone, written as in Lemma~\ref{lem:layer}. Then
+\[
+  \sum_{x\in U}w(x)\,d_x(\omega)=\sum_{A\in\cF}\omega(A)w(A)=\sum_i\lambda_i\,w[\cV_i]\ \ge\ c\sum_i\lambda_i|\cV_i|=c|\omega|.
+\]
+Since $w$ is a probability vector on $U$, some $x\in U$ has $d_x(\omega)\ge c|\omega|$.
+
+($\Rightarrow$) Suppose $\HW_\cF(c)$ fails. If $c\le0$ every probability vector works, so $c>0$. Let $\Delta_U$ be the simplex of probability vectors on $U$ and $\Delta_{\mathfrak U}$ the simplex of probability vectors on the set $\mathfrak U$ of up-sets. Put $N_{x,\cV}=|\cV_x|-c|\cV|$. For $w\in\Delta_U$ we have $w[\cV]-c|\cV|=\sum_xw(x)N_{x,\cV}$, so the failure of $\HW_\cF(c)$ says
+\[
+  \max_{w\in\Delta_U}\ \min_{\lambda\in\Delta_{\mathfrak U}}\ w^{\top}N\lambda<0 .
+\]
+By von Neumann's minimax theorem there is $\lambda\in\Delta_{\mathfrak U}$ with $(N\lambda)_x<0$ for every $x\in U$. Let $\omega=\sum_\cV\lambda_\cV1_\cV$, a monotone weight by Lemma~\ref{lem:layer}. Then $d_x(\omega)-c|\omega|=(N\lambda)_x<0$ for every $x\in U$. The column of $N$ at the empty up-set is $0$, so $\lambda$ charges a nonempty up-set. Such an up-set contains $U$, which is a nonempty member, so $\omega(U)>0$. Hence $\Wc_\cF(c)$ fails.
+\end{proof}
+
+In Lean, minimax is replaced by Ville's theorem of the alternative, proved by Fourier--Motzkin elimination over an arbitrary ordered field (\lean{FranklLP.lean}). The data of the LP are rational. So if $\HW_\cF(c)$ holds for a rational $c$, it holds with a rational $w$, for instance a vertex of the feasible polytope.
+
+\begin{proposition}[hereditary $\Leftrightarrow$ kernel]\label{prop:HK}
+Let $\cF$ be a family and $w\ge0$ a function on $U(\cF)$. A kernel for $(\cF,w)$ exists if and only if $2w[\cV]\ge|\cV|$ for every up-set $\cV$ of $\cF$. If $w$ is rational, the kernel can be taken rational.
+\end{proposition}
+
+\begin{proof}
+If $K$ is a kernel and $\cV$ an up-set, then, because $K(A,B)>0$ forces $B\supseteq A$ and hence $B\in\cV$ for $A\in\cV$,
+\[
+  |\cV|=\sum_{A\in\cV}\sum_{B}K(A,B)\le\sum_{B\in\cV}\sum_{A}K(A,B)\le2w[\cV].
+\]
+Conversely, consider the network with a source $\sigma$, a sink $\tau$, a node $A^-$ and a node $B^+$ for each member, arcs $\sigma\to A^-$ of capacity $1$, arcs $A^-\to B^+$ of infinite capacity whenever $A\subseteq B$, and arcs $B^+\to\tau$ of capacity $2w(B)$. Let $(S,\bar S)$ be a cut of finite capacity and let $X=\{A:A^-\in S\}$. Every $B^+$ with $B\supseteq A$ for some $A\in X$ lies in $S$, so these members form the up-set $\cV$ generated by $X$. The capacity of the cut is therefore at least $|\cF\setminus X|+2w[\cV]\ge|\cF\setminus X|+|\cV|\ge|\cF|$. By the max-flow/min-cut theorem there is a flow of value $|\cF|$, and $K(A,B)=$ (flow on $A^-\to B^+$) is a kernel. With rational capacities an optimal flow can be chosen rational.
+\end{proof}
+
+The Lean proof (\lean{FranklA.kernel_iff_hereditary}) is stated for rational $w$ and derives the converse direction from Hall's marriage theorem after clearing denominators. The real case is \lean{FranklA.kernel_iff_hereditaryR}. It rounds $w$ up to a rational $w'\ge w$ arbitrarily close to $w$. Then $w'$ still satisfies the hypothesis, so it has a rational kernel, and that kernel violates the column bounds for $w$ by an arbitrarily small amount. By compactness of $[0,1]^{\cF\times\cF}$, these approximate kernels have a limit point, which is a kernel for $(\cF,w)$.
+
+\section{From unweighted to weighted: Theorem A}\label{sec:A}
+
+We prove a slightly more general statement, which also gives Theorem B. For integers $b\ge2$ and $m\ge1$ consider:
+
+\begin{definition}\label{def:ext}
+$\Ext(m,b)$: for every nontrivial UC family $\cK$ and every monotone $g:\cK\to\NN$ that vanishes on some member, there is an element $e$ with
+\[
+  m\sum_{A\in\cK}b^{g(A)}\ \le\ b\sum_{A\in\cK_e}b^{g(A)} .
+\]
+\end{definition}
+
+That is, $\Wc_\cK(m/b)$ for weights of the form $b^g$ with $\min g=0$. Since scaling the weight does not matter, the condition $\min g=0$ is only a normalisation. It is the reason plain FC suffices in the next lemma.
+
+\subsection{The extension lemma}
+
+\begin{lemma}[extension]\label{lem:ext}
+Let $\cH_0$ be a UC family with $\emptyset\in\cH_0$, $b:=|\cH_0|\ge2$, and every element of $U(\cH_0)$ in at most $m\ge1$ members of $\cH_0$. Suppose that every nontrivial UC family $\cF$ has an element $x$ with $m|\cF|\le b|\cF_x|$. Then $\Ext(m,b)$ holds.
+
+In particular ($\cH_0=\{\emptyset,\{p\}\}$, $b=2$, $m=1$): $\FC$ implies $\Ext(1,2)$.
+\end{lemma}
+
+\begin{proof}
+Let $\cK$ have ground set $E$, let $g$ be as in $\Ext(m,b)$, and let $g(A_0)=0$. Take disjoint copies $\{j\}\times U(\cH_0)$, $j=1,2,\dots$, disjoint from $E$. For $A\in\cK$ and $S=(S_1,\dots,S_{g(A)})\in\cH_0^{g(A)}$ put
+\[
+  \Phi(A,S)=A\cup\bigcup_{j=1}^{g(A)}\{j\}\times S_j,\qquad \widetilde\cK=\{\Phi(A,S):A\in\cK,\ S\in\cH_0^{g(A)}\}.
+\]
+$A$ is the trace of $\Phi(A,S)$ on $E$, and $S_j$ is its fibre over $j$, so $\Phi$ is injective.
+
+\emph{$\widetilde\cK$ is union-closed.} Let $A,A'\in\cK$ and $S,S'$ be tuples of lengths $g(A)$, $g(A')$. Put $A''=A\cup A'\in\cK$, so $g(A'')\ge\max(g(A),g(A'))$ by monotonicity. For $j\le g(A'')$ let $S''_j$ be the union of those of $S_j$, $S'_j$ that are defined. This is a member of $\cH_0$ because $\cH_0$ is UC, and $S''_j=\emptyset\in\cH_0$ if neither is defined. Then $\Phi(A,S)\cup\Phi(A',S')=\Phi(A'',S'')$. Here we use $\emptyset\in\cH_0$.
+
+\emph{Counting.} $\widetilde\cK$ is nontrivial and $|\widetilde\cK|=\sum_Ab^{g(A)}=:T$. An old element $e\in E$ lies in $\sum_{A\in\cK_e}b^{g(A)}$ members. A new element $(j,y)$ lies in
+\[
+  \sum_{A:\,g(A)\ge j}|(\cH_0)_y|\,b^{g(A)-1}\ \le\ \frac mb\sum_{A:\,g(A)\ge j}b^{g(A)}\ \le\ \frac mb\,(T-b^{g(A_0)})<\frac mb\,T
+\]
+members, since $j\ge1>g(A_0)$. By hypothesis some element $x$ of $\widetilde\cK$ satisfies $m|\widetilde\cK|\le b|\widetilde\cK_x|$. It is not new, so it is an old element $e$, and the inequality is the conclusion of $\Ext(m,b)$.
+\end{proof}
+
+\subsection{Symmetric powers}
+
+\begin{lemma}[symmetric power]\label{lem:sym}
+Assume $\Ext(m,b)$. Let $\cF$ be a nontrivial UC family, $k\ge0$, and $G:\cF^{k+1}\to\NN$ monotone for the coordinatewise inclusion order, invariant under permutations of the $k+1$ coordinates, and vanishing at some tuple. Then some element $x$ satisfies
+\[
+  m\sum_{\vec A\in\cF^{k+1}}b^{G(\vec A)}\ \le\ b\sum_{\vec A\in\cF^{k+1},\ x\in A_0}b^{G(\vec A)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Index the coordinates by $0,\dots,k$ and let $\cK=\{\bigcup_{i}A_i\times\{i\}:\vec A\in\cF^{k+1}\}$ on $U(\cF)\times\{0,\dots,k\}$. This family is nontrivial and union-closed, the map $\vec A\mapsto\bigcup_iA_i\times\{i\}$ is a bijection, and inclusion in $\cK$ is the coordinatewise order. So $G$ is a monotone exponent on $\cK$ with a zero, and $\Ext(m,b)$ gives an element $(x,i)$ with $m\sum b^G\le b\sum_{x\in A_i}b^G$. The transposition of the coordinates $0$ and $i$ is a bijection of $\cF^{k+1}$ that preserves $G$ and maps $\{x\in A_i\}$ onto $\{x\in A_0\}$.
+\end{proof}
+
+\subsection{A finitary mixing lemma}
+
+Fix a finite nonempty index set $S$, a function $a:S\to\NN$, and integers $q\ge1$, $b\ge2$. Suppose some $s_0\in S$ has $a(s_0)=0$ and some $s_1\in S$ has $\gcd(a(s_1),q)=1$. Let $D=\max_Sa$. Define $T_k:\NN\to\mathbb Z_{>0}$ by
+\[
+  T_0(c)=b^{\lfloor c/q\rfloor},\qquad T_{k+1}(c)=\sum_{s\in S}T_k(c+a(s)),
+\]
+so that, by induction,
+\begin{equation}\label{eq:tuples}
+  T_k(c)=\sum_{t\in S^k}b^{\lfloor (c+a(t_1)+\dots+a(t_k))/q\rfloor}.
+\end{equation}
+Put $r_k(c)=T_k(c+1)/T_k(c)$.
+
+\begin{lemma}[mixing]\label{lem:mix}
+In this setting:
+\begin{enumerate}[label=(\roman*)]
+\item $T_k(c+q)=bT_k(c)$, and $T_k$ is nondecreasing in $c$. Hence $r_k$ is $q$-periodic, and $\lo_k:=\min_cr_k(c)$, $\hi_k:=\max_cr_k(c)$ exist.
+\item $1\le\lo_0\le\lo_1\le\cdots\le\hi_1\le\hi_0\le b$, and $\lo_k^q\le b\le\hi_k^q$.
+\item With $\delta=1/(|S|b^D)$ we have $\hi_{k+q}-\lo_{k+q}\le(1-\delta^q)(\hi_k-\lo_k)$. Hence $\hi_k-\lo_k\to0$ as $k\to\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Both claims hold for $T_0$ and pass to $T_{k+1}$ by the recursion.
+
+(ii) $r_0(c)\in\{1,b\}$. Next,
+\[
+  T_{k+1}(c+1)=\sum_sT_k(c+a(s)+1)\in[\lo_k,\hi_k]\cdot\sum_sT_k(c+a(s))=[\lo_k,\hi_k]\cdot T_{k+1}(c),
+\]
+so the windows are nested. The product $\prod_{c=0}^{q-1}r_k(c)=T_k(q)/T_k(0)=b$ gives $\lo_k^q\le b\le\hi_k^q$.
+
+(iii) First, $T_k(c+a(s))\le T_k(c+Dq)=b^DT_k(c)$, so $T_{k+1}(c)\le|S|b^DT_k(c)$, that is,
+\begin{equation}\label{eq:delta}
+  T_k(c)\ \ge\ \delta\,T_{k+1}(c).
+\end{equation}
+Fix $k$, write $\lo=\lo_k$, $\hi=\hi_k$, $a_1=a(s_1)$, and choose $c_\star$ with $r_k(c_\star)=\hi$. We claim that for $0\le i\le q$:
+\begin{quote}
+($P_i$) if $c+ja_1\equiv c_\star\pmod q$ for some $0\le j\le i$, then $T_{k+i}(c+1)-\lo\,T_{k+i}(c)\ge(\hi-\lo)\delta^iT_{k+i}(c)$.
+\end{quote}
+For $i=0$ we have $c\equiv c_\star$, so $r_k(c)=\hi$ by periodicity. Assume $(P_i)$ and let $c+ja_1\equiv c_\star$ with $j\le i+1$. Then
+\[
+  T_{k+i+1}(c+1)-\lo\,T_{k+i+1}(c)=\sum_{s\in S}\bigl[T_{k+i}(c+a(s)+1)-\lo\,T_{k+i}(c+a(s))\bigr].
+\]
+Every bracket is $\ge0$ because $\lo\le\lo_{k+i}$. If $j=0$, the bracket for $s=s_0$ has offset $c$, and $(P_i)$ applies to $c$ with $j=0$. If $j\ge1$, the bracket for $s=s_1$ has offset $c'=c+a_1$, and $c'+(j-1)a_1\equiv c_\star$ with $j-1\le i$. In both cases the bracket is at least $(\hi-\lo)\delta^iT_{k+i}(c)$, using $T_{k+i}(c+a_1)\ge T_{k+i}(c)$. By~\eqref{eq:delta} this is at least $(\hi-\lo)\delta^{i+1}T_{k+i+1}(c)$, which proves $(P_{i+1})$.
+
+Since $a_1$ is invertible modulo $q$, every $c$ satisfies $c+ja_1\equiv c_\star$ for some $j<q$. So $(P_q)$ gives $\lo_{k+q}\ge\lo+(\hi-\lo)\delta^q$, while $\hi_{k+q}\le\hi$. Hence $\hi_k-\lo_k\le(b-1)(1-\delta^q)^{\lfloor k/q\rfloor}$.
+\end{proof}
+
+In Lean (\lean{FranklA.contract}, \lean{FranklA.exists_tight_bound}, and \lean{FranklOpt} for general $b$) the same argument is run with rational windows $[\lo,\hi]$ that are not required to be tight. There one case split replaces the choice of $c_\star$, and the contraction factor is $1-\delta^q/2$.
+
+\subsection{Rounding the weight and comparing}
+
+\begin{lemma}[exponents]\label{lem:exp}
+Let $\cF$ be a UC family with greatest member $U$, let $\omega:\cF\to(0,\infty)$ be monotone and not constant, let $w_0=\min\omega$, attained at $s_0$, and let $q\ge1$. Put $a_0(A)=\lfloor q\log_b(\omega(A)/w_0)\rfloor$ and $a=a_0+1_{\{U\}}$ if $a_0(U)$ is even, $a=a_0$ otherwise. Then $a$ is monotone, $a(s_0)=0$, $a(U)=\max a$ is odd, and
+\begin{equation}\label{eq:sandwich}
+  b^{a(A)-1}\ \le\ (\omega(A)/w_0)^q\ \le\ b^{a(A)+1}\qquad(A\in\cF).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$a_0$ is monotone, $a_0\ge0$, and $b^{a_0}\le(\omega/w_0)^q<b^{a_0+1}$. Since $\omega$ is monotone and not constant, $\omega(U)>w_0$, so $s_0\ne U$ and $a(s_0)=a_0(s_0)=0$. Raising the value at the greatest member preserves monotonicity, because $A\subseteq B$ with $A=U$ forces $B=U$. The bounds~\eqref{eq:sandwich} follow from $a_0\le a\le a_0+1$.
+\end{proof}
+
+\begin{lemma}[comparison]\label{lem:compare}
+In the setting of Lemma~\ref{lem:mix} with $S=\cF$, let $a$ and $\omega$ satisfy~\eqref{eq:sandwich}. Let $\varepsilon>0$ with $(1+\varepsilon)^{qD}\le2$, let $k$ satisfy $\hi_k\le\lo_k+\varepsilon$, and put $M(A)=T_k(a(A))$. Then for all $A,A'\in\cF$
+\[
+  \bigl(M(A)\,\omega(A')\bigr)^q\ \le\ 2b^2\,\bigl(M(A')\,\omega(A)\bigr)^q .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\lo_k\ge1$, $\hi_k\le\lo_k(1+\varepsilon)$. With Lemma~\ref{lem:mix}(ii) this gives $\hi_k^q\le b(1+\varepsilon)^q$ and $\lo_k^{-q}\le b^{-1}(1+\varepsilon)^q$. If $j:=a(A)-a(A')\ge0$, then $M(A)\le\hi_k^jM(A')$, so $M(A)^q\le b^j(1+\varepsilon)^{qj}M(A')^q\le2b^jM(A')^q$ because $j\le D$. By~\eqref{eq:sandwich}, $\omega(A')^q\le b^{2-j}\omega(A)^q$. If $j:=a(A')-a(A)>0$, then $M(A')\ge\lo_k^jM(A)$, so $M(A)^q\le2b^{-j}M(A')^q$, and $\omega(A')^q\le b^{j+2}\omega(A)^q$. Multiply.
+\end{proof}
+
+\begin{lemma}[transfer of an abundance inequality]\label{lem:transfer}
+Let $M,\omega>0$ on a finite set $S$, let $X\subseteq S$, and suppose $M(s)\omega(s')\le\rho\,M(s')\omega(s)$ for all $s,s'$. If $m\sum_SM\le b\sum_XM$, then $m\sum_S\omega\le\rho\,b\sum_X\omega$.
+\end{lemma}
+
+\begin{proof}
+Let $t=\omega/M$. The hypothesis says $t(s')\le\rho\,t(s)$, so $\max t\le\rho\min t$. Then $m\sum_S\omega\le(\max t)\,m\sum_SM\le(\max t)\,b\sum_XM\le(\max t/\min t)\,b\sum_X\omega$.
+\end{proof}
+
+The Lean version (\lean{FranklA.weights_transfer}) records the cruder factor $\rho^2$. Either factor suffices below.
+
+\subsection{From $\Ext$ to weighted statements}
+
+\begin{proposition}\label{prop:extW}
+Let $b\ge2$ and $m\ge1$ be integers. Then $\Ext(m,b)$ implies $\Wc(m/b)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: integer weights, positive everywhere.} Let $\cF$ be nontrivial UC and $\omega:\cF\to\mathbb Z_{>0}$ monotone. Suppose, for a contradiction, that $b\,d_x(\omega)<m|\omega|$ for every $x$. Since these are integers, $b\,d_x(\omega)\le s-1$, where $s:=m|\omega|\ge1$.
+
+If $\omega$ is constant, $\Ext(m,b)$ with $g\equiv0$ gives $x$ with $m|\cF|\le b|\cF_x|$. Multiplying by the constant value contradicts the assumption. (This covers $|\cF|=1$.)
+
+Otherwise let $\rho=1+1/(2s)$ and let $q$ be a power of $2$ with $\rho^q\ge2b^2$. Let $a$ be as in Lemma~\ref{lem:exp}, $D=a(U)$, $s_1=U$. Then $\gcd(a(U),q)=1$ since $a(U)$ is odd, and $a(s_0)=0$, so Lemma~\ref{lem:mix} applies with $S=\cF$. Let $\varepsilon=1/(2qD)$, so that $(1+\varepsilon)^{qD}\le e^{1/2}<2$, and choose $k$ with $\hi_k-\lo_k\le\varepsilon$. On $\cF^{k+1}$ define
+\[
+  G(A_0,\dots,A_k)=\Bigl\lfloor\tfrac1q\textstyle\sum_{i=0}^ka(A_i)\Bigr\rfloor .
+\]
+It is monotone, symmetric, and $G(s_0,\dots,s_0)=0$. Lemma~\ref{lem:sym} gives $x$ with $m\sum b^G\le b\sum_{x\in A_0}b^G$. By~\eqref{eq:tuples}, the sum of $b^G$ over the tuples with $A_0=B$ is $T_k(a(B))=M(B)$. Hence $m\sum_{B\in\cF}M(B)\le b\sum_{B\in\cF_x}M(B)$. Lemma~\ref{lem:compare} gives the hypothesis of Lemma~\ref{lem:transfer} with $(2b^2)^{1/q}\le\rho$ in place of $\rho$, so
+\[
+  s=m|\omega|\ \le\ \rho\,b\,d_x(\omega)\ \le\ \Bigl(1+\frac1{2s}\Bigr)(s-1)=s-1+\frac{s-1}{2s}<s,
+\]
+a contradiction.
+
+\emph{Step 2: integer weights.} Let $\omega\ge0$ be integer-valued, monotone, and positive on a nonempty member $A_1$. Its support $\cV=\{\omega>0\}$ is an up-set, hence UC, and it is nontrivial because it contains $A_1$. Restricting to $\cV$ changes neither $|\omega|$ nor any $d_x(\omega)$, so Step~1 applies. The element obtained satisfies $d_x(\omega)>0$, so it lies in $U(\cF)$. This proves $\Wc_{\NN}(m/b)$.
+
+\emph{Step 3: real weights.} Let $\omega$ be real, monotone, nonnegative and positive on $A_1$. For integers $N\ge1/\omega(A_1)$ the weight $\omega_N=\lfloor N\omega\rfloor$ is integer-valued, monotone, and positive on $A_1$. By Step~2 there is $x_N\in U(\cF)$ with $m|\omega_N|\le b\,d_{x_N}(\omega_N)$. Some $x$ equals $x_N$ for infinitely many $N$. Dividing by $N$ and letting $N\to\infty$ gives $m|\omega|\le b\,d_x(\omega)$.
+\end{proof}
+
+\subsection{Proof of Theorem A}
+
+\begin{proof}[Proof of Theorem A]
+(a)$\Rightarrow$(c): Lemma~\ref{lem:ext} with $\cH_0=\{\emptyset,\{p\}\}$ gives $\Ext(1,2)$, and Proposition~\ref{prop:extW} gives $\Wc(1/2)$. (c)$\Rightarrow$(b) is trivial, and (b)$\Rightarrow$(a) follows by taking $\omega\equiv1$. (c)$\Leftrightarrow$(d) holds family by family by Proposition~\ref{prop:WH} with $c=1/2$, and the rational choice of $w$ is the remark after it. (d)$\Leftrightarrow$(e) holds family by family by Proposition~\ref{prop:HK}.
+\end{proof}
+
+\begin{remark}[counterexample transfer]\label{rem:transfer}
+The proof is constructive in the following sense. Suppose $(\cF,\omega)$ violates $\Wc_\cF(1/2)$. By Step~3 we may take $\omega$ integer-valued. Then the parameters $q,k$ of Step~1 are explicit: the contraction of Lemma~\ref{lem:mix}(iii) bounds $k$. The cube extension (Lemma~\ref{lem:ext} with $\cH_0=\{\emptyset,\{p\}\}$) of the product family $\cF^{k+1}$ with exponent $G$ is then an explicit counterexample to FC. Its number of members is $\sum_BT_k(a(B))$, which is astronomically large. Only the contrapositive statement (\lean{FranklA.frankl_imp_mwf}) is formalised. The explicit construction is built inside its proof but is not exported as a theorem.
+\end{remark}
+
+\begin{remark}[which weighted form]
+If a condition $\mu(A\cup B)\ge M(\mu(A),\mu(B))$ holds on the support, with a mean $M$ strictly above $\min$ off the diagonal, then applying it to $A\subseteq B$ forces monotonicity on the support. For $M=\min$ the weighted statement is false for every positive constant (Wang~\cite{Wan26}). Thus the monotone form is a weighted form equivalent to FC, and the $\min$-type form is not. This remark is not formalised.
+\end{remark}
+
+\section{Theorem B: attained optimal constants}\label{sec:B}
+
+Let
+\[
+  c^*=\inf\Bigl\{\max_x\frac{|\cF_x|}{|\cF|}:\ \cF\text{ a nontrivial UC family}\Bigr\},\qquad c^*_\Wc=\sup\{c:\Wc(c)\}.
+\]
+$\FUNC(c)$ holds exactly when $c\le c^*$. Since $\Wc(c)\Rightarrow\FUNC(c)$ (take $\omega\equiv1$), we have $c^*_\Wc\le c^*$. The family $\{\emptyset,\{1\}\}$ shows $c^*\le1/2$, and $c^*\ge\psistar$ by~\cite{AHS22,CL22,Saw22,Peb22}. We say that $c^*$ is \emph{attained} if some nontrivial UC family $\cH_0$ has $\max_x|(\cH_0)_x|=c^*|\cH_0|$.
+
+\begin{theoremB}
+Let $c\in\RR$. Suppose $\FUNC(c)$ holds and some nontrivial UC family $\cH_0$ has $|(\cH_0)_y|\le c|\cH_0|$ for every element $y$. Then $\Wc(c)$ holds, and $\Wc(c')$ fails for every $c'>c$.
+
+Equivalently: if $c^*$ is attained, then $\Wc(c^*)$ holds and $c^*_\Wc=c^*$.
+\end{theoremB}
+
+\begin{proof}
+If $c\le0$, $\Wc(c)$ is trivial. Let $c>0$ and $b=|\cH_0|$.
+
+First, $\emptyset\in\cH_0$. Otherwise $\cH_0\cup\{\emptyset\}$ is a nontrivial UC family, and $\FUNC(c)$ gives $y$ with $c(b+1)\le|(\cH_0)_y|\le cb$, which is impossible.
+
+Next, $\FUNC(c)$ applied to $\cH_0$ gives $x_0$ with $cb\le m:=|(\cH_0)_{x_0}|\le cb$. So $m=cb$ is a positive integer, every element of $U(\cH_0)$ lies in at most $m$ members, and $b\ge2$ because $\cH_0$ contains $\emptyset$ and a nonempty member. $\FUNC(c)$ says that every nontrivial UC $\cF$ has $x$ with $m|\cF|\le b|\cF_x|$. Lemma~\ref{lem:ext} gives $\Ext(m,b)$, and Proposition~\ref{prop:extW} gives $\Wc(m/b)=\Wc(c)$.
+
+Finally, $\Wc(c')$ applied to $\cH_0$ with $\omega\equiv1$ gives $y$ with $c'b\le|(\cH_0)_y|\le cb$, so $c'\le c$.
+
+For the reformulation: the hypotheses say exactly that $c=c^*$ and that $\cH_0$ attains it.
+\end{proof}
+
+\begin{remark}
+(1) If $c^*$ is attained, it is rational: $c^*=m/b$ with $b=|\cH_0|$.
+(2) If FC is true, then $c^*=1/2$ is attained by $\{\emptyset,\{1\}\}$, and Theorem B reproves (a)$\Rightarrow$(c) of Theorem A. This is formalised separately as a cross-check (\lean{AuditV.frankl_imp_mwfr_via_B}). It goes through the base-$b$ machinery rather than the base-$2$ files.
+(3) If $c^*$ is not attained, we know nothing. Families within $\varepsilon$ of $c^*$ would have to beat a dilution factor that depends on their size.
+\end{remark}
+
+\section{Entropy bounds transfer to monotone weights}\label{sec:entropy}
+
+All entropies are in nats, $h(p)=-p\log p-(1-p)\log(1-p)$, and $H(P)$ is the Shannon entropy of a distribution $P$ on $2^E$ for a finite set $E$. A \emph{self-coupling} of $P$ is a random pair $(A,B)$ whose two marginals both equal $P$.
+
+\begin{definition}
+For a finite set $E$ and $c\in\RR$, let $\mathrm{E}_E(c)$ be the statement: every distribution $P$ on $2^E$ with $H(P)>0$ and $\Pr_P[x\in A]<c$ for all $x\in E$ has a self-coupling $(A,B)$ with $H(A\cup B)>H(P)$.
+\end{definition}
+
+\begin{theoremC}
+Let $E$ be finite and $c\le1$. If $\mathrm{E}_E(c)$ holds, then $\Wc_\cF(c)$ holds for every nontrivial UC family $\cF$ of subsets of $E$.
+\end{theoremC}
+
+\begin{proof}
+Let $\omega$ be monotone and positive on a nonempty member, and let $\cV=\{\omega>0\}$. This is an up-set, hence UC, and nontrivial. Put $Z=|\omega|$ and $P=\omega/Z$ on $\cV$. The marginal $\Pr_P[x\in A]$ is the share of $x$. Suppose every share is $<c$. Then $|\cV|\ge2$: if $\cV=\{U\}$ with $U$ nonempty, the elements of $U$ have share $1\ge c$. So $H(P)>0$. Take the coupling given by $\mathrm{E}_E(c)$ and let $Q$ be the law of $A\cup B$. If $A,B\in\cV$, then $A\cup B\in\cF$ and $\omega(A\cup B)\ge\omega(A)>0$. So $Q$ is supported on $\cV$, and $\mathbb E\log\omega(A\cup B)\ge\mathbb E\log\omega(A)$. By Gibbs' inequality, since $Q\ll P$,
+\[
+  H(Q)\le-\sum_TQ(T)\log P(T)=\log Z-\mathbb E\log\omega(A\cup B)\le\log Z-\mathbb E\log\omega(A)=H(P),
+\]
+contradicting $H(Q)>H(P)$.
+\end{proof}
+
+Only two properties of the coupling are used: both marginals equal $P$, and the entropy increase is strict.
+
+\begin{corC1}
+For every nontrivial UC family $\cF$ and every monotone weight $\omega$ on $\cF$ that is positive on a nonempty member, some element $x$ has $d_x(\omega)\ge\psistar|\omega|$, where $\psistar=(3-\sqrt5)/2$. Equivalently (Proposition~\ref{prop:WH}), there is a probability vector $w$ on $U(\cF)$ with $w[\cV]\ge\psistar|\cV|$ for every up-set $\cV$ of $\cF$.
+\end{corC1}
+
+\begin{proof}
+By Theorem C it suffices to prove $\mathrm{E}_E(\psistar)$ with the independent coupling. Let $P$ have $H(P)>0$ and all marginals $<\psistar$, and let $u$ be the largest marginal. Then $u>0$, since otherwise $P=\delta_\emptyset$. Sawin's Theorem~2~\cite{Saw22} is stated for independent samples $A,B$ from an \emph{arbitrary} distribution on $2^{[n]}$ with all marginals at most $u\le\psistar$. It gives $H(A\cup B)\ge H(A)\,h(2u-u^2)/h(u)$. For $0<u<\psistar$ we have $h(2u-u^2)>h(u)$, because $|2u-u^2-\tfrac12|<\tfrac12-u$ is equivalent to $u^2-3u+1>0$. So $H(A\cup B)>H(A)$. The equivalent entropy lemmas of~\cite{AHS22,CL22} can be used in the same way.
+\end{proof}
+
+The unweighted case ($\omega\equiv1$) is the theorem of~\cite{AHS22,CL22,Saw22,Peb22}. The weighted statement is a few-line corollary of results stated for arbitrary distributions. We did not find it written down, but we regard it as folklore level. The Lean proof does not use~\cite{Saw22}. It proves $\mathrm{E}_E(c)$ for $1\le\varphi(1-c)$, $\varphi=(1+\sqrt5)/2$, from Boppana's inequality $h(x^2)\ge\varphi\,x\,h(x)$~\cite{Bop23} (\lean{Sharp1.one_var_sharp}), through a two-variable inequality and an induction on the support in the style of Gilmer and Chase--Lovett (\lean{FranklH}, \lean{FranklJ}). The Lean statements \lean{FranklK.union_closed_weighted} and \lean{FranklC1.hereditary_golden} assume a \lean{Fintype} ground type. \lean{FranklC1.union_closed_weighted_any} and \lean{FranklC1.hereditary_golden_any} hold for an arbitrary ground type with decidable equality, in any universe. They transport the family to a finite type, and the weight along with it.
+
+\begin{remark}[larger constants, conditional]
+Later works give constants slightly above $\psistar$: Yu~\cite{Yu22}, Cambie~\cite{Cam22}, Liu~\cite{Liu23}, Jiang~\cite{Jia26} and Costa--Sadhu~\cite{CS26} (up to $0.38288525$; the last two are computer-assisted 2026 preprints). Some of their entropy statements may be formulated for self-couplings of an arbitrary law, in the form $\mathrm{E}_E(c)$. Where that holds, Theorem C transfers their constants to monotone weights. We have not checked the statements one by one, nor the computer-assisted proofs, and none of this is formalised.
+\end{remark}
+
+\section{Local certificates}\label{sec:local}
+
+\begin{definition}[certified configuration]\label{def:cert}
+A \emph{certified configuration} is a triple $(X,\cB,c)$ with $X$ a finite set, $\cB\subseteq2^X$, and $c:X\to\RR_{\ge0}$ with $c(X)>0$, such that every UC family $\cG\subseteq2^X$ that is closed under union with the members of $\cB$ (that is, $G\in\cG$, $B\in\cB\Rightarrow G\cup B\in\cG$) satisfies
+\[
+  \sum_{G\in\cG}\bigl(2c(G)-c(X)\bigr)\ \ge\ 0 .
+\]
+\end{definition}
+
+This is the weight condition in Poonen's characterisation of FC-families~\cite{Poo92} (Theorem~\ref{thm:poonen} below; see Remark~\ref{rem:poonen-form} for the precise form).
+
+\begin{lemma}\label{lem:cert-upset}
+Let $(X,\cB,c)$ be certified and let $\cF$ be a UC family with $\cB\subseteq\cF$. Then every up-set $\cV$ of $\cF$ satisfies $\sum_{A\in\cV}\bigl(2c(A\cap X)-c(X)\bigr)\ge0$.
+\end{lemma}
+
+\begin{proof}
+Partition $\cV$ by the part $R=A\setminus X$ outside $X$. The map $A\mapsto A\cap X$ is injective on each class $\cV_R=\{A\in\cV:A\setminus X=R\}$. Its image $\cG_R$ is UC: $A\cup A'\in\cF$ contains $A$, so it lies in $\cV$, and $(A\cup A')\setminus X=R$. The image is also closed under union with each $B\in\cB$: $A\cup B\in\cF$ contains $A$, so it lies in $\cV$, and $(A\cup B)\setminus X=R$ because $B\subseteq X$. Apply the certificate to each $\cG_R$ and sum over $R$.
+\end{proof}
+
+\begin{corollary}\label{cor:cert}
+Under the hypotheses of Lemma~\ref{lem:cert-upset}, for every monotone weight $\omega$ on $\cF$,
+\[
+  \sum_{x\in X}c(x)\bigl(2d_x(\omega)-|\omega|\bigr)\ \ge\ 0,
+\]
+so some $x\in X$ has $d_x(\omega)\ge|\omega|/2$. If moreover $X\subseteq U(\cF)$, then $\HW_\cF(1/2)$ holds with $w=c/c(X)$ extended by $0$.
+\end{corollary}
+
+\begin{proof}
+The left side equals $\sum_A\omega(A)\bigl(2c(A\cap X)-c(X)\bigr)$. Apply Lemma~\ref{lem:layer} and Lemma~\ref{lem:cert-upset}. For the last claim, $w(A)=c(A\cap X)/c(X)$.
+\end{proof}
+
+The same sum shows that $x$ can be chosen with $c(x)>0$. The Lean statement \lean{FranklA.exists_of_certified} gives only $x\in X$ with $|\omega|\le2d_x(\omega)$, for every nonnegative monotone $\omega$ on $\cF$.
+
+\begin{proposition}\label{prop:small}
+If $X$ is nonempty and $|X|\le2$, then $(X,\{X\},1)$ is certified. Hence a UC family with a member of size $1$ or $2$ satisfies $\HW_\cF(1/2)$, and therefore weighted FUNC.
+\end{proposition}
+
+\begin{proof}
+Let $\cG\subseteq2^X$ be UC and closed under union with $X$. If $\cG\ne\emptyset$, then $X\in\cG$. For $|X|=1$ the terms are $+1$ for $X$ and $-1$ for $\emptyset$. For $|X|=2$ they are $+2$ for $X$, $0$ for singletons and $-2$ for $\emptyset$. In both cases the sum is $\ge0$. Then apply Corollary~\ref{cor:cert} with $X\in\cF$.
+\end{proof}
+
+The unweighted versions of Proposition~\ref{prop:small} are classical; see~\cite{BS15}. Let $X$ be a finite set and $\cB\subseteq2^X$. Call $\cB$ an \emph{FC-family on $X$} if every UC family $\cF$ with $\cB\subseteq\cF$, whose members may also contain points outside $X$, has an element $x\in X$ with $|\cF_x|\ge|\cF|/2$. Poonen's theorem~\cite{Poo92} characterises FC-families by the existence of certificates.
+
+\begin{theorem}[Poonen]\label{thm:poonen}
+Let $X$ be a finite set and $\cB\subseteq2^X$. Then $\cB$ is an FC-family on $X$ if and only if $(X,\cB,c)$ is certified for some $c$. The weight $c$ can be taken rational.
+\end{theorem}
+
+\begin{proof}[Sketch]
+If $(X,\cB,c)$ is certified, apply Corollary~\ref{cor:cert} with $\omega\equiv1$. Conversely, suppose that no certificate exists. Ville's theorem of the alternative over $\QQ$ gives integers $n_\cG\ge0$, indexed by the UC families $\cG\subseteq2^X$ that are closed under union with $\cB$, such that $\sum_\cG n_\cG\bigl(2|\cG_x|-|\cG|\bigr)<0$ for every $x\in X$. Glue together three parts with disjoint tags outside $X$: the union closure of $\cB$; a large multiple of $n_\cG$ tagged copies of each $\cG$; and the cube $2^X$, whose tag absorbs unions of different copies. The result is a UC family that contains $\cB$, and in it no element of $X$ lies in half of the members.
+\end{proof}
+
+\begin{sloppypar}
+In Lean the theorem is \lean{FranklPoonen.poonen}, with the rational version \lean{FranklPoonen.poonen_rat}. The definition \lean{FranklPoonen.FCFamily} lets the points outside $X$ range over an arbitrary type in \lean{Type}, through an injective map of $X$ into it. The glued family is \lean{FranklPoonen.poonenFamily}, and the theorems \lean{poonenFamily_unionClosed}, \lean{poonenFamily_contains} and \lean{imb_poonenFamily} give its three properties. Together with Corollary~\ref{cor:cert}, the theorem gives:
+\end{sloppypar}
+
+\begin{corollary}\label{cor:fcfamily}
+If $\cB$ is an FC-family on $X$ and $\cF$ is a UC family with $\cB\subseteq\cF$, then every monotone weight $\omega$ on $\cF$ has an element $x\in X$ with $d_x(\omega)\ge|\omega|/2$.
+\end{corollary}
+
+This is \lean{FranklPoonen.weighted_of_fcFamily}.
+
+\begin{remark}[the form of Poonen's condition]\label{rem:poonen-form}
+We did not consult Poonen's original paper~\cite{Poo92}. We compared Theorem~\ref{thm:poonen} with the form given by Bruhn and Schaudt~\cite[Theorem~16]{BS15}. For a family $\mathcal L$ with $X=\bigcup\mathcal L$, write $\mathcal L\uplus\cK=\{L\cup K:L\in\mathcal L,\ K\in\cK\}$. That form asks for $c\ge0$ with $c(X)=1$ and $\sum_{i\in X}c(i)|\cK_i|\ge|\cK|/2$ for every UC $\cK\subseteq2^X$ with $\cK=\mathcal L\uplus\cK$. If $\emptyset\in\mathcal L$, then $\cK\subseteq\mathcal L\uplus\cK$ always holds, so $\cK=\mathcal L\uplus\cK$ says exactly that $\cK$ is closed under union with $\mathcal L$, and the two conditions agree. This case is \lean{FranklPoonen.poonen_theorem}, whose hypothesis is $\emptyset\in\mathcal L$; union-closedness of $\mathcal L$ is not needed. Without $\emptyset\in\mathcal L$ the ``$=$'' form is wrong. For $\mathcal L=\{\{0,1,2\}\}$, only $\cK=\emptyset$ and $\cK=\{\{0,1,2\}\}$ satisfy $\cK=\mathcal L\uplus\cK$, and $c\equiv1/3$ passes the test. But $\mathcal L$ is not an FC-family: the families $\{\emptyset,\{i\},\{0,1,2\}\}$ are UC and closed under union with $\{0,1,2\}$, so a certificate would need $2c(i)\ge c(X)$ for $i=0,1,2$, which is impossible. In Lean this is \lean{FranklPoonen.poonen_eq_form_needs_empty}, with \lean{FranklPoonen.not_fcFamily_triangle}. So the ``$=$'' form is correct under the common convention that $\emptyset$ belongs to every union-closed family considered. Definition~\ref{def:cert} does not need that convention.
+\end{remark}
+
+\section{Computational evidence}\label{sec:evidence}
+
+For a nontrivial UC family $\cF$ define the \emph{hereditary margin}
+\[
+  t^*(\cF)=\max_{w}\ \min_{\emptyset\ne\cV}\ \frac1{|\cV|}\sum_{A\in\cV}\bigl(2w(A)-1\bigr),
+\]
+where $w$ ranges over probability vectors on $U(\cF)$ and $\cV$ over the nonempty up-sets. Then $\HW_\cF(1/2)\Leftrightarrow t^*(\cF)\ge0$. By the flow argument of Proposition~\ref{prop:HK}, $t^*$ is the optimum of a linear program in $w$, $t$ and one flow variable per cover relation of $(\cF,\subseteq)$.
+
+\begin{example}[margin zero]\label{ex:zero}
+Let $X_1,\dots,X_r$ be pairwise disjoint nonempty sets and $\cF=\{\bigcup_{i\in I}X_i:I\subseteq[r]\}$ (a \emph{block power set}; $r=1$ gives $\{\emptyset,S\}$, and singleton blocks give $2^{[r]}$). Every element lies in exactly half of the members, so for every $w$ the up-set $\cV=\cF$ gives $\sum_{A\in\cF}(2w(A)-1)=0$, and $t^*(\cF)\le0$. Let $w$ be any probability vector supported on $X_1$. The map $A\mapsto A\cup X_1$ injects $\{A\in\cV:A\not\supseteq X_1\}$ into $\{A\in\cV:A\supseteq X_1\}$ for every up-set $\cV$, so $w[\cV]\ge|\cV|/2$. Hence $t^*(\cF)=0$. In particular, \emph{it is not true} that the margin vanishes only for two-member families $\{\emptyset,S\}$ on at most six points, as an earlier note in our repository stated.
+\end{example}
+
+\subsection*{Reductions}
+If $\emptyset\notin\cF$, then every up-set of $\cF$ is an up-set of $\cF\cup\{\emptyset\}$, so $\HW$ for $\cF\cup\{\emptyset\}$ implies $\HW$ for $\cF$ with the same $w$. Families with a member of size $1$ or $2$ satisfy HW by Proposition~\ref{prop:small}.
+
+\subsection*{Computations}
+The programs are in the repository (\nolinkurl{frankl-lean/checks/}). Two C++ programs enumerate the UC families containing $\emptyset$ on $[n]$ (\nolinkurl{enum.cpp}, $n\le5$) and those on $[6]$ whose nonempty members all have size at least $3$ (\nolinkurl{enum_min.cpp}, one representative per isomorphism class). A Python script (\nolinkurl{canon_reps.py}) selects one representative per isomorphism class for $n\le5$. The enumeration gives $1{,}385{,}552$ families on $[5]$ in $14{,}664$ isomorphism classes, and $415{,}408$ classes on $[6]$ with all nonempty members of size at least $3$.
+
+For each class, \nolinkurl{exact_hw.py} tries candidate probability vectors $w$ with rational entries, in this order: uniform on a member of size $1$ or $2$ (Proposition~\ref{prop:small}), uniform on a minimal nonempty member, and a floating-point LP optimum rounded to rationals. A candidate is accepted only if an exact check succeeds: with $c(A)=2w(A)-1$, the minimum of $\sum_{A\in\cV}c(A)$ over all up-sets $\cV$ is a maximum-weight closure problem, which the script solves by integer max-flow after clearing denominators, and the candidate is accepted if this minimum is $\ge0$. Floating point only proposes candidates and never decides acceptance. The min-cut routine agrees with brute-force enumeration of up-sets on $7{,}437$ random instances on $4$ points and rejects a deliberately invalid $w$ (\nolinkurl{test_mincut.py}). The runs re-executed on 28 November 2026 found:
+\begin{itemize}[leftmargin=1.5em]
+\item all $14{,}663$ isomorphism classes of nontrivial UC families containing $\emptyset$ with ground set inside a $5$-point set are certified: $14{,}538$ by the size-$1$/$2$ certificate and $125$ by the uniform weight on a minimal nonempty member;
+\item all $415{,}407$ isomorphism classes of nontrivial UC families containing $\emptyset$ on a $6$-point set whose nonempty members all have size at least $3$ are certified: $415{,}404$ by the uniform weight on a minimal nonempty member and $3$ by a rounded LP vertex.
+\end{itemize}
+With the reductions, HW holds for every UC family on at most $6$ points. This is a computation in exact rational arithmetic, but it is not formalised: it depends on the correctness of the enumeration, the orbit reduction and the max-flow code. By Remark~\ref{rem:transfer}, a violation of HW for any of these families would have produced an explicit, very large counterexample to FC.
+
+The values of the margin $t^*$ itself were computed only in floating point (SciPy/HiGHS). Up to a tolerance of $10^{-7}$, the families with $t^*=0$ in the checked range are block power sets: $18$ classes on at most $5$ points and, on $6$ points, $5$ classes among the families whose nonempty members all have size at least $3$. This is a numerical observation, not a theorem. The repository notes also record searches for larger ground sets (seven and eight points with restricted weights, vertex-transitive families). These were not re-run for this paper, and we do not rely on them.
+
+\section{Related formalisations and prior art}\label{sec:prior}
+
+\subsection*{Formalisations}
+\begin{itemize}[leftmargin=1.5em]
+\item \texttt{google-deepmind/formal-conjectures}~\cite{FormalConj} states the conjecture, and the variant with Yu's constant, with \texttt{sorry}, and proves only small cases. Our \lean{FranklA.Frankl} is proved equivalent, at every universe level, to its statement \lean{UnionClosed.union_closed} (\lean{FranklA.frankl_iff_formalConjectures}).
+\item The GitHub repository \texttt{nuki019/union-closed-03830}~\cite{Nuki} (created 26 November 2026) claims kernel-checked Lean proofs of the unweighted bounds $0.38288525$ (Costa--Sadhu~\cite{CS26}) and $0.3830$, over \texttt{Fin n}. We have not verified these claims. The second goes beyond the published literature.
+\item B.~S.~Ho~\cite{Ho26} proved and formalised in Lean~4 a generalisation of Boppana's inequality. Its case $k=2$ is Boppana's inequality, so our \lean{Sharp1.one_var_sharp} is not the first Lean proof of it. Ho's repository contains no union-closed theorem.
+\item Isabelle: the AFP entry \emph{Transitive Union-Closed Families} by Koutsoukou-Argyraki and Paulson~\cite{AFP}, which formalises the Aaronson--Ellis--Leader case~\cite{AEL20}, and the formalisation of FC-families by Mari\'c, \v{Z}ivkovi\'c and Vu\v{c}kovi\'c~\cite{MZV12}.
+\end{itemize}
+In this bounded search we found no formalisation of a \emph{weighted} union-closed bound, or of Theorems~A or~B.
+
+\subsection*{Prior art for Theorem A}
+Sources read on 26--27 November 2026: the Polymath11 posts~\cite{Gow16a,Gow16c,Gow16d} with their comment threads (FUNC4 almost completely, the others by keyword search); the Polymath wiki snapshot~\cite{PolyWiki}; the survey~\cite{BS15}, whose only weights are weights on elements (Poonen, Knill) and size-dependent weights (Leck--Roberts--Simpson); and arXiv searches. The searches returned, among others, Zargar~\cite{Zar23} (constant $1/2$ for certain product weights, a special class of monotone weights), Gendler~\cite{Gen25} (product measures on the cube) and Wang~\cite{Wan26} (the $\min$-type weighted conjecture is false). None of these states FC $\Rightarrow$ weighted FUNC. Fritz's question~\cite{Fri16} has no later answer on the FUNC4 page. We did not re-read Poonen's paper~\cite{Poo92} for this question, or the work of Pulaj--Raymond--Theis and Balla--Bollob\'as--Eccles. The comment threads of FUNC1--FUNC3 were searched by keyword, not read in full.
+
+\section{Machine verification}\label{sec:lean}
+
+The Lean files are in the directory \texttt{lean/} of the repository~\cite{Repo}, which pins \nolinkurl{leanprover/lean4:v4.35.0} and Mathlib \texttt{v4.35.0}. The audit files \texttt{AuditV.lean} and \texttt{AuditF2.lean} print every statement below with all definitions unfolded, together with its axioms. The full listing is in \nolinkurl{frankl-lean/VERIFICATION.md}, Appendices~A and~B and the section ``F2 formalizations''. Every theorem listed depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The Frankl files contain no \texttt{sorry}, \texttt{admit}, \lean{native_decide}, \texttt{axiom}, \texttt{unsafe}, \lean{implemented_by}, \texttt{extern} or \texttt{opaque}. The only \lean{set_option} lines silence linters.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}}
+\toprule
+Result here & Lean name(s) & Scope / remark\\
+\midrule
+\endhead
+FC as stated in the literature & \lean{FranklA.Frankl}, \lean{FranklA.frankl_iff_formalConjectures} & ground type in \lean{Type}; proved equivalent to the formal-conjectures statement at every universe\\
+Thm A (a)$\Leftrightarrow$(b) & \lean{FranklA.frankl_iff_mwf} & $\mathbb N$-valued weights\\
+Thm A (a)$\Leftrightarrow$(c) & \lean{FranklA.frankl_iff_mwfr}, \lean{FranklA.mwf_iff_mwfr} & real weights\\
+Thm A (a)$\Leftrightarrow$(d) & \lean{FranklA.frankl_iff_hw}, \lean{FranklA.mwf_iff_hw}, \lean{FranklA.frankl_iff_hwr}, \lean{FranklA.hw_iff_hwr} & $\QQ$- and $\RR$-valued $w$\\
+Thm A (a)$\Leftrightarrow$(e) & \lean{FranklA.frankl_iff_kf}, \lean{FranklA.frankl_iff_kfr}, \lean{FranklA.kf_iff_kfr}, \lean{FranklA.hwr_iff_kfr} & $\QQ$-valued $w,K$ (\lean{KF}) and $\RR$-valued $w,K$ (\lean{KFR})\\
+Prop.~\ref{prop:WH} & \lean{FranklA.weighted_iff_hereditary} & every real $c$; Ville's theorem via Fourier--Motzkin\\
+Prop.~\ref{prop:HK} & \lean{FranklA.kernel_iff_hereditary}, \lean{FranklA.kernel_iff_hereditaryR} & rational $w$ (Hall's theorem); real $w$ (rational approximation and compactness)\\
+Lemma~\ref{lem:ext} ($b=2$) & \lean{FranklA.cube_extension} & \\
+Lemma~\ref{lem:ext} (general) & \lean{FranklOpt.ext_of_attained} & \\
+Lemma~\ref{lem:sym} & \lean{FranklA.symmetric_power}, \lean{FranklOpt.symmetric_power} & \\
+Lemmas~\ref{lem:mix}--\ref{lem:transfer} & \lean{FranklA.contract}, \lean{exists_tight_bound}, \lean{pair_bound}, \lean{weights_transfer}, \lean{aExp}; base-$b$ copies in \lean{FranklOpt} & non-tight rational windows; factor $\rho^2$\\
+Prop.~\ref{prop:extW}, Step 3 & \lean{FranklA.real_of_nat} & rounding $\lfloor N\omega\rfloor$\\
+Theorem B & \lean{FranklOpt.theorem_B}, \lean{FranklOpt.theorem_B_optimal} & real weights, all ground types in \lean{Type}\\
+Cross-check & \lean{AuditV.frankl_imp_mwfr_via_B} & Thm B at $c=1/2$, $\cH_0=\{\emptyset,\{()\}\}$\\
+Theorem C & \lean{FranklG.transfer} & finite ground type, $c\le1$\\
+Cor.~C1 (weighted) & \lean{FranklK.union_closed_weighted}, \lean{FranklC1.union_closed_weighted_any} & \lean{Fintype} ground type; the latter for any ground type in any universe\\
+Cor.~C1 (dual form) & \lean{FranklC1.hereditary_golden}, \lean{FranklC1.hereditary_golden_any} & \lean{Fintype} ground type; the latter for any ground type in any universe\\
+Cor.~C1, $\omega\equiv1$ & \lean{FranklK.union_closed_freq}, \lean{FranklC1.union_closed_freq_any} & the latter for any ground type, formal-conjectures style\\
+Boppana's inequality & \lean{Sharp1.one_var_sharp} & \\
+Lemma~\ref{lem:cert-upset}, Cor.~\ref{cor:cert} & \lean{FranklA.upset_of_certified}, \lean{weighted_of_certified}, \lean{exists_of_certified} & assumes a certified configuration\\
+Prop.~\ref{prop:small} & \lean{FranklA.certified_small}, \lean{FranklA.hwr_of_small_member} & real $w$\\
+Thm.~\ref{thm:poonen} & \lean{FranklPoonen.poonen}, \lean{FranklPoonen.poonen_rat} & any $X\supseteq\bigcup\cB$; outside points in any type in \lean{Type}\\
+Cor.~\ref{cor:fcfamily} & \lean{FranklPoonen.weighted_of_fcFamily} & real monotone weights\\
+Rem.~\ref{rem:poonen-form} & \lean{FranklPoonen.poonen_theorem}, \lean{FranklPoonen.poonen_eq_form_needs_empty}, \lean{FranklPoonen.not_fcFamily_triangle} & Bruhn--Schaudt form, hypothesis $\emptyset\in\mathcal L$; counterexample without it\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{Kernel replay}
+\texttt{lake env leanchecker} was run on the modules FranklA--F, FranklLP, FranklDual, FranklKernel, FranklStatement, FranklLocal, FranklOpt, FranklC1, FranklG, FranklH, EntIneq, FranklJ, Sharp1, FranklK and FranklI, and every module exited with status~$0$. One batch invocation was terminated by a signal (exit~143, cause not determined). Each of its modules was then re-run on its own, with exit~$0$. In an earlier session the two final theorems of \lean{FranklK}, with their whole dependency cone ($28{,}917$ declarations, Mathlib included), were also accepted by the independent checker \texttt{nanoda}, permitting only the three standard axioms. Both checkers rejected a deliberately false theorem (negative control). The checker binaries were used as shipped with the toolchain, and their provenance was not verified. Mathlib and the Lean kernel are trusted. The modules \lean{FranklPoonen}, \lean{FranklKernelR} and \lean{FranklC1Any}, added later, were compiled by \texttt{lake build} and audited by \texttt{AuditF2.lean} with the same three axioms, but \texttt{leanchecker} was not run on them.
+
+\subsection*{How the formal proofs differ from the text}
+The formal proof of FC $\Rightarrow$ weighted FUNC is finitary and rational. It treats $\mathbb N$-valued weights first, with $\rho=1+1/(2s)$ and $q=2^{n+1}$ for $n$ with $\rho^n\ge8$, and then deduces real weights by rounding. It compares weights and marginals in $q$-th powers, so no real exponents occur. The mixing windows are not tight, and the transfer loses $\rho^2$ instead of $\rho$. These differences do not change the statements. The proofs written in this paper follow the formal ones closely, but they are not themselves machine-checked text.
+
+\subsection*{Not formalised}
+\begin{enumerate}[leftmargin=1.5em]
+\item The conditional larger constants of Section~\ref{sec:entropy}, which would need the external entropy inequalities stated in the form $\mathrm{E}_E(c)$.
+\item Remark~\ref{rem:transfer} as an explicit construction with explicit $q,k$. Only the contrapositive is formal.
+\item The remarks ``$\Wc_\cF(1/2)$ implies FC for $\cF$ and its up-sets'' and ``a mean above $\min$ forces monotonicity''.
+\item An earlier written approximation argument (equidistribution modulo a prime), which is not used here.
+\item All computational evidence of Section~\ref{sec:evidence}.
+\end{enumerate}
+
+\section{Limitations and provenance}\label{sec:limitations}
+
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Frankl's conjecture is not proved here.} Theorem A is an equivalence between open statements. Theorem B is conditional on an attainment hypothesis that nobody currently knows how to check. Corollary C1 gives the constant $\psistar<1/2$ and is a short corollary of known theorems.
+\item The implication FC $\Rightarrow$ weighted FUNC is not effective for a single family. It uses FC for families whose size grows exponentially with the approximation parameters.
+\item Novelty is judged from a bounded literature search (Section~\ref{sec:prior}). Theorem B was not searched for separately.
+\item The computation of Section~\ref{sec:evidence} uses exact rational arithmetic, but it is a program run, not a formal proof. It depends on the enumeration code, the orbit reduction and the max-flow code.
+\item The Lean development is trusted modulo Mathlib, the Lean kernel and the checker binaries. The informal proofs in this paper were written to match the formal ones but are not machine-checked as text.
+\item This work, including the Lean proofs and this text, was produced by AI systems (Claude models by Anthropic), directed by the repository owner Estereg. Independent AI referee agents read the earlier written notes on which this paper is based and reported no mathematical error; this text itself has not been refereed. It has \emph{not} been peer reviewed, and no human mathematician has checked it.
+\end{itemize}
+
+\begin{thebibliography}{99}
+% Checked 28 Nov 2026 against the arXiv API, Crossref and the zbMATH Open API. Venues are given only where
+% Crossref or zbMATH lists one. For Gil22, CL22, Saw22, Peb22, Cam22, Bop23, Zar23, Gen25, Ho26, Jia26, CS26
+% and Wan26, zbMATH lists only the arXiv preprint, so no venue is given. The page of the Duffus report in
+% Rival (ed.), Graphs and Order (1985), the first printed statement according to BS15, was not verified.
+
+\bibitem{AEL20}
+J.~Aaronson, D.~Ellis and I.~Leader, \emph{A note on transitive union-closed families}, Electron.\ J.\ Combin.\ \textbf{28}(2) (2021), P2.3, doi:10.37236/9956; arXiv:2010.08795.
+
+\bibitem{AHS22}
+R.~Alweiss, B.~Huang and M.~Sellke, \emph{Improved lower bound for Frankl's union-closed sets conjecture}, Electron.\ J.\ Combin.\ \textbf{31}(3) (2024), P3.35, doi:10.37236/12232; arXiv:2211.11731.
+
+\bibitem{Bop85}
+R.~B.~Boppana, \emph{Amplification of probabilistic Boolean formulas}, in: 26th Annual Symposium on Foundations of Computer Science (SFCS 1985), IEEE, 1985, pp.~20--29, doi:10.1109/SFCS.1985.5.
+
+\bibitem{Bop23}
+R.~B.~Boppana, \emph{A useful inequality for the binary entropy function}, arXiv:2301.09664.
+
+\bibitem{BS15}
+H.~Bruhn and O.~Schaudt, \emph{The journey of the union-closed sets conjecture}, Graphs Combin.\ \textbf{31}(6) (2015), 2043--2074, doi:10.1007/s00373-014-1515-0; arXiv:1309.3297.
+
+\bibitem{Cam22}
+S.~Cambie, \emph{Better bounds for the union-closed sets conjecture using the entropy approach}, arXiv:2212.12500.
+
+\bibitem{Cam23}
+S.~Cambie, \emph{Progress on the union-closed conjecture and offsprings in winter 2022--2023}, Nieuw Arch.\ Wiskd.\ (5) \textbf{24}(4) (2023), 219--224; arXiv:2306.12351.
+
+\bibitem{CL22}
+Z.~Chase and S.~Lovett, \emph{Approximate union closed conjecture}, arXiv:2211.11689.
+
+\bibitem{CS26}
+S.~Costa and A.~Sadhu, \emph{Beyond Liu's $0.382709$ threshold for the union-closed sets conjecture}, arXiv:2610.02295 (2026).
+
+\bibitem{FormalConj}
+Google DeepMind, \emph{formal-conjectures}, GitHub repository \url{https://github.com/google-deepmind/formal-conjectures}, file \nolinkurl{FormalConjectures/Wikipedia/UnionClosed.lean}, statement \texttt{UnionClosed.union\_closed}.
+
+\bibitem{Fri16}
+T.~Fritz, comment of 18 March 2016 (\#comment-155439) on~\cite{Gow16d}.
+
+\bibitem{Gen25}
+G.~Gendler, \emph{Partial results for union-closed conjectures on the weighted cube}, arXiv:2504.13347.
+
+\bibitem{Gil22}
+J.~Gilmer, \emph{A constant lower bound for the union-closed sets conjecture}, arXiv:2211.09055.
+
+\bibitem{Gow16a}
+W.~T.~Gowers, \emph{FUNC1 --- strengthenings, variants, potential counterexamples}, blog post, 29 January 2016, \url{https://gowers.wordpress.com/2016/01/29/func1-strengthenings-variants-potential-counterexamples/}.
+
+\bibitem{Gow16c}
+W.~T.~Gowers, \emph{FUNC3 --- further strengthenings and variants}, blog post, 13 February 2016, \url{https://gowers.wordpress.com/2016/02/13/func3-further-strengthenings-and-variants/}.
+
+\bibitem{Gow16d}
+W.~T.~Gowers, \emph{FUNC4 --- further variants}, blog post, 22 February 2016, \url{https://gowers.wordpress.com/2016/02/22/func4-further-variants/}.
+
+\bibitem{Ho26}
+B.~S.~Ho, \emph{A generalization of Boppana's entropy inequality}, arXiv:2601.19327 (2026); Lean code at \url{https://github.com/boonsuan/entropy-inequality}.
+
+\bibitem{Jia26}
+Y.~Jiang, \emph{Entropy bounds and global couplings for union-closed families}, arXiv:2609.08291 (2026).
+
+\bibitem{AFP}
+A.~Koutsoukou-Argyraki and L.~C.~Paulson, \emph{Transitive Union-Closed Families}, Archive of Formal Proofs, January 2025.
+
+\bibitem{Liu23}
+J.~Liu, \emph{Improving the lower bound for the union-closed sets conjecture via conditionally IID coupling}, in: 2024 58th Annual Conference on Information Sciences and Systems (CISS), IEEE, 2024, pp.~1--6, doi:10.1109/CISS59072.2024.10480167; arXiv:2306.08824.
+
+\bibitem{MZV12}
+F.~Mari\'c, M.~\v{Z}ivkovi\'c and B.~Vu\v{c}kovi\'c, \emph{Formalizing Frankl's conjecture: FC-families}, in: Intelligent Computer Mathematics (CICM 2012), Lecture Notes in Comput.\ Sci.\ \textbf{7362}, Springer, 2012, pp.~248--263, doi:10.1007/978-3-642-31374-5\_17; arXiv:1207.3604.
+
+\bibitem{Nuki}
+\texttt{nuki019}, \emph{union-closed-03830}, GitHub repository, created 26 November 2026 (claims not verified by us).
+
+\bibitem{Peb22}
+L.~Pebody, \emph{Extension of a method of Gilmer}, arXiv:2211.13139.
+
+\bibitem{PolyWiki}
+Polymath wiki, \emph{Frankl's union-closed conjecture}, snapshot of 25 August 2025, \url{https://web.archive.org/web/20250825004641/http://michaelnielsen.org/polymath1/index.php?title=Frankl\%27s_union-closed_conjecture}.
+
+\bibitem{Poo92}
+B.~Poonen, \emph{Union-closed families}, J.\ Combin.\ Theory Ser.\ A \textbf{59}(2) (1992), 253--268, doi:10.1016/0097-3165(92)90068-6.
+
+\bibitem{Repo}
+Estereg, \emph{math-results}, GitHub repository \url{https://github.com/Estereg/math-results}, directories \texttt{lean/} and \texttt{frankl-lean/}.
+
+\bibitem{Saw22}
+W.~Sawin, \emph{An improved lower bound for the union-closed set conjecture}, arXiv:2211.11504.
+
+\bibitem{Wan26}
+Y.~Wang, \emph{The weighted union-set conjecture is false}, arXiv:2609.25101 (2026).
+
+\bibitem{Yu22}
+L.~Yu, \emph{Dimension-free bounds for the union-closed sets conjecture}, Entropy \textbf{25}(5) (2023), 767, doi:10.3390/e25050767; arXiv:2212.00658.
+
+\bibitem{Zar23}
+M.~Zargar, \emph{The union-closed sets conjecture for non-uniform distributions}, arXiv:2305.19338.
+
+\end{thebibliography}
+
+\end{document}

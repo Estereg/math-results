@@ -12,3 +12,8 @@ graffiti-343/dl/
 papers/**/*.aux
 papers/**/*.log
 papers/**/*.out
+# union-closed check by-products
+frankl-lean/checks/*.bin
+frankl-lean/checks/enum
+frankl-lean/checks/enum_min
+frankl-lean/checks/*.out
