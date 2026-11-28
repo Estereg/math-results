@@ -27,7 +27,7 @@ Every statement holds for every tree T with n ≥ 3.
 | Result | Statement | Status |
 |---|---|---|
 | Conjecture 343 | γt ≤ A(T̄) + ⌈c₂/2⌉, with or without the hypothesis D₂ ≠ ∅ | Lean: `graffiti_343`, `graffiti_343_general` |
-| Theorem B | 2γt ≤ n + c₂ + ε, where ε = 1 exactly for the paths P₄ₖ₊₂ and 0 otherwise | Lean: `theorem_B` |
+| Theorem B | 2γt ≤ n + c₂ + ε, where ε = 1 exactly for the paths P₄ₖ₊₂ and 0 otherwise | Lean: `theorem_B` (first proof), `theorem_B_induction` (second proof) |
 | Corollary C | γt ≤ ⌊n/2⌋ + ⌈c₂/2⌉ ≤ min{A(T̄), A(T)} + ⌈c₂/2⌉ | Lean: `corollary_C*`, `graffiti_343_general_self` |
 | Support bound | 2γt ≤ n + s₂ | Lean: `support_bound_sharp` |
 | Exact A(T̄) | A(T̄) = ⌊n/2⌋ + [n odd and T has ≥ (n−1)/2 leaves] | Lean: `annihilationNumber_compl_tree` |
@@ -35,7 +35,7 @@ Every statement holds for every tree T with n ≥ 3.
 | Paths | lower bounds 2γt(Pₙ) ≥ n and γt(P₄ₖ₊₂) ≥ 2k+2; explicit upper bounds (paper, Lemma "paths") | Lean: `path_lower`, `exceptional_path_lower`, `two_mul_totalDominationNumber_le_path` |
 | Exact γt(Pₙ), c₂(Pₙ) = 1, necessity of the exception | γt(Pₙ) = ⌊n/2⌋ + [n ≡ 2 mod 4] + [n odd]; 2γt(P₄ₖ₊₂) = n + c₂ + 1 | Lean: `totalDominationNumber_of_path`, `numCompDegTwo_eq_one_of_path`, `theorem_B_eq_of_exceptional` |
 | Sharpness (paper Prop. 5.1) | (a)–(c): P₄ₖ₊₂ and P₂ₘ₊₁ (m ≥ 3) attain equality in 343; the ceiling cannot become a floor. (d): for even n, T not exceptional and D₂ ≠ ∅, equality in 343 ⇔ 2γt = n + c₂. (d′): the same without the hypothesis D₂ ≠ ∅ | Lean: `sharp_a`, `sharp_b`, `sharp_c`, `sharp_d` (d), `sharp_d'` (d′) |
-| Second proof of Theorem B | induction along longest paths (paper, Appendix A) | written proof only; refereed, not formalized |
+| Second proof of Theorem B | induction along longest paths (paper, Appendix A) | Lean: `theorem_B_induction` (`TheoremBInduction.lean`), same statement as `theorem_B`; it does not use the support bound (dependency check in `AuditInduction.lean`) |
 
 All Lean theorems above depend only on `propext`, `Classical.choice` and `Quot.sound`. The sources
 contain no `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by` or `unsafe`.
@@ -120,6 +120,7 @@ lake env lean Graffiti343/Audit.lean            # literal 343 (with D₂ ≠ ∅
 lake env lean Graffiti343/AuditComplement.lean  # exact A(T̄), A(T̄) ≤ A(T), path lower bounds
 lake env lean Graffiti343/AuditB.lean           # Theorem B, Corollary C, 343 without D₂ ≠ ∅
 lake env lean Graffiti343/AuditSharp.lean       # paths, necessity of the exception, sharpness
+lake env lean Graffiti343/AuditInduction.lean   # second proof of Theorem B (Appendix A induction)
 cd .. && scripts/check_lean_hygiene.sh          # forbidden tokens + axiom audit of every audit file
 ```
 

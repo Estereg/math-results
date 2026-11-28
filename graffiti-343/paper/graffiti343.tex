@@ -46,7 +46,7 @@ The main step is the bound $2\gt(T)\le n+c(\gen{D_2})$ for every tree with $n\ge
 
 We also determine $A(\Tb)$ exactly for every tree on $n\ge3$ vertices: it equals $\fl{n/2}+1$ if $n$ is odd and $T$ has at least $(n-1)/2$ leaves, and $\fl{n/2}$ otherwise. In particular $A(\Tb)\le A(T)$. We discuss sharpness.
 
-The conjecture and every numbered theorem, proposition and corollary of the paper are formalized in Lean~4 with Mathlib (Theorem~B through its first proof); the formal proofs use only the standard axioms. A census of all $3{,}222{,}181{,}086$ trees with $3\le n\le28$ checked Conjecture~343 without the degree-two hypothesis, Theorem~B with exactly the paths $P_{4k+2}$ as exceptions, the formula for $A(\Tb)$, and $A(\Tb)\le A(T)$. The support bound and the remaining results were checked on all trees with $3\le n\le20$. This work was produced with AI systems and has been reviewed only by automated (AI) referees. We claim no priority.
+The conjecture and every numbered theorem, proposition and corollary of the paper are formalized in Lean~4 with Mathlib (Theorem~B through each of its two proofs); the formal proofs use only the standard axioms. A census of all $3{,}222{,}181{,}086$ trees with $3\le n\le28$ checked Conjecture~343 without the degree-two hypothesis, Theorem~B with exactly the paths $P_{4k+2}$ as exceptions, the formula for $A(\Tb)$, and $A(\Tb)\le A(T)$. The support bound and the remaining results were checked on all trees with $3\le n\le20$. This work was produced with AI systems and has been reviewed only by automated (AI) referees. We claim no priority.
 \end{abstract}
 
 \maketitle
@@ -268,7 +268,7 @@ where $\varepsilon(T)=1$ if $T=P_{4k+2}$ for some $k\ge1$, and $\varepsilon(T)=0
 If $T$ is not a path, Theorem~\ref{thm:support} and Lemma~\ref{lem:s2} give $2\gt\le n+s_2\le n+\cc$. If $T=P_n$, then $\cc=1$ by Lemma~\ref{lem:basic}(c), and Lemma~\ref{lem:path} gives $2\gt\le n+1+\varepsilon(T)$.
 \end{proof}
 
-A second, independent proof, by induction along longest paths, is given in Appendix~\ref{app:B}. It was found before we saw~\cite{levzzz}. The exception is necessary: for $T=P_{4k+2}$, Lemma~\ref{lem:basic}(c),(d) give $\cc=1$ and $2\gt\ge4k+4=n+\cc+1$.
+A second, independent proof, by induction along longest paths, is given in Appendix~\ref{app:B}. It was found before we saw~\cite{levzzz}, and it is formalized separately (Section~\ref{sec:lean}). The exception is necessary: for $T=P_{4k+2}$, Lemma~\ref{lem:basic}(c),(d) give $\cc=1$ and $2\gt\ge4k+4=n+\cc+1$.
 
 \begin{corollary}[Corollary C]\label{cor:C}
 For every tree $T$ on $n\ge3$ vertices,
@@ -341,7 +341,7 @@ $n$ & trees & brute-forced & $P_{4k+2}$ & $2\gt=n+\cc$ & equality in 343 & $D_2=
 
 \section{Machine verification in Lean}\label{sec:lean}
 
-The directory \nolinkurl{lean/Graffiti343/} of~\cite{ours} contains a formalization in Lean~4 with Mathlib of the conjecture and of every numbered theorem, proposition and corollary of this paper, and of the lemmas they use, with the exceptions listed at the end of this section. Theorem~B is formalized through its first proof; the longest-path induction of Appendix~\ref{app:B} is not formalized. The project builds with Lean \texttt{v4.35.0} and Mathlib at tag \texttt{v4.35.0} (revision \texttt{56a00585}); the root module \texttt{Graffiti343.lean} imports every file except the four audit files. Outside comments, the sources contain no \texttt{sorry}, \texttt{admit}, \texttt{axiom} declaration, \texttt{native\_decide}, \texttt{implemented\_by}, \texttt{unsafe}, \texttt{opaque} or \texttt{@[extern]}; the script \nolinkurl{scripts/check_lean_hygiene.sh} checks this (through \nolinkurl{scripts/lean_forbidden.py}, which strips comments and strings) and then runs every audit file and rejects any axiom other than the three standard ones.
+The directory \nolinkurl{lean/Graffiti343/} of~\cite{ours} contains a formalization in Lean~4 with Mathlib of the conjecture and of every numbered theorem, proposition and corollary of this paper, and of the lemmas they use, with the exceptions listed at the end of this section. Theorem~B is formalized twice: \texttt{theorem\_B} follows the support bound, and \texttt{theorem\_B\_induction} follows the longest-path induction of Appendix~\ref{app:B} without using the support bound. The project builds with Lean \texttt{v4.35.0} and Mathlib at tag \texttt{v4.35.0} (revision \texttt{56a00585}); the root module \texttt{Graffiti343.lean} imports every file except the five audit files. Outside comments, the sources contain no \texttt{sorry}, \texttt{admit}, \texttt{axiom} declaration, \texttt{native\_decide}, \texttt{implemented\_by}, \texttt{unsafe}, \texttt{opaque} or \texttt{@[extern]}; the script \nolinkurl{scripts/check_lean_hygiene.sh} checks this (through \nolinkurl{scripts/lean_forbidden.py}, which strips comments and strings) and then runs every audit file and rejects any axiom other than the three standard ones.
 
 \subsection*{Definitions}
 Each definition follows the catalogue (file \texttt{Defs.lean}).
@@ -369,7 +369,8 @@ The output of \texttt{\#check} is reproduced below, with line breaks adjusted.
 The first is the literal catalogue statement; the second drops the hypothesis $D_2\ne\emptyset$. The ceiling is taken in $\mathbb Q$, and \texttt{natCeil\_half} proves $\ce{c/2}=\fl{(c+1)/2}$.
 
 \subsection*{Correspondence with the paper}
-\begin{center}\footnotesize
+Table~\ref{tab:lean} lists the Lean theorem for each result.
+\begin{table}[htbp]\centering\footnotesize
 \begin{tabular}{@{}ll@{}}
 \toprule
 Paper & Lean theorem (file)\\
@@ -382,7 +383,8 @@ Lemma~\ref{lem:basic}(d) & \texttt{card\_le\_twice\_totalDominationNumber}, \tex
 Theorem~\ref{thm:support} & \texttt{support\_bound\_sharp} (\texttt{TheoremB})\\
 Lemma~\ref{lem:s2} & \texttt{card\_supports\_degTwo\_le\_or\_path} (\texttt{TheoremB});\\ & \quad the clause $\cc(P_n)=1$ is in \texttt{Sharp}\\
 Lemma~\ref{lem:path}, upper bounds & \texttt{two\_mul\_totalDominationNumber\_le\_path} (\texttt{TheoremB})\\
-Theorem~B & \texttt{theorem\_B}, \texttt{theorem\_B\_of\_not\_exceptional} (\texttt{TheoremB})\\
+Theorem~B & \texttt{theorem\_B}, \texttt{theorem\_B\_of\_not\_exceptional} (\texttt{TheoremB});\\
+ & \quad second proof: \texttt{theorem\_B\_induction} (\texttt{TheoremBInduction})\\
 Corollary~\ref{cor:C}, Theorem~\ref{thm:main} & \texttt{corollary\_C}, \texttt{corollary\_C\_compl\_nat}, \texttt{corollary\_C\_self\_nat},\\
  & \quad\texttt{graffiti\_343\_general}, \texttt{graffiti\_343\_general\_self} (\texttt{CorollaryC});\\
  & \quad middle inequality: \texttt{half\_card\_le\_annihilationNumber} (\texttt{Annihilation})\\
@@ -392,7 +394,8 @@ Lemma~\ref{lem:basic}(c),(d), Lemma~\ref{lem:path} & \texttt{numCompDegTwo\_eq\_
 Proposition~\ref{prop:sharp} & \texttt{sharp\_a}, \texttt{sharp\_b}, \texttt{sharp\_c}, \texttt{sharp\_d}, \texttt{sharp\_d'} (\texttt{Sharp})\\
 \bottomrule
 \end{tabular}
-\end{center}
+\caption{Results of the paper and their Lean theorems.}\label{tab:lean}
+\end{table}
 The main statements read, with implicit and instance binders omitted and $n=$\,\texttt{Fintype.card V}:
 \begin{Verbatim}[fontsize=\footnotesize]
 annihilationNumber_compl_tree : T.IsTree → 2 < n →
@@ -409,17 +412,18 @@ corollary_C : T.IsTree → 2 < n →
 \end{Verbatim}
 Here \texttt{supports T} is the set of vertices adjacent to a vertex of degree~$1$. The Lean proof of \texttt{support\_bound\_sharp} roots $T$ itself, rather than $T-R$, at a neighbour $r\ne f(s_0)$ of a support vertex $s_0$; since the vertices of $R$ are leaves other than $r$, the depths in $T$ and in $T-R$ agree on $T-R$, so this is the argument of Theorem~\ref{thm:support}. An earlier file, \texttt{Domination.lean}, proves the weaker bound with the extra $+1$ when $s_2=0$; it is kept because \texttt{graffiti\_343} (\texttt{Main.lean}) was formalized first through it.
 
+The second proof of Theorem~B is in \texttt{TheoremBInduction.lean}, with general tools in \texttt{InductionTools.lean}. It follows Appendix~\ref{app:B} case by case: \texttt{base\_case} ($d\le3$), \texttt{case1}, \texttt{case2}, \texttt{case3B}, \texttt{case3A\_i} (with $T=P_5$ and $T=P_6$), \texttt{case3A\_alpha}, \texttt{case3A\_beta} and \texttt{case3A\_gamma}, each with its exceptional-path subcase where the appendix has one (\texttt{base\_case} and \texttt{case2} have none). The theorem \texttt{theorem\_B\_step} selects the case, and \texttt{theorem\_B\_induction\_aux} is the induction on $n$. Two encodings differ from the text. First, a longest path is given by a pair $(r,v_0)$ at maximum distance, with $T$ rooted at $r$; the conditions of Cases~2, 3B and~3A then range over the longest paths that end at $r$, which is all that the argument uses. Second, the counts $\cc$ are compared through the forest formula $2c(F)+\sum_v\deg_Fv=2|V(F)|$, which gives $c(\gen{A\cup\{v\}})+|N(v)\cap A|=c(\gen{A})+1$ for $v\notin A$ in a forest; Lemma~\ref{lem:basic}(b) is not needed. The file \texttt{AuditInduction.lean} checks with \texttt{rfl} that \texttt{theorem\_B\_induction} and \texttt{theorem\_B} have the same type. It also walks the dependency graph of \texttt{theorem\_B\_induction} and fails if that graph contains \texttt{support\_bound\_sharp}, \texttt{support\_bound}, the colouring lemmas behind them, the path upper bounds derived from them, or \texttt{theorem\_B}. As a control, it checks that the graph of \texttt{theorem\_B} contains \texttt{support\_bound\_sharp}. The formalization found no error in Appendix~\ref{app:B}.
+
 \subsection*{Axioms}
-{\raggedright The commands \nolinkurl{lake env lean Graffiti343/Audit.lean}, \texttt{AuditComplement.lean}, \texttt{AuditB.lean} and \texttt{AuditSharp.lean} print \texttt{\#print axioms} for every theorem in the table above. Each one reports\par}
+{\raggedright The commands \nolinkurl{lake env lean Graffiti343/Audit.lean}, \texttt{AuditComplement.lean}, \texttt{AuditB.lean}, \texttt{AuditSharp.lean} and \texttt{AuditInduction.lean} print \texttt{\#print axioms} for every theorem in Table~\ref{tab:lean} and for the cases of the induction. Each one reports\par}
 \begin{Verbatim}[fontsize=\footnotesize]
 '...' depends on axioms: [propext, Classical.choice, Quot.sound]
 \end{Verbatim}
 These are the three standard axioms of Lean's classical mathematics and of Mathlib. The audit files also contain sanity checks. $P_3$ satisfies the hypotheses of \texttt{graffiti\_343}, and the star $K_{1,3}$, which has $D_2=\emptyset$, satisfies those of \texttt{graffiti\_343\_general}, so neither theorem is vacuous. \texttt{\#eval} gives $A(P_5)=3$, $A(\overline{P_5})=3$, $A(\overline{P_6})=3$, $\varepsilon(P_6)=\varepsilon(P_{10})=1$ and $\varepsilon(P_8)=\varepsilon(K_{1,5})=0$, all matching hand computation.
 
 \subsection*{Not formalized}
-\begin{itemize}[leftmargin=1.5em]
-\item The induction of Appendix~\ref{app:B}, which is a second proof of a statement that is formalized.
-\item Lemma~\ref{lem:basic}(b), and the second sentence of Lemma~\ref{lem:basic}(a) (support vertices lie in every TDS), which no formal proof needs. The first sentence of~(a) is \texttt{degree\_ne\_one\_of\_adj\_leaf} (\texttt{Tree}).
+\begin{itemize}[leftmargin=1.5em]\raggedright
+\item Lemma~\ref{lem:basic}(b), which no formal proof needs: the induction compares component counts through the forest formula instead. The first sentence of Lemma~\ref{lem:basic}(a) is \texttt{degree\_ne\_one\_of\_adj\_leaf} (\texttt{Tree}), and the second is \texttt{mem\_of\_tds\_of\_leaf} (\texttt{InductionTools}).
 \item Lemma~\ref{lem:fact2}, which is used inside proofs and discharged there by \texttt{omega}.
 \end{itemize}
 
@@ -432,9 +436,9 @@ These are the three standard axioms of Lean's classical mathematics and of Mathl
 (ii) \nolinkurl{verification-1/} (a Claude model) re-derived that report, checked it exhaustively for $n\le20$, and produced the first formalization;
 (iii) \nolinkurl{astra/REVIEW.md} (GPT-6.2 Astra) refereed a draft of this paper, found the gap in the case $s_2=0$ of the support bound, and supplied the repair used here (Remark~\ref{rem:support});
 (iv) \nolinkurl{opus-referee/} (Claude Opus 5.5, with no access to the earlier discussion) refereed the revised paper and the Lean files then finished; it did not audit \texttt{Sharp.lean}, which was unfinished at the time; it found no mathematical error and several descriptive errors, which are corrected in this version;
-(v) \nolinkurl{astra/CROSS_REVIEW.md} (GPT-6.2 Astra, 28 November 2026) checked the finished paper and Lean files, including \texttt{Sharp.lean}, at commit \texttt{500894b}, rebuilt the library and reran the audits.
+(v) \nolinkurl{astra/CROSS_REVIEW.md} (GPT-6.2 Astra, 28 November 2026) checked the finished paper and Lean files, including \texttt{Sharp.lean}, at commit \texttt{500894b}, rebuilt the library and reran the audits; (vi) \nolinkurl{induction-review/} (a Claude model, fresh context) checked the Lean formalization of Appendix~\ref{app:B} against the appendix and its independence from the first proof.
 In addition, \nolinkurl{opus/} contains the formalization author's own audits of Appendix~\ref{app:B} and of \texttt{Sharp.lean}; they are not independent reviews. A reviewer who contributed a fix or a module is not the independent reviewer of that fix or module: in particular, \nolinkurl{astra/} is not an independent check of the support-bound repair, of \nolinkurl{census.cpp}, or of \texttt{Complement.lean} and \texttt{PathLower.lean}. The coordinating agent records the model behind each report, with its snapshot and scope, in \nolinkurl{graffiti-343/review/README.md}; some reports also name their model. No human mathematician has checked this work, and it has not been peer reviewed.
-\item \emph{What the formalization guarantees.} The Lean proofs remove the need to trust the written proofs of the formalized statements, provided the definitions of Section~\ref{sec:lean} encode the catalogue faithfully. We argued this in Section~\ref{sec:lean}, and an AI referee checked it independently, but this step cannot itself be machine-checked. The longest-path induction (Appendix~\ref{app:B}) is not formalized.
+\item \emph{What the formalization guarantees.} The Lean proofs remove the need to trust the written proofs of the formalized statements, provided the definitions of Section~\ref{sec:lean} encode the catalogue faithfully. We argued this in Section~\ref{sec:lean}, and an AI referee checked it independently, but this step cannot itself be machine-checked. Both proofs of Theorem~B are formalized.
 \item \emph{Priority.} We claim none; see Section~\ref{sec:prior}.
 \item \emph{Reading of the statement.} We take $D_2$ to be the set of vertices of degree~$2$ in $T$. Under the unnatural alternative reading, with $D_2$ taken in $\Tb$, the hypothesis applies only to trees with a vertex of degree $n-3$: there are $0$, $2$ and $2$ of them for $n=3,4,5$, and $3$ for each $n\ge6$. (In that reading the checker takes $\gen{D_2}$ with the adjacency of $T$.) The checkers of Section~\ref{sec:comp} found no counterexample to that reading for $n\le20$. We did not prove it.
 \item \emph{Literature.} The search for earlier occurrences of Theorems~\ref{thm:support} and~B and of Proposition~\ref{prop:Atbar} was not exhaustive (Section~\ref{sec:prior}). Any of them may be known. We quote the Chellali--Haynes bound second-hand from~\cite{DLPW10}, because we could not access~\cite{CH}. The theorems of~\cite{DHH}, \cite{HY07} and~\cite{Jiang} are cited only as context, and nothing here depends on them.
@@ -444,7 +448,7 @@ In addition, \nolinkurl{opus/} contains the formalization author's own audits of
 
 \section{Proof of Theorem B}\label{app:B}
 
-We use induction on $n$. Throughout, ``$D$ is a TDS'' means that every vertex has a neighbour in $D$. Recall from Lemma~\ref{lem:basic}(a) that support vertices lie in every TDS. All trees $T'$ below arise from $T$ by deleting leaves or pendant paths, so they are trees, and $n'<n$. Let $d$ be the diameter of $T$. Since $n\ge3$ and $T$ is connected, $d\ge2$.
+We use induction on $n$. This argument is formalized as \texttt{theorem\_B\_induction} (Section~\ref{sec:lean}). Throughout, ``$D$ is a TDS'' means that every vertex has a neighbour in $D$. Recall from Lemma~\ref{lem:basic}(a) that support vertices lie in every TDS. All trees $T'$ below arise from $T$ by deleting leaves or pendant paths, so they are trees, and $n'<n$. Let $d$ be the diameter of $T$. Since $n\ge3$ and $T$ is connected, $d\ge2$.
 
 \emph{$d=2$.} $T=K_{1,n-1}$ and $\gt=2$. If $n=3$, then $\cc=1$ and $4\le4$. If $n\ge4$, then $4\le n\le n+\cc$.
 

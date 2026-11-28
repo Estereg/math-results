@@ -9,3 +9,5 @@ import Graffiti343.PathLower
 import Graffiti343.TheoremB
 import Graffiti343.CorollaryC
 import Graffiti343.Sharp
+import Graffiti343.InductionTools
+import Graffiti343.TheoremBInduction

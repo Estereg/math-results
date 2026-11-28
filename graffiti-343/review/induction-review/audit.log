@@ -1,0 +1,36 @@
+@theorem_B_induction : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {T : SimpleGraph V}
+  [inst_2 : DecidableRel T.Adj],
+  T.IsTree → 2 < Fintype.card V → 2 * totalDominationNumber T ≤ Fintype.card V + numCompDegTwo T + epsilon T
+@theorem_B_step : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {T : SimpleGraph V} [inst_2 : DecidableRel T.Adj],
+  T.IsTree →
+    2 < Fintype.card V →
+      BoundBelow (Fintype.card V) → 2 * totalDominationNumber T ≤ Fintype.card V + numCompDegTwo T + epsilon T
+theorem_B_induction_aux : ∀ (n : ℕ) (W : Type u_1) [inst : Fintype W] [DecidableEq W] (G : SimpleGraph W)
+  [inst_2 : DecidableRel G.Adj],
+  Fintype.card W = n → G.IsTree → 2 < n → 2 * totalDominationNumber G ≤ Fintype.card W + numCompDegTwo G + epsilon G
+'Graffiti343.theorem_B_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.theorem_B_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.theorem_B_induction_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.base_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.case1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.case2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.case3B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.case3A_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.case3A_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.case3A_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.case3A_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.two_mul_card_cc_add_sum_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.kappa_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.numCompDegTwo_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.epsilon_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.exists_tds_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem_B_induction: 10067 constants in its dependency closure, none of [Graffiti343.support_bound_sharp,
+ Graffiti343.support_bound,
+ Graffiti343.two_mul_add_card_le,
+ Graffiti343.two_mul_add_card_le_of_adj,
+ Graffiti343.two_mul_totalDominationNumber_le_path,
+ Graffiti343.two_mul_totalDominationNumber_of_path,
+ Graffiti343.theorem_B,
+ Graffiti343.theorem_B_of_not_exceptional]
+exit=0
