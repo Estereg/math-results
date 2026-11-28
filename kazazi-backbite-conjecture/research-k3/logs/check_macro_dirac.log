@@ -1,0 +1,4 @@
+out_pure_L2.pkl level 1 OK {'roots': 65, 'splits': 12, 'cases': 434, 'leaves': 477, 'steps': 2233, 'maxstep': 1}
+out_pure_L3.pkl level 2 OK {'roots': 1014, 'splits': 57, 'cases': 2154, 'leaves': 3062, 'steps': 8010, 'maxstep': 2}
+out_roots.pkl level 3 OK {'roots': 3304, 'splits': 0, 'cases': 0, 'leaves': 3304, 'steps': 10168, 'maxstep': 3}
+root worlds matched with certs/: 3304

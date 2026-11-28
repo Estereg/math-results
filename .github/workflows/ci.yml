@@ -20,8 +20,8 @@ jobs:
       - name: Build every library
         working-directory: lean
         run: lake build
-      - name: No sorry, no extra axioms
-        run: scripts/check_lean_hygiene.sh
+      - name: No sorry, no extra axioms (Kazazi is audited in its own jobs)
+        run: HYGIENE_EXCLUDE='^\./Kazazi/' scripts/check_lean_hygiene.sh
   certificates:
     name: Kazazi 7.8 certificates (two independent checkers)
     runs-on: ubuntu-latest
@@ -32,10 +32,18 @@ jobs:
         with: { python-version: '3.12' }
       - name: Author's verifier
         working-directory: kazazi-backbite-conjecture/proof
-        run: python3 verify.py --roots
+        run: |
+          python3 verify.py --roots
+          python3 verify.py --roots --ore
       - name: Referee's independent checker
         working-directory: kazazi-backbite-conjecture/referee
         run: bash run_all.sh ci
+      - name: Second review (reduction of section 5, Ore checker)
+        working-directory: kazazi-backbite-conjecture/review2
+        run: |
+          python3 reduction_check.py ../proof/certs 17
+          mkdir -p certs_ore_json && python3 ../referee/convert_certs.py ../proof/certs_ore certs_ore_json
+          python3 checker_ore.py certs_ore_json
   papers:
     name: LaTeX papers
     runs-on: ubuntu-latest
@@ -107,3 +115,45 @@ jobs:
         run: tectonic graffiti343.tex
       - uses: actions/upload-artifact@v4
         with: { name: graffiti343-paper, path: graffiti-343/paper/graffiti343.pdf }
+  kazazi-lean-dirac:
+    name: Kazazi - Lean kernel check of the Dirac certificates (about 2 h)
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Certificate modules, one at a time (each needs 4-6 GB; in parallel they exhaust memory)
+        working-directory: lean
+        run: for m in $(ls Kazazi/KLCerts | sed 's/\.lean$//'); do lake build Kazazi.KLCerts.$m; done
+      - name: Main theorem
+        working-directory: lean
+        run: lake build Kazazi
+      - name: Axiom audit
+        run: HYGIENE_ONLY='^\./Kazazi/Audit\.lean$' scripts/check_lean_hygiene.sh
+  kazazi-lean-ore:
+    name: Kazazi - Lean kernel check of the Ore certificates (about 2 h)
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Certificate modules, one at a time (each needs 4-6 GB; in parallel they exhaust memory)
+        working-directory: lean
+        run: for m in $(ls Kazazi/KLCertsOre | sed 's/\.lean$//'); do lake build Kazazi.KLCertsOre.$m; done
+      - name: Main theorem
+        working-directory: lean
+        run: lake build Kazazi.Ore.Theorem
+      - name: Axiom audit
+        run: HYGIENE_ONLY='^\./Kazazi/AuditOre\.lean$' scripts/check_lean_hygiene.sh

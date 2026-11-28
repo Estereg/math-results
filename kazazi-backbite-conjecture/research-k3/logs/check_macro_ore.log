@@ -1,0 +1,2 @@
+out_pure_L2_ore.pkl level 1 OK {'roots': 65, 'splits': 12, 'cases': 458, 'leaves': 433, 'steps': 2078, 'maxstep': 1}
+out_pure_L3_ore.pkl level 2 OK {'roots': 1014, 'splits': 57, 'cases': 2241, 'leaves': 2914, 'steps': 7748, 'maxstep': 2}

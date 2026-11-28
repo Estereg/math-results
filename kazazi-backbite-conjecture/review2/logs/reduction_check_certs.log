@@ -1,0 +1,17 @@
+certified roots read: 3304 distinct (items, X') keys: 2452
+n= 3 configurations=      2  covered; certified roots hit so far: 1
+n= 4 configurations=     24  covered; certified roots hit so far: 17
+n= 5 configurations=    108  covered; certified roots hit so far: 112
+n= 6 configurations=    320  covered; certified roots hit so far: 380
+n= 7 configurations=    750  covered; certified roots hit so far: 881
+n= 8 configurations=   1512  covered; certified roots hit so far: 1563
+n= 9 configurations=   2744  covered; certified roots hit so far: 2265
+n=10 configurations=   4608  covered; certified roots hit so far: 2811
+n=11 configurations=   7290  covered; certified roots hit so far: 3123
+n=12 configurations=  11000  covered; certified roots hit so far: 3243
+n=13 configurations=  15972  covered; certified roots hit so far: 3267
+n=14 configurations=  22464  covered; certified roots hit so far: 3267
+n=15 configurations=  30758  covered; certified roots hit so far: 3267
+n=16 configurations=  41160  covered; certified roots hit so far: 3267
+n=17 configurations=  54000  covered; certified roots hit so far: 3267
+TOTAL configurations=192712 (impossible skipped=68000), max items=13, roots hit=3267 of 3304

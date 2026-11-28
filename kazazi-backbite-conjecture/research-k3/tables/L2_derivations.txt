@@ -1,0 +1,1307 @@
+Pure (L2) worlds that need Lemma 1; leaves are chains of (L1)-steps (junction distance <= 1).
+Notation: vN point, SN segment, -SN reversed segment; E = known adjacencies of points.
+
+====================================================================================================
+block pattern ((0, 1), (1, -1), (2, -1)) shapes ('SL', 'FSL', 'FL'): split depth 1, 1 split nodes
+#1 X=(S0 v1 v2 S3 v4 v5 v6)  X'=(S0 v1 v4 -S3 v2 v6 v5)  E=1~2,1~4,2~6,4~5,5~6
+   LEMMA 1 on Y=(S0 v1 v2 S3 v4 v5 v6) with c=A, c'=v6  (30 cases)
+   case Lend-single cross gap1 v/v:
+      #2 X=(v0 v1 v2 S3 v4 v5 v6)  X'=(v0 v1 v4 -S3 v2 v6 v5)  E=0~1,0~6,1~2,1~4,2~6,4~5,5~6
+         chain: (v0 v1 v2 S3 v4 v5 v6) -> (v1 v0 v6 v5 v4 -S3 v2) -> (v2 S3 v4 v1 v0 v6 v5) -> (v0 v1 v4 -S3 v2 v6 v5)
+   case Lend-single cross gap2 v/v:
+      #3 X=(v0 v1 v2 S3 v4 v5 v6)  X'=(v0 v1 v4 -S3 v2 v6 v5)  E=0~1,0~2,1~2,1~4,1~6,2~6,4~5,5~6
+         chain: (v0 v1 v2 S3 v4 v5 v6) -> (v0 v1 v2 v6 v5 v4 -S3) -> (v1 v0 v2 v6 v5 v4 -S3) -> (S3 v4 v1 v0 v2 v6 v5) -> (v0 v1 v4 -S3 v2 v6 v5)
+   case Lend-single cross gap3 v/single:
+      #4 X=(v0 v1 v2 v3 v4 v5 v6)  X'=(v0 v1 v4 v3 v2 v6 v5)  E=0~1,0~3,1~2,1~4,2~3,2~6,3~4,4~5,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6) -> (v0 v1 v2 v6 v5 v4 v3) -> (v1 v0 v3 v4 v5 v6 v2) -> (v1 v0 v3 v2 v6 v5 v4) -> (v0 v1 v4 v5 v6 v2 v3) -> (v0 v1 v4 v3 v2 v6 v5)
+   case Lend-single cross gap3 v/long:
+      #5 X=(v0 v1 v2 v3 S4 v5 v6 v7)  X'=(v0 v1 v5 -S4 v3 v2 v7 v6)  E=0~1,0~3,1~2,1~5,2~3,2~7,5~6,6~7
+         chain: (v0 v1 v2 v3 S4 v5 v6 v7) -> (v0 v1 v2 v7 v6 v5 -S4 v3) -> (v1 v0 v3 S4 v5 v6 v7 v2) -> (v1 v0 v3 v2 v7 v6 v5 -S4) -> (S4 v5 v1 v0 v3 v2 v7 v6) -> (v0 v1 v5 -S4 v3 v2 v7 v6)
+   case Lend-single cross gap4 single/v:
+      #6 X=(v0 v1 v2 v3 v4 v5 v6)  X'=(v0 v1 v4 v3 v2 v6 v5)  E=0~1,0~4,1~2,1~4,2~3,2~6,3~4,3~6,4~5,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6) -> (v0 v1 v2 v3 v6 v5 v4) -> (v0 v1 v4 v5 v6 v3 v2) -> (v0 v1 v4 v5 v6 v2 v3) -> (v0 v1 v4 v3 v2 v6 v5)
+   case Lend-single cross gap4 long/v:
+      #7 X=(v0 v1 v2 S3 v4 v5 v6 v7)  X'=(v0 v1 v5 v4 -S3 v2 v7 v6)  E=0~1,0~5,1~2,1~5,2~7,4~5,4~7,5~6,6~7
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7) -> (v0 v1 v2 v7 v6 v5 v4 -S3) -> (S3 v4 v5 v0 v1 v2 v7 v6) -> (v1 v0 v5 v4 -S3 v2 v7 v6) -> (v0 v1 v5 v4 -S3 v2 v7 v6)
+   case Lend-single cross gap5 v/v:
+      #8 X=(v0 v1 v2 S3 v4 v5 v6)  X'=(v0 v1 v4 -S3 v2 v6 v5)  E=0~1,0~5,1~2,1~4,2~6,4~5,4~6,5~6
+         chain: (v0 v1 v2 S3 v4 v5 v6) -> (v4 -S3 v2 v1 v0 v5 v6) -> (v1 v0 v5 v6 v2 S3 v4) -> (v0 v1 v4 -S3 v2 v6 v5)
+   case Lend-single cross inside item3 L0 R0:
+      #9 X=(v0 v1 v2 v3 v4 v5 v6 v7)  X'=(v0 v1 v5 v4 v3 v2 v7 v6)  E=0~1,0~4,1~2,1~5,2~3,2~7,3~4,3~7,4~5,5~6,6~7
+         chain: (v0 v1 v2 v3 v4 v5 v6 v7) -> (v0 v1 v2 v7 v6 v5 v4 v3) -> (v3 v4 v0 v1 v2 v7 v6 v5) -> (v1 v0 v4 v3 v2 v7 v6 v5) -> (v0 v1 v5 v6 v7 v2 v3 v4) -> (v0 v1 v5 v4 v3 v2 v7 v6)
+   case Lend-single cross inside item3 L0 R1:
+      #10 X=(v0 v1 v2 v3 v4 S5 v6 v7 v8)  X'=(v0 v1 v6 -S5 v4 v3 v2 v8 v7)  E=0~1,0~4,1~2,1~6,2~3,2~8,3~4,3~8,6~7,7~8
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7 v8) -> (v0 v1 v2 v8 v7 v6 -S5 v4 v3) -> (v3 v4 v0 v1 v2 v8 v7 v6 -S5) -> (v1 v0 v4 v3 v2 v8 v7 v6 -S5) -> (S5 v6 v1 v0 v4 v3 v2 v8 v7) -> (v0 v1 v6 -S5 v4 v3 v2 v8 v7)
+   case Lend-single cross inside item3 L1 R0:
+      #11 X=(v0 v1 v2 S3 v4 v5 v6 v7 v8)  X'=(v0 v1 v6 v5 v4 -S3 v2 v8 v7)  E=0~1,0~5,1~2,1~6,2~8,4~5,4~8,5~6,6~7,7~8
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7 v8) -> (v0 v1 v2 v8 v7 v6 v5 v4 -S3) -> (S3 v4 v5 v0 v1 v2 v8 v7 v6) -> (v1 v0 v5 v4 -S3 v2 v8 v7 v6) -> (v0 v1 v6 v7 v8 v2 S3 v4 v5) -> (v0 v1 v6 v5 v4 -S3 v2 v8 v7)
+   case Lend-single cross inside item3 L1 R1:
+      #12 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v9 v8)  E=0~1,0~5,1~2,1~7,2~9,4~5,4~9,7~8,8~9
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9) -> (v0 v1 v2 v9 v8 v7 -S6 v5 v4 -S3) -> (S3 v4 v5 v0 v1 v2 v9 v8 v7 -S6) -> (v1 v0 v5 v4 -S3 v2 v9 v8 v7 -S6) -> (S6 v7 v1 v0 v5 v4 -S3 v2 v9 v8) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v9 v8)
+   case Lend-long cross gap1 v/single:
+      #13 X=(v0 v1 v2 v3 S4 v5 v6 v7)  X'=(v0 v1 v2 v5 -S4 v3 v7 v6)  E=0~1,0~7,1~2,2~3,2~5,3~7,5~6,6~7
+         chain: (v0 v1 v2 v3 S4 v5 v6 v7) -> (v2 v1 v0 v7 v6 v5 -S4 v3) -> (v3 S4 v5 v2 v1 v0 v7 v6) -> (v0 v1 v2 v5 -S4 v3 v7 v6)
+   case Lend-long cross gap1 v/long:
+      #14 X=(v0 v1 S2 v3 v4 S5 v6 v7 v8)  X'=(v0 v1 S2 v3 v6 -S5 v4 v8 v7)  E=0~1,0~8,3~4,3~6,4~8,6~7,7~8
+         chain: (v0 v1 S2 v3 v4 S5 v6 v7 v8) -> (v3 -S2 v1 v0 v8 v7 v6 -S5 v4) -> (v4 S5 v6 v3 -S2 v1 v0 v8 v7) -> (v0 v1 S2 v3 v6 -S5 v4 v8 v7)
+   case Lend-long cross gap2 single/v:
+      #15 X=(v0 v1 v2 v3 S4 v5 v6 v7)  X'=(v0 v1 v2 v5 -S4 v3 v7 v6)  E=0~1,0~2,1~2,1~7,2~3,2~5,3~7,5~6,6~7
+         chain: (v0 v1 v2 v3 S4 v5 v6 v7) -> (v0 v1 v7 v6 v5 -S4 v3 v2) -> (v2 v0 v1 v7 v6 v5 -S4 v3) -> (v3 S4 v5 v2 v0 v1 v7 v6) -> (v1 v0 v2 v5 -S4 v3 v7 v6) -> (v0 v1 v2 v5 -S4 v3 v7 v6)
+   case Lend-long cross gap2 long/v:
+      #16 X=(v0 S1 v2 v3 v4 S5 v6 v7 v8)  X'=(v0 S1 v2 v3 v6 -S5 v4 v8 v7)  E=0~3,2~3,2~8,3~4,3~6,4~8,6~7,7~8
+         chain: (v0 S1 v2 v3 v4 S5 v6 v7 v8) -> (v0 S1 v2 v8 v7 v6 -S5 v4 v3) -> (v3 v0 S1 v2 v8 v7 v6 -S5 v4) -> (v4 S5 v6 v3 v0 S1 v2 v8 v7) -> (v2 -S1 v0 v3 v6 -S5 v4 v8 v7) -> (v0 S1 v2 v3 v6 -S5 v4 v8 v7)
+   case Lend-long cross gap3 v/v:
+      #17 X=(v0 S1 v2 v3 S4 v5 v6 v7)  X'=(v0 S1 v2 v5 -S4 v3 v7 v6)  E=0~3,2~3,2~5,2~7,3~7,5~6,6~7
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7) -> (v0 S1 v2 v3 v7 v6 v5 -S4) -> (v2 -S1 v0 v3 v7 v6 v5 -S4) -> (S4 v5 v2 -S1 v0 v3 v7 v6) -> (v0 S1 v2 v5 -S4 v3 v7 v6)
+   case Lend-long cross gap4 v/single:
+      #18 X=(v0 S1 v2 v3 v4 v5 v6 v7)  X'=(v0 S1 v2 v5 v4 v3 v7 v6)  E=0~4,2~3,2~5,3~4,3~7,4~5,5~6,6~7
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7) -> (v0 S1 v2 v3 v7 v6 v5 v4) -> (v2 -S1 v0 v4 v5 v6 v7 v3) -> (v2 -S1 v0 v4 v3 v7 v6 v5) -> (v0 S1 v2 v5 v6 v7 v3 v4) -> (v0 S1 v2 v5 v4 v3 v7 v6)
+   case Lend-long cross gap4 v/long:
+      #19 X=(v0 S1 v2 v3 v4 S5 v6 v7 v8)  X'=(v0 S1 v2 v6 -S5 v4 v3 v8 v7)  E=0~4,2~3,2~6,3~4,3~8,6~7,7~8
+         chain: (v0 S1 v2 v3 v4 S5 v6 v7 v8) -> (v0 S1 v2 v3 v8 v7 v6 -S5 v4) -> (v2 -S1 v0 v4 S5 v6 v7 v8 v3) -> (v2 -S1 v0 v4 v3 v8 v7 v6 -S5) -> (S5 v6 v2 -S1 v0 v4 v3 v8 v7) -> (v0 S1 v2 v6 -S5 v4 v3 v8 v7)
+   case Lend-long cross gap5 single/v:
+      #20 X=(v0 S1 v2 v3 v4 v5 v6 v7)  X'=(v0 S1 v2 v5 v4 v3 v7 v6)  E=0~5,2~3,2~5,3~4,3~7,4~5,4~7,5~6,6~7
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7) -> (v0 S1 v2 v3 v4 v7 v6 v5) -> (v0 S1 v2 v5 v6 v7 v4 v3) -> (v0 S1 v2 v5 v6 v7 v3 v4) -> (v0 S1 v2 v5 v4 v3 v7 v6)
+   case Lend-long cross gap5 long/v:
+      #21 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8)  X'=(v0 S1 v2 v6 v5 -S4 v3 v8 v7)  E=0~6,2~3,2~6,3~8,5~6,5~8,6~7,7~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8) -> (v0 S1 v2 v3 S4 v5 v8 v7 v6) -> (v0 S1 v2 v6 v7 v8 v5 -S4 v3) -> (v0 S1 v2 v6 v7 v8 v3 S4 v5) -> (v0 S1 v2 v6 v5 -S4 v3 v8 v7)
+   case Lend-long cross gap6 v/v:
+      #22 X=(v0 S1 v2 v3 S4 v5 v6 v7)  X'=(v0 S1 v2 v5 -S4 v3 v7 v6)  E=0~6,2~3,2~5,3~7,5~6,5~7,6~7
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7) -> (v5 -S4 v3 v2 -S1 v0 v6 v7) -> (v2 -S1 v0 v6 v7 v3 S4 v5) -> (v0 S1 v2 v5 -S4 v3 v7 v6)
+   case Lend-long cross gap7 v/v:
+      #23 X=(v0 S1 v2 v3 S4 v5 v6 v7)  X'=(v0 S1 v2 v5 -S4 v3 v7 v6)  E=0~7,2~3,2~5,3~7,5~6,6~7
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7) -> (v2 -S1 v0 v7 v6 v5 -S4 v3) -> (v3 S4 v5 v2 -S1 v0 v7 v6) -> (v0 S1 v2 v5 -S4 v3 v7 v6)
+   case Lend-long cross inside item1 L0 R0:
+      #24 X=(v0 v1 v2 v3 v4 S5 v6 v7 v8)  X'=(v0 v1 v2 v3 v6 -S5 v4 v8 v7)  E=0~1,0~2,1~2,1~8,2~3,3~4,3~6,4~8,6~7,7~8
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7 v8) -> (v0 v1 v8 v7 v6 -S5 v4 v3 v2) -> (v3 v2 v0 v1 v8 v7 v6 -S5 v4) -> (v4 S5 v6 v3 v2 v0 v1 v8 v7) -> (v1 v0 v2 v3 v6 -S5 v4 v8 v7) -> (v0 v1 v2 v3 v6 -S5 v4 v8 v7)
+   case Lend-long cross inside item1 L0 R1:
+      #25 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9)  X'=(v0 v1 v2 S3 v4 v7 -S6 v5 v9 v8)  E=0~1,0~2,1~2,1~9,4~5,4~7,5~9,7~8,8~9
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9) -> (v0 v1 v9 v8 v7 -S6 v5 v4 -S3 v2) -> (v4 -S3 v2 v0 v1 v9 v8 v7 -S6 v5) -> (v5 S6 v7 v4 -S3 v2 v0 v1 v9 v8) -> (v1 v0 v2 S3 v4 v7 -S6 v5 v9 v8) -> (v0 v1 v2 S3 v4 v7 -S6 v5 v9 v8)
+   case Lend-long cross inside item1 L1 R0:
+      #26 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 v9)  X'=(v0 S1 v2 v3 v4 v7 -S6 v5 v9 v8)  E=0~3,2~3,2~9,3~4,4~5,4~7,5~9,7~8,8~9
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 v9) -> (v0 S1 v2 v9 v8 v7 -S6 v5 v4 v3) -> (v4 v3 v0 S1 v2 v9 v8 v7 -S6 v5) -> (v5 S6 v7 v4 v3 v0 S1 v2 v9 v8) -> (v2 -S1 v0 v3 v4 v7 -S6 v5 v9 v8) -> (v0 S1 v2 v3 v4 v7 -S6 v5 v9 v8)
+   case Lend-long cross inside item1 L1 R1:
+      #27 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10)  X'=(v0 S1 v2 v3 S4 v5 v8 -S7 v6 v10 v9)  E=0~3,2~3,2~10,5~6,5~8,6~10,8~9,9~10
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10) -> (v0 S1 v2 v10 v9 v8 -S7 v6 v5 -S4 v3) -> (v5 -S4 v3 v0 S1 v2 v10 v9 v8 -S7 v6) -> (v6 S7 v8 v5 -S4 v3 v0 S1 v2 v10 v9) -> (v2 -S1 v0 v3 S4 v5 v8 -S7 v6 v10 v9) -> (v0 S1 v2 v3 S4 v5 v8 -S7 v6 v10 v9)
+   case Lend-long cross inside item4 L0 R0:
+      #28 X=(v0 S1 v2 v3 v4 v5 v6 v7 v8)  X'=(v0 S1 v2 v6 v5 v4 v3 v8 v7)  E=0~5,2~3,2~6,3~4,3~8,4~5,4~8,5~6,6~7,7~8
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7 v8) -> (v0 S1 v2 v3 v8 v7 v6 v5 v4) -> (v4 v5 v0 S1 v2 v3 v8 v7 v6) -> (v2 -S1 v0 v5 v4 v3 v8 v7 v6) -> (v0 S1 v2 v6 v7 v8 v3 v4 v5) -> (v0 S1 v2 v6 v5 v4 v3 v8 v7)
+   case Lend-long cross inside item4 L0 R1:
+      #29 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 v9)  X'=(v0 S1 v2 v7 -S6 v5 v4 v3 v9 v8)  E=0~5,2~3,2~7,3~4,3~9,4~5,4~9,7~8,8~9
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 v9) -> (v0 S1 v2 v3 v9 v8 v7 -S6 v5 v4) -> (v4 v5 v0 S1 v2 v3 v9 v8 v7 -S6) -> (v2 -S1 v0 v5 v4 v3 v9 v8 v7 -S6) -> (S6 v7 v2 -S1 v0 v5 v4 v3 v9 v8) -> (v0 S1 v2 v7 -S6 v5 v4 v3 v9 v8)
+   case Lend-long cross inside item4 L1 R0:
+      #30 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 v9)  X'=(v0 S1 v2 v7 v6 v5 -S4 v3 v9 v8)  E=0~6,2~3,2~7,3~9,5~6,5~9,6~7,7~8,8~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 v9) -> (v0 S1 v2 v3 v9 v8 v7 v6 v5 -S4) -> (S4 v5 v6 v0 S1 v2 v3 v9 v8 v7) -> (v2 -S1 v0 v6 v5 -S4 v3 v9 v8 v7) -> (v0 S1 v2 v7 v8 v9 v3 S4 v5 v6) -> (v0 S1 v2 v7 v6 v5 -S4 v3 v9 v8)
+   case Lend-long cross inside item4 L1 R1:
+      #31 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v10 v9)  E=0~6,2~3,2~8,3~10,5~6,5~10,8~9,9~10
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10) -> (v0 S1 v2 v3 v10 v9 v8 -S7 v6 v5 -S4) -> (S4 v5 v6 v0 S1 v2 v3 v10 v9 v8 -S7) -> (v2 -S1 v0 v6 v5 -S4 v3 v10 v9 v8 -S7) -> (S7 v8 v2 -S1 v0 v6 v5 -S4 v3 v10 v9) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v10 v9)
+====================================================================================================
+block pattern ((0, 1), (1, -1), (2, -1)) shapes ('SL', 'FSL', 'FSL'): split depth 1, 1 split nodes
+#1 X=(S0 v1 v2 S3 v4 v5 S6 v7)  X'=(S0 v1 v4 -S3 v2 v7 -S6 v5)  E=1~2,1~4,2~7,4~5
+   LEMMA 1 on Y=(S0 v1 v2 S3 v4 v5 S6 v7) with c=A, c'=v7  (45 cases)
+   case Lend-single cross gap1 v/v:
+      #2 X=(v0 v1 v2 S3 v4 v5 S6 v7)  X'=(v0 v1 v4 -S3 v2 v7 -S6 v5)  E=0~1,0~7,1~2,1~4,2~7,4~5
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7) -> (v1 v0 v7 -S6 v5 v4 -S3 v2) -> (v2 S3 v4 v1 v0 v7 -S6 v5) -> (v0 v1 v4 -S3 v2 v7 -S6 v5)
+   case Lend-single cross gap2 v/v:
+      #3 X=(v0 v1 v2 S3 v4 v5 S6 v7)  X'=(v0 v1 v4 -S3 v2 v7 -S6 v5)  E=0~1,0~2,1~2,1~4,1~7,2~7,4~5
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7) -> (v0 v1 v2 v7 -S6 v5 v4 -S3) -> (v1 v0 v2 v7 -S6 v5 v4 -S3) -> (S3 v4 v1 v0 v2 v7 -S6 v5) -> (v0 v1 v4 -S3 v2 v7 -S6 v5)
+   case Lend-single cross gap3 v/single:
+      #4 X=(v0 v1 v2 v3 v4 v5 S6 v7)  X'=(v0 v1 v4 v3 v2 v7 -S6 v5)  E=0~1,0~3,1~2,1~4,2~3,2~7,3~4,4~5
+         chain: (v0 v1 v2 v3 v4 v5 S6 v7) -> (v0 v1 v2 v7 -S6 v5 v4 v3) -> (v1 v0 v3 v4 v5 S6 v7 v2) -> (v1 v0 v3 v2 v7 -S6 v5 v4) -> (v0 v1 v4 v5 S6 v7 v2 v3) -> (v0 v1 v4 v3 v2 v7 -S6 v5)
+   case Lend-single cross gap3 v/long:
+      #5 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 v1 v5 -S4 v3 v2 v8 -S7 v6)  E=0~1,0~3,1~2,1~5,2~3,2~8,5~6
+         chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8) -> (v0 v1 v2 v8 -S7 v6 v5 -S4 v3) -> (v1 v0 v3 S4 v5 v6 S7 v8 v2) -> (v1 v0 v3 v2 v8 -S7 v6 v5 -S4) -> (S4 v5 v1 v0 v3 v2 v8 -S7 v6) -> (v0 v1 v5 -S4 v3 v2 v8 -S7 v6)
+   case Lend-single cross gap4 single/v:
+      #6 X=(v0 v1 v2 v3 v4 v5 S6 v7)  X'=(v0 v1 v4 v3 v2 v7 -S6 v5)  E=0~1,0~4,1~2,1~4,2~3,2~7,3~4,3~7,4~5
+         chain: (v0 v1 v2 v3 v4 v5 S6 v7) -> (v0 v1 v2 v7 -S6 v5 v4 v3) -> (v3 v4 v0 v1 v2 v7 -S6 v5) -> (v1 v0 v4 v3 v2 v7 -S6 v5) -> (v0 v1 v4 v3 v2 v7 -S6 v5)
+   case Lend-single cross gap4 long/v:
+      #7 X=(v0 v1 v2 S3 v4 v5 v6 S7 v8)  X'=(v0 v1 v5 v4 -S3 v2 v8 -S7 v6)  E=0~1,0~5,1~2,1~5,2~8,4~5,4~8,5~6
+         chain: (v0 v1 v2 S3 v4 v5 v6 S7 v8) -> (v0 v1 v2 S3 v4 v8 -S7 v6 v5) -> (v0 v1 v5 v6 S7 v8 v4 -S3 v2) -> (v0 v1 v5 v6 S7 v8 v2 S3 v4) -> (v0 v1 v5 v4 -S3 v2 v8 -S7 v6)
+   case Lend-single cross gap5 v/v:
+      #8 X=(v0 v1 v2 S3 v4 v5 S6 v7)  X'=(v0 v1 v4 -S3 v2 v7 -S6 v5)  E=0~1,0~5,1~2,1~4,2~7,4~5,4~7
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7) -> (v4 -S3 v2 v1 v0 v5 S6 v7) -> (v1 v0 v5 S6 v7 v2 S3 v4) -> (v0 v1 v4 -S3 v2 v7 -S6 v5)
+   case Lend-single cross gap6 v/single:
+      #9 X=(v0 v1 v2 S3 v4 v5 v6 v7)  X'=(v0 v1 v4 -S3 v2 v7 v6 v5)  E=0~1,0~6,1~2,1~4,2~7,4~5,5~6,5~7,6~7
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7) -> (v0 v1 v2 v7 v6 v5 v4 -S3) -> (S3 v4 v5 v6 v0 v1 v2 v7) -> (v1 v0 v6 v5 v4 -S3 v2 v7) -> (v5 v6 v0 v1 v4 -S3 v2 v7) -> (v0 v1 v4 -S3 v2 v7 v6 v5)
+   case Lend-single cross gap6 v/long:
+      #10 X=(v0 v1 v2 S3 v4 v5 v6 S7 v8)  X'=(v0 v1 v4 -S3 v2 v8 -S7 v6 v5)  E=0~1,0~6,1~2,1~4,2~8,4~5,5~6,5~8
+         chain: (v0 v1 v2 S3 v4 v5 v6 S7 v8) -> (v0 v1 v2 v8 -S7 v6 v5 v4 -S3) -> (S3 v4 v5 v6 v0 v1 v2 v8 -S7) -> (v1 v0 v6 v5 v4 -S3 v2 v8 -S7) -> (v5 v6 v0 v1 v4 -S3 v2 v8 -S7) -> (v0 v1 v4 -S3 v2 v8 -S7 v6 v5)
+   case Lend-single cross gap7 single/v:
+      #11 X=(v0 v1 v2 S3 v4 v5 v6 v7)  X'=(v0 v1 v4 -S3 v2 v7 v6 v5)  E=0~1,0~7,1~2,1~4,2~7,4~5,5~6,6~7
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7) -> (v1 v0 v7 v6 v5 v4 -S3 v2) -> (v2 S3 v4 v1 v0 v7 v6 v5) -> (v0 v1 v4 -S3 v2 v7 v6 v5)
+   case Lend-single cross gap7 long/v:
+      #12 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8)  X'=(v0 v1 v4 -S3 v2 v8 v7 -S6 v5)  E=0~1,0~8,1~2,1~4,2~8,4~5,7~8
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8) -> (v1 v0 v8 v7 -S6 v5 v4 -S3 v2) -> (v2 S3 v4 v1 v0 v8 v7 -S6 v5) -> (v0 v1 v4 -S3 v2 v8 v7 -S6 v5)
+   case Lend-single cross inside item3 L0 R0:
+      #13 X=(v0 v1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 v1 v5 v4 v3 v2 v8 -S7 v6)  E=0~1,0~4,1~2,1~5,2~3,2~8,3~4,3~8,4~5,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6 S7 v8) -> (v0 v1 v2 v8 -S7 v6 v5 v4 v3) -> (v3 v4 v0 v1 v2 v8 -S7 v6 v5) -> (v1 v0 v4 v3 v2 v8 -S7 v6 v5) -> (v0 v1 v5 v6 S7 v8 v2 v3 v4) -> (v0 v1 v5 v4 v3 v2 v8 -S7 v6)
+   case Lend-single cross inside item3 L0 R1:
+      #14 X=(v0 v1 v2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 v1 v6 -S5 v4 v3 v2 v9 -S8 v7)  E=0~1,0~4,1~2,1~6,2~3,2~9,3~4,3~9,6~7
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7 S8 v9) -> (v0 v1 v2 v9 -S8 v7 v6 -S5 v4 v3) -> (v3 v4 v0 v1 v2 v9 -S8 v7 v6 -S5) -> (v1 v0 v4 v3 v2 v9 -S8 v7 v6 -S5) -> (S5 v6 v1 v0 v4 v3 v2 v9 -S8 v7) -> (v0 v1 v6 -S5 v4 v3 v2 v9 -S8 v7)
+   case Lend-single cross inside item3 L1 R0:
+      #15 X=(v0 v1 v2 S3 v4 v5 v6 v7 S8 v9)  X'=(v0 v1 v6 v5 v4 -S3 v2 v9 -S8 v7)  E=0~1,0~5,1~2,1~6,2~9,4~5,4~9,5~6,6~7
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7 S8 v9) -> (v0 v1 v2 v9 -S8 v7 v6 v5 v4 -S3) -> (S3 v4 v5 v0 v1 v2 v9 -S8 v7 v6) -> (v1 v0 v5 v4 -S3 v2 v9 -S8 v7 v6) -> (v0 v1 v6 v7 S8 v9 v2 S3 v4 v5) -> (v0 v1 v6 v5 v4 -S3 v2 v9 -S8 v7)
+   case Lend-single cross inside item3 L1 R1:
+      #16 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v10 -S9 v8)  E=0~1,0~5,1~2,1~7,2~10,4~5,4~10,7~8
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10) -> (v0 v1 v2 v10 -S9 v8 v7 -S6 v5 v4 -S3) -> (S3 v4 v5 v0 v1 v2 v10 -S9 v8 v7 -S6) -> (v1 v0 v5 v4 -S3 v2 v10 -S9 v8 v7 -S6) -> (S6 v7 v1 v0 v5 v4 -S3 v2 v10 -S9 v8) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v10 -S9 v8)
+   case Lend-single cross inside item6 L0 R0:
+      #17 X=(v0 v1 v2 S3 v4 v5 v6 v7 v8)  X'=(v0 v1 v4 -S3 v2 v8 v7 v6 v5)  E=0~1,0~7,1~2,1~4,2~8,4~5,5~6,6~7,6~8,7~8
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7 v8) -> (v0 v1 v2 v8 v7 v6 v5 v4 -S3) -> (S3 v4 v5 v6 v7 v0 v1 v2 v8) -> (v1 v0 v7 v6 v5 v4 -S3 v2 v8) -> (v5 v6 v7 v0 v1 v4 -S3 v2 v8) -> (v0 v1 v4 -S3 v2 v8 v7 v6 v5)
+   case Lend-single cross inside item6 L0 R1:
+      #18 X=(v0 v1 v2 S3 v4 v5 v6 v7 S8 v9)  X'=(v0 v1 v4 -S3 v2 v9 -S8 v7 v6 v5)  E=0~1,0~7,1~2,1~4,2~9,4~5,5~6,6~7,6~9
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7 S8 v9) -> (v0 v1 v2 v9 -S8 v7 v6 v5 v4 -S3) -> (S3 v4 v5 v6 v7 v0 v1 v2 v9 -S8) -> (v1 v0 v7 v6 v5 v4 -S3 v2 v9 -S8) -> (v5 v6 v7 v0 v1 v4 -S3 v2 v9 -S8) -> (v0 v1 v4 -S3 v2 v9 -S8 v7 v6 v5)
+   case Lend-single cross inside item6 L1 R0:
+      #19 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9)  X'=(v0 v1 v4 -S3 v2 v9 v8 v7 -S6 v5)  E=0~1,0~8,1~2,1~4,2~9,4~5,7~8,7~9,8~9
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9) -> (v0 v1 v2 v9 v8 v7 -S6 v5 v4 -S3) -> (S3 v4 v5 S6 v7 v8 v0 v1 v2 v9) -> (v1 v0 v8 v7 -S6 v5 v4 -S3 v2 v9) -> (v5 S6 v7 v8 v0 v1 v4 -S3 v2 v9) -> (v0 v1 v4 -S3 v2 v9 v8 v7 -S6 v5)
+   case Lend-single cross inside item6 L1 R1:
+      #20 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 v1 v4 -S3 v2 v10 -S9 v8 v7 -S6 v5)  E=0~1,0~8,1~2,1~4,2~10,4~5,7~8,7~10
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10) -> (v0 v1 v2 v10 -S9 v8 v7 -S6 v5 v4 -S3) -> (S3 v4 v5 S6 v7 v8 v0 v1 v2 v10 -S9) -> (v1 v0 v8 v7 -S6 v5 v4 -S3 v2 v10 -S9) -> (v5 S6 v7 v8 v0 v1 v4 -S3 v2 v10 -S9) -> (v0 v1 v4 -S3 v2 v10 -S9 v8 v7 -S6 v5)
+   case Lend-long cross gap1 v/single:
+      #21 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 v1 v2 v5 -S4 v3 v8 -S7 v6)  E=0~1,0~8,1~2,2~3,2~5,3~8,5~6
+         chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8) -> (v2 v1 v0 v8 -S7 v6 v5 -S4 v3) -> (v3 S4 v5 v2 v1 v0 v8 -S7 v6) -> (v0 v1 v2 v5 -S4 v3 v8 -S7 v6)
+   case Lend-long cross gap1 v/long:
+      #22 X=(v0 v1 S2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 v1 S2 v3 v6 -S5 v4 v9 -S8 v7)  E=0~1,0~9,3~4,3~6,4~9,6~7
+         chain: (v0 v1 S2 v3 v4 S5 v6 v7 S8 v9) -> (v3 -S2 v1 v0 v9 -S8 v7 v6 -S5 v4) -> (v4 S5 v6 v3 -S2 v1 v0 v9 -S8 v7) -> (v0 v1 S2 v3 v6 -S5 v4 v9 -S8 v7)
+   case Lend-long cross gap2 single/v:
+      #23 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 v1 v2 v5 -S4 v3 v8 -S7 v6)  E=0~1,0~2,1~2,1~8,2~3,2~5,3~8,5~6
+         chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8) -> (v0 v1 v8 -S7 v6 v5 -S4 v3 v2) -> (v2 v0 v1 v8 -S7 v6 v5 -S4 v3) -> (v3 S4 v5 v2 v0 v1 v8 -S7 v6) -> (v1 v0 v2 v5 -S4 v3 v8 -S7 v6) -> (v0 v1 v2 v5 -S4 v3 v8 -S7 v6)
+   case Lend-long cross gap2 long/v:
+      #24 X=(v0 S1 v2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 S1 v2 v3 v6 -S5 v4 v9 -S8 v7)  E=0~3,2~3,2~9,3~4,3~6,4~9,6~7
+         chain: (v0 S1 v2 v3 v4 S5 v6 v7 S8 v9) -> (v0 S1 v2 v9 -S8 v7 v6 -S5 v4 v3) -> (v3 v0 S1 v2 v9 -S8 v7 v6 -S5 v4) -> (v4 S5 v6 v3 v0 S1 v2 v9 -S8 v7) -> (v2 -S1 v0 v3 v6 -S5 v4 v9 -S8 v7) -> (v0 S1 v2 v3 v6 -S5 v4 v9 -S8 v7)
+   case Lend-long cross gap3 v/v:
+      #25 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 S1 v2 v5 -S4 v3 v8 -S7 v6)  E=0~3,2~3,2~5,2~8,3~8,5~6
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8) -> (v0 S1 v2 v3 v8 -S7 v6 v5 -S4) -> (v2 -S1 v0 v3 v8 -S7 v6 v5 -S4) -> (S4 v5 v2 -S1 v0 v3 v8 -S7 v6) -> (v0 S1 v2 v5 -S4 v3 v8 -S7 v6)
+   case Lend-long cross gap4 v/single:
+      #26 X=(v0 S1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 S1 v2 v5 v4 v3 v8 -S7 v6)  E=0~4,2~3,2~5,3~4,3~8,4~5,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6 S7 v8) -> (v0 S1 v2 v3 v8 -S7 v6 v5 v4) -> (v2 -S1 v0 v4 v5 v6 S7 v8 v3) -> (v2 -S1 v0 v4 v3 v8 -S7 v6 v5) -> (v0 S1 v2 v5 v6 S7 v8 v3 v4) -> (v0 S1 v2 v5 v4 v3 v8 -S7 v6)
+   case Lend-long cross gap4 v/long:
+      #27 X=(v0 S1 v2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 S1 v2 v6 -S5 v4 v3 v9 -S8 v7)  E=0~4,2~3,2~6,3~4,3~9,6~7
+         chain: (v0 S1 v2 v3 v4 S5 v6 v7 S8 v9) -> (v0 S1 v2 v3 v9 -S8 v7 v6 -S5 v4) -> (v2 -S1 v0 v4 S5 v6 v7 S8 v9 v3) -> (v2 -S1 v0 v4 v3 v9 -S8 v7 v6 -S5) -> (S5 v6 v2 -S1 v0 v4 v3 v9 -S8 v7) -> (v0 S1 v2 v6 -S5 v4 v3 v9 -S8 v7)
+   case Lend-long cross gap5 single/v:
+      #28 X=(v0 S1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 S1 v2 v5 v4 v3 v8 -S7 v6)  E=0~5,2~3,2~5,3~4,3~8,4~5,4~8,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6 S7 v8) -> (v0 S1 v2 v3 v4 v8 -S7 v6 v5) -> (v0 S1 v2 v5 v6 S7 v8 v4 v3) -> (v0 S1 v2 v5 v6 S7 v8 v3 v4) -> (v0 S1 v2 v5 v4 v3 v8 -S7 v6)
+   case Lend-long cross gap5 long/v:
+      #29 X=(v0 S1 v2 v3 S4 v5 v6 v7 S8 v9)  X'=(v0 S1 v2 v6 v5 -S4 v3 v9 -S8 v7)  E=0~6,2~3,2~6,3~9,5~6,5~9,6~7
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 S8 v9) -> (v0 S1 v2 v3 v9 -S8 v7 v6 v5 -S4) -> (S4 v5 v6 v0 S1 v2 v3 v9 -S8 v7) -> (v2 -S1 v0 v6 v5 -S4 v3 v9 -S8 v7) -> (v0 S1 v2 v6 v5 -S4 v3 v9 -S8 v7)
+   case Lend-long cross gap6 v/v:
+      #30 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 S1 v2 v5 -S4 v3 v8 -S7 v6)  E=0~6,2~3,2~5,3~8,5~6,5~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8) -> (v5 -S4 v3 v2 -S1 v0 v6 S7 v8) -> (v2 -S1 v0 v6 S7 v8 v3 S4 v5) -> (v0 S1 v2 v5 -S4 v3 v8 -S7 v6)
+   case Lend-long cross gap7 v/single:
+      #31 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8)  X'=(v0 S1 v2 v5 -S4 v3 v8 v7 v6)  E=0~7,2~3,2~5,3~8,5~6,6~7,6~8,7~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8) -> (v0 S1 v2 v3 v8 v7 v6 v5 -S4) -> (S4 v5 v6 v7 v0 S1 v2 v3 v8) -> (v2 -S1 v0 v7 v6 v5 -S4 v3 v8) -> (v6 v7 v0 S1 v2 v5 -S4 v3 v8) -> (v0 S1 v2 v5 -S4 v3 v8 v7 v6)
+   case Lend-long cross gap7 v/long:
+      #32 X=(v0 S1 v2 v3 S4 v5 v6 v7 S8 v9)  X'=(v0 S1 v2 v5 -S4 v3 v9 -S8 v7 v6)  E=0~7,2~3,2~5,3~9,5~6,6~7,6~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 S8 v9) -> (v0 S1 v2 v3 v9 -S8 v7 v6 v5 -S4) -> (S4 v5 v6 v7 v0 S1 v2 v3 v9 -S8) -> (v2 -S1 v0 v7 v6 v5 -S4 v3 v9 -S8) -> (v6 v7 v0 S1 v2 v5 -S4 v3 v9 -S8) -> (v0 S1 v2 v5 -S4 v3 v9 -S8 v7 v6)
+   case Lend-long cross gap8 single/v:
+      #33 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8)  X'=(v0 S1 v2 v5 -S4 v3 v8 v7 v6)  E=0~8,2~3,2~5,3~8,5~6,6~7,7~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8) -> (v2 -S1 v0 v8 v7 v6 v5 -S4 v3) -> (v3 S4 v5 v2 -S1 v0 v8 v7 v6) -> (v0 S1 v2 v5 -S4 v3 v8 v7 v6)
+   case Lend-long cross gap8 long/v:
+      #34 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9)  X'=(v0 S1 v2 v5 -S4 v3 v9 v8 -S7 v6)  E=0~9,2~3,2~5,3~9,5~6,8~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9) -> (v2 -S1 v0 v9 v8 -S7 v6 v5 -S4 v3) -> (v3 S4 v5 v2 -S1 v0 v9 v8 -S7 v6) -> (v0 S1 v2 v5 -S4 v3 v9 v8 -S7 v6)
+   case Lend-long cross inside item1 L0 R0:
+      #35 X=(v0 v1 v2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 v1 v2 v3 v6 -S5 v4 v9 -S8 v7)  E=0~1,0~2,1~2,1~9,2~3,3~4,3~6,4~9,6~7
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7 S8 v9) -> (v0 v1 v9 -S8 v7 v6 -S5 v4 v3 v2) -> (v3 v2 v0 v1 v9 -S8 v7 v6 -S5 v4) -> (v4 S5 v6 v3 v2 v0 v1 v9 -S8 v7) -> (v1 v0 v2 v3 v6 -S5 v4 v9 -S8 v7) -> (v0 v1 v2 v3 v6 -S5 v4 v9 -S8 v7)
+   case Lend-long cross inside item1 L0 R1:
+      #36 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 v1 v2 S3 v4 v7 -S6 v5 v10 -S9 v8)  E=0~1,0~2,1~2,1~10,4~5,4~7,5~10,7~8
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10) -> (v0 v1 v10 -S9 v8 v7 -S6 v5 v4 -S3 v2) -> (v4 -S3 v2 v0 v1 v10 -S9 v8 v7 -S6 v5) -> (v5 S6 v7 v4 -S3 v2 v0 v1 v10 -S9 v8) -> (v1 v0 v2 S3 v4 v7 -S6 v5 v10 -S9 v8) -> (v0 v1 v2 S3 v4 v7 -S6 v5 v10 -S9 v8)
+   case Lend-long cross inside item1 L1 R0:
+      #37 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 S1 v2 v3 v4 v7 -S6 v5 v10 -S9 v8)  E=0~3,2~3,2~10,3~4,4~5,4~7,5~10,7~8
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10) -> (v0 S1 v2 v10 -S9 v8 v7 -S6 v5 v4 v3) -> (v4 v3 v0 S1 v2 v10 -S9 v8 v7 -S6 v5) -> (v5 S6 v7 v4 v3 v0 S1 v2 v10 -S9 v8) -> (v2 -S1 v0 v3 v4 v7 -S6 v5 v10 -S9 v8) -> (v0 S1 v2 v3 v4 v7 -S6 v5 v10 -S9 v8)
+   case Lend-long cross inside item1 L1 R1:
+      #38 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 S1 v2 v3 S4 v5 v8 -S7 v6 v11 -S10 v9)  E=0~3,2~3,2~11,5~6,5~8,6~11,8~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11) -> (v0 S1 v2 v11 -S10 v9 v8 -S7 v6 v5 -S4 v3) -> (v5 -S4 v3 v0 S1 v2 v11 -S10 v9 v8 -S7 v6) -> (v6 S7 v8 v5 -S4 v3 v0 S1 v2 v11 -S10 v9) -> (v2 -S1 v0 v3 S4 v5 v8 -S7 v6 v11 -S10 v9) -> (v0 S1 v2 v3 S4 v5 v8 -S7 v6 v11 -S10 v9)
+   case Lend-long cross inside item4 L0 R0:
+      #39 X=(v0 S1 v2 v3 v4 v5 v6 v7 S8 v9)  X'=(v0 S1 v2 v6 v5 v4 v3 v9 -S8 v7)  E=0~5,2~3,2~6,3~4,3~9,4~5,4~9,5~6,6~7
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7 S8 v9) -> (v0 S1 v2 v3 v9 -S8 v7 v6 v5 v4) -> (v4 v5 v0 S1 v2 v3 v9 -S8 v7 v6) -> (v2 -S1 v0 v5 v4 v3 v9 -S8 v7 v6) -> (v0 S1 v2 v6 v7 S8 v9 v3 v4 v5) -> (v0 S1 v2 v6 v5 v4 v3 v9 -S8 v7)
+   case Lend-long cross inside item4 L0 R1:
+      #40 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 S1 v2 v7 -S6 v5 v4 v3 v10 -S9 v8)  E=0~5,2~3,2~7,3~4,3~10,4~5,4~10,7~8
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10) -> (v0 S1 v2 v3 v10 -S9 v8 v7 -S6 v5 v4) -> (v4 v5 v0 S1 v2 v3 v10 -S9 v8 v7 -S6) -> (v2 -S1 v0 v5 v4 v3 v10 -S9 v8 v7 -S6) -> (S6 v7 v2 -S1 v0 v5 v4 v3 v10 -S9 v8) -> (v0 S1 v2 v7 -S6 v5 v4 v3 v10 -S9 v8)
+   case Lend-long cross inside item4 L1 R0:
+      #41 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10)  X'=(v0 S1 v2 v7 v6 v5 -S4 v3 v10 -S9 v8)  E=0~6,2~3,2~7,3~10,5~6,5~10,6~7,7~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10) -> (v0 S1 v2 v3 v10 -S9 v8 v7 v6 v5 -S4) -> (S4 v5 v6 v0 S1 v2 v3 v10 -S9 v8 v7) -> (v2 -S1 v0 v6 v5 -S4 v3 v10 -S9 v8 v7) -> (v0 S1 v2 v7 v8 S9 v10 v3 S4 v5 v6) -> (v0 S1 v2 v7 v6 v5 -S4 v3 v10 -S9 v8)
+   case Lend-long cross inside item4 L1 R1:
+      #42 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v11 -S10 v9)  E=0~6,2~3,2~8,3~11,5~6,5~11,8~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11) -> (v0 S1 v2 v3 v11 -S10 v9 v8 -S7 v6 v5 -S4) -> (S4 v5 v6 v0 S1 v2 v3 v11 -S10 v9 v8 -S7) -> (v2 -S1 v0 v6 v5 -S4 v3 v11 -S10 v9 v8 -S7) -> (S7 v8 v2 -S1 v0 v6 v5 -S4 v3 v11 -S10 v9) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v11 -S10 v9)
+   case Lend-long cross inside item7 L0 R0:
+      #43 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 v9)  X'=(v0 S1 v2 v5 -S4 v3 v9 v8 v7 v6)  E=0~8,2~3,2~5,3~9,5~6,6~7,7~8,7~9,8~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 v9) -> (v0 S1 v2 v3 v9 v8 v7 v6 v5 -S4) -> (S4 v5 v6 v7 v8 v0 S1 v2 v3 v9) -> (v2 -S1 v0 v8 v7 v6 v5 -S4 v3 v9) -> (v6 v7 v8 v0 S1 v2 v5 -S4 v3 v9) -> (v0 S1 v2 v5 -S4 v3 v9 v8 v7 v6)
+   case Lend-long cross inside item7 L0 R1:
+      #44 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10)  X'=(v0 S1 v2 v5 -S4 v3 v10 -S9 v8 v7 v6)  E=0~8,2~3,2~5,3~10,5~6,6~7,7~8,7~10
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10) -> (v0 S1 v2 v3 v10 -S9 v8 v7 v6 v5 -S4) -> (S4 v5 v6 v7 v8 v0 S1 v2 v3 v10 -S9) -> (v2 -S1 v0 v8 v7 v6 v5 -S4 v3 v10 -S9) -> (v6 v7 v8 v0 S1 v2 v5 -S4 v3 v10 -S9) -> (v0 S1 v2 v5 -S4 v3 v10 -S9 v8 v7 v6)
+   case Lend-long cross inside item7 L1 R0:
+      #45 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10)  X'=(v0 S1 v2 v5 -S4 v3 v10 v9 v8 -S7 v6)  E=0~9,2~3,2~5,3~10,5~6,8~9,8~10,9~10
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10) -> (v0 S1 v2 v3 v10 v9 v8 -S7 v6 v5 -S4) -> (S4 v5 v6 S7 v8 v9 v0 S1 v2 v3 v10) -> (v2 -S1 v0 v9 v8 -S7 v6 v5 -S4 v3 v10) -> (v6 S7 v8 v9 v0 S1 v2 v5 -S4 v3 v10) -> (v0 S1 v2 v5 -S4 v3 v10 v9 v8 -S7 v6)
+   case Lend-long cross inside item7 L1 R1:
+      #46 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 S1 v2 v5 -S4 v3 v11 -S10 v9 v8 -S7 v6)  E=0~9,2~3,2~5,3~11,5~6,8~9,8~11
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11) -> (v0 S1 v2 v3 v11 -S10 v9 v8 -S7 v6 v5 -S4) -> (S4 v5 v6 S7 v8 v9 v0 S1 v2 v3 v11 -S10) -> (v2 -S1 v0 v9 v8 -S7 v6 v5 -S4 v3 v11 -S10) -> (v6 S7 v8 v9 v0 S1 v2 v5 -S4 v3 v11 -S10) -> (v0 S1 v2 v5 -S4 v3 v11 -S10 v9 v8 -S7 v6)
+====================================================================================================
+block pattern ((0, 1), (1, -1), (2, 1)) shapes ('L', 'FSL', 'FS'): split depth 1, 1 split nodes
+#1 X=(v0 v1 S2 v3 v4 S5)  X'=(v0 v3 -S2 v1 v4 S5)  E=0~1,0~3,1~4,3~4
+   LEMMA 1 on Y=(v0 v1 S2 v3 v4 S5) with c=v0, c'=B  (28 cases)
+   case Rend-single cross gap1 v/v:
+      #2 X=(v0 v1 S2 v3 v4 v5)  X'=(v0 v3 -S2 v1 v4 v5)  E=0~1,0~3,0~5,1~4,3~4,4~5
+         chain: (v0 v1 S2 v3 v4 v5) -> (v0 v5 v4 v3 -S2 v1) -> (v0 v5 v4 v1 S2 v3) -> (v0 v3 -S2 v1 v4 v5)
+   case Rend-single cross gap2 v/single:
+      #3 X=(v0 v1 v2 v3 v4 v5)  X'=(v0 v3 v2 v1 v4 v5)  E=0~1,0~2,0~3,1~2,1~4,1~5,2~3,3~4,4~5
+         chain: (v0 v1 v2 v3 v4 v5) -> (v0 v1 v5 v4 v3 v2) -> (v2 v3 v0 v1 v5 v4) -> (v0 v3 v2 v1 v5 v4) -> (v0 v3 v2 v1 v4 v5)
+   case Rend-single cross gap2 v/long:
+      #4 X=(v0 v1 v2 S3 v4 v5 v6)  X'=(v0 v4 -S3 v2 v1 v5 v6)  E=0~1,0~2,0~4,1~2,1~5,1~6,4~5,5~6
+         chain: (v0 v1 v2 S3 v4 v5 v6) -> (v0 v1 v6 v5 v4 -S3 v2) -> (v2 S3 v4 v0 v1 v6 v5) -> (v0 v4 -S3 v2 v1 v6 v5) -> (v0 v4 -S3 v2 v1 v5 v6)
+   case Rend-single cross gap3 single/v:
+      #5 X=(v0 v1 v2 v3 v4 v5)  X'=(v0 v3 v2 v1 v4 v5)  E=0~1,0~3,1~2,1~4,2~3,2~5,3~4,4~5
+         chain: (v0 v1 v2 v3 v4 v5) -> (v0 v1 v2 v5 v4 v3) -> (v1 v0 v3 v4 v5 v2) -> (v1 v0 v3 v2 v5 v4) -> (v0 v3 v2 v5 v4 v1) -> (v0 v3 v2 v1 v4 v5)
+   case Rend-single cross gap3 long/v:
+      #6 X=(v0 v1 S2 v3 v4 v5 v6)  X'=(v0 v4 v3 -S2 v1 v5 v6)  E=0~1,0~4,1~5,3~4,3~6,4~5,5~6
+         chain: (v0 v1 S2 v3 v4 v5 v6) -> (v0 v1 S2 v3 v6 v5 v4) -> (v1 v0 v4 v5 v6 v3 -S2) -> (S2 v3 v6 v5 v1 v0 v4) -> (S2 v3 v4 v0 v1 v5 v6) -> (v0 v4 v3 -S2 v1 v5 v6)
+   case Rend-single cross gap4 v/v:
+      #7 X=(v0 v1 S2 v3 v4 v5)  X'=(v0 v3 -S2 v1 v4 v5)  E=0~1,0~3,0~4,1~4,3~4,3~5,4~5
+         chain: (v0 v1 S2 v3 v4 v5) -> (v3 -S2 v1 v0 v4 v5) -> (v1 S2 v3 v0 v4 v5) -> (v0 v3 -S2 v1 v4 v5)
+   case Rend-single cross inside item2 L0 R0:
+      #8 X=(v0 v1 v2 v3 v4 v5 v6)  X'=(v0 v4 v3 v2 v1 v5 v6)  E=0~1,0~3,0~4,1~2,1~5,2~3,2~6,3~4,4~5,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6) -> (v3 v2 v1 v0 v4 v5 v6) -> (v1 v2 v3 v0 v4 v5 v6) -> (v4 v0 v3 v2 v1 v5 v6) -> (v0 v4 v3 v2 v1 v5 v6)
+   case Rend-single cross inside item2 L0 R1:
+      #9 X=(v0 v1 v2 v3 S4 v5 v6 v7)  X'=(v0 v5 -S4 v3 v2 v1 v6 v7)  E=0~1,0~3,0~5,1~2,1~6,2~3,2~7,5~6,6~7
+         chain: (v0 v1 v2 v3 S4 v5 v6 v7) -> (v0 v1 v2 v7 v6 v5 -S4 v3) -> (v3 S4 v5 v0 v1 v2 v7 v6) -> (v1 v0 v5 -S4 v3 v2 v7 v6) -> (v0 v5 -S4 v3 v2 v7 v6 v1) -> (v0 v5 -S4 v3 v2 v1 v6 v7)
+   case Rend-single cross inside item2 L1 R0:
+      #10 X=(v0 v1 S2 v3 v4 v5 v6 v7)  X'=(v0 v5 v4 v3 -S2 v1 v6 v7)  E=0~1,0~4,0~5,1~6,3~4,3~7,4~5,5~6,6~7
+         chain: (v0 v1 S2 v3 v4 v5 v6 v7) -> (v4 v3 -S2 v1 v0 v5 v6 v7) -> (v1 S2 v3 v4 v0 v5 v6 v7) -> (v5 v0 v4 v3 -S2 v1 v6 v7) -> (v0 v5 v4 v3 -S2 v1 v6 v7)
+   case Rend-single cross inside item2 L1 R1:
+      #11 X=(v0 v1 S2 v3 v4 S5 v6 v7 v8)  X'=(v0 v6 -S5 v4 v3 -S2 v1 v7 v8)  E=0~1,0~4,0~6,1~7,3~4,3~8,6~7,7~8
+         chain: (v0 v1 S2 v3 v4 S5 v6 v7 v8) -> (v0 v1 S2 v3 v8 v7 v6 -S5 v4) -> (v4 S5 v6 v0 v1 S2 v3 v8 v7) -> (S2 v3 v8 v7 v1 v0 v6 -S5 v4) -> (S2 v3 v4 S5 v6 v0 v1 v7 v8) -> (v0 v6 -S5 v4 v3 -S2 v1 v7 v8)
+   case Rend-long cross gap1 v/v:
+      #12 X=(v0 v1 S2 v3 v4 S5 v6)  X'=(v0 v3 -S2 v1 v4 S5 v6)  E=0~1,0~3,0~6,1~4,3~4
+         chain: (v0 v1 S2 v3 v4 S5 v6) -> (v0 v6 -S5 v4 v3 -S2 v1) -> (v0 v6 -S5 v4 v1 S2 v3) -> (v0 v3 -S2 v1 v4 S5 v6)
+   case Rend-long cross gap2 v/single:
+      #13 X=(v0 v1 v2 v3 v4 S5 v6)  X'=(v0 v3 v2 v1 v4 S5 v6)  E=0~1,0~2,0~3,1~2,1~4,1~6,2~3,3~4
+         chain: (v0 v1 v2 v3 v4 S5 v6) -> (v0 v1 v6 -S5 v4 v3 v2) -> (v2 v3 v0 v1 v6 -S5 v4) -> (v0 v3 v2 v1 v6 -S5 v4) -> (v0 v3 v2 v1 v4 S5 v6)
+   case Rend-long cross gap2 v/long:
+      #14 X=(v0 v1 v2 S3 v4 v5 S6 v7)  X'=(v0 v4 -S3 v2 v1 v5 S6 v7)  E=0~1,0~2,0~4,1~2,1~5,1~7,4~5
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7) -> (v0 v1 v7 -S6 v5 v4 -S3 v2) -> (v2 S3 v4 v0 v1 v7 -S6 v5) -> (v0 v4 -S3 v2 v1 v7 -S6 v5) -> (v0 v4 -S3 v2 v1 v5 S6 v7)
+   case Rend-long cross gap3 single/v:
+      #15 X=(v0 v1 v2 v3 v4 S5 v6)  X'=(v0 v3 v2 v1 v4 S5 v6)  E=0~1,0~3,1~2,1~4,2~3,2~6,3~4
+         chain: (v0 v1 v2 v3 v4 S5 v6) -> (v0 v1 v2 v6 -S5 v4 v3) -> (v1 v0 v3 v4 S5 v6 v2) -> (v1 v0 v3 v2 v6 -S5 v4) -> (v0 v3 v2 v6 -S5 v4 v1) -> (v0 v3 v2 v1 v4 S5 v6)
+   case Rend-long cross gap3 long/v:
+      #16 X=(v0 v1 S2 v3 v4 v5 S6 v7)  X'=(v0 v4 v3 -S2 v1 v5 S6 v7)  E=0~1,0~4,1~5,3~4,3~7,4~5
+         chain: (v0 v1 S2 v3 v4 v5 S6 v7) -> (v0 v1 S2 v3 v7 -S6 v5 v4) -> (v1 v0 v4 v5 S6 v7 v3 -S2) -> (S2 v3 v7 -S6 v5 v1 v0 v4) -> (S2 v3 v4 v0 v1 v5 S6 v7) -> (v0 v4 v3 -S2 v1 v5 S6 v7)
+   case Rend-long cross gap4 v/v:
+      #17 X=(v0 v1 S2 v3 v4 S5 v6)  X'=(v0 v3 -S2 v1 v4 S5 v6)  E=0~1,0~3,0~4,1~4,3~4,3~6
+         chain: (v0 v1 S2 v3 v4 S5 v6) -> (v3 -S2 v1 v0 v4 S5 v6) -> (v1 S2 v3 v0 v4 S5 v6) -> (v0 v3 -S2 v1 v4 S5 v6)
+   case Rend-long cross gap5 v/single:
+      #18 X=(v0 v1 S2 v3 v4 v5 v6)  X'=(v0 v3 -S2 v1 v4 v5 v6)  E=0~1,0~3,0~5,1~4,3~4,4~5,4~6,5~6
+         chain: (v0 v1 S2 v3 v4 v5 v6) -> (v0 v1 S2 v3 v4 v6 v5) -> (v0 v5 v6 v4 v3 -S2 v1) -> (v0 v5 v6 v4 v1 S2 v3) -> (v0 v3 -S2 v1 v4 v6 v5) -> (v0 v3 -S2 v1 v4 v5 v6)
+   case Rend-long cross gap5 v/long:
+      #19 X=(v0 v1 S2 v3 v4 v5 S6 v7)  X'=(v0 v3 -S2 v1 v4 v5 S6 v7)  E=0~1,0~3,0~5,1~4,3~4,4~5,4~7
+         chain: (v0 v1 S2 v3 v4 v5 S6 v7) -> (v0 v1 S2 v3 v4 v7 -S6 v5) -> (v0 v5 S6 v7 v4 v3 -S2 v1) -> (v0 v5 S6 v7 v4 v1 S2 v3) -> (v0 v3 -S2 v1 v4 v7 -S6 v5) -> (v0 v3 -S2 v1 v4 v5 S6 v7)
+   case Rend-long cross gap6 single/v:
+      #20 X=(v0 v1 S2 v3 v4 v5 v6)  X'=(v0 v3 -S2 v1 v4 v5 v6)  E=0~1,0~3,0~6,1~4,3~4,4~5,5~6
+         chain: (v0 v1 S2 v3 v4 v5 v6) -> (v0 v6 v5 v4 v3 -S2 v1) -> (v0 v6 v5 v4 v1 S2 v3) -> (v0 v3 -S2 v1 v4 v5 v6)
+   case Rend-long cross gap6 long/v:
+      #21 X=(v0 v1 S2 v3 v4 S5 v6 v7)  X'=(v0 v3 -S2 v1 v4 S5 v6 v7)  E=0~1,0~3,0~7,1~4,3~4,6~7
+         chain: (v0 v1 S2 v3 v4 S5 v6 v7) -> (v0 v7 v6 -S5 v4 v3 -S2 v1) -> (v0 v7 v6 -S5 v4 v1 S2 v3) -> (v0 v3 -S2 v1 v4 S5 v6 v7)
+   case Rend-long cross inside item2 L0 R0:
+      #22 X=(v0 v1 v2 v3 v4 v5 S6 v7)  X'=(v0 v4 v3 v2 v1 v5 S6 v7)  E=0~1,0~3,0~4,1~2,1~5,2~3,2~7,3~4,4~5
+         chain: (v0 v1 v2 v3 v4 v5 S6 v7) -> (v3 v2 v1 v0 v4 v5 S6 v7) -> (v1 v2 v3 v0 v4 v5 S6 v7) -> (v4 v0 v3 v2 v1 v5 S6 v7) -> (v0 v4 v3 v2 v1 v5 S6 v7)
+   case Rend-long cross inside item2 L0 R1:
+      #23 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 v5 -S4 v3 v2 v1 v6 S7 v8)  E=0~1,0~3,0~5,1~2,1~6,2~3,2~8,5~6
+         chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8) -> (v0 v1 v2 v8 -S7 v6 v5 -S4 v3) -> (v3 S4 v5 v0 v1 v2 v8 -S7 v6) -> (v1 v0 v5 -S4 v3 v2 v8 -S7 v6) -> (v0 v5 -S4 v3 v2 v8 -S7 v6 v1) -> (v0 v5 -S4 v3 v2 v1 v6 S7 v8)
+   case Rend-long cross inside item2 L1 R0:
+      #24 X=(v0 v1 S2 v3 v4 v5 v6 S7 v8)  X'=(v0 v5 v4 v3 -S2 v1 v6 S7 v8)  E=0~1,0~4,0~5,1~6,3~4,3~8,4~5,5~6
+         chain: (v0 v1 S2 v3 v4 v5 v6 S7 v8) -> (v4 v3 -S2 v1 v0 v5 v6 S7 v8) -> (v1 S2 v3 v4 v0 v5 v6 S7 v8) -> (v5 v0 v4 v3 -S2 v1 v6 S7 v8) -> (v0 v5 v4 v3 -S2 v1 v6 S7 v8)
+   case Rend-long cross inside item2 L1 R1:
+      #25 X=(v0 v1 S2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 v6 -S5 v4 v3 -S2 v1 v7 S8 v9)  E=0~1,0~4,0~6,1~7,3~4,3~9,6~7
+         chain: (v0 v1 S2 v3 v4 S5 v6 v7 S8 v9) -> (v0 v1 S2 v3 v9 -S8 v7 v6 -S5 v4) -> (v4 S5 v6 v0 v1 S2 v3 v9 -S8 v7) -> (S2 v3 v9 -S8 v7 v1 v0 v6 -S5 v4) -> (S2 v3 v4 S5 v6 v0 v1 v7 S8 v9) -> (v0 v6 -S5 v4 v3 -S2 v1 v7 S8 v9)
+   case Rend-long cross inside item5 L0 R0:
+      #26 X=(v0 v1 S2 v3 v4 v5 v6 v7)  X'=(v0 v3 -S2 v1 v4 v5 v6 v7)  E=0~1,0~3,0~6,1~4,3~4,4~5,5~6,5~7,6~7
+         chain: (v0 v1 S2 v3 v4 v5 v6 v7) -> (v0 v1 S2 v3 v4 v5 v7 v6) -> (v0 v6 v7 v5 v4 v3 -S2 v1) -> (v0 v6 v7 v5 v4 v1 S2 v3) -> (v0 v3 -S2 v1 v4 v5 v7 v6) -> (v0 v3 -S2 v1 v4 v5 v6 v7)
+   case Rend-long cross inside item5 L0 R1:
+      #27 X=(v0 v1 S2 v3 v4 v5 v6 S7 v8)  X'=(v0 v3 -S2 v1 v4 v5 v6 S7 v8)  E=0~1,0~3,0~6,1~4,3~4,4~5,5~6,5~8
+         chain: (v0 v1 S2 v3 v4 v5 v6 S7 v8) -> (v0 v1 S2 v3 v4 v5 v8 -S7 v6) -> (v0 v6 S7 v8 v5 v4 v3 -S2 v1) -> (v0 v6 S7 v8 v5 v4 v1 S2 v3) -> (v0 v3 -S2 v1 v4 v5 v8 -S7 v6) -> (v0 v3 -S2 v1 v4 v5 v6 S7 v8)
+   case Rend-long cross inside item5 L1 R0:
+      #28 X=(v0 v1 S2 v3 v4 S5 v6 v7 v8)  X'=(v0 v3 -S2 v1 v4 S5 v6 v7 v8)  E=0~1,0~3,0~7,1~4,3~4,6~7,6~8,7~8
+         chain: (v0 v1 S2 v3 v4 S5 v6 v7 v8) -> (v0 v1 S2 v3 v4 S5 v6 v8 v7) -> (v0 v7 v8 v6 -S5 v4 v3 -S2 v1) -> (v0 v7 v8 v6 -S5 v4 v1 S2 v3) -> (v0 v3 -S2 v1 v4 S5 v6 v8 v7) -> (v0 v3 -S2 v1 v4 S5 v6 v7 v8)
+   case Rend-long cross inside item5 L1 R1:
+      #29 X=(v0 v1 S2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 v3 -S2 v1 v4 S5 v6 v7 S8 v9)  E=0~1,0~3,0~7,1~4,3~4,6~7,6~9
+         chain: (v0 v1 S2 v3 v4 S5 v6 v7 S8 v9) -> (v0 v1 S2 v3 v4 S5 v6 v9 -S8 v7) -> (v0 v7 S8 v9 v6 -S5 v4 v3 -S2 v1) -> (v0 v7 S8 v9 v6 -S5 v4 v1 S2 v3) -> (v0 v3 -S2 v1 v4 S5 v6 v9 -S8 v7) -> (v0 v3 -S2 v1 v4 S5 v6 v7 S8 v9)
+====================================================================================================
+block pattern ((0, 1), (1, -1), (2, 1)) shapes ('SL', 'FL', 'FS'): split depth 1, 1 split nodes
+#1 X=(S0 v1 v2 v3 v4 S5)  X'=(S0 v1 v3 v2 v4 S5)  E=1~2,1~3,2~3,2~4,3~4
+   LEMMA 1 on Y=(S0 v1 v2 v3 v4 S5) with c=A, c'=B  (47 cases)
+   case Lend-single Rend-single cross gap1 v/v:
+      #2 X=(v0 v1 v2 v3 v4 v5)  X'=(v0 v1 v3 v2 v4 v5)  E=0~1,0~5,1~2,1~3,2~3,2~4,3~4,4~5
+         chain: (v0 v1 v2 v3 v4 v5) -> (v1 v0 v5 v4 v3 v2) -> (v1 v0 v5 v4 v2 v3) -> (v0 v1 v3 v2 v4 v5)
+   case Lend-single Rend-single cross gap2 v/v:
+      #3 X=(v0 v1 v2 v3 v4 v5)  X'=(v0 v1 v3 v2 v4 v5)  E=0~1,0~2,1~2,1~3,1~5,2~3,2~4,3~4,4~5
+         chain: (v0 v1 v2 v3 v4 v5) -> (v0 v1 v5 v4 v3 v2) -> (v0 v1 v5 v4 v2 v3) -> (v0 v1 v3 v2 v4 v5)
+   case Lend-single Rend-single cross gap3 v/v:
+      #4 X=(v0 v1 v2 v3 v4 v5)  X'=(v0 v1 v3 v2 v4 v5)  E=0~1,0~3,1~2,1~3,2~3,2~4,2~5,3~4,4~5
+         chain: (v0 v1 v2 v3 v4 v5) -> (v0 v1 v2 v5 v4 v3) -> (v0 v1 v3 v4 v5 v2) -> (v0 v1 v3 v2 v5 v4) -> (v0 v1 v3 v2 v4 v5)
+   case Lend-single Rend-single cross gap4 v/v:
+      #5 X=(v0 v1 v2 v3 v4 v5)  X'=(v0 v1 v3 v2 v4 v5)  E=0~1,0~4,1~2,1~3,2~3,2~4,3~4,3~5,4~5
+         chain: (v0 v1 v2 v3 v4 v5) -> (v3 v2 v1 v0 v4 v5) -> (v2 v3 v1 v0 v4 v5) -> (v0 v1 v3 v2 v4 v5)
+   case Lend-single Rend-long cross gap1 v/v:
+      #6 X=(v0 v1 v2 v3 v4 S5 v6)  X'=(v0 v1 v3 v2 v4 S5 v6)  E=0~1,0~6,1~2,1~3,2~3,2~4,3~4
+         chain: (v0 v1 v2 v3 v4 S5 v6) -> (v1 v0 v6 -S5 v4 v3 v2) -> (v1 v0 v6 -S5 v4 v2 v3) -> (v0 v1 v3 v2 v4 S5 v6)
+   case Lend-single Rend-long cross gap2 v/v:
+      #7 X=(v0 v1 v2 v3 v4 S5 v6)  X'=(v0 v1 v3 v2 v4 S5 v6)  E=0~1,0~2,1~2,1~3,1~6,2~3,2~4,3~4
+         chain: (v0 v1 v2 v3 v4 S5 v6) -> (v0 v1 v6 -S5 v4 v3 v2) -> (v0 v1 v6 -S5 v4 v2 v3) -> (v0 v1 v3 v2 v4 S5 v6)
+   case Lend-single Rend-long cross gap3 v/v:
+      #8 X=(v0 v1 v2 v3 v4 S5 v6)  X'=(v0 v1 v3 v2 v4 S5 v6)  E=0~1,0~3,1~2,1~3,2~3,2~4,2~6,3~4
+         chain: (v0 v1 v2 v3 v4 S5 v6) -> (v0 v1 v2 v6 -S5 v4 v3) -> (v0 v1 v3 v4 S5 v6 v2) -> (v0 v1 v3 v2 v6 -S5 v4) -> (v0 v1 v3 v2 v4 S5 v6)
+   case Lend-single Rend-long cross gap4 v/v:
+      #9 X=(v0 v1 v2 v3 v4 S5 v6)  X'=(v0 v1 v3 v2 v4 S5 v6)  E=0~1,0~4,1~2,1~3,2~3,2~4,3~4,3~6
+         chain: (v0 v1 v2 v3 v4 S5 v6) -> (v3 v2 v1 v0 v4 S5 v6) -> (v2 v3 v1 v0 v4 S5 v6) -> (v0 v1 v3 v2 v4 S5 v6)
+   case Lend-single Rend-long cross gap5 v/single:
+      #10 X=(v0 v1 v2 v3 v4 v5 v6)  X'=(v0 v1 v3 v2 v4 v5 v6)  E=0~1,0~5,1~2,1~3,2~3,2~4,3~4,4~5,4~6,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6) -> (v0 v1 v2 v3 v4 v6 v5) -> (v1 v0 v5 v6 v4 v3 v2) -> (v1 v0 v5 v6 v4 v2 v3) -> (v0 v1 v3 v2 v4 v6 v5) -> (v0 v1 v3 v2 v4 v5 v6)
+   case Lend-single Rend-long cross gap5 v/long:
+      #11 X=(v0 v1 v2 v3 v4 v5 S6 v7)  X'=(v0 v1 v3 v2 v4 v5 S6 v7)  E=0~1,0~5,1~2,1~3,2~3,2~4,3~4,4~5,4~7
+         chain: (v0 v1 v2 v3 v4 v5 S6 v7) -> (v0 v1 v2 v3 v4 v7 -S6 v5) -> (v1 v0 v5 S6 v7 v4 v3 v2) -> (v1 v0 v5 S6 v7 v4 v2 v3) -> (v0 v1 v3 v2 v4 v7 -S6 v5) -> (v0 v1 v3 v2 v4 v5 S6 v7)
+   case Lend-single Rend-long cross gap6 single/v:
+      #12 X=(v0 v1 v2 v3 v4 v5 v6)  X'=(v0 v1 v3 v2 v4 v5 v6)  E=0~1,0~6,1~2,1~3,2~3,2~4,3~4,4~5,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6) -> (v1 v0 v6 v5 v4 v3 v2) -> (v1 v0 v6 v5 v4 v2 v3) -> (v0 v1 v3 v2 v4 v5 v6)
+   case Lend-single Rend-long cross gap6 long/v:
+      #13 X=(v0 v1 v2 v3 v4 S5 v6 v7)  X'=(v0 v1 v3 v2 v4 S5 v6 v7)  E=0~1,0~7,1~2,1~3,2~3,2~4,3~4,6~7
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7) -> (v1 v0 v7 v6 -S5 v4 v3 v2) -> (v1 v0 v7 v6 -S5 v4 v2 v3) -> (v0 v1 v3 v2 v4 S5 v6 v7)
+   case Lend-single Rend-long cross inside item5 L0 R0:
+      #14 X=(v0 v1 v2 v3 v4 v5 v6 v7)  X'=(v0 v1 v3 v2 v4 v5 v6 v7)  E=0~1,0~6,1~2,1~3,2~3,2~4,3~4,4~5,5~6,5~7,6~7
+         chain: (v0 v1 v2 v3 v4 v5 v6 v7) -> (v0 v1 v2 v3 v4 v5 v7 v6) -> (v1 v0 v6 v7 v5 v4 v3 v2) -> (v1 v0 v6 v7 v5 v4 v2 v3) -> (v0 v1 v3 v2 v4 v5 v7 v6) -> (v0 v1 v3 v2 v4 v5 v6 v7)
+   case Lend-single Rend-long cross inside item5 L0 R1:
+      #15 X=(v0 v1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 v1 v3 v2 v4 v5 v6 S7 v8)  E=0~1,0~6,1~2,1~3,2~3,2~4,3~4,4~5,5~6,5~8
+         chain: (v0 v1 v2 v3 v4 v5 v6 S7 v8) -> (v0 v1 v2 v3 v4 v5 v8 -S7 v6) -> (v1 v0 v6 S7 v8 v5 v4 v3 v2) -> (v1 v0 v6 S7 v8 v5 v4 v2 v3) -> (v0 v1 v3 v2 v4 v5 v8 -S7 v6) -> (v0 v1 v3 v2 v4 v5 v6 S7 v8)
+   case Lend-single Rend-long cross inside item5 L1 R0:
+      #16 X=(v0 v1 v2 v3 v4 S5 v6 v7 v8)  X'=(v0 v1 v3 v2 v4 S5 v6 v7 v8)  E=0~1,0~7,1~2,1~3,2~3,2~4,3~4,6~7,6~8,7~8
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7 v8) -> (v0 v1 v2 v3 v4 S5 v6 v8 v7) -> (v1 v0 v7 v8 v6 -S5 v4 v3 v2) -> (v1 v0 v7 v8 v6 -S5 v4 v2 v3) -> (v0 v1 v3 v2 v4 S5 v6 v8 v7) -> (v0 v1 v3 v2 v4 S5 v6 v7 v8)
+   case Lend-single Rend-long cross inside item5 L1 R1:
+      #17 X=(v0 v1 v2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 v1 v3 v2 v4 S5 v6 v7 S8 v9)  E=0~1,0~7,1~2,1~3,2~3,2~4,3~4,6~7,6~9
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7 S8 v9) -> (v0 v1 v2 v3 v4 S5 v6 v9 -S8 v7) -> (v1 v0 v7 S8 v9 v6 -S5 v4 v3 v2) -> (v1 v0 v7 S8 v9 v6 -S5 v4 v2 v3) -> (v0 v1 v3 v2 v4 S5 v6 v9 -S8 v7) -> (v0 v1 v3 v2 v4 S5 v6 v7 S8 v9)
+   case Lend-long Rend-single cross gap1 v/single:
+      #18 X=(v0 v1 v2 v3 v4 v5 v6)  X'=(v0 v1 v2 v4 v3 v5 v6)  E=0~1,0~6,1~2,2~3,2~4,3~4,3~5,4~5,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6) -> (v2 v1 v0 v6 v5 v4 v3) -> (v2 v1 v0 v6 v5 v3 v4) -> (v0 v1 v2 v4 v3 v5 v6)
+   case Lend-long Rend-single cross gap1 v/long:
+      #19 X=(v0 v1 S2 v3 v4 v5 v6 v7)  X'=(v0 v1 S2 v3 v5 v4 v6 v7)  E=0~1,0~7,3~4,3~5,4~5,4~6,5~6,6~7
+         chain: (v0 v1 S2 v3 v4 v5 v6 v7) -> (v3 -S2 v1 v0 v7 v6 v5 v4) -> (v3 -S2 v1 v0 v7 v6 v4 v5) -> (v0 v1 S2 v3 v5 v4 v6 v7)
+   case Lend-long Rend-single cross gap2 single/v:
+      #20 X=(v0 v1 v2 v3 v4 v5 v6)  X'=(v0 v1 v2 v4 v3 v5 v6)  E=0~1,0~2,1~2,1~6,2~3,2~4,3~4,3~5,4~5,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6) -> (v0 v1 v6 v5 v4 v3 v2) -> (v0 v1 v6 v5 v4 v2 v3) -> (v0 v1 v6 v5 v3 v2 v4) -> (v0 v1 v6 v5 v3 v4 v2) -> (v0 v1 v2 v4 v3 v5 v6)
+   case Lend-long Rend-single cross gap2 long/v:
+      #21 X=(v0 S1 v2 v3 v4 v5 v6 v7)  X'=(v0 S1 v2 v3 v5 v4 v6 v7)  E=0~3,2~3,2~7,3~4,3~5,4~5,4~6,5~6,6~7
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7) -> (v0 S1 v2 v7 v6 v5 v4 v3) -> (v0 S1 v2 v7 v6 v5 v3 v4) -> (v0 S1 v2 v7 v6 v4 v3 v5) -> (v0 S1 v2 v7 v6 v4 v5 v3) -> (v0 S1 v2 v3 v5 v4 v6 v7)
+   case Lend-long Rend-single cross gap3 v/v:
+      #22 X=(v0 S1 v2 v3 v4 v5 v6)  X'=(v0 S1 v2 v4 v3 v5 v6)  E=0~3,2~3,2~4,2~6,3~4,3~5,4~5,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6) -> (v0 S1 v2 v6 v5 v4 v3) -> (v0 S1 v2 v6 v5 v3 v4) -> (v0 S1 v2 v4 v3 v5 v6)
+   case Lend-long Rend-single cross gap4 v/v:
+      #23 X=(v0 S1 v2 v3 v4 v5 v6)  X'=(v0 S1 v2 v4 v3 v5 v6)  E=0~4,2~3,2~4,3~4,3~5,3~6,4~5,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6) -> (v0 S1 v2 v3 v6 v5 v4) -> (v0 S1 v2 v4 v5 v6 v3) -> (v0 S1 v2 v4 v3 v6 v5) -> (v0 S1 v2 v4 v3 v5 v6)
+   case Lend-long Rend-single cross gap5 v/v:
+      #24 X=(v0 S1 v2 v3 v4 v5 v6)  X'=(v0 S1 v2 v4 v3 v5 v6)  E=0~5,2~3,2~4,3~4,3~5,4~5,4~6,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6) -> (v4 v3 v2 -S1 v0 v5 v6) -> (v3 v4 v2 -S1 v0 v5 v6) -> (v0 S1 v2 v4 v3 v5 v6)
+   case Lend-long Rend-single cross gap6 v/v:
+      #25 X=(v0 S1 v2 v3 v4 v5 v6)  X'=(v0 S1 v2 v4 v3 v5 v6)  E=0~6,2~3,2~4,3~4,3~5,4~5,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6) -> (v2 -S1 v0 v6 v5 v4 v3) -> (v2 -S1 v0 v6 v5 v3 v4) -> (v0 S1 v2 v4 v3 v5 v6)
+   case Lend-long Rend-single cross inside item1 L0 R0:
+      #26 X=(v0 v1 v2 v3 v4 v5 v6 v7)  X'=(v0 v1 v2 v3 v5 v4 v6 v7)  E=0~1,0~2,1~2,1~7,2~3,3~4,3~5,4~5,4~6,5~6,6~7
+         chain: (v0 v1 v2 v3 v4 v5 v6 v7) -> (v0 v1 v7 v6 v5 v4 v3 v2) -> (v3 v2 v0 v1 v7 v6 v5 v4) -> (v3 v2 v0 v1 v7 v6 v4 v5) -> (v0 v1 v7 v6 v4 v5 v3 v2) -> (v0 v1 v2 v3 v5 v4 v6 v7)
+   case Lend-long Rend-single cross inside item1 L0 R1:
+      #27 X=(v0 v1 v2 S3 v4 v5 v6 v7 v8)  X'=(v0 v1 v2 S3 v4 v6 v5 v7 v8)  E=0~1,0~2,1~2,1~8,4~5,4~6,5~6,5~7,6~7,7~8
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7 v8) -> (v0 v1 v8 v7 v6 v5 v4 -S3 v2) -> (v4 -S3 v2 v0 v1 v8 v7 v6 v5) -> (v4 -S3 v2 v0 v1 v8 v7 v5 v6) -> (v0 v1 v8 v7 v5 v6 v4 -S3 v2) -> (v0 v1 v2 S3 v4 v6 v5 v7 v8)
+   case Lend-long Rend-single cross inside item1 L1 R0:
+      #28 X=(v0 S1 v2 v3 v4 v5 v6 v7 v8)  X'=(v0 S1 v2 v3 v4 v6 v5 v7 v8)  E=0~3,2~3,2~8,3~4,4~5,4~6,5~6,5~7,6~7,7~8
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7 v8) -> (v0 S1 v2 v8 v7 v6 v5 v4 v3) -> (v4 v3 v0 S1 v2 v8 v7 v6 v5) -> (v4 v3 v0 S1 v2 v8 v7 v5 v6) -> (v0 S1 v2 v8 v7 v5 v6 v4 v3) -> (v0 S1 v2 v3 v4 v6 v5 v7 v8)
+   case Lend-long Rend-single cross inside item1 L1 R1:
+      #29 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 v9)  X'=(v0 S1 v2 v3 S4 v5 v7 v6 v8 v9)  E=0~3,2~3,2~9,5~6,5~7,6~7,6~8,7~8,8~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 v9) -> (v0 S1 v2 v9 v8 v7 v6 v5 -S4 v3) -> (v5 -S4 v3 v0 S1 v2 v9 v8 v7 v6) -> (v5 -S4 v3 v0 S1 v2 v9 v8 v6 v7) -> (v0 S1 v2 v9 v8 v6 v7 v5 -S4 v3) -> (v0 S1 v2 v3 S4 v5 v7 v6 v8 v9)
+   case Lend-long Rend-long cross gap1 v/single:
+      #30 X=(v0 v1 v2 v3 v4 v5 S6 v7)  X'=(v0 v1 v2 v4 v3 v5 S6 v7)  E=0~1,0~7,1~2,2~3,2~4,3~4,3~5,4~5
+         chain: (v0 v1 v2 v3 v4 v5 S6 v7) -> (v2 v1 v0 v7 -S6 v5 v4 v3) -> (v2 v1 v0 v7 -S6 v5 v3 v4) -> (v0 v1 v2 v4 v3 v5 S6 v7)
+   case Lend-long Rend-long cross gap1 v/long:
+      #31 X=(v0 v1 S2 v3 v4 v5 v6 S7 v8)  X'=(v0 v1 S2 v3 v5 v4 v6 S7 v8)  E=0~1,0~8,3~4,3~5,4~5,4~6,5~6
+         chain: (v0 v1 S2 v3 v4 v5 v6 S7 v8) -> (v3 -S2 v1 v0 v8 -S7 v6 v5 v4) -> (v3 -S2 v1 v0 v8 -S7 v6 v4 v5) -> (v0 v1 S2 v3 v5 v4 v6 S7 v8)
+   case Lend-long Rend-long cross gap2 single/v:
+      #32 X=(v0 v1 v2 v3 v4 v5 S6 v7)  X'=(v0 v1 v2 v4 v3 v5 S6 v7)  E=0~1,0~2,1~2,1~7,2~3,2~4,3~4,3~5,4~5
+         chain: (v0 v1 v2 v3 v4 v5 S6 v7) -> (v0 v1 v7 -S6 v5 v4 v3 v2) -> (v0 v1 v7 -S6 v5 v4 v2 v3) -> (v0 v1 v7 -S6 v5 v3 v2 v4) -> (v0 v1 v7 -S6 v5 v3 v4 v2) -> (v0 v1 v2 v4 v3 v5 S6 v7)
+   case Lend-long Rend-long cross gap2 long/v:
+      #33 X=(v0 S1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 S1 v2 v3 v5 v4 v6 S7 v8)  E=0~3,2~3,2~8,3~4,3~5,4~5,4~6,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6 S7 v8) -> (v0 S1 v2 v8 -S7 v6 v5 v4 v3) -> (v0 S1 v2 v8 -S7 v6 v5 v3 v4) -> (v0 S1 v2 v8 -S7 v6 v4 v3 v5) -> (v0 S1 v2 v8 -S7 v6 v4 v5 v3) -> (v0 S1 v2 v3 v5 v4 v6 S7 v8)
+   case Lend-long Rend-long cross gap3 v/v:
+      #34 X=(v0 S1 v2 v3 v4 v5 S6 v7)  X'=(v0 S1 v2 v4 v3 v5 S6 v7)  E=0~3,2~3,2~4,2~7,3~4,3~5,4~5
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7) -> (v0 S1 v2 v7 -S6 v5 v4 v3) -> (v0 S1 v2 v7 -S6 v5 v3 v4) -> (v0 S1 v2 v4 v3 v5 S6 v7)
+   case Lend-long Rend-long cross gap4 v/v:
+      #35 X=(v0 S1 v2 v3 v4 v5 S6 v7)  X'=(v0 S1 v2 v4 v3 v5 S6 v7)  E=0~4,2~3,2~4,3~4,3~5,3~7,4~5
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7) -> (v0 S1 v2 v3 v7 -S6 v5 v4) -> (v0 S1 v2 v4 v5 S6 v7 v3) -> (v0 S1 v2 v4 v3 v7 -S6 v5) -> (v0 S1 v2 v4 v3 v5 S6 v7)
+   case Lend-long Rend-long cross gap5 v/v:
+      #36 X=(v0 S1 v2 v3 v4 v5 S6 v7)  X'=(v0 S1 v2 v4 v3 v5 S6 v7)  E=0~5,2~3,2~4,3~4,3~5,4~5,4~7
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7) -> (v4 v3 v2 -S1 v0 v5 S6 v7) -> (v3 v4 v2 -S1 v0 v5 S6 v7) -> (v0 S1 v2 v4 v3 v5 S6 v7)
+   case Lend-long Rend-long cross gap6 v/single:
+      #37 X=(v0 S1 v2 v3 v4 v5 v6 v7)  X'=(v0 S1 v2 v4 v3 v5 v6 v7)  E=0~6,2~3,2~4,3~4,3~5,4~5,5~6,5~7,6~7
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7) -> (v0 S1 v2 v3 v4 v5 v7 v6) -> (v2 -S1 v0 v6 v7 v5 v4 v3) -> (v2 -S1 v0 v6 v7 v5 v3 v4) -> (v0 S1 v2 v4 v3 v5 v7 v6) -> (v0 S1 v2 v4 v3 v5 v6 v7)
+   case Lend-long Rend-long cross gap6 v/long:
+      #38 X=(v0 S1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 S1 v2 v4 v3 v5 v6 S7 v8)  E=0~6,2~3,2~4,3~4,3~5,4~5,5~6,5~8
+         chain: (v0 S1 v2 v3 v4 v5 v6 S7 v8) -> (v0 S1 v2 v3 v4 v5 v8 -S7 v6) -> (v2 -S1 v0 v6 S7 v8 v5 v4 v3) -> (v2 -S1 v0 v6 S7 v8 v5 v3 v4) -> (v0 S1 v2 v4 v3 v5 v8 -S7 v6) -> (v0 S1 v2 v4 v3 v5 v6 S7 v8)
+   case Lend-long Rend-long cross gap7 single/v:
+      #39 X=(v0 S1 v2 v3 v4 v5 v6 v7)  X'=(v0 S1 v2 v4 v3 v5 v6 v7)  E=0~7,2~3,2~4,3~4,3~5,4~5,5~6,6~7
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7) -> (v2 -S1 v0 v7 v6 v5 v4 v3) -> (v2 -S1 v0 v7 v6 v5 v3 v4) -> (v0 S1 v2 v4 v3 v5 v6 v7)
+   case Lend-long Rend-long cross gap7 long/v:
+      #40 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8)  X'=(v0 S1 v2 v4 v3 v5 S6 v7 v8)  E=0~8,2~3,2~4,3~4,3~5,4~5,7~8
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8) -> (v2 -S1 v0 v8 v7 -S6 v5 v4 v3) -> (v2 -S1 v0 v8 v7 -S6 v5 v3 v4) -> (v0 S1 v2 v4 v3 v5 S6 v7 v8)
+   case Lend-long Rend-long cross inside item1 L0 R0:
+      #41 X=(v0 v1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 v1 v2 v3 v5 v4 v6 S7 v8)  E=0~1,0~2,1~2,1~8,2~3,3~4,3~5,4~5,4~6,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6 S7 v8) -> (v0 v1 v8 -S7 v6 v5 v4 v3 v2) -> (v3 v2 v0 v1 v8 -S7 v6 v5 v4) -> (v3 v2 v0 v1 v8 -S7 v6 v4 v5) -> (v0 v1 v8 -S7 v6 v4 v5 v3 v2) -> (v0 v1 v2 v3 v5 v4 v6 S7 v8)
+   case Lend-long Rend-long cross inside item1 L0 R1:
+      #42 X=(v0 v1 v2 S3 v4 v5 v6 v7 S8 v9)  X'=(v0 v1 v2 S3 v4 v6 v5 v7 S8 v9)  E=0~1,0~2,1~2,1~9,4~5,4~6,5~6,5~7,6~7
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7 S8 v9) -> (v0 v1 v9 -S8 v7 v6 v5 v4 -S3 v2) -> (v4 -S3 v2 v0 v1 v9 -S8 v7 v6 v5) -> (v4 -S3 v2 v0 v1 v9 -S8 v7 v5 v6) -> (v0 v1 v9 -S8 v7 v5 v6 v4 -S3 v2) -> (v0 v1 v2 S3 v4 v6 v5 v7 S8 v9)
+   case Lend-long Rend-long cross inside item1 L1 R0:
+      #43 X=(v0 S1 v2 v3 v4 v5 v6 v7 S8 v9)  X'=(v0 S1 v2 v3 v4 v6 v5 v7 S8 v9)  E=0~3,2~3,2~9,3~4,4~5,4~6,5~6,5~7,6~7
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7 S8 v9) -> (v0 S1 v2 v9 -S8 v7 v6 v5 v4 v3) -> (v4 v3 v0 S1 v2 v9 -S8 v7 v6 v5) -> (v4 v3 v0 S1 v2 v9 -S8 v7 v5 v6) -> (v0 S1 v2 v9 -S8 v7 v5 v6 v4 v3) -> (v0 S1 v2 v3 v4 v6 v5 v7 S8 v9)
+   case Lend-long Rend-long cross inside item1 L1 R1:
+      #44 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10)  X'=(v0 S1 v2 v3 S4 v5 v7 v6 v8 S9 v10)  E=0~3,2~3,2~10,5~6,5~7,6~7,6~8,7~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10) -> (v0 S1 v2 v10 -S9 v8 v7 v6 v5 -S4 v3) -> (v5 -S4 v3 v0 S1 v2 v10 -S9 v8 v7 v6) -> (v5 -S4 v3 v0 S1 v2 v10 -S9 v8 v6 v7) -> (v0 S1 v2 v10 -S9 v8 v6 v7 v5 -S4 v3) -> (v0 S1 v2 v3 S4 v5 v7 v6 v8 S9 v10)
+   case Lend-long Rend-long cross inside item6 L0 R0:
+      #45 X=(v0 S1 v2 v3 v4 v5 v6 v7 v8)  X'=(v0 S1 v2 v4 v3 v5 v6 v7 v8)  E=0~7,2~3,2~4,3~4,3~5,4~5,5~6,6~7,6~8,7~8
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7 v8) -> (v0 S1 v2 v3 v4 v5 v6 v8 v7) -> (v2 -S1 v0 v7 v8 v6 v5 v4 v3) -> (v2 -S1 v0 v7 v8 v6 v5 v3 v4) -> (v0 S1 v2 v4 v3 v5 v6 v8 v7) -> (v0 S1 v2 v4 v3 v5 v6 v7 v8)
+   case Lend-long Rend-long cross inside item6 L0 R1:
+      #46 X=(v0 S1 v2 v3 v4 v5 v6 v7 S8 v9)  X'=(v0 S1 v2 v4 v3 v5 v6 v7 S8 v9)  E=0~7,2~3,2~4,3~4,3~5,4~5,5~6,6~7,6~9
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7 S8 v9) -> (v0 S1 v2 v3 v4 v5 v6 v9 -S8 v7) -> (v2 -S1 v0 v7 S8 v9 v6 v5 v4 v3) -> (v2 -S1 v0 v7 S8 v9 v6 v5 v3 v4) -> (v0 S1 v2 v4 v3 v5 v6 v9 -S8 v7) -> (v0 S1 v2 v4 v3 v5 v6 v7 S8 v9)
+   case Lend-long Rend-long cross inside item6 L1 R0:
+      #47 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 v9)  X'=(v0 S1 v2 v4 v3 v5 S6 v7 v8 v9)  E=0~8,2~3,2~4,3~4,3~5,4~5,7~8,7~9,8~9
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 v9) -> (v0 S1 v2 v3 v4 v5 S6 v7 v9 v8) -> (v2 -S1 v0 v8 v9 v7 -S6 v5 v4 v3) -> (v2 -S1 v0 v8 v9 v7 -S6 v5 v3 v4) -> (v0 S1 v2 v4 v3 v5 S6 v7 v9 v8) -> (v0 S1 v2 v4 v3 v5 S6 v7 v8 v9)
+   case Lend-long Rend-long cross inside item6 L1 R1:
+      #48 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 S1 v2 v4 v3 v5 S6 v7 v8 S9 v10)  E=0~8,2~3,2~4,3~4,3~5,4~5,7~8,7~10
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10) -> (v0 S1 v2 v3 v4 v5 S6 v7 v10 -S9 v8) -> (v2 -S1 v0 v8 S9 v10 v7 -S6 v5 v4 v3) -> (v2 -S1 v0 v8 S9 v10 v7 -S6 v5 v3 v4) -> (v0 S1 v2 v4 v3 v5 S6 v7 v10 -S9 v8) -> (v0 S1 v2 v4 v3 v5 S6 v7 v8 S9 v10)
+====================================================================================================
+block pattern ((0, 1), (1, -1), (2, 1)) shapes ('SL', 'FSL', 'FS'): split depth 2, 5 split nodes
+#1 X=(S0 v1 v2 S3 v4 v5 S6)  X'=(S0 v1 v4 -S3 v2 v5 S6)  E=1~2,1~4,2~5,4~5
+   LEMMA 1 on Y=(S0 v1 v2 S3 v4 v5 S6) with c=A, c'=B  (75 cases)
+   case Lend-single Rend-single cross gap1 v/v:
+      #2 X=(v0 v1 v2 S3 v4 v5 v6)  X'=(v0 v1 v4 -S3 v2 v5 v6)  E=0~1,0~6,1~2,1~4,2~5,4~5,5~6
+         chain: (v0 v1 v2 S3 v4 v5 v6) -> (v1 v0 v6 v5 v4 -S3 v2) -> (v1 v0 v6 v5 v2 S3 v4) -> (v0 v1 v4 -S3 v2 v5 v6)
+   case Lend-single Rend-single cross gap2 v/v:
+      #3 X=(v0 v1 v2 S3 v4 v5 v6)  X'=(v0 v1 v4 -S3 v2 v5 v6)  E=0~1,0~2,1~2,1~4,1~6,2~5,4~5,5~6
+         chain: (v0 v1 v2 S3 v4 v5 v6) -> (v0 v1 v6 v5 v4 -S3 v2) -> (v0 v1 v6 v5 v2 S3 v4) -> (v0 v1 v4 -S3 v2 v5 v6)
+   case Lend-single Rend-single cross gap3 v/single:
+      #4 X=(v0 v1 v2 v3 v4 v5 v6)  X'=(v0 v1 v4 v3 v2 v5 v6)  E=0~1,0~3,1~2,1~4,2~3,2~5,2~6,3~4,4~5,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6) -> (v0 v1 v2 v6 v5 v4 v3) -> (v1 v0 v3 v4 v5 v6 v2) -> (v1 v0 v3 v2 v6 v5 v4) -> (v0 v1 v4 v5 v6 v2 v3) -> (v0 v1 v4 v3 v2 v6 v5) -> (v0 v1 v4 v3 v2 v5 v6)
+   case Lend-single Rend-single cross gap3 v/long:
+      #5 X=(v0 v1 v2 v3 S4 v5 v6 v7)  X'=(v0 v1 v5 -S4 v3 v2 v6 v7)  E=0~1,0~3,1~2,1~5,2~3,2~6,2~7,5~6,6~7
+         chain: (v0 v1 v2 v3 S4 v5 v6 v7) -> (v0 v1 v2 v7 v6 v5 -S4 v3) -> (v1 v0 v3 S4 v5 v6 v7 v2) -> (v1 v0 v3 v2 v7 v6 v5 -S4) -> (S4 v5 v1 v0 v3 v2 v7 v6) -> (v0 v1 v5 -S4 v3 v2 v7 v6) -> (v0 v1 v5 -S4 v3 v2 v6 v7)
+   case Lend-single Rend-single cross gap4 single/v:
+      #6 X=(v0 v1 v2 v3 v4 v5 v6)  X'=(v0 v1 v4 v3 v2 v5 v6)  E=0~1,0~4,1~2,1~4,2~3,2~5,3~4,3~6,4~5,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6) -> (v0 v1 v2 v3 v6 v5 v4) -> (v2 v1 v0 v4 v5 v6 v3) -> (v2 v1 v0 v4 v3 v6 v5) -> (v0 v1 v2 v5 v6 v3 v4) -> (v0 v1 v4 v3 v6 v5 v2) -> (v0 v1 v4 v3 v2 v5 v6)
+   case Lend-single Rend-single cross gap4 long/v:
+      #7 X=(v0 v1 v2 S3 v4 v5 v6 v7)  X'=(v0 v1 v5 v4 -S3 v2 v6 v7)  E=0~1,0~5,1~2,1~5,2~6,4~5,4~7,5~6,6~7
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7) -> (v0 v1 v2 S3 v4 v7 v6 v5) -> (v2 v1 v0 v5 v6 v7 v4 -S3) -> (S3 v4 v7 v6 v2 v1 v0 v5) -> (S3 v4 v5 v0 v1 v2 v6 v7) -> (v1 v0 v5 v4 -S3 v2 v6 v7) -> (v0 v1 v5 v4 -S3 v2 v6 v7)
+   case Lend-single Rend-single cross gap5 v/v:
+      #8 X=(v0 v1 v2 S3 v4 v5 v6)  X'=(v0 v1 v4 -S3 v2 v5 v6)  E=0~1,0~5,1~2,1~4,2~5,4~5,4~6,5~6
+         chain: (v0 v1 v2 S3 v4 v5 v6) -> (v4 -S3 v2 v1 v0 v5 v6) -> (v2 S3 v4 v1 v0 v5 v6) -> (v0 v1 v4 -S3 v2 v5 v6)
+   case Lend-single Rend-single cross inside item3 L0 R0:
+      #9 X=(v0 v1 v2 v3 v4 v5 v6 v7)  X'=(v0 v1 v5 v4 v3 v2 v6 v7)  E=0~1,0~4,1~2,1~5,2~3,2~6,3~4,3~7,4~5,5~6,6~7
+         chain: (v0 v1 v2 v3 v4 v5 v6 v7) -> (v0 v1 v2 v3 v7 v6 v5 v4) -> (v1 v0 v4 v5 v6 v7 v3 v2) -> (v2 v3 v7 v6 v5 v1 v0 v4) -> (v2 v3 v4 v0 v1 v5 v6 v7) -> (v5 v1 v0 v4 v3 v2 v6 v7) -> (v0 v1 v5 v4 v3 v2 v6 v7)
+   case Lend-single Rend-single cross inside item3 L0 R1:
+      #10 X=(v0 v1 v2 v3 v4 S5 v6 v7 v8)  X'=(v0 v1 v6 -S5 v4 v3 v2 v7 v8)  E=0~1,0~4,1~2,1~6,2~3,2~7,3~4,3~8,6~7,7~8
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7 v8) -> (v0 v1 v2 v3 v8 v7 v6 -S5 v4) -> (v2 v1 v0 v4 S5 v6 v7 v8 v3) -> (v3 v8 v7 v2 v1 v0 v4 S5 v6) -> (v0 v1 v2 v7 v8 v3 v4 S5 v6) -> (v0 v1 v6 -S5 v4 v3 v8 v7 v2) -> (v0 v1 v6 -S5 v4 v3 v2 v7 v8)
+   case Lend-single Rend-single cross inside item3 L1 R0:
+      #11 X=(v0 v1 v2 S3 v4 v5 v6 v7 v8)  X'=(v0 v1 v6 v5 v4 -S3 v2 v7 v8)  E=0~1,0~5,1~2,1~6,2~7,4~5,4~8,5~6,6~7,7~8
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7 v8) -> (v0 v1 v2 S3 v4 v8 v7 v6 v5) -> (v1 v0 v5 v6 v7 v8 v4 -S3 v2) -> (v2 S3 v4 v8 v7 v6 v1 v0 v5) -> (v2 S3 v4 v5 v0 v1 v6 v7 v8) -> (v6 v1 v0 v5 v4 -S3 v2 v7 v8) -> (v0 v1 v6 v5 v4 -S3 v2 v7 v8)
+   case Lend-single Rend-single cross inside item3 L1 R1:
+      #12 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9)  E=0~1,0~5,1~2,1~7,2~8,4~5,4~9,7~8,8~9
+         LEMMA 1 on Y=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9) with c=v0, c'=v0  (20 cases)
+         case c'~last:
+            #13 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9)  E=0~1,0~5,0~9,1~2,1~7,2~8,4~5,4~9,7~8,8~9
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9) -> (v1 v0 v9 v8 v7 -S6 v5 v4 -S3 v2) -> (v1 v0 v9 v8 v2 S3 v4 v5 S6 v7) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9)
+         case cross gap2 v/v:
+            #14 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9)  E=0~1,0~2,0~5,1~2,1~7,2~8,4~5,4~9,7~8,8~9  N=0|9
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9) -> (v0 v1 v2 S3 v4 v9 v8 v7 -S6 v5) -> (v1 v0 v2 S3 v4 v9 v8 v7 -S6 v5) -> (v5 S6 v7 v1 v0 v2 S3 v4 v9 v8) -> (S3 v4 v9 v8 v2 v0 v1 v7 -S6 v5) -> (S3 v4 v5 S6 v7 v1 v0 v2 v8 v9) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9)
+         case cross gap3 v/single:
+            #15 X=(v0 v1 v2 v3 v4 v5 S6 v7 v8 v9)  X'=(v0 v1 v7 -S6 v5 v4 v3 v2 v8 v9)  E=0~1,0~2,0~3,0~5,1~2,1~7,2~3,2~8,3~4,4~5,4~9,7~8,8~9  N=0|9
+               chain: (v0 v1 v2 v3 v4 v5 S6 v7 v8 v9) -> (v0 v1 v2 v3 v4 v9 v8 v7 -S6 v5) -> (v1 v0 v2 v3 v4 v9 v8 v7 -S6 v5) -> (v5 S6 v7 v1 v0 v2 v3 v4 v9 v8) -> (v3 v4 v9 v8 v2 v0 v1 v7 -S6 v5) -> (v3 v4 v5 S6 v7 v1 v0 v2 v8 v9) -> (v0 v1 v7 -S6 v5 v4 v3 v2 v8 v9)
+         case cross gap3 v/long:
+            #16 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8 v9 v10)  X'=(v0 v1 v8 -S7 v6 v5 -S4 v3 v2 v9 v10)  E=0~1,0~2,0~3,0~6,1~2,1~8,2~3,2~9,5~6,5~10,8~9,9~10  N=0|10
+               chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8 v9 v10) -> (v0 v1 v2 v3 S4 v5 v10 v9 v8 -S7 v6) -> (v1 v0 v2 v3 S4 v5 v10 v9 v8 -S7 v6) -> (v6 S7 v8 v1 v0 v2 v3 S4 v5 v10 v9) -> (v3 S4 v5 v10 v9 v2 v0 v1 v8 -S7 v6) -> (v3 S4 v5 v6 S7 v8 v1 v0 v2 v9 v10) -> (v0 v1 v8 -S7 v6 v5 -S4 v3 v2 v9 v10)
+         case cross gap4 single/v:
+            #17 X=(v0 v1 v2 v3 v4 v5 S6 v7 v8 v9)  X'=(v0 v1 v7 -S6 v5 v4 v3 v2 v8 v9)  E=0~1,0~3,0~4,0~5,1~2,1~7,2~3,2~8,3~4,4~5,4~9,7~8,8~9  N=0|9
+               chain: (v0 v1 v2 v3 v4 v5 S6 v7 v8 v9) -> (v2 v1 v0 v3 v4 v5 S6 v7 v8 v9) -> (v7 -S6 v5 v4 v3 v0 v1 v2 v8 v9) -> (v3 v0 v1 v2 v8 v9 v4 v5 S6 v7) -> (v1 v0 v3 v2 v8 v9 v4 v5 S6 v7) -> (v0 v1 v7 -S6 v5 v4 v9 v8 v2 v3) -> (v0 v1 v7 -S6 v5 v4 v3 v2 v8 v9)
+         case cross gap4 long/v:
+            #18 X=(v0 v1 v2 S3 v4 v5 v6 S7 v8 v9 v10)  X'=(v0 v1 v8 -S7 v6 v5 v4 -S3 v2 v9 v10)  E=0~1,0~4,0~5,0~6,1~2,1~8,2~9,4~5,5~6,5~10,8~9,9~10  N=0|10
+               chain: (v0 v1 v2 S3 v4 v5 v6 S7 v8 v9 v10) -> (v0 v1 v2 S3 v4 v5 v10 v9 v8 -S7 v6) -> (v0 v6 S7 v8 v9 v10 v5 v4 -S3 v2 v1) -> (v0 v6 S7 v8 v1 v2 S3 v4 v5 v10 v9) -> (v0 v6 S7 v8 v1 v2 v9 v10 v5 v4 -S3) -> (S3 v4 v5 v0 v6 S7 v8 v1 v2 v9 v10) -> (v1 v8 -S7 v6 v0 v5 v4 -S3 v2 v9 v10) -> (v6 S7 v8 v1 v0 v5 v4 -S3 v2 v9 v10) -> (v0 v1 v8 -S7 v6 v5 v4 -S3 v2 v9 v10)
+         case cross gap5 v/v:
+            #19 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9)  E=0~1,0~4,0~5,1~2,1~7,2~8,4~5,4~9,7~8,8~9  N=0|9
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9) -> (v0 v1 v2 S3 v4 v9 v8 v7 -S6 v5) -> (v0 v5 S6 v7 v8 v9 v4 -S3 v2 v1) -> (v0 v5 S6 v7 v1 v2 S3 v4 v9 v8) -> (v0 v5 S6 v7 v1 v2 v8 v9 v4 -S3) -> (S3 v4 v0 v5 S6 v7 v1 v2 v8 v9) -> (v1 v7 -S6 v5 v0 v4 -S3 v2 v8 v9) -> (v5 S6 v7 v1 v0 v4 -S3 v2 v8 v9) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9)
+         case cross gap6 v/single:
+            #20 X=(v0 v1 v2 S3 v4 v5 v6 v7 v8 v9)  X'=(v0 v1 v7 v6 v5 v4 -S3 v2 v8 v9)  E=0~1,0~5,0~6,1~2,1~7,2~8,4~5,4~9,5~6,6~7,7~8,8~9  N=0|9
+               chain: (v0 v1 v2 S3 v4 v5 v6 v7 v8 v9) -> (v0 v1 v2 S3 v4 v9 v8 v7 v6 v5) -> (v5 v6 v0 v1 v2 S3 v4 v9 v8 v7) -> (v2 S3 v4 v9 v8 v7 v1 v0 v6 v5) -> (v2 S3 v4 v5 v6 v0 v1 v7 v8 v9) -> (v7 v1 v0 v6 v5 v4 -S3 v2 v8 v9) -> (v0 v1 v7 v6 v5 v4 -S3 v2 v8 v9)
+         case cross gap6 v/long:
+            #21 X=(v0 v1 v2 S3 v4 v5 v6 S7 v8 v9 v10)  X'=(v0 v1 v8 -S7 v6 v5 v4 -S3 v2 v9 v10)  E=0~1,0~5,0~6,1~2,1~8,2~9,4~5,4~10,5~6,8~9,9~10  N=0|10
+               chain: (v0 v1 v2 S3 v4 v5 v6 S7 v8 v9 v10) -> (v0 v1 v2 S3 v4 v10 v9 v8 -S7 v6 v5) -> (v0 v5 v6 S7 v8 v9 v10 v4 -S3 v2 v1) -> (v0 v5 v6 S7 v8 v1 v2 S3 v4 v10 v9) -> (v0 v5 v6 S7 v8 v1 v2 v9 v10 v4 -S3) -> (S3 v4 v10 v9 v2 v1 v8 -S7 v6 v0 v5) -> (S3 v4 v5 v0 v6 S7 v8 v1 v2 v9 v10) -> (v1 v8 -S7 v6 v0 v5 v4 -S3 v2 v9 v10) -> (v6 S7 v8 v1 v0 v5 v4 -S3 v2 v9 v10) -> (v0 v1 v8 -S7 v6 v5 v4 -S3 v2 v9 v10)
+         case cross gap7 single/v:
+            #22 X=(v0 v1 v2 S3 v4 v5 v6 v7 v8 v9)  X'=(v0 v1 v7 v6 v5 v4 -S3 v2 v8 v9)  E=0~1,0~5,0~6,0~7,1~2,1~7,2~8,4~5,4~9,5~6,6~7,7~8,8~9  N=0|9
+               chain: (v0 v1 v2 S3 v4 v5 v6 v7 v8 v9) -> (v0 v1 v2 S3 v4 v9 v8 v7 v6 v5) -> (v5 v6 v7 v0 v1 v2 S3 v4 v9 v8) -> (S3 v4 v9 v8 v2 v1 v0 v7 v6 v5) -> (S3 v4 v5 v6 v7 v0 v1 v2 v8 v9) -> (v1 v0 v7 v6 v5 v4 -S3 v2 v8 v9) -> (v0 v1 v7 v6 v5 v4 -S3 v2 v8 v9)
+         case cross gap7 long/v:
+            #23 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 v10)  X'=(v0 v1 v8 v7 -S6 v5 v4 -S3 v2 v9 v10)  E=0~1,0~5,0~7,0~8,1~2,1~8,2~9,4~5,4~10,7~8,8~9,9~10  N=0|10
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 v10) -> (v0 v1 v2 S3 v4 v10 v9 v8 v7 -S6 v5) -> (v5 S6 v7 v8 v0 v1 v2 S3 v4 v10 v9) -> (S3 v4 v10 v9 v2 v1 v0 v8 v7 -S6 v5) -> (S3 v4 v5 S6 v7 v8 v0 v1 v2 v9 v10) -> (v1 v0 v8 v7 -S6 v5 v4 -S3 v2 v9 v10) -> (v0 v1 v8 v7 -S6 v5 v4 -S3 v2 v9 v10)
+         case cross gap8 v/v:
+            #24 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9)  E=0~1,0~5,0~7,0~8,1~2,1~7,2~8,4~5,4~9,7~8,8~9  N=0|9
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9) -> (v7 -S6 v5 v4 -S3 v2 v1 v0 v8 v9) -> (v2 S3 v4 v5 S6 v7 v1 v0 v8 v9) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9)
+         case cross inside item3 L0 R0:
+            #25 X=(v0 v1 v2 v3 v4 v5 v6 S7 v8 v9 v10)  X'=(v0 v1 v8 -S7 v6 v5 v4 v3 v2 v9 v10)  E=0~1,0~3,0~4,0~6,1~2,1~8,2~3,2~9,3~4,4~5,5~6,5~10,8~9,9~10  N=0|10
+               chain: (v0 v1 v2 v3 v4 v5 v6 S7 v8 v9 v10) -> (v2 v1 v0 v3 v4 v5 v6 S7 v8 v9 v10) -> (v8 -S7 v6 v5 v4 v3 v0 v1 v2 v9 v10) -> (v4 v3 v0 v1 v2 v9 v10 v5 v6 S7 v8) -> (v2 v9 v10 v5 v6 S7 v8 v1 v0 v3 v4) -> (v0 v1 v8 -S7 v6 v5 v10 v9 v2 v3 v4) -> (v0 v1 v8 -S7 v6 v5 v4 v3 v2 v9 v10)
+         case cross inside item3 L0 R1:
+            #26 X=(v0 v1 v2 v3 v4 S5 v6 v7 S8 v9 v10 v11)  X'=(v0 v1 v9 -S8 v7 v6 -S5 v4 v3 v2 v10 v11)  E=0~1,0~3,0~4,0~7,1~2,1~9,2~3,2~10,3~4,6~7,6~11,9~10,10~11  N=0|11
+               chain: (v0 v1 v2 v3 v4 S5 v6 v7 S8 v9 v10 v11) -> (v2 v1 v0 v3 v4 S5 v6 v7 S8 v9 v10 v11) -> (v9 -S8 v7 v6 -S5 v4 v3 v0 v1 v2 v10 v11) -> (-S5 v4 v3 v0 v1 v2 v10 v11 v6 v7 S8 v9) -> (v2 v10 v11 v6 v7 S8 v9 v1 v0 v3 v4 S5) -> (v0 v1 v9 -S8 v7 v6 v11 v10 v2 v3 v4 S5) -> (v0 v1 v9 -S8 v7 v6 -S5 v4 v3 v2 v10 v11)
+         case cross inside item3 L1 R0:
+            #27 X=(v0 v1 v2 S3 v4 v5 v6 v7 S8 v9 v10 v11)  X'=(v0 v1 v9 -S8 v7 v6 v5 v4 -S3 v2 v10 v11)  E=0~1,0~4,0~5,0~7,1~2,1~9,2~10,4~5,5~6,6~7,6~11,9~10,10~11  N=0|11
+               chain: (v0 v1 v2 S3 v4 v5 v6 v7 S8 v9 v10 v11) -> (v0 v1 v2 S3 v4 v5 v6 v11 v10 v9 -S8 v7) -> (v0 v7 S8 v9 v10 v11 v6 v5 v4 -S3 v2 v1) -> (v0 v7 S8 v9 v1 v2 S3 v4 v5 v6 v11 v10) -> (v0 v7 S8 v9 v1 v2 v10 v11 v6 v5 v4 -S3) -> (S3 v4 v5 v0 v7 S8 v9 v1 v2 v10 v11 v6) -> (v1 v9 -S8 v7 v0 v5 v4 -S3 v2 v10 v11 v6) -> (v0 v5 v4 -S3 v2 v10 v11 v6 v7 S8 v9 v1) -> (v0 v1 v9 -S8 v7 v6 v11 v10 v2 S3 v4 v5) -> (v0 v1 v9 -S8 v7 v6 v5 v4 -S3 v2 v10 v11)
+         case cross inside item3 L1 R1:
+            #28 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 v12)  X'=(v0 v1 v10 -S9 v8 v7 -S6 v5 v4 -S3 v2 v11 v12)  E=0~1,0~4,0~5,0~8,1~2,1~10,2~11,4~5,7~8,7~12,10~11,11~12  N=0|12
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 v12) -> (v0 v1 v2 S3 v4 v5 S6 v7 v12 v11 v10 -S9 v8) -> (v0 v8 S9 v10 v11 v12 v7 -S6 v5 v4 -S3 v2 v1) -> (v0 v8 S9 v10 v1 v2 S3 v4 v5 S6 v7 v12 v11) -> (v0 v8 S9 v10 v1 v2 v11 v12 v7 -S6 v5 v4 -S3) -> (S3 v4 v5 v0 v8 S9 v10 v1 v2 v11 v12 v7 -S6) -> (v1 v10 -S9 v8 v0 v5 v4 -S3 v2 v11 v12 v7 -S6) -> (S6 v7 v12 v11 v2 S3 v4 v5 v0 v1 v10 -S9 v8) -> (S6 v7 v8 S9 v10 v1 v0 v5 v4 -S3 v2 v11 v12) -> (v0 v1 v10 -S9 v8 v7 -S6 v5 v4 -S3 v2 v11 v12)
+         case cross inside item6 L0 R0:
+            #29 X=(v0 v1 v2 S3 v4 v5 v6 v7 v8 v9 v10)  X'=(v0 v1 v8 v7 v6 v5 v4 -S3 v2 v9 v10)  E=0~1,0~5,0~6,0~7,1~2,1~8,2~9,4~5,4~10,5~6,6~7,7~8,8~9,9~10  N=0|10
+               chain: (v0 v1 v2 S3 v4 v5 v6 v7 v8 v9 v10) -> (v0 v1 v2 S3 v4 v10 v9 v8 v7 v6 v5) -> (v5 v6 v7 v0 v1 v2 S3 v4 v10 v9 v8) -> (v2 S3 v4 v10 v9 v8 v1 v0 v7 v6 v5) -> (v2 S3 v4 v5 v6 v7 v0 v1 v8 v9 v10) -> (v8 v1 v0 v7 v6 v5 v4 -S3 v2 v9 v10) -> (v0 v1 v8 v7 v6 v5 v4 -S3 v2 v9 v10)
+         case cross inside item6 L0 R1:
+            #30 X=(v0 v1 v2 S3 v4 v5 v6 v7 S8 v9 v10 v11)  X'=(v0 v1 v9 -S8 v7 v6 v5 v4 -S3 v2 v10 v11)  E=0~1,0~5,0~6,0~7,1~2,1~9,2~10,4~5,4~11,5~6,6~7,9~10,10~11  N=0|11
+               chain: (v0 v1 v2 S3 v4 v5 v6 v7 S8 v9 v10 v11) -> (v0 v1 v2 S3 v4 v11 v10 v9 -S8 v7 v6 v5) -> (v0 v5 v6 v7 S8 v9 v10 v11 v4 -S3 v2 v1) -> (v0 v5 v6 v7 S8 v9 v1 v2 S3 v4 v11 v10) -> (v0 v5 v6 v7 S8 v9 v1 v2 v10 v11 v4 -S3) -> (S3 v4 v11 v10 v2 v1 v9 -S8 v7 v6 v0 v5) -> (S3 v4 v5 v0 v6 v7 S8 v9 v1 v2 v10 v11) -> (v1 v9 -S8 v7 v6 v0 v5 v4 -S3 v2 v10 v11) -> (v6 v7 S8 v9 v1 v0 v5 v4 -S3 v2 v10 v11) -> (v0 v1 v9 -S8 v7 v6 v5 v4 -S3 v2 v10 v11)
+         case cross inside item6 L1 R0:
+            #31 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 v10 v11)  X'=(v0 v1 v9 v8 v7 -S6 v5 v4 -S3 v2 v10 v11)  E=0~1,0~5,0~7,0~8,1~2,1~9,2~10,4~5,4~11,7~8,8~9,9~10,10~11  N=0|11
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 v10 v11) -> (v0 v1 v2 S3 v4 v11 v10 v9 v8 v7 -S6 v5) -> (v5 S6 v7 v8 v0 v1 v2 S3 v4 v11 v10 v9) -> (v2 S3 v4 v11 v10 v9 v1 v0 v8 v7 -S6 v5) -> (v2 S3 v4 v5 S6 v7 v8 v0 v1 v9 v10 v11) -> (v9 v1 v0 v8 v7 -S6 v5 v4 -S3 v2 v10 v11) -> (v0 v1 v9 v8 v7 -S6 v5 v4 -S3 v2 v10 v11)
+         case cross inside item6 L1 R1:
+            #32 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 v12)  X'=(v0 v1 v10 -S9 v8 v7 -S6 v5 v4 -S3 v2 v11 v12)  E=0~1,0~5,0~7,0~8,1~2,1~10,2~11,4~5,4~12,7~8,10~11,11~12  N=0|12
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 v12) -> (v0 v1 v2 S3 v4 v12 v11 v10 -S9 v8 v7 -S6 v5) -> (v5 S6 v7 v0 v1 v2 S3 v4 v12 v11 v10 -S9 v8) -> (v1 v2 S3 v4 v12 v11 v10 -S9 v8 v0 v7 -S6 v5) -> (v5 S6 v7 v0 v8 S9 v10 v1 v2 S3 v4 v12 v11) -> (S3 v4 v12 v11 v2 v1 v10 -S9 v8 v0 v7 -S6 v5) -> (S3 v4 v5 S6 v7 v0 v8 S9 v10 v1 v2 v11 v12) -> (v1 v10 -S9 v8 v0 v7 -S6 v5 v4 -S3 v2 v11 v12) -> (v8 S9 v10 v1 v0 v7 -S6 v5 v4 -S3 v2 v11 v12) -> (v0 v1 v10 -S9 v8 v7 -S6 v5 v4 -S3 v2 v11 v12)
+   case Lend-single Rend-long cross gap1 v/v:
+      #33 X=(v0 v1 v2 S3 v4 v5 S6 v7)  X'=(v0 v1 v4 -S3 v2 v5 S6 v7)  E=0~1,0~7,1~2,1~4,2~5,4~5
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7) -> (v1 v0 v7 -S6 v5 v4 -S3 v2) -> (v1 v0 v7 -S6 v5 v2 S3 v4) -> (v0 v1 v4 -S3 v2 v5 S6 v7)
+   case Lend-single Rend-long cross gap2 v/v:
+      #34 X=(v0 v1 v2 S3 v4 v5 S6 v7)  X'=(v0 v1 v4 -S3 v2 v5 S6 v7)  E=0~1,0~2,1~2,1~4,1~7,2~5,4~5
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7) -> (v0 v1 v7 -S6 v5 v4 -S3 v2) -> (v0 v1 v7 -S6 v5 v2 S3 v4) -> (v0 v1 v4 -S3 v2 v5 S6 v7)
+   case Lend-single Rend-long cross gap3 v/single:
+      #35 X=(v0 v1 v2 v3 v4 v5 S6 v7)  X'=(v0 v1 v4 v3 v2 v5 S6 v7)  E=0~1,0~3,1~2,1~4,2~3,2~5,2~7,3~4,4~5
+         chain: (v0 v1 v2 v3 v4 v5 S6 v7) -> (v0 v1 v2 v7 -S6 v5 v4 v3) -> (v1 v0 v3 v4 v5 S6 v7 v2) -> (v1 v0 v3 v2 v7 -S6 v5 v4) -> (v0 v1 v4 v5 S6 v7 v2 v3) -> (v0 v1 v4 v3 v2 v7 -S6 v5) -> (v0 v1 v4 v3 v2 v5 S6 v7)
+   case Lend-single Rend-long cross gap3 v/long:
+      #36 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 v1 v5 -S4 v3 v2 v6 S7 v8)  E=0~1,0~3,1~2,1~5,2~3,2~6,2~8,5~6
+         chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8) -> (v0 v1 v2 v8 -S7 v6 v5 -S4 v3) -> (v1 v0 v3 S4 v5 v6 S7 v8 v2) -> (v1 v0 v3 v2 v8 -S7 v6 v5 -S4) -> (S4 v5 v1 v0 v3 v2 v8 -S7 v6) -> (v0 v1 v5 -S4 v3 v2 v8 -S7 v6) -> (v0 v1 v5 -S4 v3 v2 v6 S7 v8)
+   case Lend-single Rend-long cross gap4 single/v:
+      #37 X=(v0 v1 v2 v3 v4 v5 S6 v7)  X'=(v0 v1 v4 v3 v2 v5 S6 v7)  E=0~1,0~4,1~2,1~4,2~3,2~5,3~4,3~7,4~5
+         chain: (v0 v1 v2 v3 v4 v5 S6 v7) -> (v0 v1 v2 v3 v7 -S6 v5 v4) -> (v2 v1 v0 v4 v5 S6 v7 v3) -> (v2 v1 v0 v4 v3 v7 -S6 v5) -> (v0 v1 v2 v5 S6 v7 v3 v4) -> (v0 v1 v4 v3 v7 -S6 v5 v2) -> (v0 v1 v4 v3 v2 v5 S6 v7)
+   case Lend-single Rend-long cross gap4 long/v:
+      #38 X=(v0 v1 v2 S3 v4 v5 v6 S7 v8)  X'=(v0 v1 v5 v4 -S3 v2 v6 S7 v8)  E=0~1,0~5,1~2,1~5,2~6,4~5,4~8,5~6
+         chain: (v0 v1 v2 S3 v4 v5 v6 S7 v8) -> (v0 v1 v2 S3 v4 v8 -S7 v6 v5) -> (v2 v1 v0 v5 v6 S7 v8 v4 -S3) -> (S3 v4 v8 -S7 v6 v2 v1 v0 v5) -> (S3 v4 v5 v0 v1 v2 v6 S7 v8) -> (v1 v0 v5 v4 -S3 v2 v6 S7 v8) -> (v0 v1 v5 v4 -S3 v2 v6 S7 v8)
+   case Lend-single Rend-long cross gap5 v/v:
+      #39 X=(v0 v1 v2 S3 v4 v5 S6 v7)  X'=(v0 v1 v4 -S3 v2 v5 S6 v7)  E=0~1,0~5,1~2,1~4,2~5,4~5,4~7
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7) -> (v4 -S3 v2 v1 v0 v5 S6 v7) -> (v2 S3 v4 v1 v0 v5 S6 v7) -> (v0 v1 v4 -S3 v2 v5 S6 v7)
+   case Lend-single Rend-long cross gap6 v/single:
+      #40 X=(v0 v1 v2 S3 v4 v5 v6 v7)  X'=(v0 v1 v4 -S3 v2 v5 v6 v7)  E=0~1,0~6,1~2,1~4,2~5,4~5,5~6,5~7,6~7
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7) -> (v0 v1 v2 S3 v4 v5 v7 v6) -> (v1 v0 v6 v7 v5 v4 -S3 v2) -> (v1 v0 v6 v7 v5 v2 S3 v4) -> (v0 v1 v4 -S3 v2 v5 v7 v6) -> (v0 v1 v4 -S3 v2 v5 v6 v7)
+   case Lend-single Rend-long cross gap6 v/long:
+      #41 X=(v0 v1 v2 S3 v4 v5 v6 S7 v8)  X'=(v0 v1 v4 -S3 v2 v5 v6 S7 v8)  E=0~1,0~6,1~2,1~4,2~5,4~5,5~6,5~8
+         chain: (v0 v1 v2 S3 v4 v5 v6 S7 v8) -> (v0 v1 v2 S3 v4 v5 v8 -S7 v6) -> (v1 v0 v6 S7 v8 v5 v4 -S3 v2) -> (v1 v0 v6 S7 v8 v5 v2 S3 v4) -> (v0 v1 v4 -S3 v2 v5 v8 -S7 v6) -> (v0 v1 v4 -S3 v2 v5 v6 S7 v8)
+   case Lend-single Rend-long cross gap7 single/v:
+      #42 X=(v0 v1 v2 S3 v4 v5 v6 v7)  X'=(v0 v1 v4 -S3 v2 v5 v6 v7)  E=0~1,0~7,1~2,1~4,2~5,4~5,5~6,6~7
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7) -> (v1 v0 v7 v6 v5 v4 -S3 v2) -> (v1 v0 v7 v6 v5 v2 S3 v4) -> (v0 v1 v4 -S3 v2 v5 v6 v7)
+   case Lend-single Rend-long cross gap7 long/v:
+      #43 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8)  X'=(v0 v1 v4 -S3 v2 v5 S6 v7 v8)  E=0~1,0~8,1~2,1~4,2~5,4~5,7~8
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8) -> (v1 v0 v8 v7 -S6 v5 v4 -S3 v2) -> (v1 v0 v8 v7 -S6 v5 v2 S3 v4) -> (v0 v1 v4 -S3 v2 v5 S6 v7 v8)
+   case Lend-single Rend-long cross inside item3 L0 R0:
+      #44 X=(v0 v1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 v1 v5 v4 v3 v2 v6 S7 v8)  E=0~1,0~4,1~2,1~5,2~3,2~6,3~4,3~8,4~5,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6 S7 v8) -> (v0 v1 v2 v3 v8 -S7 v6 v5 v4) -> (v1 v0 v4 v5 v6 S7 v8 v3 v2) -> (v2 v3 v8 -S7 v6 v5 v1 v0 v4) -> (v2 v3 v4 v0 v1 v5 v6 S7 v8) -> (v5 v1 v0 v4 v3 v2 v6 S7 v8) -> (v0 v1 v5 v4 v3 v2 v6 S7 v8)
+   case Lend-single Rend-long cross inside item3 L0 R1:
+      #45 X=(v0 v1 v2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 v1 v6 -S5 v4 v3 v2 v7 S8 v9)  E=0~1,0~4,1~2,1~6,2~3,2~7,3~4,3~9,6~7
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7 S8 v9) -> (v0 v1 v2 v3 v9 -S8 v7 v6 -S5 v4) -> (v2 v1 v0 v4 S5 v6 v7 S8 v9 v3) -> (v3 v9 -S8 v7 v2 v1 v0 v4 S5 v6) -> (v0 v1 v2 v7 S8 v9 v3 v4 S5 v6) -> (v0 v1 v6 -S5 v4 v3 v9 -S8 v7 v2) -> (v0 v1 v6 -S5 v4 v3 v2 v7 S8 v9)
+   case Lend-single Rend-long cross inside item3 L1 R0:
+      #46 X=(v0 v1 v2 S3 v4 v5 v6 v7 S8 v9)  X'=(v0 v1 v6 v5 v4 -S3 v2 v7 S8 v9)  E=0~1,0~5,1~2,1~6,2~7,4~5,4~9,5~6,6~7
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7 S8 v9) -> (v0 v1 v2 S3 v4 v9 -S8 v7 v6 v5) -> (v1 v0 v5 v6 v7 S8 v9 v4 -S3 v2) -> (v2 S3 v4 v9 -S8 v7 v6 v1 v0 v5) -> (v2 S3 v4 v5 v0 v1 v6 v7 S8 v9) -> (v6 v1 v0 v5 v4 -S3 v2 v7 S8 v9) -> (v0 v1 v6 v5 v4 -S3 v2 v7 S8 v9)
+   case Lend-single Rend-long cross inside item3 L1 R1:
+      #47 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 S9 v10)  E=0~1,0~5,1~2,1~7,2~8,4~5,4~10,7~8
+         LEMMA 1 on Y=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10) with c=v0, c'=v0  (26 cases)
+         case c'~last:
+            #48 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 S9 v10)  E=0~1,0~5,0~10,1~2,1~7,2~8,4~5,4~10,7~8
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10) -> (v1 v0 v10 -S9 v8 v7 -S6 v5 v4 -S3 v2) -> (v1 v0 v10 -S9 v8 v2 S3 v4 v5 S6 v7) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v8 S9 v10)
+         case cross gap2 v/v:
+            #49 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 S9 v10)  E=0~1,0~2,0~5,1~2,1~7,2~8,4~5,4~10,7~8  N=0|10
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10) -> (v0 v1 v2 S3 v4 v10 -S9 v8 v7 -S6 v5) -> (v1 v0 v2 S3 v4 v10 -S9 v8 v7 -S6 v5) -> (v5 S6 v7 v1 v0 v2 S3 v4 v10 -S9 v8) -> (S3 v4 v10 -S9 v8 v2 v0 v1 v7 -S6 v5) -> (S3 v4 v5 S6 v7 v1 v0 v2 v8 S9 v10) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v8 S9 v10)
+         case cross gap3 v/single:
+            #50 X=(v0 v1 v2 v3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 v1 v7 -S6 v5 v4 v3 v2 v8 S9 v10)  E=0~1,0~2,0~3,0~5,1~2,1~7,2~3,2~8,3~4,4~5,4~10,7~8  N=0|10
+               chain: (v0 v1 v2 v3 v4 v5 S6 v7 v8 S9 v10) -> (v0 v1 v2 v3 v4 v10 -S9 v8 v7 -S6 v5) -> (v1 v0 v2 v3 v4 v10 -S9 v8 v7 -S6 v5) -> (v5 S6 v7 v1 v0 v2 v3 v4 v10 -S9 v8) -> (v3 v4 v10 -S9 v8 v2 v0 v1 v7 -S6 v5) -> (v3 v4 v5 S6 v7 v1 v0 v2 v8 S9 v10) -> (v0 v1 v7 -S6 v5 v4 v3 v2 v8 S9 v10)
+         case cross gap3 v/long:
+            #51 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 v1 v8 -S7 v6 v5 -S4 v3 v2 v9 S10 v11)  E=0~1,0~2,0~3,0~6,1~2,1~8,2~3,2~9,5~6,5~11,8~9  N=0|11
+               chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11) -> (v0 v1 v2 v3 S4 v5 v11 -S10 v9 v8 -S7 v6) -> (v1 v0 v2 v3 S4 v5 v11 -S10 v9 v8 -S7 v6) -> (v6 S7 v8 v1 v0 v2 v3 S4 v5 v11 -S10 v9) -> (v3 S4 v5 v11 -S10 v9 v2 v0 v1 v8 -S7 v6) -> (v3 S4 v5 v6 S7 v8 v1 v0 v2 v9 S10 v11) -> (v0 v1 v8 -S7 v6 v5 -S4 v3 v2 v9 S10 v11)
+         case cross gap4 single/v:
+            #52 X=(v0 v1 v2 v3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 v1 v7 -S6 v5 v4 v3 v2 v8 S9 v10)  E=0~1,0~3,0~4,0~5,1~2,1~7,2~3,2~8,3~4,4~5,4~10,7~8  N=0|10
+               chain: (v0 v1 v2 v3 v4 v5 S6 v7 v8 S9 v10) -> (v2 v1 v0 v3 v4 v5 S6 v7 v8 S9 v10) -> (v7 -S6 v5 v4 v3 v0 v1 v2 v8 S9 v10) -> (v3 v0 v1 v2 v8 S9 v10 v4 v5 S6 v7) -> (v1 v0 v3 v2 v8 S9 v10 v4 v5 S6 v7) -> (v0 v1 v7 -S6 v5 v4 v10 -S9 v8 v2 v3) -> (v0 v1 v7 -S6 v5 v4 v3 v2 v8 S9 v10)
+         case cross gap4 long/v:
+            #53 X=(v0 v1 v2 S3 v4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 v1 v8 -S7 v6 v5 v4 -S3 v2 v9 S10 v11)  E=0~1,0~4,0~5,0~6,1~2,1~8,2~9,4~5,5~6,5~11,8~9  N=0|11
+               chain: (v0 v1 v2 S3 v4 v5 v6 S7 v8 v9 S10 v11) -> (v0 v1 v2 S3 v4 v5 v11 -S10 v9 v8 -S7 v6) -> (v0 v6 S7 v8 v9 S10 v11 v5 v4 -S3 v2 v1) -> (v0 v6 S7 v8 v1 v2 S3 v4 v5 v11 -S10 v9) -> (v0 v6 S7 v8 v1 v2 v9 S10 v11 v5 v4 -S3) -> (S3 v4 v5 v0 v6 S7 v8 v1 v2 v9 S10 v11) -> (v1 v8 -S7 v6 v0 v5 v4 -S3 v2 v9 S10 v11) -> (v6 S7 v8 v1 v0 v5 v4 -S3 v2 v9 S10 v11) -> (v0 v1 v8 -S7 v6 v5 v4 -S3 v2 v9 S10 v11)
+         case cross gap5 v/v:
+            #54 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 S9 v10)  E=0~1,0~4,0~5,1~2,1~7,2~8,4~5,4~10,7~8  N=0|10
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10) -> (v0 v1 v2 S3 v4 v10 -S9 v8 v7 -S6 v5) -> (v0 v5 S6 v7 v8 S9 v10 v4 -S3 v2 v1) -> (v0 v5 S6 v7 v1 v2 S3 v4 v10 -S9 v8) -> (v0 v5 S6 v7 v1 v2 v8 S9 v10 v4 -S3) -> (S3 v4 v0 v5 S6 v7 v1 v2 v8 S9 v10) -> (v1 v7 -S6 v5 v0 v4 -S3 v2 v8 S9 v10) -> (v5 S6 v7 v1 v0 v4 -S3 v2 v8 S9 v10) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v8 S9 v10)
+         case cross gap6 v/single:
+            #55 X=(v0 v1 v2 S3 v4 v5 v6 v7 v8 S9 v10)  X'=(v0 v1 v7 v6 v5 v4 -S3 v2 v8 S9 v10)  E=0~1,0~5,0~6,1~2,1~7,2~8,4~5,4~10,5~6,6~7,7~8  N=0|10
+               chain: (v0 v1 v2 S3 v4 v5 v6 v7 v8 S9 v10) -> (v0 v1 v2 S3 v4 v10 -S9 v8 v7 v6 v5) -> (v5 v6 v0 v1 v2 S3 v4 v10 -S9 v8 v7) -> (v2 S3 v4 v10 -S9 v8 v7 v1 v0 v6 v5) -> (v2 S3 v4 v5 v6 v0 v1 v7 v8 S9 v10) -> (v7 v1 v0 v6 v5 v4 -S3 v2 v8 S9 v10) -> (v0 v1 v7 v6 v5 v4 -S3 v2 v8 S9 v10)
+         case cross gap6 v/long:
+            #56 X=(v0 v1 v2 S3 v4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 v1 v8 -S7 v6 v5 v4 -S3 v2 v9 S10 v11)  E=0~1,0~5,0~6,1~2,1~8,2~9,4~5,4~11,5~6,8~9  N=0|11
+               chain: (v0 v1 v2 S3 v4 v5 v6 S7 v8 v9 S10 v11) -> (v0 v1 v2 S3 v4 v11 -S10 v9 v8 -S7 v6 v5) -> (v0 v5 v6 S7 v8 v9 S10 v11 v4 -S3 v2 v1) -> (v0 v5 v6 S7 v8 v1 v2 S3 v4 v11 -S10 v9) -> (v0 v5 v6 S7 v8 v1 v2 v9 S10 v11 v4 -S3) -> (S3 v4 v11 -S10 v9 v2 v1 v8 -S7 v6 v0 v5) -> (S3 v4 v5 v0 v6 S7 v8 v1 v2 v9 S10 v11) -> (v1 v8 -S7 v6 v0 v5 v4 -S3 v2 v9 S10 v11) -> (v6 S7 v8 v1 v0 v5 v4 -S3 v2 v9 S10 v11) -> (v0 v1 v8 -S7 v6 v5 v4 -S3 v2 v9 S10 v11)
+         case cross gap7 single/v:
+            #57 X=(v0 v1 v2 S3 v4 v5 v6 v7 v8 S9 v10)  X'=(v0 v1 v7 v6 v5 v4 -S3 v2 v8 S9 v10)  E=0~1,0~5,0~6,0~7,1~2,1~7,2~8,4~5,4~10,5~6,6~7,7~8  N=0|10
+               chain: (v0 v1 v2 S3 v4 v5 v6 v7 v8 S9 v10) -> (v0 v1 v2 S3 v4 v10 -S9 v8 v7 v6 v5) -> (v5 v6 v7 v0 v1 v2 S3 v4 v10 -S9 v8) -> (S3 v4 v10 -S9 v8 v2 v1 v0 v7 v6 v5) -> (S3 v4 v5 v6 v7 v0 v1 v2 v8 S9 v10) -> (v1 v0 v7 v6 v5 v4 -S3 v2 v8 S9 v10) -> (v0 v1 v7 v6 v5 v4 -S3 v2 v8 S9 v10)
+         case cross gap7 long/v:
+            #58 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 S10 v11)  X'=(v0 v1 v8 v7 -S6 v5 v4 -S3 v2 v9 S10 v11)  E=0~1,0~5,0~7,0~8,1~2,1~8,2~9,4~5,4~11,7~8,8~9  N=0|11
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 S10 v11) -> (v0 v1 v2 S3 v4 v11 -S10 v9 v8 v7 -S6 v5) -> (v5 S6 v7 v8 v0 v1 v2 S3 v4 v11 -S10 v9) -> (S3 v4 v11 -S10 v9 v2 v1 v0 v8 v7 -S6 v5) -> (S3 v4 v5 S6 v7 v8 v0 v1 v2 v9 S10 v11) -> (v1 v0 v8 v7 -S6 v5 v4 -S3 v2 v9 S10 v11) -> (v0 v1 v8 v7 -S6 v5 v4 -S3 v2 v9 S10 v11)
+         case cross gap8 v/v:
+            #59 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 S9 v10)  E=0~1,0~5,0~7,0~8,1~2,1~7,2~8,4~5,4~10,7~8  N=0|10
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10) -> (v7 -S6 v5 v4 -S3 v2 v1 v0 v8 S9 v10) -> (v2 S3 v4 v5 S6 v7 v1 v0 v8 S9 v10) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v8 S9 v10)
+         case cross gap9 v/single:
+            #60 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 v10)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9 v10)  E=0~1,0~5,0~8,0~9,1~2,1~7,2~8,4~5,4~10,7~8,8~9,9~10  N=0|10
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 v10) -> (v7 -S6 v5 v4 -S3 v2 v1 v0 v8 v9 v10) -> (v2 S3 v4 v5 S6 v7 v1 v0 v8 v9 v10) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9 v10)
+         case cross gap9 v/long:
+            #61 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 S10 v11)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9 S10 v11)  E=0~1,0~5,0~8,0~9,1~2,1~7,2~8,4~5,4~11,7~8,8~9  N=0|11
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 S10 v11) -> (v7 -S6 v5 v4 -S3 v2 v1 v0 v8 v9 S10 v11) -> (v2 S3 v4 v5 S6 v7 v1 v0 v8 v9 S10 v11) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9 S10 v11)
+         case cross inside item3 L0 R0:
+            #62 X=(v0 v1 v2 v3 v4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 v1 v8 -S7 v6 v5 v4 v3 v2 v9 S10 v11)  E=0~1,0~3,0~4,0~6,1~2,1~8,2~3,2~9,3~4,4~5,5~6,5~11,8~9  N=0|11
+               chain: (v0 v1 v2 v3 v4 v5 v6 S7 v8 v9 S10 v11) -> (v2 v1 v0 v3 v4 v5 v6 S7 v8 v9 S10 v11) -> (v8 -S7 v6 v5 v4 v3 v0 v1 v2 v9 S10 v11) -> (v4 v3 v0 v1 v2 v9 S10 v11 v5 v6 S7 v8) -> (v2 v9 S10 v11 v5 v6 S7 v8 v1 v0 v3 v4) -> (v0 v1 v8 -S7 v6 v5 v11 -S10 v9 v2 v3 v4) -> (v0 v1 v8 -S7 v6 v5 v4 v3 v2 v9 S10 v11)
+         case cross inside item3 L0 R1:
+            #63 X=(v0 v1 v2 v3 v4 S5 v6 v7 S8 v9 v10 S11 v12)  X'=(v0 v1 v9 -S8 v7 v6 -S5 v4 v3 v2 v10 S11 v12)  E=0~1,0~3,0~4,0~7,1~2,1~9,2~3,2~10,3~4,6~7,6~12,9~10  N=0|12
+               chain: (v0 v1 v2 v3 v4 S5 v6 v7 S8 v9 v10 S11 v12) -> (v2 v1 v0 v3 v4 S5 v6 v7 S8 v9 v10 S11 v12) -> (v9 -S8 v7 v6 -S5 v4 v3 v0 v1 v2 v10 S11 v12) -> (-S5 v4 v3 v0 v1 v2 v10 S11 v12 v6 v7 S8 v9) -> (v2 v10 S11 v12 v6 v7 S8 v9 v1 v0 v3 v4 S5) -> (v0 v1 v9 -S8 v7 v6 v12 -S11 v10 v2 v3 v4 S5) -> (v0 v1 v9 -S8 v7 v6 -S5 v4 v3 v2 v10 S11 v12)
+         case cross inside item3 L1 R0:
+            #64 X=(v0 v1 v2 S3 v4 v5 v6 v7 S8 v9 v10 S11 v12)  X'=(v0 v1 v9 -S8 v7 v6 v5 v4 -S3 v2 v10 S11 v12)  E=0~1,0~4,0~5,0~7,1~2,1~9,2~10,4~5,5~6,6~7,6~12,9~10  N=0|12
+               chain: (v0 v1 v2 S3 v4 v5 v6 v7 S8 v9 v10 S11 v12) -> (v0 v1 v2 S3 v4 v5 v6 v12 -S11 v10 v9 -S8 v7) -> (v0 v7 S8 v9 v10 S11 v12 v6 v5 v4 -S3 v2 v1) -> (v0 v7 S8 v9 v1 v2 S3 v4 v5 v6 v12 -S11 v10) -> (v0 v7 S8 v9 v1 v2 v10 S11 v12 v6 v5 v4 -S3) -> (S3 v4 v5 v0 v7 S8 v9 v1 v2 v10 S11 v12 v6) -> (v1 v9 -S8 v7 v0 v5 v4 -S3 v2 v10 S11 v12 v6) -> (v0 v5 v4 -S3 v2 v10 S11 v12 v6 v7 S8 v9 v1) -> (v0 v1 v9 -S8 v7 v6 v12 -S11 v10 v2 S3 v4 v5) -> (v0 v1 v9 -S8 v7 v6 v5 v4 -S3 v2 v10 S11 v12)
+         case cross inside item3 L1 R1:
+            #65 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 S12 v13)  X'=(v0 v1 v10 -S9 v8 v7 -S6 v5 v4 -S3 v2 v11 S12 v13)  E=0~1,0~4,0~5,0~8,1~2,1~10,2~11,4~5,7~8,7~13,10~11  N=0|13
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 S12 v13) -> (v0 v1 v2 S3 v4 v5 S6 v7 v13 -S12 v11 v10 -S9 v8) -> (v0 v8 S9 v10 v11 S12 v13 v7 -S6 v5 v4 -S3 v2 v1) -> (v0 v8 S9 v10 v1 v2 S3 v4 v5 S6 v7 v13 -S12 v11) -> (v0 v8 S9 v10 v1 v2 v11 S12 v13 v7 -S6 v5 v4 -S3) -> (S3 v4 v5 v0 v8 S9 v10 v1 v2 v11 S12 v13 v7 -S6) -> (v1 v10 -S9 v8 v0 v5 v4 -S3 v2 v11 S12 v13 v7 -S6) -> (S6 v7 v13 -S12 v11 v2 S3 v4 v5 v0 v1 v10 -S9 v8) -> (S6 v7 v8 S9 v10 v1 v0 v5 v4 -S3 v2 v11 S12 v13) -> (v0 v1 v10 -S9 v8 v7 -S6 v5 v4 -S3 v2 v11 S12 v13)
+         case cross inside item6 L0 R0:
+            #66 X=(v0 v1 v2 S3 v4 v5 v6 v7 v8 v9 S10 v11)  X'=(v0 v1 v8 v7 v6 v5 v4 -S3 v2 v9 S10 v11)  E=0~1,0~5,0~6,0~7,1~2,1~8,2~9,4~5,4~11,5~6,6~7,7~8,8~9  N=0|11
+               chain: (v0 v1 v2 S3 v4 v5 v6 v7 v8 v9 S10 v11) -> (v0 v1 v2 S3 v4 v11 -S10 v9 v8 v7 v6 v5) -> (v5 v6 v7 v0 v1 v2 S3 v4 v11 -S10 v9 v8) -> (v2 S3 v4 v11 -S10 v9 v8 v1 v0 v7 v6 v5) -> (v2 S3 v4 v5 v6 v7 v0 v1 v8 v9 S10 v11) -> (v8 v1 v0 v7 v6 v5 v4 -S3 v2 v9 S10 v11) -> (v0 v1 v8 v7 v6 v5 v4 -S3 v2 v9 S10 v11)
+         case cross inside item6 L0 R1:
+            #67 X=(v0 v1 v2 S3 v4 v5 v6 v7 S8 v9 v10 S11 v12)  X'=(v0 v1 v9 -S8 v7 v6 v5 v4 -S3 v2 v10 S11 v12)  E=0~1,0~5,0~6,0~7,1~2,1~9,2~10,4~5,4~12,5~6,6~7,9~10  N=0|12
+               chain: (v0 v1 v2 S3 v4 v5 v6 v7 S8 v9 v10 S11 v12) -> (v0 v1 v2 S3 v4 v12 -S11 v10 v9 -S8 v7 v6 v5) -> (v0 v5 v6 v7 S8 v9 v10 S11 v12 v4 -S3 v2 v1) -> (v0 v5 v6 v7 S8 v9 v1 v2 S3 v4 v12 -S11 v10) -> (v0 v5 v6 v7 S8 v9 v1 v2 v10 S11 v12 v4 -S3) -> (S3 v4 v12 -S11 v10 v2 v1 v9 -S8 v7 v6 v0 v5) -> (S3 v4 v5 v0 v6 v7 S8 v9 v1 v2 v10 S11 v12) -> (v1 v9 -S8 v7 v6 v0 v5 v4 -S3 v2 v10 S11 v12) -> (v6 v7 S8 v9 v1 v0 v5 v4 -S3 v2 v10 S11 v12) -> (v0 v1 v9 -S8 v7 v6 v5 v4 -S3 v2 v10 S11 v12)
+         case cross inside item6 L1 R0:
+            #68 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 v10 S11 v12)  X'=(v0 v1 v9 v8 v7 -S6 v5 v4 -S3 v2 v10 S11 v12)  E=0~1,0~5,0~7,0~8,1~2,1~9,2~10,4~5,4~12,7~8,8~9,9~10  N=0|12
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 v10 S11 v12) -> (v0 v1 v2 S3 v4 v12 -S11 v10 v9 v8 v7 -S6 v5) -> (v5 S6 v7 v8 v0 v1 v2 S3 v4 v12 -S11 v10 v9) -> (v2 S3 v4 v12 -S11 v10 v9 v1 v0 v8 v7 -S6 v5) -> (v2 S3 v4 v5 S6 v7 v8 v0 v1 v9 v10 S11 v12) -> (v9 v1 v0 v8 v7 -S6 v5 v4 -S3 v2 v10 S11 v12) -> (v0 v1 v9 v8 v7 -S6 v5 v4 -S3 v2 v10 S11 v12)
+         case cross inside item6 L1 R1:
+            #69 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 S12 v13)  X'=(v0 v1 v10 -S9 v8 v7 -S6 v5 v4 -S3 v2 v11 S12 v13)  E=0~1,0~5,0~7,0~8,1~2,1~10,2~11,4~5,4~13,7~8,10~11  N=0|13
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 S12 v13) -> (v0 v1 v2 S3 v4 v13 -S12 v11 v10 -S9 v8 v7 -S6 v5) -> (v5 S6 v7 v0 v1 v2 S3 v4 v13 -S12 v11 v10 -S9 v8) -> (v1 v2 S3 v4 v13 -S12 v11 v10 -S9 v8 v0 v7 -S6 v5) -> (v5 S6 v7 v0 v8 S9 v10 v1 v2 S3 v4 v13 -S12 v11) -> (S3 v4 v13 -S12 v11 v2 v1 v10 -S9 v8 v0 v7 -S6 v5) -> (S3 v4 v5 S6 v7 v0 v8 S9 v10 v1 v2 v11 S12 v13) -> (v1 v10 -S9 v8 v0 v7 -S6 v5 v4 -S3 v2 v11 S12 v13) -> (v8 S9 v10 v1 v0 v7 -S6 v5 v4 -S3 v2 v11 S12 v13) -> (v0 v1 v10 -S9 v8 v7 -S6 v5 v4 -S3 v2 v11 S12 v13)
+         case cross inside item9 L0 R0:
+            #70 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 v10 v11)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9 v10 v11)  E=0~1,0~5,0~9,0~10,1~2,1~7,2~8,4~5,4~11,7~8,8~9,9~10,10~11  N=0|11
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 v10 v11) -> (v0 v1 v2 S3 v4 v11 v10 v9 v8 v7 -S6 v5) -> (v1 v0 v5 S6 v7 v8 v9 v10 v11 v4 -S3 v2) -> (v1 v0 v5 S6 v7 v8 v2 S3 v4 v11 v10 v9) -> (v1 v0 v9 v10 v11 v4 -S3 v2 v8 v7 -S6 v5) -> (v5 S6 v7 v1 v0 v9 v10 v11 v4 -S3 v2 v8) -> (v8 v2 S3 v4 v5 S6 v7 v1 v0 v9 v10 v11) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9 v10 v11)
+         case cross inside item9 L0 R1:
+            #71 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 v10 S11 v12)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9 v10 S11 v12)  E=0~1,0~5,0~9,0~10,1~2,1~7,2~8,4~5,4~12,7~8,8~9,9~10  N=0|12
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9 v10 S11 v12) -> (v0 v1 v2 S3 v4 v12 -S11 v10 v9 v8 v7 -S6 v5) -> (v1 v0 v5 S6 v7 v8 v9 v10 S11 v12 v4 -S3 v2) -> (v1 v0 v5 S6 v7 v8 v2 S3 v4 v12 -S11 v10 v9) -> (v1 v0 v9 v10 S11 v12 v4 -S3 v2 v8 v7 -S6 v5) -> (v5 S6 v7 v1 v0 v9 v10 S11 v12 v4 -S3 v2 v8) -> (v8 v2 S3 v4 v5 S6 v7 v1 v0 v9 v10 S11 v12) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v8 v9 v10 S11 v12)
+         case cross inside item9 L1 R0:
+            #72 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 v12)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 S9 v10 v11 v12)  E=0~1,0~5,0~10,0~11,1~2,1~7,2~8,4~5,4~12,7~8,10~11,11~12  N=0|12
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 v12) -> (v0 v1 v2 S3 v4 v12 v11 v10 -S9 v8 v7 -S6 v5) -> (v0 v5 S6 v7 v8 S9 v10 v11 v12 v4 -S3 v2 v1) -> (v0 v5 S6 v7 v1 v2 S3 v4 v12 v11 v10 -S9 v8) -> (v0 v5 S6 v7 v1 v2 v8 S9 v10 v11 v12 v4 -S3) -> (S3 v4 v12 v11 v10 v0 v5 S6 v7 v1 v2 v8 S9) -> (v1 v7 -S6 v5 v0 v10 v11 v12 v4 -S3 v2 v8 S9) -> (v5 S6 v7 v1 v0 v10 v11 v12 v4 -S3 v2 v8 S9) -> (-S9 v8 v2 S3 v4 v5 S6 v7 v1 v0 v10 v11 v12) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v8 S9 v10 v11 v12)
+         case cross inside item9 L1 R1:
+            #73 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 S12 v13)  X'=(v0 v1 v7 -S6 v5 v4 -S3 v2 v8 S9 v10 v11 S12 v13)  E=0~1,0~5,0~10,0~11,1~2,1~7,2~8,4~5,4~13,7~8,10~11  N=0|13
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 S12 v13) -> (v0 v1 v2 S3 v4 v13 -S12 v11 v10 -S9 v8 v7 -S6 v5) -> (v0 v5 S6 v7 v8 S9 v10 v11 S12 v13 v4 -S3 v2 v1) -> (v0 v5 S6 v7 v1 v2 S3 v4 v13 -S12 v11 v10 -S9 v8) -> (v0 v5 S6 v7 v1 v2 v8 S9 v10 v11 S12 v13 v4 -S3) -> (S3 v4 v13 -S12 v11 v10 v0 v5 S6 v7 v1 v2 v8 S9) -> (v1 v7 -S6 v5 v0 v10 v11 S12 v13 v4 -S3 v2 v8 S9) -> (v5 S6 v7 v1 v0 v10 v11 S12 v13 v4 -S3 v2 v8 S9) -> (-S9 v8 v2 S3 v4 v5 S6 v7 v1 v0 v10 v11 S12 v13) -> (v0 v1 v7 -S6 v5 v4 -S3 v2 v8 S9 v10 v11 S12 v13)
+   case Lend-single Rend-long cross inside item6 L0 R0:
+      #74 X=(v0 v1 v2 S3 v4 v5 v6 v7 v8)  X'=(v0 v1 v4 -S3 v2 v5 v6 v7 v8)  E=0~1,0~7,1~2,1~4,2~5,4~5,5~6,6~7,6~8,7~8
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7 v8) -> (v0 v1 v2 S3 v4 v5 v6 v8 v7) -> (v1 v0 v7 v8 v6 v5 v4 -S3 v2) -> (v1 v0 v7 v8 v6 v5 v2 S3 v4) -> (v0 v1 v4 -S3 v2 v5 v6 v8 v7) -> (v0 v1 v4 -S3 v2 v5 v6 v7 v8)
+   case Lend-single Rend-long cross inside item6 L0 R1:
+      #75 X=(v0 v1 v2 S3 v4 v5 v6 v7 S8 v9)  X'=(v0 v1 v4 -S3 v2 v5 v6 v7 S8 v9)  E=0~1,0~7,1~2,1~4,2~5,4~5,5~6,6~7,6~9
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7 S8 v9) -> (v0 v1 v2 S3 v4 v5 v6 v9 -S8 v7) -> (v1 v0 v7 S8 v9 v6 v5 v4 -S3 v2) -> (v1 v0 v7 S8 v9 v6 v5 v2 S3 v4) -> (v0 v1 v4 -S3 v2 v5 v6 v9 -S8 v7) -> (v0 v1 v4 -S3 v2 v5 v6 v7 S8 v9)
+   case Lend-single Rend-long cross inside item6 L1 R0:
+      #76 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9)  X'=(v0 v1 v4 -S3 v2 v5 S6 v7 v8 v9)  E=0~1,0~8,1~2,1~4,2~5,4~5,7~8,7~9,8~9
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9) -> (v0 v1 v2 S3 v4 v5 S6 v7 v9 v8) -> (v1 v0 v8 v9 v7 -S6 v5 v4 -S3 v2) -> (v1 v0 v8 v9 v7 -S6 v5 v2 S3 v4) -> (v0 v1 v4 -S3 v2 v5 S6 v7 v9 v8) -> (v0 v1 v4 -S3 v2 v5 S6 v7 v8 v9)
+   case Lend-single Rend-long cross inside item6 L1 R1:
+      #77 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 v1 v4 -S3 v2 v5 S6 v7 v8 S9 v10)  E=0~1,0~8,1~2,1~4,2~5,4~5,7~8,7~10
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10) -> (v0 v1 v2 S3 v4 v5 S6 v7 v10 -S9 v8) -> (v1 v0 v8 S9 v10 v7 -S6 v5 v4 -S3 v2) -> (v1 v0 v8 S9 v10 v7 -S6 v5 v2 S3 v4) -> (v0 v1 v4 -S3 v2 v5 S6 v7 v10 -S9 v8) -> (v0 v1 v4 -S3 v2 v5 S6 v7 v8 S9 v10)
+   case Lend-long Rend-single cross gap1 v/single:
+      #78 X=(v0 v1 v2 v3 S4 v5 v6 v7)  X'=(v0 v1 v2 v5 -S4 v3 v6 v7)  E=0~1,0~7,1~2,2~3,2~5,3~6,5~6,6~7
+         chain: (v0 v1 v2 v3 S4 v5 v6 v7) -> (v2 v1 v0 v7 v6 v5 -S4 v3) -> (v2 v1 v0 v7 v6 v3 S4 v5) -> (v0 v1 v2 v5 -S4 v3 v6 v7)
+   case Lend-long Rend-single cross gap1 v/long:
+      #79 X=(v0 v1 S2 v3 v4 S5 v6 v7 v8)  X'=(v0 v1 S2 v3 v6 -S5 v4 v7 v8)  E=0~1,0~8,3~4,3~6,4~7,6~7,7~8
+         chain: (v0 v1 S2 v3 v4 S5 v6 v7 v8) -> (v3 -S2 v1 v0 v8 v7 v6 -S5 v4) -> (v3 -S2 v1 v0 v8 v7 v4 S5 v6) -> (v0 v1 S2 v3 v6 -S5 v4 v7 v8)
+   case Lend-long Rend-single cross gap2 single/v:
+      #80 X=(v0 v1 v2 v3 S4 v5 v6 v7)  X'=(v0 v1 v2 v5 -S4 v3 v6 v7)  E=0~1,0~2,1~2,1~7,2~3,2~5,3~6,5~6,6~7
+         chain: (v0 v1 v2 v3 S4 v5 v6 v7) -> (v0 v1 v7 v6 v5 -S4 v3 v2) -> (v2 v0 v1 v7 v6 v5 -S4 v3) -> (v2 v0 v1 v7 v6 v3 S4 v5) -> (v0 v1 v7 v6 v3 S4 v5 v2) -> (v0 v1 v2 v5 -S4 v3 v6 v7)
+   case Lend-long Rend-single cross gap2 long/v:
+      #81 X=(v0 S1 v2 v3 v4 S5 v6 v7 v8)  X'=(v0 S1 v2 v3 v6 -S5 v4 v7 v8)  E=0~3,2~3,2~8,3~4,3~6,4~7,6~7,7~8
+         chain: (v0 S1 v2 v3 v4 S5 v6 v7 v8) -> (v0 S1 v2 v8 v7 v6 -S5 v4 v3) -> (v3 v0 S1 v2 v8 v7 v6 -S5 v4) -> (v3 v0 S1 v2 v8 v7 v4 S5 v6) -> (v0 S1 v2 v8 v7 v4 S5 v6 v3) -> (v0 S1 v2 v3 v6 -S5 v4 v7 v8)
+   case Lend-long Rend-single cross gap3 v/v:
+      #82 X=(v0 S1 v2 v3 S4 v5 v6 v7)  X'=(v0 S1 v2 v5 -S4 v3 v6 v7)  E=0~3,2~3,2~5,2~7,3~6,5~6,6~7
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7) -> (v0 S1 v2 v7 v6 v5 -S4 v3) -> (v0 S1 v2 v7 v6 v3 S4 v5) -> (v0 S1 v2 v5 -S4 v3 v6 v7)
+   case Lend-long Rend-single cross gap4 v/single:
+      #83 X=(v0 S1 v2 v3 v4 v5 v6 v7)  X'=(v0 S1 v2 v5 v4 v3 v6 v7)  E=0~4,2~3,2~5,3~4,3~6,3~7,4~5,5~6,6~7
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7) -> (v0 S1 v2 v3 v7 v6 v5 v4) -> (v2 -S1 v0 v4 v5 v6 v7 v3) -> (v2 -S1 v0 v4 v3 v7 v6 v5) -> (v0 S1 v2 v5 v6 v7 v3 v4) -> (v0 S1 v2 v5 v4 v3 v7 v6) -> (v0 S1 v2 v5 v4 v3 v6 v7)
+   case Lend-long Rend-single cross gap4 v/long:
+      #84 X=(v0 S1 v2 v3 v4 S5 v6 v7 v8)  X'=(v0 S1 v2 v6 -S5 v4 v3 v7 v8)  E=0~4,2~3,2~6,3~4,3~7,3~8,6~7,7~8
+         chain: (v0 S1 v2 v3 v4 S5 v6 v7 v8) -> (v0 S1 v2 v3 v8 v7 v6 -S5 v4) -> (v2 -S1 v0 v4 S5 v6 v7 v8 v3) -> (v2 -S1 v0 v4 v3 v8 v7 v6 -S5) -> (S5 v6 v2 -S1 v0 v4 v3 v8 v7) -> (v0 S1 v2 v6 -S5 v4 v3 v8 v7) -> (v0 S1 v2 v6 -S5 v4 v3 v7 v8)
+   case Lend-long Rend-single cross gap5 single/v:
+      #85 X=(v0 S1 v2 v3 v4 v5 v6 v7)  X'=(v0 S1 v2 v5 v4 v3 v6 v7)  E=0~5,2~3,2~5,3~4,3~6,4~5,4~7,5~6,6~7
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7) -> (v0 S1 v2 v3 v4 v7 v6 v5) -> (v3 v2 -S1 v0 v5 v6 v7 v4) -> (v3 v2 -S1 v0 v5 v4 v7 v6) -> (v0 S1 v2 v3 v6 v7 v4 v5) -> (v0 S1 v2 v5 v4 v7 v6 v3) -> (v0 S1 v2 v5 v4 v3 v6 v7)
+   case Lend-long Rend-single cross gap5 long/v:
+      #86 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8)  X'=(v0 S1 v2 v6 v5 -S4 v3 v7 v8)  E=0~6,2~3,2~6,3~7,5~6,5~8,6~7,7~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8) -> (v0 S1 v2 v3 S4 v5 v8 v7 v6) -> (v3 v2 -S1 v0 v6 v7 v8 v5 -S4) -> (S4 v5 v8 v7 v3 v2 -S1 v0 v6) -> (S4 v5 v6 v0 S1 v2 v3 v7 v8) -> (v2 -S1 v0 v6 v5 -S4 v3 v7 v8) -> (v0 S1 v2 v6 v5 -S4 v3 v7 v8)
+   case Lend-long Rend-single cross gap6 v/v:
+      #87 X=(v0 S1 v2 v3 S4 v5 v6 v7)  X'=(v0 S1 v2 v5 -S4 v3 v6 v7)  E=0~6,2~3,2~5,3~6,5~6,5~7,6~7
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7) -> (v5 -S4 v3 v2 -S1 v0 v6 v7) -> (v3 S4 v5 v2 -S1 v0 v6 v7) -> (v0 S1 v2 v5 -S4 v3 v6 v7)
+   case Lend-long Rend-single cross gap7 v/v:
+      #88 X=(v0 S1 v2 v3 S4 v5 v6 v7)  X'=(v0 S1 v2 v5 -S4 v3 v6 v7)  E=0~7,2~3,2~5,3~6,5~6,6~7
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7) -> (v2 -S1 v0 v7 v6 v5 -S4 v3) -> (v2 -S1 v0 v7 v6 v3 S4 v5) -> (v0 S1 v2 v5 -S4 v3 v6 v7)
+   case Lend-long Rend-single cross inside item1 L0 R0:
+      #89 X=(v0 v1 v2 v3 v4 S5 v6 v7 v8)  X'=(v0 v1 v2 v3 v6 -S5 v4 v7 v8)  E=0~1,0~2,1~2,1~8,2~3,3~4,3~6,4~7,6~7,7~8
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7 v8) -> (v0 v1 v8 v7 v6 -S5 v4 v3 v2) -> (v3 v2 v0 v1 v8 v7 v6 -S5 v4) -> (v3 v2 v0 v1 v8 v7 v4 S5 v6) -> (v0 v1 v8 v7 v4 S5 v6 v3 v2) -> (v0 v1 v2 v3 v6 -S5 v4 v7 v8)
+   case Lend-long Rend-single cross inside item1 L0 R1:
+      #90 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9)  X'=(v0 v1 v2 S3 v4 v7 -S6 v5 v8 v9)  E=0~1,0~2,1~2,1~9,4~5,4~7,5~8,7~8,8~9
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9) -> (v0 v1 v9 v8 v7 -S6 v5 v4 -S3 v2) -> (v4 -S3 v2 v0 v1 v9 v8 v7 -S6 v5) -> (v4 -S3 v2 v0 v1 v9 v8 v5 S6 v7) -> (v0 v1 v9 v8 v5 S6 v7 v4 -S3 v2) -> (v0 v1 v2 S3 v4 v7 -S6 v5 v8 v9)
+   case Lend-long Rend-single cross inside item1 L1 R0:
+      #91 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 v9)  X'=(v0 S1 v2 v3 v4 v7 -S6 v5 v8 v9)  E=0~3,2~3,2~9,3~4,4~5,4~7,5~8,7~8,8~9
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 v9) -> (v0 S1 v2 v9 v8 v7 -S6 v5 v4 v3) -> (v4 v3 v0 S1 v2 v9 v8 v7 -S6 v5) -> (v4 v3 v0 S1 v2 v9 v8 v5 S6 v7) -> (v0 S1 v2 v9 v8 v5 S6 v7 v4 v3) -> (v0 S1 v2 v3 v4 v7 -S6 v5 v8 v9)
+   case Lend-long Rend-single cross inside item1 L1 R1:
+      #92 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10)  X'=(v0 S1 v2 v3 S4 v5 v8 -S7 v6 v9 v10)  E=0~3,2~3,2~10,5~6,5~8,6~9,8~9,9~10
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10) -> (v0 S1 v2 v10 v9 v8 -S7 v6 v5 -S4 v3) -> (v5 -S4 v3 v0 S1 v2 v10 v9 v8 -S7 v6) -> (v5 -S4 v3 v0 S1 v2 v10 v9 v6 S7 v8) -> (v0 S1 v2 v10 v9 v6 S7 v8 v5 -S4 v3) -> (v0 S1 v2 v3 S4 v5 v8 -S7 v6 v9 v10)
+   case Lend-long Rend-single cross inside item4 L0 R0:
+      #93 X=(v0 S1 v2 v3 v4 v5 v6 v7 v8)  X'=(v0 S1 v2 v6 v5 v4 v3 v7 v8)  E=0~5,2~3,2~6,3~4,3~7,4~5,4~8,5~6,6~7,7~8
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7 v8) -> (v0 S1 v2 v3 v4 v8 v7 v6 v5) -> (v2 -S1 v0 v5 v6 v7 v8 v4 v3) -> (v3 v4 v8 v7 v6 v2 -S1 v0 v5) -> (v3 v4 v5 v0 S1 v2 v6 v7 v8) -> (v6 v2 -S1 v0 v5 v4 v3 v7 v8) -> (v0 S1 v2 v6 v5 v4 v3 v7 v8)
+   case Lend-long Rend-single cross inside item4 L0 R1:
+      #94 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 v9)  X'=(v0 S1 v2 v7 -S6 v5 v4 v3 v8 v9)  E=0~5,2~3,2~7,3~4,3~8,4~5,4~9,7~8,8~9
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 v9) -> (v0 S1 v2 v3 v4 v9 v8 v7 -S6 v5) -> (v3 v2 -S1 v0 v5 S6 v7 v8 v9 v4) -> (v4 v9 v8 v3 v2 -S1 v0 v5 S6 v7) -> (v0 S1 v2 v3 v8 v9 v4 v5 S6 v7) -> (v0 S1 v2 v7 -S6 v5 v4 v9 v8 v3) -> (v0 S1 v2 v7 -S6 v5 v4 v3 v8 v9)
+   case Lend-long Rend-single cross inside item4 L1 R0:
+      #95 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 v9)  X'=(v0 S1 v2 v7 v6 v5 -S4 v3 v8 v9)  E=0~6,2~3,2~7,3~8,5~6,5~9,6~7,7~8,8~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 v9) -> (v0 S1 v2 v3 S4 v5 v9 v8 v7 v6) -> (v2 -S1 v0 v6 v7 v8 v9 v5 -S4 v3) -> (v3 S4 v5 v9 v8 v7 v2 -S1 v0 v6) -> (v3 S4 v5 v6 v0 S1 v2 v7 v8 v9) -> (v7 v2 -S1 v0 v6 v5 -S4 v3 v8 v9) -> (v0 S1 v2 v7 v6 v5 -S4 v3 v8 v9)
+   case Lend-long Rend-single cross inside item4 L1 R1:
+      #96 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10)  E=0~6,2~3,2~8,3~9,5~6,5~10,8~9,9~10
+         LEMMA 1 on Y=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10) with c=v10, c'=v8  (26 cases)
+         case c~first:
+            #97 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10)  E=0~6,0~10,2~3,2~8,3~9,5~6,5~10,8~9,9~10
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10) -> (v2 -S1 v0 v10 v9 v8 -S7 v6 v5 -S4 v3) -> (v2 -S1 v0 v10 v9 v3 S4 v5 v6 S7 v8) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10)
+         case c'~last:
+            #98 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10)  E=0~6,2~3,2~8,3~9,5~6,5~10,8~9,8~10,9~10
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10) -> (v0 S1 v2 v3 S4 v5 v6 S7 v8 v10 v9) -> (v0 S1 v2 v3 v9 v10 v8 -S7 v6 v5 -S4) -> (S4 v5 v6 v0 S1 v2 v3 v9 v10 v8 -S7) -> (v2 -S1 v0 v6 v5 -S4 v3 v9 v10 v8 -S7) -> (S7 v8 v2 -S1 v0 v6 v5 -S4 v3 v9 v10) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10)
+         case cross gap1 v/single:
+            #99 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8 v9 v10)  X'=(v0 v1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10)  E=0~1,0~6,0~8,1~2,1~10,2~3,2~8,3~9,5~6,5~10,8~9,9~10  N=0|10,8|10
+               chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8 v9 v10) -> (v0 v1 v10 v9 v8 -S7 v6 v5 -S4 v3 v2) -> (v0 v1 v10 v9 v8 v2 v3 S4 v5 v6 S7) -> (-S7 v6 v5 -S4 v3 v2 v8 v0 v1 v10 v9) -> (v2 v8 v0 v1 v10 v9 v3 S4 v5 v6 S7) -> (v0 v1 v10 v9 v3 S4 v5 v6 S7 v8 v2) -> (v0 v1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10)
+         case cross gap1 v/long:
+            #100 X=(v0 v1 S2 v3 v4 S5 v6 v7 S8 v9 v10 v11)  X'=(v0 v1 S2 v3 v9 -S8 v7 v6 -S5 v4 v10 v11)  E=0~1,0~7,0~9,1~11,3~4,3~9,4~10,6~7,6~11,9~10,10~11  N=0|11,9|11
+               chain: (v0 v1 S2 v3 v4 S5 v6 v7 S8 v9 v10 v11) -> (v0 v1 S2 v3 v4 S5 v6 v11 v10 v9 -S8 v7) -> (v7 S8 v9 v0 v1 S2 v3 v4 S5 v6 v11 v10) -> (S5 v6 v11 v10 v4 v3 -S2 v1 v0 v9 -S8 v7) -> (S5 v6 v7 S8 v9 v0 v1 S2 v3 v4 v10 v11) -> (v3 -S2 v1 v0 v9 -S8 v7 v6 -S5 v4 v10 v11) -> (v0 v1 S2 v3 v9 -S8 v7 v6 -S5 v4 v10 v11)
+         case cross gap2 single/v:
+            #101 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8 v9 v10)  X'=(v0 v1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10)  E=0~1,0~6,1~2,1~8,2~3,2~8,2~10,3~9,5~6,5~10,8~9,9~10  N=0|10,8|10
+               chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8 v9 v10) -> (v0 v1 v2 v10 v9 v8 -S7 v6 v5 -S4 v3) -> (v0 v1 v2 v10 v9 v3 S4 v5 v6 S7 v8) -> (v0 v1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10)
+         case cross gap2 long/v:
+            #102 X=(v0 S1 v2 v3 v4 S5 v6 v7 S8 v9 v10 v11)  X'=(v0 S1 v2 v3 v9 -S8 v7 v6 -S5 v4 v10 v11)  E=0~7,2~3,2~9,3~4,3~9,3~11,4~10,6~7,6~11,9~10,10~11  N=0|11,9|11
+               chain: (v0 S1 v2 v3 v4 S5 v6 v7 S8 v9 v10 v11) -> (v0 S1 v2 v3 v11 v10 v9 -S8 v7 v6 -S5 v4) -> (v0 S1 v2 v3 v11 v10 v4 S5 v6 v7 S8 v9) -> (v0 S1 v2 v3 v9 -S8 v7 v6 -S5 v4 v10 v11)
+         case cross gap3 v/v:
+            #103 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10)  E=0~6,2~3,2~8,3~9,3~10,5~6,5~10,8~9,9~10  N=0|10,8|10
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10) -> (v0 S1 v2 v3 v10 v9 v8 -S7 v6 v5 -S4) -> (S4 v5 v6 v0 S1 v2 v3 v10 v9 v8 -S7) -> (v2 -S1 v0 v6 v5 -S4 v3 v10 v9 v8 -S7) -> (S7 v8 v2 -S1 v0 v6 v5 -S4 v3 v10 v9) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v10 v9) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10)
+         case cross gap4 v/single:
+            #104 X=(v0 S1 v2 v3 v4 v5 v6 S7 v8 v9 v10)  X'=(v0 S1 v2 v8 -S7 v6 v5 v4 v3 v9 v10)  E=0~6,2~3,2~8,3~4,3~8,3~9,4~5,4~10,5~6,5~10,8~9,9~10  N=0|10,8|10
+               chain: (v0 S1 v2 v3 v4 v5 v6 S7 v8 v9 v10) -> (v5 v4 v3 v2 -S1 v0 v6 S7 v8 v9 v10) -> (v3 v2 -S1 v0 v6 S7 v8 v9 v10 v4 v5) -> (v5 v4 v10 v9 v3 v2 -S1 v0 v6 S7 v8) -> (v0 S1 v2 v3 v9 v10 v4 v5 v6 S7 v8) -> (v0 S1 v2 v8 -S7 v6 v5 v4 v10 v9 v3) -> (v0 S1 v2 v8 -S7 v6 v5 v4 v3 v9 v10)
+         case cross gap4 v/long:
+            #105 X=(v0 S1 v2 v3 v4 S5 v6 v7 S8 v9 v10 v11)  X'=(v0 S1 v2 v9 -S8 v7 v6 -S5 v4 v3 v10 v11)  E=0~7,2~3,2~9,3~4,3~9,3~10,4~11,6~7,6~11,9~10,10~11  N=0|11,9|11
+               chain: (v0 S1 v2 v3 v4 S5 v6 v7 S8 v9 v10 v11) -> (v6 -S5 v4 v3 v2 -S1 v0 v7 S8 v9 v10 v11) -> (v3 v2 -S1 v0 v7 S8 v9 v10 v11 v4 S5 v6) -> (v6 -S5 v4 v11 v10 v3 v2 -S1 v0 v7 S8 v9) -> (v0 S1 v2 v3 v10 v11 v4 S5 v6 v7 S8 v9) -> (v0 S1 v2 v9 -S8 v7 v6 -S5 v4 v11 v10 v3) -> (v0 S1 v2 v9 -S8 v7 v6 -S5 v4 v3 v10 v11)
+         case cross gap5 single/v:
+            #106 X=(v0 S1 v2 v3 v4 v5 v6 S7 v8 v9 v10)  X'=(v0 S1 v2 v8 -S7 v6 v5 v4 v3 v9 v10)  E=0~6,2~3,2~8,3~4,3~9,4~5,4~8,5~6,5~10,8~9,9~10  N=0|10,8|10
+               chain: (v0 S1 v2 v3 v4 v5 v6 S7 v8 v9 v10) -> (v0 S1 v2 v3 v4 v5 v10 v9 v8 -S7 v6) -> (v4 v3 v2 -S1 v0 v6 S7 v8 v9 v10 v5) -> (v4 v3 v2 -S1 v0 v6 v5 v10 v9 v8 -S7) -> (S7 v8 v4 v3 v2 -S1 v0 v6 v5 v10 v9) -> (v2 -S1 v0 v6 v5 v10 v9 v3 v4 v8 -S7) -> (v4 v3 v9 v10 v5 v6 v0 S1 v2 v8 -S7) -> (v0 S1 v2 v8 -S7 v6 v5 v10 v9 v3 v4) -> (v0 S1 v2 v8 -S7 v6 v5 v4 v3 v9 v10)
+         case cross gap5 long/v:
+            #107 X=(v0 S1 v2 v3 S4 v5 v6 v7 S8 v9 v10 v11)  X'=(v0 S1 v2 v9 -S8 v7 v6 v5 -S4 v3 v10 v11)  E=0~7,2~3,2~9,3~10,5~6,5~9,6~7,6~11,9~10,10~11  N=0|11,9|11
+               chain: (v0 S1 v2 v3 S4 v5 v6 v7 S8 v9 v10 v11) -> (v0 S1 v2 v3 S4 v5 v6 v11 v10 v9 -S8 v7) -> (v5 -S4 v3 v2 -S1 v0 v7 S8 v9 v10 v11 v6) -> (v5 -S4 v3 v2 -S1 v0 v7 v6 v11 v10 v9 -S8) -> (S8 v9 v5 -S4 v3 v2 -S1 v0 v7 v6 v11 v10) -> (v2 -S1 v0 v7 v6 v11 v10 v3 S4 v5 v9 -S8) -> (v5 -S4 v3 v10 v11 v6 v7 v0 S1 v2 v9 -S8) -> (v0 S1 v2 v9 -S8 v7 v6 v11 v10 v3 S4 v5) -> (v0 S1 v2 v9 -S8 v7 v6 v5 -S4 v3 v10 v11)
+         case cross gap6 v/v:
+            #108 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10)  E=0~6,2~3,2~8,3~9,5~6,5~8,5~10,6~10,8~9,9~10  N=0|10,8|10
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10) -> (v0 S1 v2 v3 S4 v5 v6 v10 v9 v8 -S7) -> (v5 -S4 v3 v2 -S1 v0 v6 v10 v9 v8 -S7) -> (S7 v8 v5 -S4 v3 v2 -S1 v0 v6 v10 v9) -> (v2 -S1 v0 v6 v10 v9 v3 S4 v5 v8 -S7) -> (v5 -S4 v3 v9 v10 v6 v0 S1 v2 v8 -S7) -> (v0 S1 v2 v8 -S7 v6 v10 v9 v3 S4 v5) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10)
+         case cross gap7 v/single:
+            #109 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 v9 v10)  X'=(v0 S1 v2 v8 v7 v6 v5 -S4 v3 v9 v10)  E=0~6,2~3,2~8,3~9,5~6,5~10,6~7,6~8,7~8,7~10,8~9,9~10  N=0|10,8|10
+               chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 v9 v10) -> (v0 S1 v2 v3 S4 v5 v6 v7 v10 v9 v8) -> (v0 S1 v2 v8 v9 v10 v7 v6 v5 -S4 v3) -> (v3 S4 v5 v6 v0 S1 v2 v8 v9 v10 v7) -> (v3 S4 v5 v6 v0 S1 v2 v8 v7 v10 v9) -> (v0 S1 v2 v8 v7 v10 v9 v3 S4 v5 v6) -> (v0 S1 v2 v8 v7 v6 v5 -S4 v3 v9 v10)
+         case cross gap7 v/long:
+            #110 X=(v0 S1 v2 v3 S4 v5 v6 v7 S8 v9 v10 v11)  X'=(v0 S1 v2 v9 -S8 v7 v6 v5 -S4 v3 v10 v11)  E=0~6,2~3,2~9,3~10,5~6,5~11,6~7,6~9,7~11,9~10,10~11  N=0|11,9|11
+               chain: (v0 S1 v2 v3 S4 v5 v6 v7 S8 v9 v10 v11) -> (v0 S1 v2 v3 S4 v5 v11 v10 v9 -S8 v7 v6) -> (v6 v0 S1 v2 v3 S4 v5 v11 v10 v9 -S8 v7) -> (v7 S8 v9 v6 v0 S1 v2 v3 S4 v5 v11 v10) -> (v5 -S4 v3 v2 -S1 v0 v6 v9 -S8 v7 v11 v10) -> (v2 -S1 v0 v6 v9 -S8 v7 v11 v10 v3 S4 v5) -> (v2 -S1 v0 v6 v5 -S4 v3 v10 v11 v7 S8 v9) -> (v0 S1 v2 v9 -S8 v7 v11 v10 v3 S4 v5 v6) -> (v0 S1 v2 v9 -S8 v7 v6 v5 -S4 v3 v10 v11)
+         case cross inside item1 L0 R0:
+            #111 X=(v0 v1 v2 v3 v4 S5 v6 v7 S8 v9 v10 v11)  X'=(v0 v1 v2 v3 v9 -S8 v7 v6 -S5 v4 v10 v11)  E=0~1,0~7,1~2,1~9,2~3,2~11,3~4,3~9,4~10,6~7,6~11,9~10,10~11  N=0|11,9|11
+               chain: (v0 v1 v2 v3 v4 S5 v6 v7 S8 v9 v10 v11) -> (v0 v1 v2 v11 v10 v9 -S8 v7 v6 -S5 v4 v3) -> (v0 v1 v2 v11 v10 v9 v3 v4 S5 v6 v7 S8) -> (v6 -S5 v4 v3 v9 v10 v11 v2 v1 v0 v7 S8) -> (v6 -S5 v4 v3 v9 -S8 v7 v0 v1 v2 v11 v10) -> (v3 v9 -S8 v7 v0 v1 v2 v11 v10 v4 S5 v6) -> (v0 v1 v2 v11 v10 v4 S5 v6 v7 S8 v9 v3) -> (v0 v1 v2 v3 v9 -S8 v7 v6 -S5 v4 v10 v11)
+         case cross inside item1 L0 R1:
+            #112 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 v12)  X'=(v0 v1 v2 S3 v4 v10 -S9 v8 v7 -S6 v5 v11 v12)  E=0~1,0~8,1~2,1~10,2~12,4~5,4~10,5~11,7~8,7~12,10~11,11~12  N=0|12,10|12
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 v12) -> (v0 v1 v2 v12 v11 v10 -S9 v8 v7 -S6 v5 v4 -S3) -> (S3 v4 v5 S6 v7 v8 v0 v1 v2 v12 v11 v10 -S9) -> (v1 v0 v8 v7 -S6 v5 v4 -S3 v2 v12 v11 v10 -S9) -> (S9 v10 v1 v0 v8 v7 -S6 v5 v4 -S3 v2 v12 v11) -> (v4 -S3 v2 v12 v11 v5 S6 v7 v8 v0 v1 v10 -S9) -> (v1 v0 v8 v7 -S6 v5 v11 v12 v2 S3 v4 v10 -S9) -> (S9 v10 v4 -S3 v2 v1 v0 v8 v7 -S6 v5 v11 v12) -> (v0 v1 v2 S3 v4 v10 -S9 v8 v7 -S6 v5 v11 v12)
+         case cross inside item1 L1 R0:
+            #113 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10 v11 v12)  X'=(v0 S1 v2 v3 v4 v10 -S9 v8 v7 -S6 v5 v11 v12)  E=0~8,2~3,2~10,3~4,3~12,4~5,4~10,5~11,7~8,7~12,10~11,11~12  N=0|12,10|12
+               chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10 v11 v12) -> (v0 S1 v2 v3 v12 v11 v10 -S9 v8 v7 -S6 v5 v4) -> (v0 S1 v2 v3 v12 v11 v10 v4 v5 S6 v7 v8 S9) -> (v7 -S6 v5 v4 v10 v11 v12 v3 v2 -S1 v0 v8 S9) -> (v7 -S6 v5 v4 v10 -S9 v8 v0 S1 v2 v3 v12 v11) -> (v4 v10 -S9 v8 v0 S1 v2 v3 v12 v11 v5 S6 v7) -> (v0 S1 v2 v3 v12 v11 v5 S6 v7 v8 S9 v10 v4) -> (v0 S1 v2 v3 v4 v10 -S9 v8 v7 -S6 v5 v11 v12)
+         case cross inside item1 L1 R1:
+            #114 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 v13)  X'=(v0 S1 v2 v3 S4 v5 v11 -S10 v9 v8 -S7 v6 v12 v13)  E=0~9,2~3,2~11,3~13,5~6,5~11,6~12,8~9,8~13,11~12,12~13  N=0|13,11|13
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 v13) -> (v0 S1 v2 v3 v13 v12 v11 -S10 v9 v8 -S7 v6 v5 -S4) -> (S4 v5 v6 S7 v8 v9 v0 S1 v2 v3 v13 v12 v11 -S10) -> (v2 -S1 v0 v9 v8 -S7 v6 v5 -S4 v3 v13 v12 v11 -S10) -> (S10 v11 v2 -S1 v0 v9 v8 -S7 v6 v5 -S4 v3 v13 v12) -> (v5 -S4 v3 v13 v12 v6 S7 v8 v9 v0 S1 v2 v11 -S10) -> (v2 -S1 v0 v9 v8 -S7 v6 v12 v13 v3 S4 v5 v11 -S10) -> (S10 v11 v5 -S4 v3 v2 -S1 v0 v9 v8 -S7 v6 v12 v13) -> (v0 S1 v2 v3 S4 v5 v11 -S10 v9 v8 -S7 v6 v12 v13)
+         case cross inside item4 L0 R0:
+            #115 X=(v0 S1 v2 v3 v4 v5 v6 v7 S8 v9 v10 v11)  X'=(v0 S1 v2 v9 -S8 v7 v6 v5 v4 v3 v10 v11)  E=0~7,2~3,2~9,3~4,3~10,4~5,4~9,5~6,5~11,6~7,6~11,9~10,10~11  N=0|11,9|11
+               chain: (v0 S1 v2 v3 v4 v5 v6 v7 S8 v9 v10 v11) -> (v0 S1 v2 v3 v4 v5 v11 v10 v9 -S8 v7 v6) -> (v6 v7 v0 S1 v2 v3 v4 v5 v11 v10 v9 -S8) -> (v4 v3 v2 -S1 v0 v7 v6 v5 v11 v10 v9 -S8) -> (S8 v9 v4 v3 v2 -S1 v0 v7 v6 v5 v11 v10) -> (v2 -S1 v0 v7 v6 v5 v11 v10 v3 v4 v9 -S8) -> (v4 v3 v10 v11 v5 v6 v7 v0 S1 v2 v9 -S8) -> (v0 S1 v2 v9 -S8 v7 v6 v5 v11 v10 v3 v4) -> (v0 S1 v2 v9 -S8 v7 v6 v5 v4 v3 v10 v11)
+         case cross inside item4 L0 R1:
+            #116 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10 v11 v12)  X'=(v0 S1 v2 v10 -S9 v8 v7 -S6 v5 v4 v3 v11 v12)  E=0~8,2~3,2~10,3~4,3~11,4~5,4~10,5~12,7~8,7~12,10~11,11~12  N=0|12,10|12
+               chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10 v11 v12) -> (v0 S1 v2 v3 v4 v5 v12 v11 v10 -S9 v8 v7 -S6) -> (S6 v7 v8 v0 S1 v2 v3 v4 v5 v12 v11 v10 -S9) -> (v4 v3 v2 -S1 v0 v8 v7 -S6 v5 v12 v11 v10 -S9) -> (S9 v10 v4 v3 v2 -S1 v0 v8 v7 -S6 v5 v12 v11) -> (v2 -S1 v0 v8 v7 -S6 v5 v12 v11 v3 v4 v10 -S9) -> (v4 v3 v11 v12 v5 S6 v7 v8 v0 S1 v2 v10 -S9) -> (v0 S1 v2 v10 -S9 v8 v7 -S6 v5 v12 v11 v3 v4) -> (v0 S1 v2 v10 -S9 v8 v7 -S6 v5 v4 v3 v11 v12)
+         case cross inside item4 L1 R0:
+            #117 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10 v11 v12)  X'=(v0 S1 v2 v10 -S9 v8 v7 v6 v5 -S4 v3 v11 v12)  E=0~8,2~3,2~10,3~11,5~6,5~10,6~7,6~12,7~8,7~12,10~11,11~12  N=0|12,10|12
+               chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10 v11 v12) -> (v0 S1 v2 v3 S4 v5 v6 v12 v11 v10 -S9 v8 v7) -> (v7 v8 v0 S1 v2 v3 S4 v5 v6 v12 v11 v10 -S9) -> (v5 -S4 v3 v2 -S1 v0 v8 v7 v6 v12 v11 v10 -S9) -> (S9 v10 v5 -S4 v3 v2 -S1 v0 v8 v7 v6 v12 v11) -> (v2 -S1 v0 v8 v7 v6 v12 v11 v3 S4 v5 v10 -S9) -> (v5 -S4 v3 v11 v12 v6 v7 v8 v0 S1 v2 v10 -S9) -> (v0 S1 v2 v10 -S9 v8 v7 v6 v12 v11 v3 S4 v5) -> (v0 S1 v2 v10 -S9 v8 v7 v6 v5 -S4 v3 v11 v12)
+         case cross inside item4 L1 R1:
+            #118 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 v13)  X'=(v0 S1 v2 v11 -S10 v9 v8 -S7 v6 v5 -S4 v3 v12 v13)  E=0~9,2~3,2~11,3~12,5~6,5~11,6~13,8~9,8~13,11~12,12~13  N=0|13,11|13
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 v13) -> (v0 S1 v2 v3 S4 v5 v6 v13 v12 v11 -S10 v9 v8 -S7) -> (S7 v8 v9 v0 S1 v2 v3 S4 v5 v6 v13 v12 v11 -S10) -> (v5 -S4 v3 v2 -S1 v0 v9 v8 -S7 v6 v13 v12 v11 -S10) -> (S10 v11 v5 -S4 v3 v2 -S1 v0 v9 v8 -S7 v6 v13 v12) -> (v2 -S1 v0 v9 v8 -S7 v6 v13 v12 v3 S4 v5 v11 -S10) -> (v5 -S4 v3 v12 v13 v6 S7 v8 v9 v0 S1 v2 v11 -S10) -> (v0 S1 v2 v11 -S10 v9 v8 -S7 v6 v13 v12 v3 S4 v5) -> (v0 S1 v2 v11 -S10 v9 v8 -S7 v6 v5 -S4 v3 v12 v13)
+         case cross inside item7 L0 R0:
+            #119 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 v9 v10 v11)  X'=(v0 S1 v2 v9 v8 v7 v6 v5 -S4 v3 v10 v11)  E=0~6,2~3,2~9,3~10,5~6,5~11,6~7,7~8,7~9,8~9,8~11,9~10,10~11  N=0|11,9|11
+               chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 v9 v10 v11) -> (v0 S1 v2 v3 S4 v5 v6 v7 v8 v11 v10 v9) -> (v0 S1 v2 v9 v10 v11 v8 v7 v6 v5 -S4 v3) -> (v3 S4 v5 v6 v0 S1 v2 v9 v10 v11 v8 v7) -> (v7 v8 v11 v10 v3 S4 v5 v6 v0 S1 v2 v9) -> (v7 v8 v9 v2 -S1 v0 v6 v5 -S4 v3 v10 v11) -> (v0 S1 v2 v9 v8 v7 v6 v5 -S4 v3 v10 v11)
+         case cross inside item7 L0 R1:
+            #120 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10 v11 v12)  X'=(v0 S1 v2 v10 -S9 v8 v7 v6 v5 -S4 v3 v11 v12)  E=0~6,2~3,2~10,3~11,5~6,5~12,6~7,7~8,7~10,8~12,10~11,11~12  N=0|12,10|12
+               chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10 v11 v12) -> (v0 S1 v2 v3 S4 v5 v12 v11 v10 -S9 v8 v7 v6) -> (v7 v6 v0 S1 v2 v3 S4 v5 v12 v11 v10 -S9 v8) -> (v8 S9 v10 v7 v6 v0 S1 v2 v3 S4 v5 v12 v11) -> (v5 -S4 v3 v2 -S1 v0 v6 v7 v10 -S9 v8 v12 v11) -> (v2 -S1 v0 v6 v7 v10 -S9 v8 v12 v11 v3 S4 v5) -> (v5 -S4 v3 v11 v12 v8 S9 v10 v2 -S1 v0 v6 v7) -> (v0 S1 v2 v10 -S9 v8 v12 v11 v3 S4 v5 v6 v7) -> (v0 S1 v2 v10 -S9 v8 v7 v6 v5 -S4 v3 v11 v12)
+         case cross inside item7 L1 R0:
+            #121 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 v11 v12)  X'=(v0 S1 v2 v10 v9 v8 -S7 v6 v5 -S4 v3 v11 v12)  E=0~6,2~3,2~10,3~11,5~6,5~12,8~9,8~10,9~10,9~12,10~11,11~12  N=0|12,10|12
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 v11 v12) -> (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v12 v11 v10) -> (v0 S1 v2 v10 v11 v12 v9 v8 -S7 v6 v5 -S4 v3) -> (v3 S4 v5 v6 v0 S1 v2 v10 v11 v12 v9 v8 -S7) -> (S7 v8 v9 v12 v11 v3 S4 v5 v6 v0 S1 v2 v10) -> (S7 v8 v9 v10 v2 -S1 v0 v6 v5 -S4 v3 v11 v12) -> (v0 S1 v2 v10 v9 v8 -S7 v6 v5 -S4 v3 v11 v12)
+         case cross inside item7 L1 R1:
+            #122 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 v13)  X'=(v0 S1 v2 v11 -S10 v9 v8 -S7 v6 v5 -S4 v3 v12 v13)  E=0~6,2~3,2~11,3~12,5~6,5~13,8~9,8~11,9~13,11~12,12~13  N=0|13,11|13
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 v13) -> (v0 S1 v2 v3 S4 v5 v13 v12 v11 -S10 v9 v8 -S7 v6) -> (v8 -S7 v6 v0 S1 v2 v3 S4 v5 v13 v12 v11 -S10 v9) -> (v9 S10 v11 v8 -S7 v6 v0 S1 v2 v3 S4 v5 v13 v12) -> (v5 -S4 v3 v2 -S1 v0 v6 S7 v8 v11 -S10 v9 v13 v12) -> (v2 -S1 v0 v6 S7 v8 v11 -S10 v9 v13 v12 v3 S4 v5) -> (v5 -S4 v3 v12 v13 v9 S10 v11 v2 -S1 v0 v6 S7 v8) -> (v0 S1 v2 v11 -S10 v9 v13 v12 v3 S4 v5 v6 S7 v8) -> (v0 S1 v2 v11 -S10 v9 v8 -S7 v6 v5 -S4 v3 v12 v13)
+   case Lend-long Rend-long cross gap1 v/single:
+      #123 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 v1 v2 v5 -S4 v3 v6 S7 v8)  E=0~1,0~8,1~2,2~3,2~5,3~6,5~6
+         chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8) -> (v2 v1 v0 v8 -S7 v6 v5 -S4 v3) -> (v2 v1 v0 v8 -S7 v6 v3 S4 v5) -> (v0 v1 v2 v5 -S4 v3 v6 S7 v8)
+   case Lend-long Rend-long cross gap1 v/long:
+      #124 X=(v0 v1 S2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 v1 S2 v3 v6 -S5 v4 v7 S8 v9)  E=0~1,0~9,3~4,3~6,4~7,6~7
+         chain: (v0 v1 S2 v3 v4 S5 v6 v7 S8 v9) -> (v3 -S2 v1 v0 v9 -S8 v7 v6 -S5 v4) -> (v3 -S2 v1 v0 v9 -S8 v7 v4 S5 v6) -> (v0 v1 S2 v3 v6 -S5 v4 v7 S8 v9)
+   case Lend-long Rend-long cross gap2 single/v:
+      #125 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 v1 v2 v5 -S4 v3 v6 S7 v8)  E=0~1,0~2,1~2,1~8,2~3,2~5,3~6,5~6
+         chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8) -> (v0 v1 v8 -S7 v6 v5 -S4 v3 v2) -> (v2 v0 v1 v8 -S7 v6 v5 -S4 v3) -> (v2 v0 v1 v8 -S7 v6 v3 S4 v5) -> (v0 v1 v8 -S7 v6 v3 S4 v5 v2) -> (v0 v1 v2 v5 -S4 v3 v6 S7 v8)
+   case Lend-long Rend-long cross gap2 long/v:
+      #126 X=(v0 S1 v2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 S1 v2 v3 v6 -S5 v4 v7 S8 v9)  E=0~3,2~3,2~9,3~4,3~6,4~7,6~7
+         chain: (v0 S1 v2 v3 v4 S5 v6 v7 S8 v9) -> (v0 S1 v2 v9 -S8 v7 v6 -S5 v4 v3) -> (v3 v0 S1 v2 v9 -S8 v7 v6 -S5 v4) -> (v3 v0 S1 v2 v9 -S8 v7 v4 S5 v6) -> (v0 S1 v2 v9 -S8 v7 v4 S5 v6 v3) -> (v0 S1 v2 v3 v6 -S5 v4 v7 S8 v9)
+   case Lend-long Rend-long cross gap3 v/v:
+      #127 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 S1 v2 v5 -S4 v3 v6 S7 v8)  E=0~3,2~3,2~5,2~8,3~6,5~6
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3) -> (v0 S1 v2 v8 -S7 v6 v3 S4 v5) -> (v0 S1 v2 v5 -S4 v3 v6 S7 v8)
+   case Lend-long Rend-long cross gap4 v/single:
+      #128 X=(v0 S1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 S1 v2 v5 v4 v3 v6 S7 v8)  E=0~4,2~3,2~5,3~4,3~6,3~8,4~5,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6 S7 v8) -> (v0 S1 v2 v3 v8 -S7 v6 v5 v4) -> (v2 -S1 v0 v4 v5 v6 S7 v8 v3) -> (v2 -S1 v0 v4 v3 v8 -S7 v6 v5) -> (v0 S1 v2 v5 v6 S7 v8 v3 v4) -> (v0 S1 v2 v5 v4 v3 v8 -S7 v6) -> (v0 S1 v2 v5 v4 v3 v6 S7 v8)
+   case Lend-long Rend-long cross gap4 v/long:
+      #129 X=(v0 S1 v2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 S1 v2 v6 -S5 v4 v3 v7 S8 v9)  E=0~4,2~3,2~6,3~4,3~7,3~9,6~7
+         chain: (v0 S1 v2 v3 v4 S5 v6 v7 S8 v9) -> (v0 S1 v2 v3 v9 -S8 v7 v6 -S5 v4) -> (v2 -S1 v0 v4 S5 v6 v7 S8 v9 v3) -> (v2 -S1 v0 v4 v3 v9 -S8 v7 v6 -S5) -> (S5 v6 v2 -S1 v0 v4 v3 v9 -S8 v7) -> (v0 S1 v2 v6 -S5 v4 v3 v9 -S8 v7) -> (v0 S1 v2 v6 -S5 v4 v3 v7 S8 v9)
+   case Lend-long Rend-long cross gap5 single/v:
+      #130 X=(v0 S1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 S1 v2 v5 v4 v3 v6 S7 v8)  E=0~5,2~3,2~5,3~4,3~6,4~5,4~8,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6 S7 v8) -> (v0 S1 v2 v3 v4 v8 -S7 v6 v5) -> (v3 v2 -S1 v0 v5 v6 S7 v8 v4) -> (v3 v2 -S1 v0 v5 v4 v8 -S7 v6) -> (v0 S1 v2 v3 v6 S7 v8 v4 v5) -> (v0 S1 v2 v5 v4 v8 -S7 v6 v3) -> (v0 S1 v2 v5 v4 v3 v6 S7 v8)
+   case Lend-long Rend-long cross gap5 long/v:
+      #131 X=(v0 S1 v2 v3 S4 v5 v6 v7 S8 v9)  X'=(v0 S1 v2 v6 v5 -S4 v3 v7 S8 v9)  E=0~6,2~3,2~6,3~7,5~6,5~9,6~7
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 S8 v9) -> (v0 S1 v2 v3 S4 v5 v9 -S8 v7 v6) -> (v3 v2 -S1 v0 v6 v7 S8 v9 v5 -S4) -> (S4 v5 v9 -S8 v7 v3 v2 -S1 v0 v6) -> (S4 v5 v6 v0 S1 v2 v3 v7 S8 v9) -> (v2 -S1 v0 v6 v5 -S4 v3 v7 S8 v9) -> (v0 S1 v2 v6 v5 -S4 v3 v7 S8 v9)
+   case Lend-long Rend-long cross gap6 v/v:
+      #132 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 S1 v2 v5 -S4 v3 v6 S7 v8)  E=0~6,2~3,2~5,3~6,5~6,5~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8) -> (v5 -S4 v3 v2 -S1 v0 v6 S7 v8) -> (v3 S4 v5 v2 -S1 v0 v6 S7 v8) -> (v0 S1 v2 v5 -S4 v3 v6 S7 v8)
+   case Lend-long Rend-long cross gap7 v/single:
+      #133 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8)  X'=(v0 S1 v2 v5 -S4 v3 v6 v7 v8)  E=0~7,2~3,2~5,3~6,5~6,6~7,6~8,7~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8) -> (v0 S1 v2 v3 S4 v5 v6 v8 v7) -> (v2 -S1 v0 v7 v8 v6 v5 -S4 v3) -> (v2 -S1 v0 v7 v8 v6 v3 S4 v5) -> (v0 S1 v2 v5 -S4 v3 v6 v8 v7) -> (v0 S1 v2 v5 -S4 v3 v6 v7 v8)
+   case Lend-long Rend-long cross gap7 v/long:
+      #134 X=(v0 S1 v2 v3 S4 v5 v6 v7 S8 v9)  X'=(v0 S1 v2 v5 -S4 v3 v6 v7 S8 v9)  E=0~7,2~3,2~5,3~6,5~6,6~7,6~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 S8 v9) -> (v0 S1 v2 v3 S4 v5 v6 v9 -S8 v7) -> (v2 -S1 v0 v7 S8 v9 v6 v5 -S4 v3) -> (v2 -S1 v0 v7 S8 v9 v6 v3 S4 v5) -> (v0 S1 v2 v5 -S4 v3 v6 v9 -S8 v7) -> (v0 S1 v2 v5 -S4 v3 v6 v7 S8 v9)
+   case Lend-long Rend-long cross gap8 single/v:
+      #135 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8)  X'=(v0 S1 v2 v5 -S4 v3 v6 v7 v8)  E=0~8,2~3,2~5,3~6,5~6,6~7,7~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8) -> (v2 -S1 v0 v8 v7 v6 v5 -S4 v3) -> (v2 -S1 v0 v8 v7 v6 v3 S4 v5) -> (v0 S1 v2 v5 -S4 v3 v6 v7 v8)
+   case Lend-long Rend-long cross gap8 long/v:
+      #136 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9)  X'=(v0 S1 v2 v5 -S4 v3 v6 S7 v8 v9)  E=0~9,2~3,2~5,3~6,5~6,8~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9) -> (v2 -S1 v0 v9 v8 -S7 v6 v5 -S4 v3) -> (v2 -S1 v0 v9 v8 -S7 v6 v3 S4 v5) -> (v0 S1 v2 v5 -S4 v3 v6 S7 v8 v9)
+   case Lend-long Rend-long cross inside item1 L0 R0:
+      #137 X=(v0 v1 v2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 v1 v2 v3 v6 -S5 v4 v7 S8 v9)  E=0~1,0~2,1~2,1~9,2~3,3~4,3~6,4~7,6~7
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7 S8 v9) -> (v0 v1 v9 -S8 v7 v6 -S5 v4 v3 v2) -> (v3 v2 v0 v1 v9 -S8 v7 v6 -S5 v4) -> (v3 v2 v0 v1 v9 -S8 v7 v4 S5 v6) -> (v0 v1 v9 -S8 v7 v4 S5 v6 v3 v2) -> (v0 v1 v2 v3 v6 -S5 v4 v7 S8 v9)
+   case Lend-long Rend-long cross inside item1 L0 R1:
+      #138 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 v1 v2 S3 v4 v7 -S6 v5 v8 S9 v10)  E=0~1,0~2,1~2,1~10,4~5,4~7,5~8,7~8
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10) -> (v0 v1 v10 -S9 v8 v7 -S6 v5 v4 -S3 v2) -> (v4 -S3 v2 v0 v1 v10 -S9 v8 v7 -S6 v5) -> (v4 -S3 v2 v0 v1 v10 -S9 v8 v5 S6 v7) -> (v0 v1 v10 -S9 v8 v5 S6 v7 v4 -S3 v2) -> (v0 v1 v2 S3 v4 v7 -S6 v5 v8 S9 v10)
+   case Lend-long Rend-long cross inside item1 L1 R0:
+      #139 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 S1 v2 v3 v4 v7 -S6 v5 v8 S9 v10)  E=0~3,2~3,2~10,3~4,4~5,4~7,5~8,7~8
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10) -> (v0 S1 v2 v10 -S9 v8 v7 -S6 v5 v4 v3) -> (v4 v3 v0 S1 v2 v10 -S9 v8 v7 -S6 v5) -> (v4 v3 v0 S1 v2 v10 -S9 v8 v5 S6 v7) -> (v0 S1 v2 v10 -S9 v8 v5 S6 v7 v4 v3) -> (v0 S1 v2 v3 v4 v7 -S6 v5 v8 S9 v10)
+   case Lend-long Rend-long cross inside item1 L1 R1:
+      #140 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 S1 v2 v3 S4 v5 v8 -S7 v6 v9 S10 v11)  E=0~3,2~3,2~11,5~6,5~8,6~9,8~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11) -> (v0 S1 v2 v11 -S10 v9 v8 -S7 v6 v5 -S4 v3) -> (v5 -S4 v3 v0 S1 v2 v11 -S10 v9 v8 -S7 v6) -> (v5 -S4 v3 v0 S1 v2 v11 -S10 v9 v6 S7 v8) -> (v0 S1 v2 v11 -S10 v9 v6 S7 v8 v5 -S4 v3) -> (v0 S1 v2 v3 S4 v5 v8 -S7 v6 v9 S10 v11)
+   case Lend-long Rend-long cross inside item4 L0 R0:
+      #141 X=(v0 S1 v2 v3 v4 v5 v6 v7 S8 v9)  X'=(v0 S1 v2 v6 v5 v4 v3 v7 S8 v9)  E=0~5,2~3,2~6,3~4,3~7,4~5,4~9,5~6,6~7
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7 S8 v9) -> (v0 S1 v2 v3 v4 v9 -S8 v7 v6 v5) -> (v2 -S1 v0 v5 v6 v7 S8 v9 v4 v3) -> (v3 v4 v9 -S8 v7 v6 v2 -S1 v0 v5) -> (v3 v4 v5 v0 S1 v2 v6 v7 S8 v9) -> (v6 v2 -S1 v0 v5 v4 v3 v7 S8 v9) -> (v0 S1 v2 v6 v5 v4 v3 v7 S8 v9)
+   case Lend-long Rend-long cross inside item4 L0 R1:
+      #142 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 S1 v2 v7 -S6 v5 v4 v3 v8 S9 v10)  E=0~5,2~3,2~7,3~4,3~8,4~5,4~10,7~8
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10) -> (v0 S1 v2 v3 v4 v10 -S9 v8 v7 -S6 v5) -> (v3 v2 -S1 v0 v5 S6 v7 v8 S9 v10 v4) -> (v4 v10 -S9 v8 v3 v2 -S1 v0 v5 S6 v7) -> (v0 S1 v2 v3 v8 S9 v10 v4 v5 S6 v7) -> (v0 S1 v2 v7 -S6 v5 v4 v10 -S9 v8 v3) -> (v0 S1 v2 v7 -S6 v5 v4 v3 v8 S9 v10)
+   case Lend-long Rend-long cross inside item4 L1 R0:
+      #143 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10)  X'=(v0 S1 v2 v7 v6 v5 -S4 v3 v8 S9 v10)  E=0~6,2~3,2~7,3~8,5~6,5~10,6~7,7~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10) -> (v0 S1 v2 v3 S4 v5 v10 -S9 v8 v7 v6) -> (v2 -S1 v0 v6 v7 v8 S9 v10 v5 -S4 v3) -> (v3 S4 v5 v10 -S9 v8 v7 v2 -S1 v0 v6) -> (v3 S4 v5 v6 v0 S1 v2 v7 v8 S9 v10) -> (v7 v2 -S1 v0 v6 v5 -S4 v3 v8 S9 v10) -> (v0 S1 v2 v7 v6 v5 -S4 v3 v8 S9 v10)
+   case Lend-long Rend-long cross inside item4 L1 R1:
+      #144 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11)  E=0~6,2~3,2~8,3~9,5~6,5~11,8~9
+         LEMMA 1 on Y=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11) with c=v0, c'=v3  (35 cases)
+         case c'~last:
+            #145 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11)  E=0~6,2~3,2~8,3~9,3~11,5~6,5~11,8~9
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11) -> (v0 S1 v2 v3 v11 -S10 v9 v8 -S7 v6 v5 -S4) -> (S4 v5 v6 v0 S1 v2 v3 v11 -S10 v9 v8 -S7) -> (v2 -S1 v0 v6 v5 -S4 v3 v11 -S10 v9 v8 -S7) -> (S7 v8 v2 -S1 v0 v6 v5 -S4 v3 v11 -S10 v9) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v11 -S10 v9) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11)
+         case cross gap1 v/single:
+            #146 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 v1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11)  E=0~1,0~3,0~6,1~2,2~3,2~8,3~9,5~6,5~11,8~9  N=3|11
+               chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11) -> (v0 v1 v2 v3 S4 v5 v11 -S10 v9 v8 -S7 v6) -> (v2 v1 v0 v3 S4 v5 v11 -S10 v9 v8 -S7 v6) -> (v6 S7 v8 v2 v1 v0 v3 S4 v5 v11 -S10 v9) -> (S4 v5 v11 -S10 v9 v3 v0 v1 v2 v8 -S7 v6) -> (S4 v5 v6 S7 v8 v2 v1 v0 v3 v9 S10 v11) -> (v0 v1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11)
+         case cross gap1 v/long:
+            #147 X=(v0 v1 S2 v3 v4 S5 v6 v7 S8 v9 v10 S11 v12)  X'=(v0 v1 S2 v3 v9 -S8 v7 v6 -S5 v4 v10 S11 v12)  E=0~1,0~4,0~7,3~4,3~9,4~10,6~7,6~12,9~10  N=4|12
+               chain: (v0 v1 S2 v3 v4 S5 v6 v7 S8 v9 v10 S11 v12) -> (v0 v1 S2 v3 v4 S5 v6 v12 -S11 v10 v9 -S8 v7) -> (v3 -S2 v1 v0 v4 S5 v6 v12 -S11 v10 v9 -S8 v7) -> (v7 S8 v9 v3 -S2 v1 v0 v4 S5 v6 v12 -S11 v10) -> (S5 v6 v12 -S11 v10 v4 v0 v1 S2 v3 v9 -S8 v7) -> (S5 v6 v7 S8 v9 v3 -S2 v1 v0 v4 v10 S11 v12) -> (v0 v1 S2 v3 v9 -S8 v7 v6 -S5 v4 v10 S11 v12)
+         case cross gap2 single/v:
+            #148 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 v1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11)  E=0~1,0~2,0~6,1~2,1~3,2~3,2~8,3~9,5~6,5~11,8~9  N=3|11
+               chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11) -> (v0 v1 v2 v3 S4 v5 v11 -S10 v9 v8 -S7 v6) -> (v1 v0 v2 v3 S4 v5 v11 -S10 v9 v8 -S7 v6) -> (v2 v0 v1 v3 S4 v5 v11 -S10 v9 v8 -S7 v6) -> (v6 S7 v8 v2 v0 v1 v3 S4 v5 v11 -S10 v9) -> (S4 v5 v11 -S10 v9 v3 v1 v0 v2 v8 -S7 v6) -> (S4 v5 v6 S7 v8 v2 v0 v1 v3 v9 S10 v11) -> (v1 v0 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11) -> (v0 v1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11)
+         case cross gap2 long/v:
+            #149 X=(v0 S1 v2 v3 v4 S5 v6 v7 S8 v9 v10 S11 v12)  X'=(v0 S1 v2 v3 v9 -S8 v7 v6 -S5 v4 v10 S11 v12)  E=0~3,0~7,2~3,2~4,3~4,3~9,4~10,6~7,6~12,9~10  N=4|12
+               chain: (v0 S1 v2 v3 v4 S5 v6 v7 S8 v9 v10 S11 v12) -> (v0 S1 v2 v3 v4 S5 v6 v12 -S11 v10 v9 -S8 v7) -> (v2 -S1 v0 v3 v4 S5 v6 v12 -S11 v10 v9 -S8 v7) -> (v3 v0 S1 v2 v4 S5 v6 v12 -S11 v10 v9 -S8 v7) -> (v7 S8 v9 v3 v0 S1 v2 v4 S5 v6 v12 -S11 v10) -> (S5 v6 v12 -S11 v10 v4 v2 -S1 v0 v3 v9 -S8 v7) -> (S5 v6 v7 S8 v9 v3 v0 S1 v2 v4 v10 S11 v12) -> (v2 -S1 v0 v3 v9 -S8 v7 v6 -S5 v4 v10 S11 v12) -> (v0 S1 v2 v3 v9 -S8 v7 v6 -S5 v4 v10 S11 v12)
+         case cross gap3 v/v:
+            #150 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11)  E=0~6,0~8,2~3,2~8,3~9,5~6,5~11,8~9  N=3|11
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11) -> (v0 S1 v2 v3 S4 v5 v11 -S10 v9 v8 -S7 v6) -> (v6 S7 v8 v0 S1 v2 v3 S4 v5 v11 -S10 v9) -> (S4 v5 v11 -S10 v9 v3 v2 -S1 v0 v8 -S7 v6) -> (S4 v5 v6 S7 v8 v0 S1 v2 v3 v9 S10 v11) -> (v2 -S1 v0 v8 -S7 v6 v5 -S4 v3 v9 S10 v11) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11)
+         case cross gap4 v/single:
+            #151 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 v9 S10 v11)  X'=(v0 S1 v2 v8 v7 v6 v5 -S4 v3 v9 S10 v11)  E=0~6,0~7,2~3,2~8,3~8,3~9,5~6,5~11,6~7,7~8,8~9  N=3|11
+               chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 v9 S10 v11) -> (v0 S1 v2 v3 S4 v5 v11 -S10 v9 v8 v7 v6) -> (v6 v7 v0 S1 v2 v3 S4 v5 v11 -S10 v9 v8) -> (v3 S4 v5 v11 -S10 v9 v8 v2 -S1 v0 v7 v6) -> (v3 S4 v5 v6 v7 v0 S1 v2 v8 v9 S10 v11) -> (v8 v2 -S1 v0 v7 v6 v5 -S4 v3 v9 S10 v11) -> (v0 S1 v2 v8 v7 v6 v5 -S4 v3 v9 S10 v11)
+         case cross gap4 v/long:
+            #152 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 S11 v12)  X'=(v0 S1 v2 v9 v8 -S7 v6 v5 -S4 v3 v10 S11 v12)  E=0~6,0~8,2~3,2~9,3~9,3~10,5~6,5~12,8~9,9~10  N=3|12
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 S11 v12) -> (v0 S1 v2 v3 S4 v5 v12 -S11 v10 v9 v8 -S7 v6) -> (v6 S7 v8 v0 S1 v2 v3 S4 v5 v12 -S11 v10 v9) -> (v3 S4 v5 v12 -S11 v10 v9 v2 -S1 v0 v8 -S7 v6) -> (v3 S4 v5 v6 S7 v8 v0 S1 v2 v9 v10 S11 v12) -> (v9 v2 -S1 v0 v8 -S7 v6 v5 -S4 v3 v10 S11 v12) -> (v0 S1 v2 v9 v8 -S7 v6 v5 -S4 v3 v10 S11 v12)
+         case cross gap5 single/v:
+            #153 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 v9 S10 v11)  X'=(v0 S1 v2 v8 v7 v6 v5 -S4 v3 v9 S10 v11)  E=0~6,2~3,2~8,3~7,3~9,5~6,5~11,6~7,7~8,8~9  N=3|11
+               chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 v9 S10 v11) -> (v0 S1 v2 v3 S4 v5 v11 -S10 v9 v8 v7 v6) -> (-S4 v3 v2 -S1 v0 v6 v7 v8 v9 S10 v11 v5) -> (-S4 v3 v2 -S1 v0 v6 v5 v11 -S10 v9 v8 v7) -> (v2 -S1 v0 v6 v5 v11 -S10 v9 v8 v7 v3 S4) -> (-S4 v3 v7 v8 v2 -S1 v0 v6 v5 v11 -S10 v9) -> (-S4 v3 v9 S10 v11 v5 v6 v0 S1 v2 v8 v7) -> (v0 S1 v2 v8 v7 v6 v5 v11 -S10 v9 v3 S4) -> (v0 S1 v2 v8 v7 v6 v5 -S4 v3 v9 S10 v11)
+         case cross gap5 long/v:
+            #154 X=(v0 S1 v2 v3 S4 v5 v6 v7 S8 v9 v10 S11 v12)  X'=(v0 S1 v2 v9 -S8 v7 v6 v5 -S4 v3 v10 S11 v12)  E=0~6,2~3,2~9,3~7,3~10,5~6,5~12,6~7,9~10  N=3|12
+               chain: (v0 S1 v2 v3 S4 v5 v6 v7 S8 v9 v10 S11 v12) -> (v0 S1 v2 v3 S4 v5 v12 -S11 v10 v9 -S8 v7 v6) -> (-S4 v3 v2 -S1 v0 v6 v7 S8 v9 v10 S11 v12 v5) -> (-S4 v3 v2 -S1 v0 v6 v5 v12 -S11 v10 v9 -S8 v7) -> (v2 -S1 v0 v6 v5 v12 -S11 v10 v9 -S8 v7 v3 S4) -> (-S4 v3 v7 S8 v9 v2 -S1 v0 v6 v5 v12 -S11 v10) -> (-S4 v3 v10 S11 v12 v5 v6 v0 S1 v2 v9 -S8 v7) -> (v0 S1 v2 v9 -S8 v7 v6 v5 v12 -S11 v10 v3 S4) -> (v0 S1 v2 v9 -S8 v7 v6 v5 -S4 v3 v10 S11 v12)
+         case cross gap6 v/v:
+            #155 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11)  E=0~5,0~6,2~3,2~8,3~6,3~9,5~6,5~11,8~9  N=3|11
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11) -> (v0 S1 v2 v3 S4 v5 v11 -S10 v9 v8 -S7 v6) -> (-S4 v3 v2 -S1 v0 v5 v11 -S10 v9 v8 -S7 v6) -> (v2 -S1 v0 v5 v11 -S10 v9 v8 -S7 v6 v3 S4) -> (-S4 v3 v6 S7 v8 v2 -S1 v0 v5 v11 -S10 v9) -> (-S4 v3 v9 S10 v11 v5 v0 S1 v2 v8 -S7 v6) -> (v0 S1 v2 v8 -S7 v6 v5 v11 -S10 v9 v3 S4) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11)
+         case cross gap7 v/single:
+            #156 X=(v0 S1 v2 v3 v4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 S1 v2 v8 -S7 v6 v5 v4 v3 v9 S10 v11)  E=0~4,0~6,2~3,2~8,3~4,3~5,3~9,4~5,5~6,5~11,8~9  N=3|11
+               chain: (v0 S1 v2 v3 v4 v5 v6 S7 v8 v9 S10 v11) -> (v3 v2 -S1 v0 v4 v5 v6 S7 v8 v9 S10 v11) -> (v8 -S7 v6 v5 v4 v0 S1 v2 v3 v9 S10 v11) -> (v4 v0 S1 v2 v3 v9 S10 v11 v5 v6 S7 v8) -> (v2 -S1 v0 v4 v3 v9 S10 v11 v5 v6 S7 v8) -> (v0 S1 v2 v8 -S7 v6 v5 v11 -S10 v9 v3 v4) -> (v0 S1 v2 v8 -S7 v6 v5 v4 v3 v9 S10 v11)
+         case cross gap7 v/long:
+            #157 X=(v0 S1 v2 v3 S4 v5 v6 v7 S8 v9 v10 S11 v12)  X'=(v0 S1 v2 v9 -S8 v7 v6 v5 -S4 v3 v10 S11 v12)  E=0~5,0~7,2~3,2~9,3~6,3~10,5~6,6~7,6~12,9~10  N=3|12
+               chain: (v0 S1 v2 v3 S4 v5 v6 v7 S8 v9 v10 S11 v12) -> (v0 S1 v2 v3 S4 v5 v6 v12 -S11 v10 v9 -S8 v7) -> (v2 -S1 v0 v7 S8 v9 v10 S11 v12 v6 v5 -S4 v3) -> (v2 -S1 v0 v7 S8 v9 v10 S11 v12 v6 v3 S4 v5) -> (v2 -S1 v0 v5 -S4 v3 v6 v12 -S11 v10 v9 -S8 v7) -> (v7 S8 v9 v2 -S1 v0 v5 -S4 v3 v6 v12 -S11 v10) -> (v3 S4 v5 v0 S1 v2 v9 -S8 v7 v6 v12 -S11 v10) -> (v0 S1 v2 v9 -S8 v7 v6 v12 -S11 v10 v3 S4 v5) -> (v0 S1 v2 v9 -S8 v7 v6 v5 -S4 v3 v10 S11 v12)
+         case cross gap8 single/v:
+            #158 X=(v0 S1 v2 v3 v4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 S1 v2 v8 -S7 v6 v5 v4 v3 v9 S10 v11)  E=0~3,0~6,2~3,2~8,3~4,3~9,4~5,5~6,5~11,8~9  N=3|11
+               chain: (v0 S1 v2 v3 v4 v5 v6 S7 v8 v9 S10 v11) -> (v0 S1 v2 v3 v4 v5 v11 -S10 v9 v8 -S7 v6) -> (v2 -S1 v0 v3 v4 v5 v11 -S10 v9 v8 -S7 v6) -> (v6 S7 v8 v2 -S1 v0 v3 v4 v5 v11 -S10 v9) -> (v4 v5 v11 -S10 v9 v3 v0 S1 v2 v8 -S7 v6) -> (v4 v5 v6 S7 v8 v2 -S1 v0 v3 v9 S10 v11) -> (v0 S1 v2 v8 -S7 v6 v5 v4 v3 v9 S10 v11)
+         case cross gap8 long/v:
+            #159 X=(v0 S1 v2 v3 v4 S5 v6 v7 S8 v9 v10 S11 v12)  X'=(v0 S1 v2 v9 -S8 v7 v6 -S5 v4 v3 v10 S11 v12)  E=0~3,0~7,2~3,2~9,3~4,3~10,6~7,6~12,9~10  N=3|12
+               chain: (v0 S1 v2 v3 v4 S5 v6 v7 S8 v9 v10 S11 v12) -> (v0 S1 v2 v3 v4 S5 v6 v12 -S11 v10 v9 -S8 v7) -> (v2 -S1 v0 v3 v4 S5 v6 v12 -S11 v10 v9 -S8 v7) -> (v7 S8 v9 v2 -S1 v0 v3 v4 S5 v6 v12 -S11 v10) -> (v4 S5 v6 v12 -S11 v10 v3 v0 S1 v2 v9 -S8 v7) -> (v4 S5 v6 v7 S8 v9 v2 -S1 v0 v3 v10 S11 v12) -> (v0 S1 v2 v9 -S8 v7 v6 -S5 v4 v3 v10 S11 v12)
+         case cross gap10 v/single:
+            #160 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 v11)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10 v11)  E=0~6,0~10,2~3,2~8,3~9,5~6,5~11,8~9,9~10,10~11  N=3|11
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 v11) -> (v0 S1 v2 v3 S4 v5 v11 v10 v9 v8 -S7 v6) -> (v2 -S1 v0 v6 S7 v8 v9 v10 v11 v5 -S4 v3) -> (v2 -S1 v0 v6 S7 v8 v9 v3 S4 v5 v11 v10) -> (v2 -S1 v0 v10 v11 v5 -S4 v3 v9 v8 -S7 v6) -> (v6 S7 v8 v2 -S1 v0 v10 v11 v5 -S4 v3 v9) -> (v9 v3 S4 v5 v6 S7 v8 v2 -S1 v0 v10 v11) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10 v11)
+         case cross gap10 v/long:
+            #161 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 S11 v12)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10 S11 v12)  E=0~6,0~10,2~3,2~8,3~9,5~6,5~12,8~9,9~10  N=3|12
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 S11 v12) -> (v0 S1 v2 v3 S4 v5 v12 -S11 v10 v9 v8 -S7 v6) -> (v2 -S1 v0 v6 S7 v8 v9 v10 S11 v12 v5 -S4 v3) -> (v2 -S1 v0 v6 S7 v8 v9 v3 S4 v5 v12 -S11 v10) -> (v2 -S1 v0 v10 S11 v12 v5 -S4 v3 v9 v8 -S7 v6) -> (v6 S7 v8 v2 -S1 v0 v10 S11 v12 v5 -S4 v3 v9) -> (v9 v3 S4 v5 v6 S7 v8 v2 -S1 v0 v10 S11 v12) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10 S11 v12)
+         case cross gap11 single/v:
+            #162 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 v11)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10 v11)  E=0~6,0~11,2~3,2~8,3~9,3~10,5~6,5~11,8~9,9~10,10~11  N=3|11
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 v11) -> (v2 -S1 v0 v11 v10 v9 v8 -S7 v6 v5 -S4 v3) -> (v2 -S1 v0 v11 v10 v9 v3 S4 v5 v6 S7 v8) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10 v11)
+         case cross gap11 long/v:
+            #163 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11 v12)  E=0~6,0~12,2~3,2~8,3~9,3~11,5~6,5~12,8~9,11~12  N=3|12
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12) -> (v2 -S1 v0 v12 v11 -S10 v9 v8 -S7 v6 v5 -S4 v3) -> (v2 -S1 v0 v12 v11 -S10 v9 v3 S4 v5 v6 S7 v8) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11 v12)
+         case cross inside item1 L0 R0:
+            #164 X=(v0 v1 v2 v3 v4 S5 v6 v7 S8 v9 v10 S11 v12)  X'=(v0 v1 v2 v3 v9 -S8 v7 v6 -S5 v4 v10 S11 v12)  E=0~1,0~2,0~7,1~2,1~4,2~3,3~4,3~9,4~10,6~7,6~12,9~10  N=4|12
+               chain: (v0 v1 v2 v3 v4 S5 v6 v7 S8 v9 v10 S11 v12) -> (v0 v1 v2 v3 v4 S5 v6 v12 -S11 v10 v9 -S8 v7) -> (v1 v0 v2 v3 v4 S5 v6 v12 -S11 v10 v9 -S8 v7) -> (v3 v2 v0 v1 v4 S5 v6 v12 -S11 v10 v9 -S8 v7) -> (v7 S8 v9 v3 v2 v0 v1 v4 S5 v6 v12 -S11 v10) -> (S5 v6 v12 -S11 v10 v4 v1 v0 v2 v3 v9 -S8 v7) -> (S5 v6 v7 S8 v9 v3 v2 v0 v1 v4 v10 S11 v12) -> (v1 v0 v2 v3 v9 -S8 v7 v6 -S5 v4 v10 S11 v12) -> (v0 v1 v2 v3 v9 -S8 v7 v6 -S5 v4 v10 S11 v12)
+         case cross inside item1 L0 R1:
+            #165 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 S12 v13)  X'=(v0 v1 v2 S3 v4 v10 -S9 v8 v7 -S6 v5 v11 S12 v13)  E=0~1,0~2,0~8,1~2,1~5,4~5,4~10,5~11,7~8,7~13,10~11  N=5|13
+               chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10 v11 S12 v13) -> (v0 v1 v2 S3 v4 v5 S6 v7 v13 -S12 v11 v10 -S9 v8) -> (v1 v0 v2 S3 v4 v5 S6 v7 v13 -S12 v11 v10 -S9 v8) -> (v4 -S3 v2 v0 v1 v5 S6 v7 v13 -S12 v11 v10 -S9 v8) -> (v8 S9 v10 v4 -S3 v2 v0 v1 v5 S6 v7 v13 -S12 v11) -> (S6 v7 v13 -S12 v11 v5 v1 v0 v2 S3 v4 v10 -S9 v8) -> (S6 v7 v8 S9 v10 v4 -S3 v2 v0 v1 v5 v11 S12 v13) -> (v1 v0 v2 S3 v4 v10 -S9 v8 v7 -S6 v5 v11 S12 v13) -> (v0 v1 v2 S3 v4 v10 -S9 v8 v7 -S6 v5 v11 S12 v13)
+         case cross inside item1 L1 R0:
+            #166 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10 v11 S12 v13)  X'=(v0 S1 v2 v3 v4 v10 -S9 v8 v7 -S6 v5 v11 S12 v13)  E=0~3,0~8,2~3,2~5,3~4,4~5,4~10,5~11,7~8,7~13,10~11  N=5|13
+               chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10 v11 S12 v13) -> (v0 S1 v2 v3 v4 v5 S6 v7 v13 -S12 v11 v10 -S9 v8) -> (v2 -S1 v0 v3 v4 v5 S6 v7 v13 -S12 v11 v10 -S9 v8) -> (v4 v3 v0 S1 v2 v5 S6 v7 v13 -S12 v11 v10 -S9 v8) -> (v8 S9 v10 v4 v3 v0 S1 v2 v5 S6 v7 v13 -S12 v11) -> (S6 v7 v13 -S12 v11 v5 v2 -S1 v0 v3 v4 v10 -S9 v8) -> (S6 v7 v8 S9 v10 v4 v3 v0 S1 v2 v5 v11 S12 v13) -> (v2 -S1 v0 v3 v4 v10 -S9 v8 v7 -S6 v5 v11 S12 v13) -> (v0 S1 v2 v3 v4 v10 -S9 v8 v7 -S6 v5 v11 S12 v13)
+         case cross inside item1 L1 R1:
+            #167 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 S13 v14)  X'=(v0 S1 v2 v3 S4 v5 v11 -S10 v9 v8 -S7 v6 v12 S13 v14)  E=0~3,0~9,2~3,2~6,5~6,5~11,6~12,8~9,8~14,11~12  N=6|14
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 S13 v14) -> (v0 S1 v2 v3 S4 v5 v6 S7 v8 v14 -S13 v12 v11 -S10 v9) -> (v2 -S1 v0 v3 S4 v5 v6 S7 v8 v14 -S13 v12 v11 -S10 v9) -> (v5 -S4 v3 v0 S1 v2 v6 S7 v8 v14 -S13 v12 v11 -S10 v9) -> (v9 S10 v11 v5 -S4 v3 v0 S1 v2 v6 S7 v8 v14 -S13 v12) -> (S7 v8 v14 -S13 v12 v6 v2 -S1 v0 v3 S4 v5 v11 -S10 v9) -> (S7 v8 v9 S10 v11 v5 -S4 v3 v0 S1 v2 v6 v12 S13 v14) -> (v2 -S1 v0 v3 S4 v5 v11 -S10 v9 v8 -S7 v6 v12 S13 v14) -> (v0 S1 v2 v3 S4 v5 v11 -S10 v9 v8 -S7 v6 v12 S13 v14)
+         case cross inside item4 L0 R0:
+            #168 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 v9 v10 S11 v12)  X'=(v0 S1 v2 v9 v8 v7 v6 v5 -S4 v3 v10 S11 v12)  E=0~6,0~7,2~3,2~9,3~8,3~10,5~6,5~12,6~7,7~8,8~9,9~10  N=3|12
+               chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 v9 v10 S11 v12) -> (v0 S1 v2 v3 S4 v5 v12 -S11 v10 v9 v8 v7 v6) -> (v6 v7 v0 S1 v2 v3 S4 v5 v12 -S11 v10 v9 v8) -> (-S4 v3 v2 -S1 v0 v7 v6 v5 v12 -S11 v10 v9 v8) -> (v2 -S1 v0 v7 v6 v5 v12 -S11 v10 v9 v8 v3 S4) -> (-S4 v3 v8 v9 v2 -S1 v0 v7 v6 v5 v12 -S11 v10) -> (-S4 v3 v10 S11 v12 v5 v6 v7 v0 S1 v2 v9 v8) -> (v0 S1 v2 v9 v8 v7 v6 v5 v12 -S11 v10 v3 S4) -> (v0 S1 v2 v9 v8 v7 v6 v5 -S4 v3 v10 S11 v12)
+         case cross inside item4 L0 R1:
+            #169 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 v11 S12 v13)  X'=(v0 S1 v2 v10 v9 v8 -S7 v6 v5 -S4 v3 v11 S12 v13)  E=0~6,0~8,2~3,2~10,3~9,3~11,5~6,5~13,8~9,9~10,10~11  N=3|13
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 v11 S12 v13) -> (v0 S1 v2 v3 S4 v5 v13 -S12 v11 v10 v9 v8 -S7 v6) -> (v6 S7 v8 v0 S1 v2 v3 S4 v5 v13 -S12 v11 v10 v9) -> (-S4 v3 v2 -S1 v0 v8 -S7 v6 v5 v13 -S12 v11 v10 v9) -> (v2 -S1 v0 v8 -S7 v6 v5 v13 -S12 v11 v10 v9 v3 S4) -> (-S4 v3 v9 v10 v2 -S1 v0 v8 -S7 v6 v5 v13 -S12 v11) -> (-S4 v3 v11 S12 v13 v5 v6 S7 v8 v0 S1 v2 v10 v9) -> (v0 S1 v2 v10 v9 v8 -S7 v6 v5 v13 -S12 v11 v3 S4) -> (v0 S1 v2 v10 v9 v8 -S7 v6 v5 -S4 v3 v11 S12 v13)
+         case cross inside item4 L1 R0:
+            #170 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10 v11 S12 v13)  X'=(v0 S1 v2 v10 -S9 v8 v7 v6 v5 -S4 v3 v11 S12 v13)  E=0~6,0~7,2~3,2~10,3~8,3~11,5~6,5~13,6~7,7~8,10~11  N=3|13
+               chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10 v11 S12 v13) -> (v0 S1 v2 v3 S4 v5 v13 -S12 v11 v10 -S9 v8 v7 v6) -> (v6 v7 v0 S1 v2 v3 S4 v5 v13 -S12 v11 v10 -S9 v8) -> (-S4 v3 v2 -S1 v0 v7 v6 v5 v13 -S12 v11 v10 -S9 v8) -> (v2 -S1 v0 v7 v6 v5 v13 -S12 v11 v10 -S9 v8 v3 S4) -> (-S4 v3 v8 S9 v10 v2 -S1 v0 v7 v6 v5 v13 -S12 v11) -> (-S4 v3 v11 S12 v13 v5 v6 v7 v0 S1 v2 v10 -S9 v8) -> (v0 S1 v2 v10 -S9 v8 v7 v6 v5 v13 -S12 v11 v3 S4) -> (v0 S1 v2 v10 -S9 v8 v7 v6 v5 -S4 v3 v11 S12 v13)
+         case cross inside item4 L1 R1:
+            #171 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 S13 v14)  X'=(v0 S1 v2 v11 -S10 v9 v8 -S7 v6 v5 -S4 v3 v12 S13 v14)  E=0~6,0~8,2~3,2~11,3~9,3~12,5~6,5~14,8~9,11~12  N=3|14
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 S13 v14) -> (v0 S1 v2 v3 S4 v5 v14 -S13 v12 v11 -S10 v9 v8 -S7 v6) -> (v6 S7 v8 v0 S1 v2 v3 S4 v5 v14 -S13 v12 v11 -S10 v9) -> (-S4 v3 v2 -S1 v0 v8 -S7 v6 v5 v14 -S13 v12 v11 -S10 v9) -> (v2 -S1 v0 v8 -S7 v6 v5 v14 -S13 v12 v11 -S10 v9 v3 S4) -> (-S4 v3 v9 S10 v11 v2 -S1 v0 v8 -S7 v6 v5 v14 -S13 v12) -> (-S4 v3 v12 S13 v14 v5 v6 S7 v8 v0 S1 v2 v11 -S10 v9) -> (v0 S1 v2 v11 -S10 v9 v8 -S7 v6 v5 v14 -S13 v12 v3 S4) -> (v0 S1 v2 v11 -S10 v9 v8 -S7 v6 v5 -S4 v3 v12 S13 v14)
+         case cross inside item7 L0 R0:
+            #172 X=(v0 S1 v2 v3 v4 v5 v6 v7 S8 v9 v10 S11 v12)  X'=(v0 S1 v2 v9 -S8 v7 v6 v5 v4 v3 v10 S11 v12)  E=0~4,0~7,2~3,2~9,3~4,3~5,3~10,4~5,5~6,6~7,6~12,9~10  N=3|12
+               chain: (v0 S1 v2 v3 v4 v5 v6 v7 S8 v9 v10 S11 v12) -> (v3 v2 -S1 v0 v4 v5 v6 v7 S8 v9 v10 S11 v12) -> (v9 -S8 v7 v6 v5 v4 v0 S1 v2 v3 v10 S11 v12) -> (v5 v4 v0 S1 v2 v3 v10 S11 v12 v6 v7 S8 v9) -> (v3 v10 S11 v12 v6 v7 S8 v9 v2 -S1 v0 v4 v5) -> (v0 S1 v2 v9 -S8 v7 v6 v12 -S11 v10 v3 v4 v5) -> (v0 S1 v2 v9 -S8 v7 v6 v5 v4 v3 v10 S11 v12)
+         case cross inside item7 L0 R1:
+            #173 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10 v11 S12 v13)  X'=(v0 S1 v2 v10 -S9 v8 v7 v6 v5 -S4 v3 v11 S12 v13)  E=0~5,0~8,2~3,2~10,3~6,3~11,5~6,6~7,7~8,7~13,10~11  N=3|13
+               chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10 v11 S12 v13) -> (v0 S1 v2 v3 S4 v5 v6 v7 v13 -S12 v11 v10 -S9 v8) -> (v2 -S1 v0 v8 S9 v10 v11 S12 v13 v7 v6 v5 -S4 v3) -> (v2 -S1 v0 v8 S9 v10 v11 S12 v13 v7 v6 v3 S4 v5) -> (v2 -S1 v0 v5 -S4 v3 v6 v7 v13 -S12 v11 v10 -S9 v8) -> (v8 S9 v10 v2 -S1 v0 v5 -S4 v3 v6 v7 v13 -S12 v11) -> (v6 v7 v13 -S12 v11 v3 S4 v5 v0 S1 v2 v10 -S9 v8) -> (v6 v7 v8 S9 v10 v2 -S1 v0 v5 -S4 v3 v11 S12 v13) -> (v0 S1 v2 v10 -S9 v8 v7 v6 v5 -S4 v3 v11 S12 v13)
+         case cross inside item7 L1 R0:
+            #174 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10 v11 S12 v13)  X'=(v0 S1 v2 v10 -S9 v8 v7 -S6 v5 v4 v3 v11 S12 v13)  E=0~4,0~8,2~3,2~10,3~4,3~5,3~11,4~5,7~8,7~13,10~11  N=3|13
+               chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10 v11 S12 v13) -> (v3 v2 -S1 v0 v4 v5 S6 v7 v8 S9 v10 v11 S12 v13) -> (v10 -S9 v8 v7 -S6 v5 v4 v0 S1 v2 v3 v11 S12 v13) -> (-S6 v5 v4 v0 S1 v2 v3 v11 S12 v13 v7 v8 S9 v10) -> (v3 v11 S12 v13 v7 v8 S9 v10 v2 -S1 v0 v4 v5 S6) -> (v0 S1 v2 v10 -S9 v8 v7 v13 -S12 v11 v3 v4 v5 S6) -> (v0 S1 v2 v10 -S9 v8 v7 -S6 v5 v4 v3 v11 S12 v13)
+         case cross inside item7 L1 R1:
+            #175 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 S13 v14)  X'=(v0 S1 v2 v11 -S10 v9 v8 -S7 v6 v5 -S4 v3 v12 S13 v14)  E=0~5,0~9,2~3,2~11,3~6,3~12,5~6,8~9,8~14,11~12  N=3|14
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 S13 v14) -> (v0 S1 v2 v3 S4 v5 v6 S7 v8 v14 -S13 v12 v11 -S10 v9) -> (v2 -S1 v0 v9 S10 v11 v12 S13 v14 v8 -S7 v6 v5 -S4 v3) -> (v2 -S1 v0 v9 S10 v11 v12 S13 v14 v8 -S7 v6 v3 S4 v5) -> (v2 -S1 v0 v5 -S4 v3 v6 S7 v8 v14 -S13 v12 v11 -S10 v9) -> (v9 S10 v11 v2 -S1 v0 v5 -S4 v3 v6 S7 v8 v14 -S13 v12) -> (v6 S7 v8 v14 -S13 v12 v3 S4 v5 v0 S1 v2 v11 -S10 v9) -> (v6 S7 v8 v9 S10 v11 v2 -S1 v0 v5 -S4 v3 v12 S13 v14) -> (v0 S1 v2 v11 -S10 v9 v8 -S7 v6 v5 -S4 v3 v12 S13 v14)
+         case cross inside item10 L0 R0:
+            #176 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 v11 v12)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10 v11 v12)  E=0~6,0~11,2~3,2~8,3~9,3~10,5~6,5~12,8~9,9~10,10~11,11~12  N=3|12
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 v11 v12) -> (v0 S1 v2 v3 S4 v5 v12 v11 v10 v9 v8 -S7 v6) -> (v2 -S1 v0 v6 S7 v8 v9 v10 v11 v12 v5 -S4 v3) -> (v2 -S1 v0 v6 S7 v8 v9 v10 v3 S4 v5 v12 v11) -> (v2 -S1 v0 v11 v12 v5 -S4 v3 v10 v9 v8 -S7 v6) -> (v6 S7 v8 v2 -S1 v0 v11 v12 v5 -S4 v3 v10 v9) -> (v6 S7 v8 v2 -S1 v0 v11 v12 v5 -S4 v3 v9 v10) -> (v10 v9 v3 S4 v5 v6 S7 v8 v2 -S1 v0 v11 v12) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10 v11 v12)
+         case cross inside item10 L0 R1:
+            #177 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 v11 S12 v13)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10 v11 S12 v13)  E=0~6,0~11,2~3,2~8,3~9,3~10,5~6,5~13,8~9,9~10,10~11  N=3|13
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10 v11 S12 v13) -> (v0 S1 v2 v3 S4 v5 v13 -S12 v11 v10 v9 v8 -S7 v6) -> (v2 -S1 v0 v6 S7 v8 v9 v10 v11 S12 v13 v5 -S4 v3) -> (v2 -S1 v0 v6 S7 v8 v9 v10 v3 S4 v5 v13 -S12 v11) -> (v2 -S1 v0 v11 S12 v13 v5 -S4 v3 v10 v9 v8 -S7 v6) -> (v6 S7 v8 v2 -S1 v0 v11 S12 v13 v5 -S4 v3 v10 v9) -> (v6 S7 v8 v2 -S1 v0 v11 S12 v13 v5 -S4 v3 v9 v10) -> (v10 v9 v3 S4 v5 v6 S7 v8 v2 -S1 v0 v11 S12 v13) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 v10 v11 S12 v13)
+         case cross inside item10 L1 R0:
+            #178 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 v13)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11 v12 v13)  E=0~6,0~12,2~3,2~8,3~9,3~11,5~6,5~13,8~9,11~12,12~13  N=3|13
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 v13) -> (v0 S1 v2 v3 S4 v5 v13 v12 v11 -S10 v9 v8 -S7 v6) -> (v2 -S1 v0 v6 S7 v8 v9 S10 v11 v12 v13 v5 -S4 v3) -> (v2 -S1 v0 v6 S7 v8 v9 S10 v11 v3 S4 v5 v13 v12) -> (v2 -S1 v0 v12 v13 v5 -S4 v3 v11 -S10 v9 v8 -S7 v6) -> (v6 S7 v8 v2 -S1 v0 v12 v13 v5 -S4 v3 v11 -S10 v9) -> (v6 S7 v8 v2 -S1 v0 v12 v13 v5 -S4 v3 v9 S10 v11) -> (v11 -S10 v9 v3 S4 v5 v6 S7 v8 v2 -S1 v0 v12 v13) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11 v12 v13)
+         case cross inside item10 L1 R1:
+            #179 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 S13 v14)  X'=(v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11 v12 S13 v14)  E=0~6,0~12,2~3,2~8,3~9,3~11,5~6,5~14,8~9,11~12  N=3|14
+               chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11 v12 S13 v14) -> (v0 S1 v2 v3 S4 v5 v14 -S13 v12 v11 -S10 v9 v8 -S7 v6) -> (v2 -S1 v0 v6 S7 v8 v9 S10 v11 v12 S13 v14 v5 -S4 v3) -> (v2 -S1 v0 v6 S7 v8 v9 S10 v11 v3 S4 v5 v14 -S13 v12) -> (v2 -S1 v0 v12 S13 v14 v5 -S4 v3 v11 -S10 v9 v8 -S7 v6) -> (v6 S7 v8 v2 -S1 v0 v12 S13 v14 v5 -S4 v3 v11 -S10 v9) -> (v6 S7 v8 v2 -S1 v0 v12 S13 v14 v5 -S4 v3 v9 S10 v11) -> (v11 -S10 v9 v3 S4 v5 v6 S7 v8 v2 -S1 v0 v12 S13 v14) -> (v0 S1 v2 v8 -S7 v6 v5 -S4 v3 v9 S10 v11 v12 S13 v14)
+   case Lend-long Rend-long cross inside item7 L0 R0:
+      #180 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 v9)  X'=(v0 S1 v2 v5 -S4 v3 v6 v7 v8 v9)  E=0~8,2~3,2~5,3~6,5~6,6~7,7~8,7~9,8~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 v9) -> (v0 S1 v2 v3 S4 v5 v6 v7 v9 v8) -> (v2 -S1 v0 v8 v9 v7 v6 v5 -S4 v3) -> (v2 -S1 v0 v8 v9 v7 v6 v3 S4 v5) -> (v0 S1 v2 v5 -S4 v3 v6 v7 v9 v8) -> (v0 S1 v2 v5 -S4 v3 v6 v7 v8 v9)
+   case Lend-long Rend-long cross inside item7 L0 R1:
+      #181 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10)  X'=(v0 S1 v2 v5 -S4 v3 v6 v7 v8 S9 v10)  E=0~8,2~3,2~5,3~6,5~6,6~7,7~8,7~10
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10) -> (v0 S1 v2 v3 S4 v5 v6 v7 v10 -S9 v8) -> (v2 -S1 v0 v8 S9 v10 v7 v6 v5 -S4 v3) -> (v2 -S1 v0 v8 S9 v10 v7 v6 v3 S4 v5) -> (v0 S1 v2 v5 -S4 v3 v6 v7 v10 -S9 v8) -> (v0 S1 v2 v5 -S4 v3 v6 v7 v8 S9 v10)
+   case Lend-long Rend-long cross inside item7 L1 R0:
+      #182 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10)  X'=(v0 S1 v2 v5 -S4 v3 v6 S7 v8 v9 v10)  E=0~9,2~3,2~5,3~6,5~6,8~9,8~10,9~10
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10) -> (v0 S1 v2 v3 S4 v5 v6 S7 v8 v10 v9) -> (v2 -S1 v0 v9 v10 v8 -S7 v6 v5 -S4 v3) -> (v2 -S1 v0 v9 v10 v8 -S7 v6 v3 S4 v5) -> (v0 S1 v2 v5 -S4 v3 v6 S7 v8 v10 v9) -> (v0 S1 v2 v5 -S4 v3 v6 S7 v8 v9 v10)
+   case Lend-long Rend-long cross inside item7 L1 R1:
+      #183 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 S1 v2 v5 -S4 v3 v6 S7 v8 v9 S10 v11)  E=0~9,2~3,2~5,3~6,5~6,8~9,8~11
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11) -> (v0 S1 v2 v3 S4 v5 v6 S7 v8 v11 -S10 v9) -> (v2 -S1 v0 v9 S10 v11 v8 -S7 v6 v5 -S4 v3) -> (v2 -S1 v0 v9 S10 v11 v8 -S7 v6 v3 S4 v5) -> (v0 S1 v2 v5 -S4 v3 v6 S7 v8 v11 -S10 v9) -> (v0 S1 v2 v5 -S4 v3 v6 S7 v8 v9 S10 v11)
+====================================================================================================
+block pattern ((0, 1), (2, 1), (1, 1)) shapes ('SL', 'FL', 'FL'): split depth 1, 1 split nodes
+#1 X=(S0 v1 v2 v3 v4 v5)  X'=(S0 v1 v4 v5 v2 v3)  E=1~2,1~4,2~3,2~5,3~4,4~5
+   LEMMA 1 on Y=(S0 v1 v2 v3 v4 v5) with c=A, c'=v5  (16 cases)
+   case Lend-single cross gap1 v/v:
+      #2 X=(v0 v1 v2 v3 v4 v5)  X'=(v0 v1 v4 v5 v2 v3)  E=0~1,0~5,1~2,1~4,2~3,2~5,3~4,4~5
+         chain: (v0 v1 v2 v3 v4 v5) -> (v1 v0 v5 v4 v3 v2) -> (v1 v0 v5 v2 v3 v4) -> (v0 v1 v4 v3 v2 v5) -> (v0 v1 v4 v5 v2 v3)
+   case Lend-single cross gap2 v/v:
+      #3 X=(v0 v1 v2 v3 v4 v5)  X'=(v0 v1 v4 v5 v2 v3)  E=0~1,0~2,1~2,1~4,1~5,2~3,2~5,3~4,4~5
+         chain: (v0 v1 v2 v3 v4 v5) -> (v1 v0 v2 v3 v4 v5) -> (v3 v2 v0 v1 v4 v5) -> (v0 v1 v4 v5 v2 v3)
+   case Lend-single cross gap3 v/v:
+      #4 X=(v0 v1 v2 v3 v4 v5)  X'=(v0 v1 v4 v5 v2 v3)  E=0~1,0~3,1~2,1~4,2~3,2~5,3~4,4~5
+         chain: (v0 v1 v2 v3 v4 v5) -> (v0 v1 v2 v5 v4 v3) -> (v1 v0 v3 v4 v5 v2) -> (v1 v0 v3 v2 v5 v4) -> (v0 v1 v4 v5 v2 v3)
+   case Lend-single cross gap4 v/v:
+      #5 X=(v0 v1 v2 v3 v4 v5)  X'=(v0 v1 v4 v5 v2 v3)  E=0~1,0~4,1~2,1~4,2~3,2~5,3~4,3~5,4~5
+         chain: (v0 v1 v2 v3 v4 v5) -> (v0 v1 v2 v3 v5 v4) -> (v0 v1 v4 v5 v3 v2) -> (v0 v1 v4 v5 v2 v3)
+   case Lend-long cross gap1 v/single:
+      #6 X=(v0 v1 v2 v3 v4 v5 v6)  X'=(v0 v1 v2 v5 v6 v3 v4)  E=0~1,0~6,1~2,2~3,2~5,3~4,3~6,4~5,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6) -> (v2 v1 v0 v6 v5 v4 v3) -> (v2 v1 v0 v6 v3 v4 v5) -> (v0 v1 v2 v5 v4 v3 v6) -> (v0 v1 v2 v5 v6 v3 v4)
+   case Lend-long cross gap1 v/long:
+      #7 X=(v0 v1 S2 v3 v4 v5 v6 v7)  X'=(v0 v1 S2 v3 v6 v7 v4 v5)  E=0~1,0~7,3~4,3~6,4~5,4~7,5~6,6~7
+         chain: (v0 v1 S2 v3 v4 v5 v6 v7) -> (v3 -S2 v1 v0 v7 v6 v5 v4) -> (v3 -S2 v1 v0 v7 v4 v5 v6) -> (v0 v1 S2 v3 v6 v5 v4 v7) -> (v0 v1 S2 v3 v6 v7 v4 v5)
+   case Lend-long cross gap2 single/v:
+      #8 X=(v0 v1 v2 v3 v4 v5 v6)  X'=(v0 v1 v2 v5 v6 v3 v4)  E=0~1,0~2,1~2,1~6,2~3,2~5,3~4,3~6,4~5,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6) -> (v0 v1 v6 v5 v4 v3 v2) -> (v2 v0 v1 v6 v5 v4 v3) -> (v2 v0 v1 v6 v3 v4 v5) -> (v0 v1 v6 v3 v4 v5 v2) -> (v0 v1 v2 v5 v4 v3 v6) -> (v0 v1 v2 v5 v6 v3 v4)
+   case Lend-long cross gap2 long/v:
+      #9 X=(v0 S1 v2 v3 v4 v5 v6 v7)  X'=(v0 S1 v2 v3 v6 v7 v4 v5)  E=0~3,2~3,2~7,3~4,3~6,4~5,4~7,5~6,6~7
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7) -> (v0 S1 v2 v7 v6 v5 v4 v3) -> (v3 v0 S1 v2 v7 v6 v5 v4) -> (v3 v0 S1 v2 v7 v4 v5 v6) -> (v0 S1 v2 v7 v4 v5 v6 v3) -> (v0 S1 v2 v3 v6 v5 v4 v7) -> (v0 S1 v2 v3 v6 v7 v4 v5)
+   case Lend-long cross gap3 v/v:
+      #10 X=(v0 S1 v2 v3 v4 v5 v6)  X'=(v0 S1 v2 v5 v6 v3 v4)  E=0~3,2~3,2~5,2~6,3~4,3~6,4~5,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6) -> (v2 -S1 v0 v3 v4 v5 v6) -> (v4 v3 v0 S1 v2 v5 v6) -> (v0 S1 v2 v5 v6 v3 v4)
+   case Lend-long cross gap4 v/v:
+      #11 X=(v0 S1 v2 v3 v4 v5 v6)  X'=(v0 S1 v2 v5 v6 v3 v4)  E=0~4,2~3,2~5,3~4,3~6,4~5,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6) -> (v0 S1 v2 v3 v6 v5 v4) -> (v2 -S1 v0 v4 v5 v6 v3) -> (v2 -S1 v0 v4 v3 v6 v5) -> (v0 S1 v2 v5 v6 v3 v4)
+   case Lend-long cross gap5 v/v:
+      #12 X=(v0 S1 v2 v3 v4 v5 v6)  X'=(v0 S1 v2 v5 v6 v3 v4)  E=0~5,2~3,2~5,3~4,3~6,4~5,4~6,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6) -> (v0 S1 v2 v3 v4 v6 v5) -> (v0 S1 v2 v5 v6 v4 v3) -> (v0 S1 v2 v5 v6 v3 v4)
+   case Lend-long cross gap6 v/v:
+      #13 X=(v0 S1 v2 v3 v4 v5 v6)  X'=(v0 S1 v2 v5 v6 v3 v4)  E=0~6,2~3,2~5,3~4,3~6,4~5,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6) -> (v2 -S1 v0 v6 v5 v4 v3) -> (v2 -S1 v0 v6 v3 v4 v5) -> (v0 S1 v2 v5 v4 v3 v6) -> (v0 S1 v2 v5 v6 v3 v4)
+   case Lend-long cross inside item1 L0 R0:
+      #14 X=(v0 v1 v2 v3 v4 v5 v6 v7)  X'=(v0 v1 v2 v3 v6 v7 v4 v5)  E=0~1,0~2,1~2,1~7,2~3,3~4,3~6,4~5,4~7,5~6,6~7
+         chain: (v0 v1 v2 v3 v4 v5 v6 v7) -> (v0 v1 v7 v6 v5 v4 v3 v2) -> (v3 v2 v0 v1 v7 v6 v5 v4) -> (v3 v2 v0 v1 v7 v4 v5 v6) -> (v0 v1 v7 v4 v5 v6 v3 v2) -> (v0 v1 v2 v3 v6 v5 v4 v7) -> (v0 v1 v2 v3 v6 v7 v4 v5)
+   case Lend-long cross inside item1 L0 R1:
+      #15 X=(v0 v1 v2 S3 v4 v5 v6 v7 v8)  X'=(v0 v1 v2 S3 v4 v7 v8 v5 v6)  E=0~1,0~2,1~2,1~8,4~5,4~7,5~6,5~8,6~7,7~8
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7 v8) -> (v0 v1 v8 v7 v6 v5 v4 -S3 v2) -> (v4 -S3 v2 v0 v1 v8 v7 v6 v5) -> (v4 -S3 v2 v0 v1 v8 v5 v6 v7) -> (v0 v1 v8 v5 v6 v7 v4 -S3 v2) -> (v0 v1 v2 S3 v4 v7 v6 v5 v8) -> (v0 v1 v2 S3 v4 v7 v8 v5 v6)
+   case Lend-long cross inside item1 L1 R0:
+      #16 X=(v0 S1 v2 v3 v4 v5 v6 v7 v8)  X'=(v0 S1 v2 v3 v4 v7 v8 v5 v6)  E=0~3,2~3,2~8,3~4,4~5,4~7,5~6,5~8,6~7,7~8
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7 v8) -> (v0 S1 v2 v8 v7 v6 v5 v4 v3) -> (v4 v3 v0 S1 v2 v8 v7 v6 v5) -> (v4 v3 v0 S1 v2 v8 v5 v6 v7) -> (v0 S1 v2 v8 v5 v6 v7 v4 v3) -> (v0 S1 v2 v3 v4 v7 v6 v5 v8) -> (v0 S1 v2 v3 v4 v7 v8 v5 v6)
+   case Lend-long cross inside item1 L1 R1:
+      #17 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 v9)  X'=(v0 S1 v2 v3 S4 v5 v8 v9 v6 v7)  E=0~3,2~3,2~9,5~6,5~8,6~7,6~9,7~8,8~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 v9) -> (v0 S1 v2 v9 v8 v7 v6 v5 -S4 v3) -> (v5 -S4 v3 v0 S1 v2 v9 v8 v7 v6) -> (v5 -S4 v3 v0 S1 v2 v9 v6 v7 v8) -> (v0 S1 v2 v9 v6 v7 v8 v5 -S4 v3) -> (v0 S1 v2 v3 S4 v5 v8 v7 v6 v9) -> (v0 S1 v2 v3 S4 v5 v8 v9 v6 v7)
+====================================================================================================
+block pattern ((0, 1), (2, 1), (1, 1)) shapes ('SL', 'FL', 'FSL'): split depth 1, 1 split nodes
+#1 X=(S0 v1 v2 v3 v4 S5 v6)  X'=(S0 v1 v4 S5 v6 v2 v3)  E=1~2,1~4,2~3,2~6,3~4
+   LEMMA 1 on Y=(S0 v1 v2 v3 v4 S5 v6) with c=A, c'=v6  (31 cases)
+   case Lend-single cross gap1 v/v:
+      #2 X=(v0 v1 v2 v3 v4 S5 v6)  X'=(v0 v1 v4 S5 v6 v2 v3)  E=0~1,0~6,1~2,1~4,2~3,2~6,3~4
+         chain: (v0 v1 v2 v3 v4 S5 v6) -> (v1 v0 v6 -S5 v4 v3 v2) -> (v1 v0 v6 v2 v3 v4 S5) -> (v3 v2 v6 v0 v1 v4 S5) -> (v0 v1 v4 S5 v6 v2 v3)
+   case Lend-single cross gap2 v/v:
+      #3 X=(v0 v1 v2 v3 v4 S5 v6)  X'=(v0 v1 v4 S5 v6 v2 v3)  E=0~1,0~2,1~2,1~4,1~6,2~3,2~6,3~4
+         chain: (v0 v1 v2 v3 v4 S5 v6) -> (v1 v0 v2 v3 v4 S5 v6) -> (v3 v2 v0 v1 v4 S5 v6) -> (v0 v1 v4 S5 v6 v2 v3)
+   case Lend-single cross gap3 v/v:
+      #4 X=(v0 v1 v2 v3 v4 S5 v6)  X'=(v0 v1 v4 S5 v6 v2 v3)  E=0~1,0~3,1~2,1~4,2~3,2~6,3~4
+         chain: (v0 v1 v2 v3 v4 S5 v6) -> (v0 v1 v2 v6 -S5 v4 v3) -> (v1 v0 v3 v4 S5 v6 v2) -> (v1 v0 v3 v2 v6 -S5 v4) -> (v0 v1 v4 S5 v6 v2 v3)
+   case Lend-single cross gap4 v/v:
+      #5 X=(v0 v1 v2 v3 v4 S5 v6)  X'=(v0 v1 v4 S5 v6 v2 v3)  E=0~1,0~4,1~2,1~4,2~3,2~6,3~4,3~6
+         chain: (v0 v1 v2 v3 v4 S5 v6) -> (v0 v1 v2 v3 v6 -S5 v4) -> (v0 v1 v4 S5 v6 v3 v2) -> (v0 v1 v4 S5 v6 v2 v3)
+   case Lend-single cross gap5 v/single:
+      #6 X=(v0 v1 v2 v3 v4 v5 v6)  X'=(v0 v1 v4 v5 v6 v2 v3)  E=0~1,0~5,1~2,1~4,2~3,2~6,3~4,4~5,4~6,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6) -> (v4 v3 v2 v1 v0 v5 v6) -> (v1 v0 v5 v6 v2 v3 v4) -> (v0 v1 v4 v3 v2 v6 v5) -> (v0 v1 v4 v5 v6 v2 v3)
+   case Lend-single cross gap5 v/long:
+      #7 X=(v0 v1 v2 v3 v4 v5 S6 v7)  X'=(v0 v1 v4 v5 S6 v7 v2 v3)  E=0~1,0~5,1~2,1~4,2~3,2~7,3~4,4~5,4~7
+         chain: (v0 v1 v2 v3 v4 v5 S6 v7) -> (v4 v3 v2 v1 v0 v5 S6 v7) -> (v1 v0 v5 S6 v7 v2 v3 v4) -> (v0 v1 v4 v3 v2 v7 -S6 v5) -> (v0 v1 v4 v5 S6 v7 v2 v3)
+   case Lend-single cross gap6 single/v:
+      #8 X=(v0 v1 v2 v3 v4 v5 v6)  X'=(v0 v1 v4 v5 v6 v2 v3)  E=0~1,0~6,1~2,1~4,2~3,2~6,3~4,4~5,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6) -> (v1 v0 v6 v5 v4 v3 v2) -> (v1 v0 v6 v2 v3 v4 v5) -> (v3 v2 v6 v0 v1 v4 v5) -> (v0 v1 v4 v5 v6 v2 v3)
+   case Lend-single cross gap6 long/v:
+      #9 X=(v0 v1 v2 v3 v4 S5 v6 v7)  X'=(v0 v1 v4 S5 v6 v7 v2 v3)  E=0~1,0~7,1~2,1~4,2~3,2~7,3~4,6~7
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7) -> (v1 v0 v7 v6 -S5 v4 v3 v2) -> (v1 v0 v7 v2 v3 v4 S5 v6) -> (v3 v2 v7 v0 v1 v4 S5 v6) -> (v0 v1 v4 S5 v6 v7 v2 v3)
+   case Lend-single cross inside item5 L0 R0:
+      #10 X=(v0 v1 v2 v3 v4 v5 v6 v7)  X'=(v0 v1 v4 v5 v6 v7 v2 v3)  E=0~1,0~6,1~2,1~4,2~3,2~7,3~4,4~5,5~6,5~7,6~7
+         chain: (v0 v1 v2 v3 v4 v5 v6 v7) -> (v5 v4 v3 v2 v1 v0 v6 v7) -> (v1 v0 v6 v7 v2 v3 v4 v5) -> (v3 v2 v7 v6 v0 v1 v4 v5) -> (v0 v1 v4 v5 v6 v7 v2 v3)
+   case Lend-single cross inside item5 L0 R1:
+      #11 X=(v0 v1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 v1 v4 v5 v6 S7 v8 v2 v3)  E=0~1,0~6,1~2,1~4,2~3,2~8,3~4,4~5,5~6,5~8
+         chain: (v0 v1 v2 v3 v4 v5 v6 S7 v8) -> (v5 v4 v3 v2 v1 v0 v6 S7 v8) -> (v1 v0 v6 S7 v8 v2 v3 v4 v5) -> (v3 v2 v8 -S7 v6 v0 v1 v4 v5) -> (v0 v1 v4 v5 v6 S7 v8 v2 v3)
+   case Lend-single cross inside item5 L1 R0:
+      #12 X=(v0 v1 v2 v3 v4 S5 v6 v7 v8)  X'=(v0 v1 v4 S5 v6 v7 v8 v2 v3)  E=0~1,0~7,1~2,1~4,2~3,2~8,3~4,6~7,6~8,7~8
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7 v8) -> (v6 -S5 v4 v3 v2 v1 v0 v7 v8) -> (v1 v0 v7 v8 v2 v3 v4 S5 v6) -> (v3 v2 v8 v7 v0 v1 v4 S5 v6) -> (v0 v1 v4 S5 v6 v7 v8 v2 v3)
+   case Lend-single cross inside item5 L1 R1:
+      #13 X=(v0 v1 v2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 v1 v4 S5 v6 v7 S8 v9 v2 v3)  E=0~1,0~7,1~2,1~4,2~3,2~9,3~4,6~7,6~9
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7 S8 v9) -> (v6 -S5 v4 v3 v2 v1 v0 v7 S8 v9) -> (v1 v0 v7 S8 v9 v2 v3 v4 S5 v6) -> (v3 v2 v9 -S8 v7 v0 v1 v4 S5 v6) -> (v0 v1 v4 S5 v6 v7 S8 v9 v2 v3)
+   case Lend-long cross gap1 v/single:
+      #14 X=(v0 v1 v2 v3 v4 v5 S6 v7)  X'=(v0 v1 v2 v5 S6 v7 v3 v4)  E=0~1,0~7,1~2,2~3,2~5,3~4,3~7,4~5
+         chain: (v0 v1 v2 v3 v4 v5 S6 v7) -> (v2 v1 v0 v7 -S6 v5 v4 v3) -> (v2 v1 v0 v7 v3 v4 v5 S6) -> (v4 v3 v7 v0 v1 v2 v5 S6) -> (v0 v1 v2 v5 S6 v7 v3 v4)
+   case Lend-long cross gap1 v/long:
+      #15 X=(v0 v1 S2 v3 v4 v5 v6 S7 v8)  X'=(v0 v1 S2 v3 v6 S7 v8 v4 v5)  E=0~1,0~8,3~4,3~6,4~5,4~8,5~6
+         chain: (v0 v1 S2 v3 v4 v5 v6 S7 v8) -> (v3 -S2 v1 v0 v8 -S7 v6 v5 v4) -> (v3 -S2 v1 v0 v8 v4 v5 v6 S7) -> (v5 v4 v8 v0 v1 S2 v3 v6 S7) -> (v0 v1 S2 v3 v6 S7 v8 v4 v5)
+   case Lend-long cross gap2 single/v:
+      #16 X=(v0 v1 v2 v3 v4 v5 S6 v7)  X'=(v0 v1 v2 v5 S6 v7 v3 v4)  E=0~1,0~2,1~2,1~7,2~3,2~5,3~4,3~7,4~5
+         chain: (v0 v1 v2 v3 v4 v5 S6 v7) -> (v0 v1 v7 -S6 v5 v4 v3 v2) -> (v2 v0 v1 v7 -S6 v5 v4 v3) -> (v2 v0 v1 v7 v3 v4 v5 S6) -> (v4 v3 v7 v1 v0 v2 v5 S6) -> (v1 v0 v2 v5 S6 v7 v3 v4) -> (v0 v1 v2 v5 S6 v7 v3 v4)
+   case Lend-long cross gap2 long/v:
+      #17 X=(v0 S1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 S1 v2 v3 v6 S7 v8 v4 v5)  E=0~3,2~3,2~8,3~4,3~6,4~5,4~8,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6 S7 v8) -> (v0 S1 v2 v8 -S7 v6 v5 v4 v3) -> (v3 v0 S1 v2 v8 -S7 v6 v5 v4) -> (v3 v0 S1 v2 v8 v4 v5 v6 S7) -> (v5 v4 v8 v2 -S1 v0 v3 v6 S7) -> (v2 -S1 v0 v3 v6 S7 v8 v4 v5) -> (v0 S1 v2 v3 v6 S7 v8 v4 v5)
+   case Lend-long cross gap3 v/v:
+      #18 X=(v0 S1 v2 v3 v4 v5 S6 v7)  X'=(v0 S1 v2 v5 S6 v7 v3 v4)  E=0~3,2~3,2~5,2~7,3~4,3~7,4~5
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7) -> (v2 -S1 v0 v3 v4 v5 S6 v7) -> (v4 v3 v0 S1 v2 v5 S6 v7) -> (v0 S1 v2 v5 S6 v7 v3 v4)
+   case Lend-long cross gap4 v/v:
+      #19 X=(v0 S1 v2 v3 v4 v5 S6 v7)  X'=(v0 S1 v2 v5 S6 v7 v3 v4)  E=0~4,2~3,2~5,3~4,3~7,4~5
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7) -> (v0 S1 v2 v3 v7 -S6 v5 v4) -> (v2 -S1 v0 v4 v5 S6 v7 v3) -> (v2 -S1 v0 v4 v3 v7 -S6 v5) -> (v0 S1 v2 v5 S6 v7 v3 v4)
+   case Lend-long cross gap5 v/v:
+      #20 X=(v0 S1 v2 v3 v4 v5 S6 v7)  X'=(v0 S1 v2 v5 S6 v7 v3 v4)  E=0~5,2~3,2~5,3~4,3~7,4~5,4~7
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7) -> (v0 S1 v2 v3 v4 v7 -S6 v5) -> (v0 S1 v2 v5 S6 v7 v4 v3) -> (v0 S1 v2 v5 S6 v7 v3 v4)
+   case Lend-long cross gap6 v/single:
+      #21 X=(v0 S1 v2 v3 v4 v5 v6 v7)  X'=(v0 S1 v2 v5 v6 v7 v3 v4)  E=0~6,2~3,2~5,3~4,3~7,4~5,5~6,5~7,6~7
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7) -> (v5 v4 v3 v2 -S1 v0 v6 v7) -> (v2 -S1 v0 v6 v7 v3 v4 v5) -> (v0 S1 v2 v5 v4 v3 v7 v6) -> (v0 S1 v2 v5 v6 v7 v3 v4)
+   case Lend-long cross gap6 v/long:
+      #22 X=(v0 S1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 S1 v2 v5 v6 S7 v8 v3 v4)  E=0~6,2~3,2~5,3~4,3~8,4~5,5~6,5~8
+         chain: (v0 S1 v2 v3 v4 v5 v6 S7 v8) -> (v5 v4 v3 v2 -S1 v0 v6 S7 v8) -> (v2 -S1 v0 v6 S7 v8 v3 v4 v5) -> (v0 S1 v2 v5 v4 v3 v8 -S7 v6) -> (v0 S1 v2 v5 v6 S7 v8 v3 v4)
+   case Lend-long cross gap7 single/v:
+      #23 X=(v0 S1 v2 v3 v4 v5 v6 v7)  X'=(v0 S1 v2 v5 v6 v7 v3 v4)  E=0~7,2~3,2~5,3~4,3~7,4~5,5~6,6~7
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7) -> (v2 -S1 v0 v7 v6 v5 v4 v3) -> (v2 -S1 v0 v7 v3 v4 v5 v6) -> (v4 v3 v7 v0 S1 v2 v5 v6) -> (v0 S1 v2 v5 v6 v7 v3 v4)
+   case Lend-long cross gap7 long/v:
+      #24 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8)  X'=(v0 S1 v2 v5 S6 v7 v8 v3 v4)  E=0~8,2~3,2~5,3~4,3~8,4~5,7~8
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8) -> (v2 -S1 v0 v8 v7 -S6 v5 v4 v3) -> (v2 -S1 v0 v8 v3 v4 v5 S6 v7) -> (v4 v3 v8 v0 S1 v2 v5 S6 v7) -> (v0 S1 v2 v5 S6 v7 v8 v3 v4)
+   case Lend-long cross inside item1 L0 R0:
+      #25 X=(v0 v1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 v1 v2 v3 v6 S7 v8 v4 v5)  E=0~1,0~2,1~2,1~8,2~3,3~4,3~6,4~5,4~8,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6 S7 v8) -> (v0 v1 v8 -S7 v6 v5 v4 v3 v2) -> (v3 v2 v0 v1 v8 -S7 v6 v5 v4) -> (v3 v2 v0 v1 v8 v4 v5 v6 S7) -> (v5 v4 v8 v1 v0 v2 v3 v6 S7) -> (v1 v0 v2 v3 v6 S7 v8 v4 v5) -> (v0 v1 v2 v3 v6 S7 v8 v4 v5)
+   case Lend-long cross inside item1 L0 R1:
+      #26 X=(v0 v1 v2 S3 v4 v5 v6 v7 S8 v9)  X'=(v0 v1 v2 S3 v4 v7 S8 v9 v5 v6)  E=0~1,0~2,1~2,1~9,4~5,4~7,5~6,5~9,6~7
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7 S8 v9) -> (v0 v1 v9 -S8 v7 v6 v5 v4 -S3 v2) -> (v4 -S3 v2 v0 v1 v9 -S8 v7 v6 v5) -> (v4 -S3 v2 v0 v1 v9 v5 v6 v7 S8) -> (v6 v5 v9 v1 v0 v2 S3 v4 v7 S8) -> (v1 v0 v2 S3 v4 v7 S8 v9 v5 v6) -> (v0 v1 v2 S3 v4 v7 S8 v9 v5 v6)
+   case Lend-long cross inside item1 L1 R0:
+      #27 X=(v0 S1 v2 v3 v4 v5 v6 v7 S8 v9)  X'=(v0 S1 v2 v3 v4 v7 S8 v9 v5 v6)  E=0~3,2~3,2~9,3~4,4~5,4~7,5~6,5~9,6~7
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7 S8 v9) -> (v0 S1 v2 v9 -S8 v7 v6 v5 v4 v3) -> (v4 v3 v0 S1 v2 v9 -S8 v7 v6 v5) -> (v4 v3 v0 S1 v2 v9 v5 v6 v7 S8) -> (v6 v5 v9 v2 -S1 v0 v3 v4 v7 S8) -> (v2 -S1 v0 v3 v4 v7 S8 v9 v5 v6) -> (v0 S1 v2 v3 v4 v7 S8 v9 v5 v6)
+   case Lend-long cross inside item1 L1 R1:
+      #28 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10)  X'=(v0 S1 v2 v3 S4 v5 v8 S9 v10 v6 v7)  E=0~3,2~3,2~10,5~6,5~8,6~7,6~10,7~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10) -> (v0 S1 v2 v10 -S9 v8 v7 v6 v5 -S4 v3) -> (v5 -S4 v3 v0 S1 v2 v10 -S9 v8 v7 v6) -> (v5 -S4 v3 v0 S1 v2 v10 v6 v7 v8 S9) -> (v7 v6 v10 v2 -S1 v0 v3 S4 v5 v8 S9) -> (v2 -S1 v0 v3 S4 v5 v8 S9 v10 v6 v7) -> (v0 S1 v2 v3 S4 v5 v8 S9 v10 v6 v7)
+   case Lend-long cross inside item6 L0 R0:
+      #29 X=(v0 S1 v2 v3 v4 v5 v6 v7 v8)  X'=(v0 S1 v2 v5 v6 v7 v8 v3 v4)  E=0~7,2~3,2~5,3~4,3~8,4~5,5~6,6~7,6~8,7~8
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7 v8) -> (v6 v5 v4 v3 v2 -S1 v0 v7 v8) -> (v2 -S1 v0 v7 v8 v3 v4 v5 v6) -> (v4 v3 v8 v7 v0 S1 v2 v5 v6) -> (v0 S1 v2 v5 v6 v7 v8 v3 v4)
+   case Lend-long cross inside item6 L0 R1:
+      #30 X=(v0 S1 v2 v3 v4 v5 v6 v7 S8 v9)  X'=(v0 S1 v2 v5 v6 v7 S8 v9 v3 v4)  E=0~7,2~3,2~5,3~4,3~9,4~5,5~6,6~7,6~9
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7 S8 v9) -> (v6 v5 v4 v3 v2 -S1 v0 v7 S8 v9) -> (v2 -S1 v0 v7 S8 v9 v3 v4 v5 v6) -> (v4 v3 v9 -S8 v7 v0 S1 v2 v5 v6) -> (v0 S1 v2 v5 v6 v7 S8 v9 v3 v4)
+   case Lend-long cross inside item6 L1 R0:
+      #31 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 v9)  X'=(v0 S1 v2 v5 S6 v7 v8 v9 v3 v4)  E=0~8,2~3,2~5,3~4,3~9,4~5,7~8,7~9,8~9
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 v9) -> (v7 -S6 v5 v4 v3 v2 -S1 v0 v8 v9) -> (v2 -S1 v0 v8 v9 v3 v4 v5 S6 v7) -> (v4 v3 v9 v8 v0 S1 v2 v5 S6 v7) -> (v0 S1 v2 v5 S6 v7 v8 v9 v3 v4)
+   case Lend-long cross inside item6 L1 R1:
+      #32 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 S1 v2 v5 S6 v7 v8 S9 v10 v3 v4)  E=0~8,2~3,2~5,3~4,3~10,4~5,7~8,7~10
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10) -> (v7 -S6 v5 v4 v3 v2 -S1 v0 v8 S9 v10) -> (v2 -S1 v0 v8 S9 v10 v3 v4 v5 S6 v7) -> (v4 v3 v10 -S9 v8 v0 S1 v2 v5 S6 v7) -> (v0 S1 v2 v5 S6 v7 v8 S9 v10 v3 v4)
+====================================================================================================
+block pattern ((0, 1), (2, 1), (1, 1)) shapes ('SL', 'FSL', 'FSL'): split depth 1, 1 split nodes
+#1 X=(S0 v1 v2 S3 v4 v5 S6 v7)  X'=(S0 v1 v5 S6 v7 v2 S3 v4)  E=1~2,1~5,2~7,4~5
+   LEMMA 1 on Y=(S0 v1 v2 S3 v4 v5 S6 v7) with c=A, c'=v7  (45 cases)
+   case Lend-single cross gap1 v/v:
+      #2 X=(v0 v1 v2 S3 v4 v5 S6 v7)  X'=(v0 v1 v5 S6 v7 v2 S3 v4)  E=0~1,0~7,1~2,1~5,2~7,4~5
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7) -> (v1 v0 v7 -S6 v5 v4 -S3 v2) -> (v1 v0 v7 v2 S3 v4 v5 S6) -> (v4 -S3 v2 v7 v0 v1 v5 S6) -> (v0 v1 v5 S6 v7 v2 S3 v4)
+   case Lend-single cross gap2 v/v:
+      #3 X=(v0 v1 v2 S3 v4 v5 S6 v7)  X'=(v0 v1 v5 S6 v7 v2 S3 v4)  E=0~1,0~2,1~2,1~5,1~7,2~7,4~5
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7) -> (v1 v0 v2 S3 v4 v5 S6 v7) -> (v4 -S3 v2 v0 v1 v5 S6 v7) -> (v0 v1 v5 S6 v7 v2 S3 v4)
+   case Lend-single cross gap3 v/single:
+      #4 X=(v0 v1 v2 v3 v4 v5 S6 v7)  X'=(v0 v1 v5 S6 v7 v2 v3 v4)  E=0~1,0~3,1~2,1~5,2~3,2~7,3~4,4~5
+         chain: (v0 v1 v2 v3 v4 v5 S6 v7) -> (v0 v1 v2 v7 -S6 v5 v4 v3) -> (v1 v0 v3 v4 v5 S6 v7 v2) -> (v2 v7 -S6 v5 v1 v0 v3 v4) -> (v0 v1 v5 S6 v7 v2 v3 v4)
+   case Lend-single cross gap3 v/long:
+      #5 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 v1 v6 S7 v8 v2 v3 S4 v5)  E=0~1,0~3,1~2,1~6,2~3,2~8,5~6
+         chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8) -> (v0 v1 v2 v8 -S7 v6 v5 -S4 v3) -> (v1 v0 v3 S4 v5 v6 S7 v8 v2) -> (v2 v8 -S7 v6 v1 v0 v3 S4 v5) -> (v0 v1 v6 S7 v8 v2 v3 S4 v5)
+   case Lend-single cross gap4 single/v:
+      #6 X=(v0 v1 v2 v3 v4 v5 S6 v7)  X'=(v0 v1 v5 S6 v7 v2 v3 v4)  E=0~1,0~4,1~2,1~5,2~3,2~7,3~4,3~7,4~5
+         chain: (v0 v1 v2 v3 v4 v5 S6 v7) -> (v0 v1 v2 v7 -S6 v5 v4 v3) -> (v3 v4 v0 v1 v2 v7 -S6 v5) -> (v1 v0 v4 v3 v2 v7 -S6 v5) -> (v0 v1 v5 S6 v7 v2 v3 v4)
+   case Lend-single cross gap4 long/v:
+      #7 X=(v0 v1 v2 S3 v4 v5 v6 S7 v8)  X'=(v0 v1 v6 S7 v8 v2 S3 v4 v5)  E=0~1,0~5,1~2,1~6,2~8,4~5,4~8,5~6
+         chain: (v0 v1 v2 S3 v4 v5 v6 S7 v8) -> (v0 v1 v2 v8 -S7 v6 v5 v4 -S3) -> (S3 v4 v5 v0 v1 v2 v8 -S7 v6) -> (v1 v0 v5 v4 -S3 v2 v8 -S7 v6) -> (v0 v1 v6 S7 v8 v2 S3 v4 v5)
+   case Lend-single cross gap5 v/v:
+      #8 X=(v0 v1 v2 S3 v4 v5 S6 v7)  X'=(v0 v1 v5 S6 v7 v2 S3 v4)  E=0~1,0~5,1~2,1~5,2~7,4~5,4~7
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7) -> (v0 v1 v2 S3 v4 v7 -S6 v5) -> (v0 v1 v5 S6 v7 v4 -S3 v2) -> (v0 v1 v5 S6 v7 v2 S3 v4)
+   case Lend-single cross gap6 v/single:
+      #9 X=(v0 v1 v2 S3 v4 v5 v6 v7)  X'=(v0 v1 v5 v6 v7 v2 S3 v4)  E=0~1,0~6,1~2,1~5,2~7,4~5,5~6,5~7,6~7
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7) -> (v5 v4 -S3 v2 v1 v0 v6 v7) -> (v1 v0 v6 v7 v2 S3 v4 v5) -> (v0 v1 v5 v4 -S3 v2 v7 v6) -> (v0 v1 v5 v6 v7 v2 S3 v4)
+   case Lend-single cross gap6 v/long:
+      #10 X=(v0 v1 v2 S3 v4 v5 v6 S7 v8)  X'=(v0 v1 v5 v6 S7 v8 v2 S3 v4)  E=0~1,0~6,1~2,1~5,2~8,4~5,5~6,5~8
+         chain: (v0 v1 v2 S3 v4 v5 v6 S7 v8) -> (v5 v4 -S3 v2 v1 v0 v6 S7 v8) -> (v1 v0 v6 S7 v8 v2 S3 v4 v5) -> (v0 v1 v5 v4 -S3 v2 v8 -S7 v6) -> (v0 v1 v5 v6 S7 v8 v2 S3 v4)
+   case Lend-single cross gap7 single/v:
+      #11 X=(v0 v1 v2 S3 v4 v5 v6 v7)  X'=(v0 v1 v5 v6 v7 v2 S3 v4)  E=0~1,0~7,1~2,1~5,2~7,4~5,5~6,6~7
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7) -> (v1 v0 v7 v6 v5 v4 -S3 v2) -> (v1 v0 v7 v2 S3 v4 v5 v6) -> (v4 -S3 v2 v7 v0 v1 v5 v6) -> (v0 v1 v5 v6 v7 v2 S3 v4)
+   case Lend-single cross gap7 long/v:
+      #12 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8)  X'=(v0 v1 v5 S6 v7 v8 v2 S3 v4)  E=0~1,0~8,1~2,1~5,2~8,4~5,7~8
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8) -> (v1 v0 v8 v7 -S6 v5 v4 -S3 v2) -> (v1 v0 v8 v2 S3 v4 v5 S6 v7) -> (v4 -S3 v2 v8 v0 v1 v5 S6 v7) -> (v0 v1 v5 S6 v7 v8 v2 S3 v4)
+   case Lend-single cross inside item3 L0 R0:
+      #13 X=(v0 v1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 v1 v6 S7 v8 v2 v3 v4 v5)  E=0~1,0~4,1~2,1~6,2~3,2~8,3~4,3~8,4~5,5~6
+         chain: (v0 v1 v2 v3 v4 v5 v6 S7 v8) -> (v3 v2 v1 v0 v4 v5 v6 S7 v8) -> (v1 v0 v4 v5 v6 S7 v8 v2 v3) -> (v3 v2 v8 -S7 v6 v1 v0 v4 v5) -> (v0 v1 v6 S7 v8 v2 v3 v4 v5)
+   case Lend-single cross inside item3 L0 R1:
+      #14 X=(v0 v1 v2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 v1 v7 S8 v9 v2 v3 v4 S5 v6)  E=0~1,0~4,1~2,1~7,2~3,2~9,3~4,3~9,6~7
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7 S8 v9) -> (v3 v2 v1 v0 v4 S5 v6 v7 S8 v9) -> (v1 v0 v4 S5 v6 v7 S8 v9 v2 v3) -> (v3 v2 v9 -S8 v7 v1 v0 v4 S5 v6) -> (v0 v1 v7 S8 v9 v2 v3 v4 S5 v6)
+   case Lend-single cross inside item3 L1 R0:
+      #15 X=(v0 v1 v2 S3 v4 v5 v6 v7 S8 v9)  X'=(v0 v1 v7 S8 v9 v2 S3 v4 v5 v6)  E=0~1,0~5,1~2,1~7,2~9,4~5,4~9,5~6,6~7
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7 S8 v9) -> (v4 -S3 v2 v1 v0 v5 v6 v7 S8 v9) -> (v1 v0 v5 v6 v7 S8 v9 v2 S3 v4) -> (v4 -S3 v2 v9 -S8 v7 v1 v0 v5 v6) -> (v0 v1 v7 S8 v9 v2 S3 v4 v5 v6)
+   case Lend-single cross inside item3 L1 R1:
+      #16 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 v1 v8 S9 v10 v2 S3 v4 v5 S6 v7)  E=0~1,0~5,1~2,1~8,2~10,4~5,4~10,7~8
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10) -> (v4 -S3 v2 v1 v0 v5 S6 v7 v8 S9 v10) -> (v1 v0 v5 S6 v7 v8 S9 v10 v2 S3 v4) -> (v4 -S3 v2 v10 -S9 v8 v1 v0 v5 S6 v7) -> (v0 v1 v8 S9 v10 v2 S3 v4 v5 S6 v7)
+   case Lend-single cross inside item6 L0 R0:
+      #17 X=(v0 v1 v2 S3 v4 v5 v6 v7 v8)  X'=(v0 v1 v5 v6 v7 v8 v2 S3 v4)  E=0~1,0~7,1~2,1~5,2~8,4~5,5~6,6~7,6~8,7~8
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7 v8) -> (v6 v5 v4 -S3 v2 v1 v0 v7 v8) -> (v1 v0 v7 v8 v2 S3 v4 v5 v6) -> (v4 -S3 v2 v8 v7 v0 v1 v5 v6) -> (v0 v1 v5 v6 v7 v8 v2 S3 v4)
+   case Lend-single cross inside item6 L0 R1:
+      #18 X=(v0 v1 v2 S3 v4 v5 v6 v7 S8 v9)  X'=(v0 v1 v5 v6 v7 S8 v9 v2 S3 v4)  E=0~1,0~7,1~2,1~5,2~9,4~5,5~6,6~7,6~9
+         chain: (v0 v1 v2 S3 v4 v5 v6 v7 S8 v9) -> (v6 v5 v4 -S3 v2 v1 v0 v7 S8 v9) -> (v1 v0 v7 S8 v9 v2 S3 v4 v5 v6) -> (v4 -S3 v2 v9 -S8 v7 v0 v1 v5 v6) -> (v0 v1 v5 v6 v7 S8 v9 v2 S3 v4)
+   case Lend-single cross inside item6 L1 R0:
+      #19 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 v9)  X'=(v0 v1 v5 S6 v7 v8 v9 v2 S3 v4)  E=0~1,0~8,1~2,1~5,2~9,4~5,7~8,7~9,8~9
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 v9) -> (v7 -S6 v5 v4 -S3 v2 v1 v0 v8 v9) -> (v1 v0 v8 v9 v2 S3 v4 v5 S6 v7) -> (v4 -S3 v2 v9 v8 v0 v1 v5 S6 v7) -> (v0 v1 v5 S6 v7 v8 v9 v2 S3 v4)
+   case Lend-single cross inside item6 L1 R1:
+      #20 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 v1 v5 S6 v7 v8 S9 v10 v2 S3 v4)  E=0~1,0~8,1~2,1~5,2~10,4~5,7~8,7~10
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10) -> (v7 -S6 v5 v4 -S3 v2 v1 v0 v8 S9 v10) -> (v1 v0 v8 S9 v10 v2 S3 v4 v5 S6 v7) -> (v4 -S3 v2 v10 -S9 v8 v0 v1 v5 S6 v7) -> (v0 v1 v5 S6 v7 v8 S9 v10 v2 S3 v4)
+   case Lend-long cross gap1 v/single:
+      #21 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 v1 v2 v6 S7 v8 v3 S4 v5)  E=0~1,0~8,1~2,2~3,2~6,3~8,5~6
+         chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8) -> (v2 v1 v0 v8 -S7 v6 v5 -S4 v3) -> (v2 v1 v0 v8 v3 S4 v5 v6 S7) -> (v5 -S4 v3 v8 v0 v1 v2 v6 S7) -> (v0 v1 v2 v6 S7 v8 v3 S4 v5)
+   case Lend-long cross gap1 v/long:
+      #22 X=(v0 v1 S2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 v1 S2 v3 v7 S8 v9 v4 S5 v6)  E=0~1,0~9,3~4,3~7,4~9,6~7
+         chain: (v0 v1 S2 v3 v4 S5 v6 v7 S8 v9) -> (v3 -S2 v1 v0 v9 -S8 v7 v6 -S5 v4) -> (v3 -S2 v1 v0 v9 v4 S5 v6 v7 S8) -> (v6 -S5 v4 v9 v0 v1 S2 v3 v7 S8) -> (v0 v1 S2 v3 v7 S8 v9 v4 S5 v6)
+   case Lend-long cross gap2 single/v:
+      #23 X=(v0 v1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 v1 v2 v6 S7 v8 v3 S4 v5)  E=0~1,0~2,1~2,1~8,2~3,2~6,3~8,5~6
+         chain: (v0 v1 v2 v3 S4 v5 v6 S7 v8) -> (v0 v1 v8 -S7 v6 v5 -S4 v3 v2) -> (v2 v0 v1 v8 -S7 v6 v5 -S4 v3) -> (v2 v0 v1 v8 v3 S4 v5 v6 S7) -> (v5 -S4 v3 v8 v1 v0 v2 v6 S7) -> (v1 v0 v2 v6 S7 v8 v3 S4 v5) -> (v0 v1 v2 v6 S7 v8 v3 S4 v5)
+   case Lend-long cross gap2 long/v:
+      #24 X=(v0 S1 v2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 S1 v2 v3 v7 S8 v9 v4 S5 v6)  E=0~3,2~3,2~9,3~4,3~7,4~9,6~7
+         chain: (v0 S1 v2 v3 v4 S5 v6 v7 S8 v9) -> (v0 S1 v2 v9 -S8 v7 v6 -S5 v4 v3) -> (v3 v0 S1 v2 v9 -S8 v7 v6 -S5 v4) -> (v3 v0 S1 v2 v9 v4 S5 v6 v7 S8) -> (v6 -S5 v4 v9 v2 -S1 v0 v3 v7 S8) -> (v2 -S1 v0 v3 v7 S8 v9 v4 S5 v6) -> (v0 S1 v2 v3 v7 S8 v9 v4 S5 v6)
+   case Lend-long cross gap3 v/v:
+      #25 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 S1 v2 v6 S7 v8 v3 S4 v5)  E=0~3,2~3,2~6,2~8,3~8,5~6
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8) -> (v2 -S1 v0 v3 S4 v5 v6 S7 v8) -> (v5 -S4 v3 v0 S1 v2 v6 S7 v8) -> (v0 S1 v2 v6 S7 v8 v3 S4 v5)
+   case Lend-long cross gap4 v/single:
+      #26 X=(v0 S1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 S1 v2 v6 S7 v8 v3 v4 v5)  E=0~4,2~3,2~6,3~4,3~8,4~5,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6 S7 v8) -> (v0 S1 v2 v3 v8 -S7 v6 v5 v4) -> (v2 -S1 v0 v4 v5 v6 S7 v8 v3) -> (v3 v8 -S7 v6 v2 -S1 v0 v4 v5) -> (v0 S1 v2 v6 S7 v8 v3 v4 v5)
+   case Lend-long cross gap4 v/long:
+      #27 X=(v0 S1 v2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 S1 v2 v7 S8 v9 v3 v4 S5 v6)  E=0~4,2~3,2~7,3~4,3~9,6~7
+         chain: (v0 S1 v2 v3 v4 S5 v6 v7 S8 v9) -> (v0 S1 v2 v3 v9 -S8 v7 v6 -S5 v4) -> (v2 -S1 v0 v4 S5 v6 v7 S8 v9 v3) -> (v3 v9 -S8 v7 v2 -S1 v0 v4 S5 v6) -> (v0 S1 v2 v7 S8 v9 v3 v4 S5 v6)
+   case Lend-long cross gap5 single/v:
+      #28 X=(v0 S1 v2 v3 v4 v5 v6 S7 v8)  X'=(v0 S1 v2 v6 S7 v8 v3 v4 v5)  E=0~5,2~3,2~6,3~4,3~8,4~5,4~8,5~6
+         chain: (v0 S1 v2 v3 v4 v5 v6 S7 v8) -> (v0 S1 v2 v3 v8 -S7 v6 v5 v4) -> (v4 v5 v0 S1 v2 v3 v8 -S7 v6) -> (v2 -S1 v0 v5 v4 v3 v8 -S7 v6) -> (v0 S1 v2 v6 S7 v8 v3 v4 v5)
+   case Lend-long cross gap5 long/v:
+      #29 X=(v0 S1 v2 v3 S4 v5 v6 v7 S8 v9)  X'=(v0 S1 v2 v7 S8 v9 v3 S4 v5 v6)  E=0~6,2~3,2~7,3~9,5~6,5~9,6~7
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 S8 v9) -> (v0 S1 v2 v3 v9 -S8 v7 v6 v5 -S4) -> (S4 v5 v6 v0 S1 v2 v3 v9 -S8 v7) -> (v2 -S1 v0 v6 v5 -S4 v3 v9 -S8 v7) -> (v0 S1 v2 v7 S8 v9 v3 S4 v5 v6)
+   case Lend-long cross gap6 v/v:
+      #30 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8)  X'=(v0 S1 v2 v6 S7 v8 v3 S4 v5)  E=0~6,2~3,2~6,3~8,5~6,5~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8) -> (v0 S1 v2 v3 S4 v5 v8 -S7 v6) -> (v0 S1 v2 v6 S7 v8 v5 -S4 v3) -> (v0 S1 v2 v6 S7 v8 v3 S4 v5)
+   case Lend-long cross gap7 v/single:
+      #31 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8)  X'=(v0 S1 v2 v6 v7 v8 v3 S4 v5)  E=0~7,2~3,2~6,3~8,5~6,6~7,6~8,7~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8) -> (v6 v5 -S4 v3 v2 -S1 v0 v7 v8) -> (v2 -S1 v0 v7 v8 v3 S4 v5 v6) -> (v0 S1 v2 v6 v5 -S4 v3 v8 v7) -> (v0 S1 v2 v6 v7 v8 v3 S4 v5)
+   case Lend-long cross gap7 v/long:
+      #32 X=(v0 S1 v2 v3 S4 v5 v6 v7 S8 v9)  X'=(v0 S1 v2 v6 v7 S8 v9 v3 S4 v5)  E=0~7,2~3,2~6,3~9,5~6,6~7,6~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 S8 v9) -> (v6 v5 -S4 v3 v2 -S1 v0 v7 S8 v9) -> (v2 -S1 v0 v7 S8 v9 v3 S4 v5 v6) -> (v0 S1 v2 v6 v5 -S4 v3 v9 -S8 v7) -> (v0 S1 v2 v6 v7 S8 v9 v3 S4 v5)
+   case Lend-long cross gap8 single/v:
+      #33 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8)  X'=(v0 S1 v2 v6 v7 v8 v3 S4 v5)  E=0~8,2~3,2~6,3~8,5~6,6~7,7~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8) -> (v2 -S1 v0 v8 v7 v6 v5 -S4 v3) -> (v2 -S1 v0 v8 v3 S4 v5 v6 v7) -> (v5 -S4 v3 v8 v0 S1 v2 v6 v7) -> (v0 S1 v2 v6 v7 v8 v3 S4 v5)
+   case Lend-long cross gap8 long/v:
+      #34 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9)  X'=(v0 S1 v2 v6 S7 v8 v9 v3 S4 v5)  E=0~9,2~3,2~6,3~9,5~6,8~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9) -> (v2 -S1 v0 v9 v8 -S7 v6 v5 -S4 v3) -> (v2 -S1 v0 v9 v3 S4 v5 v6 S7 v8) -> (v5 -S4 v3 v9 v0 S1 v2 v6 S7 v8) -> (v0 S1 v2 v6 S7 v8 v9 v3 S4 v5)
+   case Lend-long cross inside item1 L0 R0:
+      #35 X=(v0 v1 v2 v3 v4 S5 v6 v7 S8 v9)  X'=(v0 v1 v2 v3 v7 S8 v9 v4 S5 v6)  E=0~1,0~2,1~2,1~9,2~3,3~4,3~7,4~9,6~7
+         chain: (v0 v1 v2 v3 v4 S5 v6 v7 S8 v9) -> (v0 v1 v9 -S8 v7 v6 -S5 v4 v3 v2) -> (v3 v2 v0 v1 v9 -S8 v7 v6 -S5 v4) -> (v3 v2 v0 v1 v9 v4 S5 v6 v7 S8) -> (v6 -S5 v4 v9 v1 v0 v2 v3 v7 S8) -> (v1 v0 v2 v3 v7 S8 v9 v4 S5 v6) -> (v0 v1 v2 v3 v7 S8 v9 v4 S5 v6)
+   case Lend-long cross inside item1 L0 R1:
+      #36 X=(v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 v1 v2 S3 v4 v8 S9 v10 v5 S6 v7)  E=0~1,0~2,1~2,1~10,4~5,4~8,5~10,7~8
+         chain: (v0 v1 v2 S3 v4 v5 S6 v7 v8 S9 v10) -> (v0 v1 v10 -S9 v8 v7 -S6 v5 v4 -S3 v2) -> (v4 -S3 v2 v0 v1 v10 -S9 v8 v7 -S6 v5) -> (v4 -S3 v2 v0 v1 v10 v5 S6 v7 v8 S9) -> (v7 -S6 v5 v10 v1 v0 v2 S3 v4 v8 S9) -> (v1 v0 v2 S3 v4 v8 S9 v10 v5 S6 v7) -> (v0 v1 v2 S3 v4 v8 S9 v10 v5 S6 v7)
+   case Lend-long cross inside item1 L1 R0:
+      #37 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 S1 v2 v3 v4 v8 S9 v10 v5 S6 v7)  E=0~3,2~3,2~10,3~4,4~5,4~8,5~10,7~8
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10) -> (v0 S1 v2 v10 -S9 v8 v7 -S6 v5 v4 v3) -> (v4 v3 v0 S1 v2 v10 -S9 v8 v7 -S6 v5) -> (v4 v3 v0 S1 v2 v10 v5 S6 v7 v8 S9) -> (v7 -S6 v5 v10 v2 -S1 v0 v3 v4 v8 S9) -> (v2 -S1 v0 v3 v4 v8 S9 v10 v5 S6 v7) -> (v0 S1 v2 v3 v4 v8 S9 v10 v5 S6 v7)
+   case Lend-long cross inside item1 L1 R1:
+      #38 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 S1 v2 v3 S4 v5 v9 S10 v11 v6 S7 v8)  E=0~3,2~3,2~11,5~6,5~9,6~11,8~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11) -> (v0 S1 v2 v11 -S10 v9 v8 -S7 v6 v5 -S4 v3) -> (v5 -S4 v3 v0 S1 v2 v11 -S10 v9 v8 -S7 v6) -> (v5 -S4 v3 v0 S1 v2 v11 v6 S7 v8 v9 S10) -> (v8 -S7 v6 v11 v2 -S1 v0 v3 S4 v5 v9 S10) -> (v2 -S1 v0 v3 S4 v5 v9 S10 v11 v6 S7 v8) -> (v0 S1 v2 v3 S4 v5 v9 S10 v11 v6 S7 v8)
+   case Lend-long cross inside item4 L0 R0:
+      #39 X=(v0 S1 v2 v3 v4 v5 v6 v7 S8 v9)  X'=(v0 S1 v2 v7 S8 v9 v3 v4 v5 v6)  E=0~5,2~3,2~7,3~4,3~9,4~5,4~9,5~6,6~7
+         chain: (v0 S1 v2 v3 v4 v5 v6 v7 S8 v9) -> (v4 v3 v2 -S1 v0 v5 v6 v7 S8 v9) -> (v2 -S1 v0 v5 v6 v7 S8 v9 v3 v4) -> (v4 v3 v9 -S8 v7 v2 -S1 v0 v5 v6) -> (v0 S1 v2 v7 S8 v9 v3 v4 v5 v6)
+   case Lend-long cross inside item4 L0 R1:
+      #40 X=(v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10)  X'=(v0 S1 v2 v8 S9 v10 v3 v4 v5 S6 v7)  E=0~5,2~3,2~8,3~4,3~10,4~5,4~10,7~8
+         chain: (v0 S1 v2 v3 v4 v5 S6 v7 v8 S9 v10) -> (v4 v3 v2 -S1 v0 v5 S6 v7 v8 S9 v10) -> (v2 -S1 v0 v5 S6 v7 v8 S9 v10 v3 v4) -> (v4 v3 v10 -S9 v8 v2 -S1 v0 v5 S6 v7) -> (v0 S1 v2 v8 S9 v10 v3 v4 v5 S6 v7)
+   case Lend-long cross inside item4 L1 R0:
+      #41 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10)  X'=(v0 S1 v2 v8 S9 v10 v3 S4 v5 v6 v7)  E=0~6,2~3,2~8,3~10,5~6,5~10,6~7,7~8
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10) -> (v5 -S4 v3 v2 -S1 v0 v6 v7 v8 S9 v10) -> (v2 -S1 v0 v6 v7 v8 S9 v10 v3 S4 v5) -> (v5 -S4 v3 v10 -S9 v8 v2 -S1 v0 v6 v7) -> (v0 S1 v2 v8 S9 v10 v3 S4 v5 v6 v7)
+   case Lend-long cross inside item4 L1 R1:
+      #42 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 S1 v2 v9 S10 v11 v3 S4 v5 v6 S7 v8)  E=0~6,2~3,2~9,3~11,5~6,5~11,8~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11) -> (v5 -S4 v3 v2 -S1 v0 v6 S7 v8 v9 S10 v11) -> (v2 -S1 v0 v6 S7 v8 v9 S10 v11 v3 S4 v5) -> (v5 -S4 v3 v11 -S10 v9 v2 -S1 v0 v6 S7 v8) -> (v0 S1 v2 v9 S10 v11 v3 S4 v5 v6 S7 v8)
+   case Lend-long cross inside item7 L0 R0:
+      #43 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 v9)  X'=(v0 S1 v2 v6 v7 v8 v9 v3 S4 v5)  E=0~8,2~3,2~6,3~9,5~6,6~7,7~8,7~9,8~9
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 v9) -> (v7 v6 v5 -S4 v3 v2 -S1 v0 v8 v9) -> (v2 -S1 v0 v8 v9 v3 S4 v5 v6 v7) -> (v5 -S4 v3 v9 v8 v0 S1 v2 v6 v7) -> (v0 S1 v2 v6 v7 v8 v9 v3 S4 v5)
+   case Lend-long cross inside item7 L0 R1:
+      #44 X=(v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10)  X'=(v0 S1 v2 v6 v7 v8 S9 v10 v3 S4 v5)  E=0~8,2~3,2~6,3~10,5~6,6~7,7~8,7~10
+         chain: (v0 S1 v2 v3 S4 v5 v6 v7 v8 S9 v10) -> (v7 v6 v5 -S4 v3 v2 -S1 v0 v8 S9 v10) -> (v2 -S1 v0 v8 S9 v10 v3 S4 v5 v6 v7) -> (v5 -S4 v3 v10 -S9 v8 v0 S1 v2 v6 v7) -> (v0 S1 v2 v6 v7 v8 S9 v10 v3 S4 v5)
+   case Lend-long cross inside item7 L1 R0:
+      #45 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10)  X'=(v0 S1 v2 v6 S7 v8 v9 v10 v3 S4 v5)  E=0~9,2~3,2~6,3~10,5~6,8~9,8~10,9~10
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 v10) -> (v8 -S7 v6 v5 -S4 v3 v2 -S1 v0 v9 v10) -> (v2 -S1 v0 v9 v10 v3 S4 v5 v6 S7 v8) -> (v5 -S4 v3 v10 v9 v0 S1 v2 v6 S7 v8) -> (v0 S1 v2 v6 S7 v8 v9 v10 v3 S4 v5)
+   case Lend-long cross inside item7 L1 R1:
+      #46 X=(v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11)  X'=(v0 S1 v2 v6 S7 v8 v9 S10 v11 v3 S4 v5)  E=0~9,2~3,2~6,3~11,5~6,8~9,8~11
+         chain: (v0 S1 v2 v3 S4 v5 v6 S7 v8 v9 S10 v11) -> (v8 -S7 v6 v5 -S4 v3 v2 -S1 v0 v9 S10 v11) -> (v2 -S1 v0 v9 S10 v11 v3 S4 v5 v6 S7 v8) -> (v5 -S4 v3 v11 -S10 v9 v0 S1 v2 v6 S7 v8) -> (v0 S1 v2 v6 S7 v8 v9 S10 v11 v3 S4 v5)

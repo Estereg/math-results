@@ -1,0 +1,846 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{keylemma}{Key Lemma}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{corB}{Corollary B}
+\newtheorem*{thmC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\Pe}{\mathcal{P}_e}
+\newcommand{\eqF}{\approx_F}
+\newcommand{\Exits}{\operatorname{Exits}}
+\newcommand{\rev}[1]{#1^{\mathsf R}}
+\newcommand{\adj}{\sim}
+\newcommand{\nadj}{\not\sim}
+
+\title[Backbite connectivity at minimum degree $n/2$]{Backbite connectivity of Hamiltonian paths at minimum degree $n/2$: a computer-assisted proof of a conjecture of Kazazi}
+
+\author{Estereg (direction) and AI systems}
+\address{Repository \texttt{math-results}, directory \texttt{kazazi-backbite-conjecture}}
+\thanks{This work was produced by AI systems (Claude models, Anthropic) directed by the repository owner (Estereg). It has \emph{not} been peer reviewed. See Section~\ref{sec:limitations}.}
+
+\date{27 November 2026; Section~\ref{sec:L3} and Appendix~\ref{app:chains} added 28 November 2026}
+
+\begin{document}
+
+\begin{abstract}
+A backbite on a Hamiltonian path $w_1\cdots w_n$ of a graph $G$ adds an edge $w_1w_k$ ($k\ge 3$) of $G$ and deletes $w_{k-1}w_k$. Kazazi (arXiv:2610.05068) proved that the backbite reconfiguration graph $R(G)$ of the Hamiltonian paths is connected when $G$ contains the square of a Hamiltonian path, hence when $\delta(G)\ge\lceil(2n-1)/3\rceil$, and conjectured that $\delta(G)\ge n/2$ suffices (Conjecture~7.8). We give a computer-assisted proof of this conjecture, and of the stronger statement under Ore's condition $d(x)+d(y)\ge n$ for all non-adjacent $x\ne y$.
+
+The proof is an induction on the number of non-edges. Its human part rests on a crossing lemma that holds for \emph{every} pair of vertices and \emph{every} ordering of the vertex set. It reduces the inductive step to a Key Lemma about Hamiltonian paths that differ in at most four edges. We prove that the Key Lemma splits into finitely many symbolic statements (``worlds''). Each world has a derivation of depth at most three in a small, sound calculus of block backbites and case splits by the crossing lemma. The $3304$ derivations were found by computer search and are checked by two independently written verifiers.
+
+We also show that, for graphs with $\delta\ge n/2$, the theorem is equivalent to a local statement (L3): any two Hamiltonian paths that differ in at most three edges are connected by backbites. The reduction to (L3) holds in every graph, and its proof is a finite table that can be checked by hand. A second certificate, for (L3) itself, is about $25$ times smaller than the first one. It gives a second computer-assisted proof, which is not formalized. We record sharpness data and open problems.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $G$ be a finite simple graph on $n$ vertices. A \emph{backbite} on a Hamiltonian path $H=w_1w_2\cdots w_n$ of $G$ chooses an end, say $w_1$, and an index $k\ge 3$ with $w_1w_k\in E(G)$. It adds the edge $w_1w_k$ and deletes $w_{k-1}w_k$. The result
+\[
+  w_{k-1}w_{k-2}\cdots w_1\,w_k w_{k+1}\cdots w_n
+\]
+is again a Hamiltonian path. Backbites at $w_n$ are defined symmetrically. The \emph{reconfiguration graph} $R(G)$ has the Hamiltonian paths of $G$ as vertices, where a path and its reversal are the same vertex. Two paths are adjacent when one backbite turns one into the other. The move comes from Monte Carlo simulation of lattice polymers~\cite{Mansfield,OFJK}, and it is the rotation of P\'osa's rotation--extension method. Oberdorf, Ferguson, Jacobsen and Kondev used it to sample compact polymers and noted that its ergodicity was not known~\cite{OFJK}.
+
+Kazazi~\cite{Kazazi} proved that $R(G)$ is connected, with diameter $O(n^2)$, whenever $G$ contains the square of a Hamiltonian path as a spanning subgraph. By a theorem of Fan and Kierstead on square-paths (cited in~\cite{Kazazi}), this includes every graph with $\delta(G)\ge\lceil (2n-1)/3\rceil$. He also constructed, for every $n\ge 8$ and $1\le m\le\lfloor n/2\rfloor-3$, graphs with $\kappa=\lambda=\delta=m$ and disconnected $R(G)$. He conjectured:
+
+\begin{conjecture}[Kazazi~{\cite[Conjecture 7.8]{Kazazi}}]\label{conj}
+Let $G$ be a graph on $n$ vertices with minimum degree at least $n/2$. Then $R(G)$ is connected, that is, any two Hamiltonian paths of $G$ can be reconfigured into one another by a sequence of backbite moves.
+\end{conjecture}
+
+Kazazi credits Alan Sokal with posing the question~\cite{Kazazi}. An asymptotic version was proved very recently, in a public repository by another group~\cite{Arma}: $\delta(G)\ge(1/2+\gamma)n$ suffices for $n\ge n_0(\gamma)$. That work also verifies the conjecture for $n\le 12$, and it states that the exact conjecture remains open.
+
+\begin{theorem}[main result; computer-assisted]\label{thm:main}
+Let $G$ be a graph on $n$ vertices such that $d(x)+d(y)\ge n$ for every two distinct non-adjacent vertices $x,y$. Then $R(G)$ is connected. In particular Conjecture~\ref{conj} holds.
+\end{theorem}
+
+\subsection*{What is proved by hand and what by computer}
+Sections~\ref{sec:prelim}--\ref{sec:reduction} are a complete human proof that Theorem~\ref{thm:main} follows from a finite list of symbolic statements, the root worlds of Section~\ref{sec:reduction}. The proof that these statements hold is a set of $3304$ derivation trees for the Dirac case, and another $3304$ for the Ore case. They are written in the calculus of Section~\ref{sec:calculus}, whose soundness we prove. The trees were found by computer search and checked by two independently written programs. The finite part of the reduction (Lemma~\ref{lem:R4}) is a separate exhaustive computation. Section~\ref{sec:checks} lists precisely what each program checks. Theorem~\ref{thm:main} and its Dirac case (Conjecture~\ref{conj}) are also formalized in Lean~4 with Mathlib, including the reduction and both sets of certificates (Section~\ref{sec:lean}).
+
+Section~\ref{sec:L3} gives a second proof with a smaller computer part. It proves by hand, with a finite table, that in every graph the Key Lemma follows from (L3). It then proves (L3) for Dirac and Ore graphs with a certificate that has $69$ applications of the crossing lemma. The original certificate has $2102$. The second proof is checked by two Python programs. It is not formalized in Lean.
+
+\subsection*{Context}
+Reconfiguration of Hamiltonian cycles by \emph{switches} (replacing $k$ cycle edges by $k$ non-cycle edges) is PSPACE-complete for $k=2$ in general graphs (Takaoka~\cite{Takaoka}). Kleer, Patel and Stroh~\cite{KPS} proved that switches of size at most $10$ connect the Hamiltonian cycles of every graph with $\delta(G)\ge n/2+7$. They also showed that $2$-switches do not suffice for all graphs with $\delta(G)>n/2$. For Hamiltonian paths in rectangular grid graphs see Nishat, Srinivasan and Whitesides~\cite{NSW} and Kazazi's thesis~\cite{KazaziThesis}. Our method uses neither a canonical path, as in~\cite{Kazazi}, nor a switch chain. It deletes edges one at a time from $K_n$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $x\adj y$ means adjacency and $\rev{S}$ is the reversal of a sequence $S$. We write $P\eqF Q$ if $P,Q$ lie in the same component of $R(F)$. Paths are taken up to reversal.
+
+\begin{enumerate}[label=(F\arabic*)]
+\item Backbites are invertible: after the backbite with target $w_k$, the backbite at the new end $w_{k-1}$ with target $w_k$ restores the path. Hence $\eqF$ is an equivalence relation.
+\item \emph{Rotation.} Let $P=(w_1,\dots,w_n)$ with $n\ge 3$ and $w_1\adj w_n$. Then for every $t$
+\[(w_{t+1},\dots,w_n,w_1,\dots,w_t)\eqF P.\] Indeed, the backbite at $w_n$ with target $w_1$ gives $(w_1,w_n,\dots,w_2)$, which is the reversal of $(w_2,\dots,w_n,w_1)$; now iterate.
+\item If a backbite turns $P$ into $P'$, then $E(P')=E(P)-f+g$ for an edge $f$ of $P$ and an edge $g$ of $G$ not in $P$.
+\end{enumerate}
+
+\begin{lemma}[crossing lemma]\label{lem:crossing}
+Let $F$ be a graph on $n$ vertices, let $y_1,\dots,y_n$ be any ordering of $V(F)$, and let $c,c'$ be vertices with $d(c)+d(c')\ge n$. The case $c=c'$ is allowed, and then the hypothesis is $2d(c)\ge n$. Then at least one of the following holds:
+\begin{enumerate}[label=($\alpha$),leftmargin=3em]
+\item[($\alpha$)] $c\adj y_1$;
+\item[($\beta$)] $c'\adj y_n$;
+\item[($\gamma$)] $c\adj y_{i+1}$ and $c'\adj y_i$ for some $1\le i\le n-1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose ($\alpha$) and ($\beta$) fail. Every neighbour of $c$ is some $y_{i+1}$ with $1\le i\le n-1$, so $I=\{i\in[1,n-1]: c\adj y_{i+1}\}$ has $d(c)$ elements. Similarly $I'=\{i\in[1,n-1]:c'\adj y_i\}$ has $d(c')$ elements. Since $d(c)+d(c')\ge n>n-1$, the sets $I$ and $I'$ meet.
+\end{proof}
+
+For $c=y_1$ and $c'=y_n$ on a Hamiltonian path this is the classical P\'osa--Ore crossing. The point of Lemma~\ref{lem:crossing} is that it holds for \emph{all} pairs and \emph{all} orderings. If $\delta(F)\ge n/2$ it applies to every pair, including $c=c'$. Under Ore's condition it applies to every pair of distinct non-adjacent vertices.
+
+\begin{lemma}\label{lem:Kn}
+$R(K_n)$ is connected.
+\end{lemma}
+\begin{proof}
+For $n\le 2$ there is one path. Let $n\ge 3$, and fix $T=(t_1,\dots,t_n)$. Among all paths $\approx P$, in both orientations, choose one with the longest common prefix with $T$, say $(t_1,\dots,t_k,y_1,\dots,y_r)$, and suppose $r\ge 1$. Then $r\ge 2$, and $t_{k+1}=y_j$ with $j\ge 2$.
+
+If $k=0$: for $j<r$ the backbite at $y_1$ with target $y_{j+1}$ produces a path starting with $y_j=t_1$, and for $j=r$ the reversal starts with $t_1$. If $k\ge 1$ and $j=r$: the backbite at $y_r$ with target $t_k$ gives $(t_1,\dots,t_k,y_r,\dots,y_1)$. If $k\ge1$ and $2\le j<r$: the backbite at $y_r$ with target $y_{j-1}$ gives a path with the same prefix that ends in $y_j$, and the previous case applies. Each case contradicts maximality.
+\end{proof}
+
+\section{Exits and the edge-deletion step}\label{sec:exits}
+
+Fix a graph $F$ on $n\ge 3$ vertices and non-adjacent vertices $u,v$. Put $e=uv$ and $J=F+e$, and let $\Pe$ be the set of Hamiltonian paths of $J$ through $e$. Each $P\in\Pe$ is written in \emph{canonical orientation} $P=(p_1,\dots,p_n)$ with $u=p_m$ and $v=p_{m+1}$. All adjacencies below are in $F$.
+
+\begin{definition}[exits]\label{def:exit}
+An index $c\in\{0,\dots,n\}\setminus\{m\}$ is an \emph{exit index} of $P$ in two cases.
+\begin{itemize}
+\item $c<m$, $v\adj p_{c+1}$, and ($c=0$ or $u\adj p_c$). Then
+\[
+  E_c(P):=(p_1,\dots,p_c,\;p_m,p_{m-1},\dots,p_{c+1},\;p_{m+1},\dots,p_n).
+\]
+\item $c>m$, $u\adj p_c$, and ($c=n$ or $v\adj p_{c+1}$). Then
+\[
+  E_c(P):=(p_1,\dots,p_m,\;p_c,\dots,p_{m+1},\;p_{c+1},\dots,p_n).
+\]
+\end{itemize}
+$\Exits(P)$ is the set of these paths.
+\end{definition}
+
+Each $E_c(P)$ is a Hamiltonian path of $F$: its consecutive pairs are pairs of $P$ other than $(u,v)$, together with the required adjacencies. Since $u\nadj v$, the indices $m\pm1$ are never exit indices.
+
+\begin{lemma}\label{lem:exits}
+Suppose $d(u)+d(v)\ge n$. Then $\Exits(P)\neq\emptyset$ for every $P\in\Pe$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:crossing} to the ordering $(p_i)$ with $c=v$ and $c'=u$. Case ($\alpha$) gives the exit index $0$; here $p_1\ne u$, because $v\nadj u$. Case ($\beta$) gives $n$. Case ($\gamma$) gives an index $i\neq m$, since $v\nadj v$, and $i$ is an exit index.
+\end{proof}
+
+\emph{Mirror principle.} Put $\bar P=\rev P$, $\bar u=v$ and $\bar v=u$. Then $\bar P$ is in canonical orientation with $\bar m=n-m$. The index $c$ is an exit index of $P$ if and only if $n-c$ is an exit index of $\bar P$, and $E_{n-c}(\bar P)=\rev{E_c(P)}$. So $\Exits(P)$, as a set of vertices of $R(F)$, does not depend on which of $u,v$ is called $u$.
+
+\begin{remark}\label{rem:backbite-exits}
+A backbite of $P\in\Pe$ in $J$ that deletes $e$ is either the backbite at $p_1$ with target $v=p_{m+1}$, which gives $E_0(P)$, or the backbite at $p_n$ with target $u$, which gives $E_n(P)$. Conversely these exits, when they exist, arise in this way.
+\end{remark}
+
+\begin{keylemma}
+Assume $\delta(F)\ge n/2$, or more generally that $F$ satisfies Ore's condition. Let $P\in\Pe$, and let $2\le j\le n$ with $j\ne m+1$ and $p_1\adj p_j$ in $F$. Put $P'=(p_{j-1},\dots,p_1,p_j,\dots,p_n)$. For $j\ge 3$ this is the backbite at $p_1$ with target $p_j$; for $j=2$, $P'=P$. Then every exit of $P$ is $\eqF$ every exit of $P'$.
+\end{keylemma}
+
+Note that $P'\in\Pe$, because the deleted edge $p_{j-1}p_j$ is not $e$. Two consequences follow, using the mirror principle for backbites at $p_n$.
+
+\begin{enumerate}[label=(K\arabic*)]
+\item If a backbite in $J$ turns $P\in\Pe$ into $P'\in\Pe$, then every exit of $P$ is $\eqF$ every exit of $P'$. The added edge is not $e$, since $e\in P$, so it lies in $F$.
+\item Any two exits of the same $P$ are $\eqF$. If $m\ge2$, take $j=2$, which is allowed since $p_1p_2\in F$. If $m=1$, use $\bar P$, which has $\bar m=n-1\ge 2$.
+\end{enumerate}
+
+\begin{proposition}[edge deletion]\label{prop:edge}
+Let $F$ satisfy Ore's condition and let $u\nadj v$. If two Hamiltonian paths $Q,Q'$ of $F$ lie in the same component of $R(F+uv)$, then $Q\eqF Q'$.
+\end{proposition}
+\begin{proof}
+Let $Q=P_0,P_1,\dots,P_t=Q'$ be a walk in $R(J)$. Put $S_i=\{P_i\}$ if $P_i$ is a path of $F$, and $S_i=\Exits(P_i)$ otherwise. By Lemma~\ref{lem:exits} each $S_i$ is non-empty. It suffices to show that every element of $S_i$ is $\eqF$ every element of $S_{i+1}$. There are three cases.
+\begin{itemize}
+\item If $P_i$ and $P_{i+1}$ are both paths of $F$, the added edge lies on $P_{i+1}\subseteq F$, so the step is a backbite of $F$.
+\item If exactly one of them, say $P$, lies in $\Pe$, and the other, $Q^*$, does not, then the backbite between them deletes $e$. By~(F1) and~(F3) we may orient it from $P$ to $Q^*$. Then $Q^*\in\{E_0(P),E_n(P)\}\subseteq\Exits(P)$ by Remark~\ref{rem:backbite-exits}, and we conclude by~(K2).
+\item If both lie in $\Pe$, we conclude by~(K1). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from the Key Lemma]
+We use induction on the number of non-edges. If $n\le 2$, or $G=K_n$, use Lemma~\ref{lem:Kn}. Note that $K_1$ is the only graph on one vertex and satisfies Ore's condition vacuously.
+
+Otherwise pick non-adjacent $u,v$. The graph $J=G+uv$ satisfies Ore's condition and has fewer non-edges, so $R(J)$ is connected. Every two Hamiltonian paths of $G$ are paths of $J$, so they are $\approx_G$ by Proposition~\ref{prop:edge} with $F=G$.
+
+For $n\ge 3$, an Ore graph is Hamiltonian~\cite{Dirac,Ore}, so $R(G)\neq\emptyset$. The statement is therefore never vacuous.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:edge} is false if only $u$ and $v$ satisfy the degree condition. There are counterexamples with minimum degree $1$ on $7$ and $8$ vertices. The Key Lemma needs the crossing lemma for many pairs of vertices other than $\{u,v\}$. This is also why a Bondy--Chv\'atal closure version does not follow from this method.
+\end{remark}
+
+\begin{remark}[a local reformulation; strengthened to (L3) in Section~\ref{sec:L3}]\label{rem:L4}
+In every configuration of the Key Lemma, $|E(X)\setminus E(X')|\le 4$ for $X=E_{c_1}(P)$ and $X'=E_{c_2}(P')$. To see this, write
+\begin{itemize}
+\item $E(X)\subseteq (E(P)\setminus\{e\})\cup\{g_1,g_1'\}$, where $g_1,g_1'$ are the two new junctions;
+\item $E(P')\supseteq E(P)\setminus\{h\}$, where $h=p_{j-1}p_j$;
+\item $E(X')\supseteq E(P')\setminus\{e,f_2\}$, where $f_2$ is the edge of $P'$ cut by $c_2$.
+\end{itemize}
+Then $E(X)\setminus E(X')\subseteq\{g_1,g_1',h,f_2\}$. Consequently, for the class of graphs with $\delta\ge n/2$ (or the class of Ore graphs), Theorem~\ref{thm:main} is \emph{equivalent} to:
+\begin{itemize}[leftmargin=3em]
+\item[(L4)] any two Hamiltonian paths $X,X'$ with $|E(X)\setminus E(X')|\le 4$ satisfy $X\eqF X'$.
+\end{itemize}
+One direction is trivial. For the other, (L4) for all graphs in the class implies the Key Lemma, hence Proposition~\ref{prop:edge}, hence the theorem. The analogous statement (L1) holds in every graph: two Hamiltonian paths differing in one edge are related by one backbite or one rotation. (L2) contains the ``2-opt'' lemma of Section~\ref{sec:human}.
+
+\emph{Three edges suffice.} Theorem~A of Section~\ref{sec:L3} shows that, in every graph, $X$ and $X'$ are joined by at most three steps between Hamiltonian paths, each step changing at most three edges. Hence (L4) may be replaced by the weaker statement (L3) (Corollary~B): for the class of graphs with $\delta\ge n/2$, or the class of Ore graphs, Theorem~\ref{thm:main} is equivalent to (L3). For two exits of the same $P$ there is a direct bound. Write $E(E_c(P))=(E(P)\setminus\{e,f_c\})\cup\{g_c,g_c'\}$, where $f_c$ is the edge of $P$ cut at $c$ and $g_c,g_c'$ are the new junctions (for $c\in\{0,n\}$ there is no $f_c$ and only one new junction). Then $E(E_c(P))\setminus E(E_{c'}(P))\subseteq\{g_c,g_c',f_{c'}\}$, so (K2) follows from (L3) directly. A direct proof of (L3) would give a computer-free proof of the conjecture.
+\end{remark}
+
+\section{Reduction of the Key Lemma to finitely many worlds}\label{sec:reduction}
+
+\subsection{Configurations}
+A \emph{configuration} is a tuple $\mathfrak c=(F,u,v,P,j,c_1,c_2)$ with the following data:
+\begin{itemize}
+\item $F,u,v,P,j$ are as in the Key Lemma, and $P'$ is as defined there;
+\item $c_1$ is an exit index of $P$;
+\item $m'$ is the index with $\{p'_{m'},p'_{m'+1}\}=\{u,v\}$. Then $m'=m$ if $j\le m$, and $m'=j-1-m$ if $j>m+1$; in the latter case $p'_{m'}=v$ precedes $u$;
+\item $c_2\in[0,n]\setminus\{m'\}$ is an exit index of the \emph{sequence} $P'$ as written, for the roles $(\bar u,\bar v):=(p'_{m'},p'_{m'+1})$. That is, it satisfies Definition~\ref{def:exit} with $P,u,v,m$ replaced by $P',\bar u,\bar v,m'$.
+\end{itemize}
+By the mirror principle (checked by substitution), the exits of $P'$ in canonical orientation are exactly the reversals of the paths $E_{c_2}(P')$ so defined. The Key Lemma is therefore equivalent to the statement that
+\[
+  X:=E_{c_1}(P)\;\eqF\; X':=E_{c_2}(P')
+\]
+for every configuration.
+
+The \emph{hypotheses} of $\mathfrak c$ are:
+\begin{itemize}
+\item[(H0)] the consecutive pairs of $P$ other than $(u,v)$ are edges;
+\item[(H1)] $p_1\adj p_j$;
+\item[(H2)] the exit conditions of $c_1$ in $P$;
+\item[(H3)] the exit conditions of $c_2$ in $P'$;
+\item[(H4)] $u\nadj v$.
+\end{itemize}
+The \emph{points} of $\mathfrak c$ are $u$, $v$ and all vertices occurring in (H1)--(H3). A \emph{segment} is a maximal run of consecutive vertices of $P$ containing no point.
+
+\subsection{Worlds}
+A \emph{world} $W=(\mathbf{X},\mathbf{X}',E,N)$ consists of the following.
+\begin{itemize}
+\item A finite sequence $\mathbf{X}=(I_1,\dots,I_r)$ of \emph{items}, each a \emph{point} or a \emph{segment}.
+\item A sequence $\mathbf X'$ that contains each item exactly once, with a sign $\pm$ attached to each segment.
+\item Sets $E$ and $N$ of pairs of distinct points.
+\end{itemize}
+A \emph{model} of $W$ consists of:
+\begin{itemize}
+\item a graph $F$ with $\delta(F)\ge |F|/2$ (respectively, satisfying Ore's condition);
+\item a vertex for each point and a non-empty sequence of vertices for each segment.
+\end{itemize}
+These must satisfy three conditions:
+\begin{itemize}
+\item the concatenation $\mathbf X$, and the concatenation $\mathbf X'$ with segments of sign $-$ reversed, are Hamiltonian paths of $F$;
+\item every pair in $E$ is an edge;
+\item every pair in $N$ is a non-edge.
+\end{itemize}
+The \emph{claim} of $W$ is that $\mathbf X\eqF\mathbf X'$ in every model. For a configuration $\mathfrak c$, its world $W(\mathfrak c)$ has the following parts:
+\begin{itemize}
+\item $\mathbf X$ is the item sequence of $X$, with segments oriented as in $X$;
+\item $\mathbf X'$ is the item sequence of $X'$, with the sign of a segment recording whether it is traversed in the same direction as in $X$;
+\item $E$ consists of the pairs of points adjacent by (H0)--(H3), together with the consecutive points of $X$ and of $X'$;
+\item $N=\{uv\}$.
+\end{itemize}
+
+\begin{lemma}[segments are never cut]\label{lem:R1}
+Every segment of $\mathfrak c$ is a run of consecutive vertices of $X$ and of $X'$. In each of them it is traversed entirely forward or entirely backward.
+\end{lemma}
+\begin{proof}
+Call ``boundary $b$'' the gap between $p_b$ and $p_{b+1}$.
+\begin{itemize}
+\item $X$ arises from $P$ by reversing the block between boundaries $m$ and $c_1$.
+\item $P'$ arises from $P$ by reversing the block before boundary $j-1$.
+\item $X'$ arises from $P'$ by reversing a block between the $P'$-boundaries $m'$ and $c_2$. The $P'$-boundary $m'$ is the gap between $u$ and $v$, that is, $P$-boundary $m$. A $P'$-boundary $t$ with $t\ne j-1$ is the $P$-boundary $c_2^*=j-1-t$ if $t<j-1$, and $c_2^*=t$ if $t>j-1$. The $P'$-boundary $j-1$ is the gap between $p_1$ and $p_j$.
+\end{itemize}
+Hence a run of $P$ that crosses none of the boundaries $m,c_1,j-1,c_2^*$, and does not contain both $p_1$ and $p_j$, is a run of $X$ and of $X'$ with a single direction in each.
+
+Each of these boundaries has a point on at least one side: $u$ and $v$ for $m$; $p_j$ for $j-1$; the vertex required by (H2) for $c_1$; the vertex required by (H3) for $c_2^*$. Moreover $p_1$ and $p_j$ are points. A segment contains no points, so it crosses none of these boundaries.
+\end{proof}
+
+\begin{lemma}\label{lem:R2}
+Every configuration $\mathfrak c$ is a model of $W(\mathfrak c)$.
+\end{lemma}
+\begin{proof}
+Assign every point to itself and every segment to its run. By Lemma~\ref{lem:R1} the concatenations are $X$ and $X'$, which are Hamiltonian paths of $F$. The pairs in $E$ are edges by (H0)--(H3), or because $X$ and $X'$ are paths of $F$. Finally, $uv\notin E(F)$.
+\end{proof}
+
+\begin{lemma}[finiteness]\label{lem:R3}
+$W(\mathfrak c)$ depends only on the \emph{abstract configuration} $(n,m,j,c_1,c_2)$. Moreover, deleting all but one vertex of every segment, and relabelling positions, does not change $W(\mathfrak c)$. Consequently every world $W(\mathfrak c)$ is the world of an abstract configuration with $n\le 17$.
+\end{lemma}
+\begin{proof}
+The hypotheses (H1)--(H3) and the item sequences are defined by positions only, so the graph $F$ plays no role. Shrinking a segment changes neither the points, nor the hypotheses, nor the item sequences. By Lemma~\ref{lem:R1}, segments are carried along as wholes by the block reversals, and the sign of a segment is determined by those reversals, not by its length.
+
+For the bound: there are at most $8$ points ($u,v,p_1,p_j$, and at most two more for each of $c_1,c_2$). Segments are separated by points, so there are at most $9$ segments. Hence $n\le 17$ after shrinking.
+\end{proof}
+
+An abstract configuration is \emph{impossible} if one of the pairs in (H1)--(H3) is a loop or equals $\{u,v\}$. No configuration in a simple graph with $u\nadj v$ has such positions.
+
+We say that a world $R$ \emph{is implied by} $W$ if the following hold:
+\begin{itemize}
+\item $R$ and $W$ have the same item sequence $\mathbf X$;
+\item they have the same $\mathbf X'$ up to reversal, with signs of points ignored;
+\item $E(R)\subseteq E(W)$ and $N(R)\subseteq N(W)$.
+\end{itemize}
+Then every model of $W$ is a model of $R$.
+
+\begin{lemma}[computation]\label{lem:R4}
+For every possible abstract configuration with $3\le n\le 17$, the world $W$ implies one of the $3304$ certified root worlds of Section~\ref{sec:calculus}. This holds for the Dirac certificates and for the Ore certificates, which have the same roots.
+\end{lemma}
+
+The check is \texttt{review2/reduction\_check.py}. It was written from the definitions above only, and reads the roots with a restricted unpickler. It covers $192\,712$ possible abstract configurations ($68\,000$ impossible ones are skipped). The largest world has $13$ items, and coverage is stable from $n=13$ on.
+
+\begin{theorem}[reduction]\label{thm:reduction}
+Every configuration is a model of a certified root world. Hence the Key Lemma follows from the claims of the $3304$ root worlds.
+\end{theorem}
+\begin{proof}
+Combine Lemmas~\ref{lem:R2}, \ref{lem:R3} and~\ref{lem:R4}.
+\end{proof}
+
+\begin{remark}[the 84 classes]
+The certificates are organised as in the original write-up. The marked internal boundaries $\{m,j-1\}\cup(\{c_1,c_2^*\}\cap[1,n-1])$ cut $P$ into $k\in\{3,4,5\}$ \emph{pieces}. The tuple of positions of the marked boundaries among the piece boundaries is the \emph{class}; there are $84$ classes. The choice, for each piece, of the lengths $1$, $2$ or $\ge3$ (as far as its referenced ends matter) is the \emph{shape}. There are $4884$ shapes, of which $1580$ are contradictory (they force $u\adj v$), leaving $3304$ class--shape statements and $3282$ distinct worlds. Theorem~\ref{thm:reduction} does not depend on this bookkeeping.
+
+The first independent referee counted the $84$ classes by hand. Lemma~\ref{lem:R4} is a check, independent of the generator that produced the roots, that no configuration is missed. This includes all the degenerate cases: $c_1=j-1$; $c_2$ at the new junction $(p_1,p_j)$; $c_1,c_2\in\{0,n\}$; pieces of length $1$ or $2$; $j=2$; $j=n$; $m\in\{1,n-1\}$; $j>m+1$; and $n=3,4,5$.
+\end{remark}
+
+\begin{example}
+Take the class in which $P=(K_1,K_2,K_3)$, with $u=\mathrm{last}(K_1)$, $v=\mathrm{first}(K_2)$ and $p_j=\mathrm{first}(K_3)$, and $c_1=c_2=0$. With $K_1=(a,u)$, $K_2=(v,x)$ and $K_3=(w,S)$ for a segment $S$, the world is
+\begin{gather*}
+\mathbf X=(u,a,v,x,w,S),\qquad \mathbf X'=(v,x,u,a,w,S),\\
+E=\{ua,av,vx,xw,aw,ux\},\qquad N=\{uv\}.
+\end{gather*}
+Its derivation applies Lemma~\ref{lem:crossing} once (to $\mathbf X$, with $c=u$ and $c'$ the last vertex), followed in each case by at most six moves.
+\end{example}
+
+\section{The certificate calculus and its soundness}\label{sec:calculus}
+
+Fix a world $W$. An \emph{arrangement} is a sequence containing every item once, with a direction on each segment. In a model it denotes an ordering of $V(F)$. Two points are \emph{known adjacent} if the pair is in $E$, or if they are consecutive in $\mathbf X$ or in $\mathbf X'$. This is valid in every model: $\mathbf X$ and $\mathbf X'$ are Hamiltonian paths, and segments are runs of both.
+
+\subsection*{Moves}
+\begin{itemize}
+\item[(bb)] Let $Z=(z_1,\dots,z_r)$ be an arrangement whose first item is a point $a$, and let $z_t$ ($t\ge3$) be a point $y$ known adjacent to $a$. Then
+\[Z\to(\rev{z_{t-1}},\dots,\rev{z_1},z_t,\dots,z_r).\] The mirror move at the last item is also allowed.
+\item[(rot)] If the first and last items of $Z$ are known-adjacent points, then for any $t$
+\[Z\to(z_t,\dots,z_r,z_1,\dots,z_{t-1}).\]
+\end{itemize}
+
+\begin{lemma}[soundness of moves]
+If $Z$ is a Hamiltonian path of $F$ in a model and $Z\to Z'$ is a move, then $Z'$ is a Hamiltonian path and $Z\eqF Z'$.
+\end{lemma}
+\begin{proof}
+For (bb), the target $y$ has vertex index $\ge 3$, and $Z'$ is the backbite of $Z$ that deletes the edge between the last vertex of $z_{t-1}$ and $y$. For (rot), apply (F2); this needs $n\ge 3$, which holds because every world has at least three points.
+\end{proof}
+
+\subsection*{Splits}
+A split is specified by an arrangement $Y$ and by $c,c'$. Each of $c,c'$ is a point, except that $c$ may be ``the first vertex of $Y$'' and $c'$ may be ``the last vertex of $Y$''. In every model, Lemma~\ref{lem:crossing} applied to the ordering $Y$ gives a case distinction. Each case becomes a \emph{child world}, with the same $\mathbf X,\mathbf X'$ and more information.
+\begin{enumerate}[label=(S\arabic*)]
+\item \emph{Naming an end.} Suppose $c$ is the first vertex of $Y$ and the first item is a segment $S$. Either $S$ is a single vertex (it becomes a point), or $S=(a,S^\circ)$ \emph{in the direction of $Y$}, with a new point $a$ and a new segment $S^\circ$. If $S$ is traversed backward in $Y$, the point $a$ is the last vertex of $S$ in the direction of $\mathbf X$. $S^\circ$ inherits the direction of $S$ in $\mathbf X$ and its sign in $\mathbf X'$. The same applies to $c'$ and the last item.
+\item \emph{Cases ($\alpha$), ($\beta$).} Add $c\adj y_1$ (omitted if $c=y_1$), naming $y_1$ as in (S1) if necessary. Similarly add $c'\adj y_n$.
+\item \emph{Case ($\gamma$).} The pair $(y_i,y_{i+1})$ either lies at the junction of two consecutive items, whose relevant ends are named as in (S1), or lies inside a segment. In the latter case write $S=(L,p,q,R)$ in the direction of $Y$, with new points $p,q$ and each of $L,R$ empty or a new segment; this gives four sub-cases. Add $c\adj y_{i+1}$ and $c'\adj y_i$. Also add the non-edges $c\nadj y_1$ and $c'\nadj y_n$ whenever $y_1$, $y_n$ are points and differ from $c$, $c'$. Cases with $c=y_{i+1}$ or $c'=y_i$ are impossible and are omitted.
+\item Children in which a pair is both known adjacent and in $N$ are impossible and are dropped.
+\end{enumerate}
+In the Ore calculus a split additionally requires that $c\ne c'$ and that $cc'$ is not known adjacent. It has the extra child ``$W$ plus $c\adj c'$'', and in all other children the non-edge $c\nadj c'$ is recorded.
+
+\begin{lemma}[soundness of splits]
+Every model of $W$ is a model of at least one child, after the new points are interpreted.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:crossing} holds for the ordering $Y$ and the pair $c,c'$. For the Dirac calculus this uses $2\delta\ge n$. For the Ore calculus it uses the condition on the pair $c\ne c'$ in the case $c\nadj c'$.
+
+Because ($\gamma$) is only needed when ($\alpha$) and ($\beta$) fail, the alternatives ($\alpha$), ($\beta$), ($\neg\alpha\wedge\neg\beta\wedge\gamma$) cover all models. This justifies the non-edges added in (S3).
+
+Every vertex of a segment is its only vertex, its first or last vertex in the direction of $Y$, or an inner vertex. Every consecutive pair of $Y$ lies inside one item or at a junction. These alternatives are exhaustive, and the inherited directions and signs are those of the model.
+\end{proof}
+
+\subsection*{Derivations}
+A derivation of $W$ is a finite, well-founded tree. A leaf consists of two chains of moves, one from $\mathbf X$ and one from $\mathbf X'$, that end in the same arrangement up to reversal (directions of points are ignored). An inner node is a split together with a list of children such that each case of the split is implied by a listed child (the implication relation of Section~\ref{sec:reduction}). By induction on the tree, using the two soundness lemmas: \emph{if $W$ has a derivation, then $\mathbf X\eqF\mathbf X'$ in every model of $W$.}
+
+\subsection*{The certificates}
+All $3304$ root worlds have derivations of depth at most $3$; Table~\ref{tab:stats} gives the statistics. In the Dirac set, $229$ splits use $c=c'$ ($c$ has a neighbour at an end of $Y$, or two consecutive neighbours on $Y$). A further $517$ splits use a pair other than the two ends of $Y$, and $1356$ use the classical pair of ends. A prover restricted to the classical pair of ends could not prove the $2$-opt lemma of Section~\ref{sec:human} at depth $\le 3$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+ & Dirac (\texttt{certs/}) & Ore (\texttt{certs\_ore/})\\
+\midrule
+root worlds & 3304 & 3304\\
+worlds needing no split & 2100 & 2112\\
+worlds needing nested splits of depth 1 / 2 / 3 & 1014 / 189 / 1 & 995 / 196 / 1\\
+split nodes & 2102 & 2051\\
+cases of Lemma~\ref{lem:crossing} enumerated & 88\,066 & 91\,768\\
+leaves & 86\,866 & 81\,870\\
+moves checked & 601\,436 & 581\,295\\
+\bottomrule
+\end{tabular}
+\caption{Certificate statistics. The counts are as reported by the checkers; the case counts are those of the author's verifier.}\label{tab:stats}
+\end{table}
+
+\section{What is machine-checked}\label{sec:checks}
+
+\begin{enumerate}
+\item \textbf{Certificates, verifier A} (\texttt{proof/verify.py}). It imports nothing from the prover. It re-checks every move and re-enumerates every split. With \texttt{--roots} it also checks that the roots are the worlds produced by the generator. Both certificate sets pass.
+\item \textbf{Certificates, verifier B} (\texttt{referee/checker.py}). It was written by a different agent without reading verifier A, and it reads the pickles only through a restricted unpickler. It requires children to precede their parents, which enforces well-foundedness. It accepts all $88\,968$ Dirac nodes. Its Ore-mode variant (\texttt{review2/checker\_ore.py}), whose only change is the split rule, accepts all Ore nodes with exactly the counts of Table~\ref{tab:stats}. As a negative control it rejects the Dirac certificates, which use $c=c'$.
+\item \textbf{Reduction} (Lemma~\ref{lem:R4}). The check is \texttt{review2/reduction\_check.py}, which is independent of the generator. A further independent re-derivation of the $84$ classes and $3304$ worlds is in \texttt{referee/}.
+\item \textbf{End-to-end tests.} The certificates were replayed on concrete graphs. For all Dirac graphs with $n\le 7$, all configurations were tested ($3.2\cdot10^6$). In addition, $469\,493$ random configurations with $5\le n\le 22$ were tested. The definitions of Sections~\ref{sec:exits}--\ref{sec:reduction} were tested literally on all Dirac graphs with $n\le 9$: Proposition~\ref{prop:edge} and the Key Lemma, $1.1\cdot 10^{10}$ exit pairs at $n=9$. Negative controls show that the harness fails without the degree condition.
+\item \textbf{Brute force.} $R(G)$ is connected for all graphs with $\delta\ge n/2$ and $n\le 10$, and for all edge-minimal ones with $n=11$. The other group reports exhaustive verification for $n\le 12$~\cite{Arma}.
+\item \textbf{Lean.} Theorem~\ref{thm:main} and Conjecture~\ref{conj}, the reduction and both certificate sets are checked in Lean (Section~\ref{sec:lean}).
+\item \textbf{Second proof} (Section~\ref{sec:L3}). The table of Theorem~A is checked at world level and at vertex level by two programs. The certificates of Theorem~C are checked by two independent Python checkers and replayed on concrete graphs. None of this is checked in Lean.
+\end{enumerate}
+
+\section{Formalization in Lean}\label{sec:lean}
+
+The directory \texttt{lean/Kazazi/} of the repository contains a proof of Conjecture~\ref{conj}, the Dirac case of Theorem~\ref{thm:main}, in Lean~4 (v4.35.0) with Mathlib. The main theorem is
+\begin{verbatim}
+theorem kazazi_conjecture_7_8 (V : Type*) [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] :
+    (forall v, Fintype.card V <= 2 * G.degree v) ->
+    forall P Q : List V, IsHamPath G P -> IsHamPath G Q -> Reach G P Q
+\end{verbatim}
+Here \texttt{IsHamPath} says that $P$ lists every vertex once, with consecutive vertices adjacent. \texttt{Reach} is the reflexive--transitive closure of three steps: a backbite at the first end ($k\ge3$), a backbite at the last end, and reversal. Reversal encodes the identification of a path with its reversal in $R(G)$. The hypothesis is exactly $\delta(G)\ge n/2$.
+
+The human part of the proof is proved in Lean: Lemma~\ref{lem:crossing}, the exits, Proposition~\ref{prop:edge}, the reduction of Section~\ref{sec:reduction}, and the completeness of the $84$ classes (checked by kernel evaluation). The certificates are handled by a derivation checker written in Lean, whose soundness theorem \texttt{check\_sound} is proved once. An untrusted script translates the $3304$ derivation trees into Lean terms, and the Lean kernel evaluates the checker on each of them with \texttt{decide +kernel}. So neither the Python checkers nor the translation script are trusted.
+
+\texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The sources contain no \texttt{sorry}, \texttt{native\_decide} or added axiom. Checking all certificates takes about two hours on one core.
+
+An independent AI referee compared these definitions with the text of~\cite{Kazazi}, symbol by symbol, and compared the move sets exhaustively on small graphs (\nolinkurl{kazazi-backbite-conjecture/review-lean/}). It stated the conjecture again from the paper, with $R(G)$ as a graph on Hamiltonian paths modulo reversal, and derived that statement from \texttt{kazazi\_conjecture\_7\_8} in Lean. \emph{The Ore form.} The theorem \texttt{kazazi\_ore} proves Theorem~\ref{thm:main} itself: under $d(x)+d(y)\ge n$ for all distinct non-adjacent $x,y$ (in Lean, \texttt{Fintype.card V <= G.degree x + G.degree y}), any two Hamiltonian paths are joined by \texttt{Reach}. It uses the Ore certificates and a checker \texttt{checkOre} whose split rule applies the crossing lemma only to distinct non-adjacent pairs, with soundness proved in Lean. It loads none of the Dirac certificates, so Lean contains two proofs of Conjecture~\ref{conj} with no certificate in common (\texttt{kazazi\_conjecture\_7\_8\_of\_ore}). A second AI referee checked the Ore statement against Theorem~\ref{thm:main} and replayed all $84$ Ore certificate modules in the kernel (\nolinkurl{kazazi-backbite-conjecture/review-lean-ore/}).
+
+\section{Which hypothesis is used}\label{sec:hyp}
+
+The only place where the degree condition enters is Lemma~\ref{lem:crossing}. It is used in Lemma~\ref{lem:exits} for the pair $(v,u)$ and in the splits for the pairs named there.
+
+The Dirac certificates use pairs with $c=c'$, and these need $2d(c)\ge n$. The Ore certificates use only distinct non-adjacent pairs, and Ore's condition is preserved under adding edges. Hence Theorem~\ref{thm:main} is proved under Ore's condition, which contains Conjecture~\ref{conj}. The two certificate sets are independent derivations.
+
+Nothing is proved for weaker hypotheses: $\delta\ge(n-1)/2$, Chv\'atal-type degree sequences, or completeness of the Bondy--Chv\'atal closure. With $d(c)+d(c')=n-1$ the count in Lemma~\ref{lem:crossing} no longer forces an intersection.
+
+\section{Human-readable fragments}\label{sec:human}
+
+We were unable to find a computer-free proof of the Key Lemma. Two lemmas of the kind the certificates combine do have short proofs.
+
+\begin{lemma}[adjacent transposition]\label{lem:transp}
+Let $\delta(F)\ge n/2$, and let $X=(A,a,v,w,b,B)$ be a Hamiltonian path, where $A$ and $B$ are possibly empty runs, with $a\adj w$ and $v\adj b$. Then $X\eqF X':=(A,a,w,v,b,B)$.
+\end{lemma}
+\begin{proof}
+Let $s$ and $t$ be the first and last vertices of $X$. Apply Lemma~\ref{lem:crossing} to the ordering $X$ with $c=s$ and $c'=t$.
+
+\emph{Case $s\adj t$.} Then $C=X+st$ and $C'=X'+st$ are Hamiltonian cycles, with $C'=C-av-wb+aw+vb$. By (F2), $X\eqF C-av=(v,w,b,B,A,a)$. The backbite at $a$ with target $w$ gives $(v,w,a,\rev A,\rev B,b)=C'-vb$, and $C'-vb\eqF X'$ by (F2).
+
+\emph{Case: a crossing pair $(x,x')$ with $s\adj x'$ and $t\adj x$ lies inside $A$ (possibly $x'=a$) or inside $B$ (possibly $x=b$).} The backbite at $s$ with target $x'$ applies to both $X$ and $X'$. It produces two paths with adjacent ends, in which $(a,v,w,b)$, respectively $(a,w,v,b)$, are still consecutive (possibly reversed, with the same hypotheses). Conclude by the first case.
+
+\emph{Case $s\adj v$, $t\adj a$.} The moves are:
+\begin{align*}
+(A,a,v,w,b,B) &\to (a,\rev A,v,w,b,B) &&\text{backbite at $s$, target $v$;}\\
+&\to (b,B,a,\rev A,v,w) &&\text{rotation, since $a\adj t$;}\\
+&\to (A,a,\rev B,b,v,w) &&\text{backbite at $b$, target $v$;}\\
+&\to (A,a,w,v,b,B) &&\text{backbite at $w$, target $a$.}
+\end{align*}
+\emph{Case $s\adj b$, $t\adj w$.} This is the mirror image of the previous case.
+
+\emph{Case $s\adj w$, $t\adj v$.} The moves are:
+\begin{align*}
+(A,a,v,w,b,B) &\to (v,a,\rev A,w,b,B) &&\text{backbite at $s$, target $w$;}\\
+&\to (a,\rev A,w,b,B,v) &&\text{rotation, since $v\adj t$;}\\
+&\to (A,a,w,b,B,v) &&\text{backbite at $a$, target $w$;}\\
+&\to (A,a,w,v,\rev B,b) &&\text{backbite at $v$, target $w$;}\\
+&\to (A,a,w,v,b,B) &&\text{backbite at $b$, target $v$.}
+\end{align*}
+Steps whose target is the neighbour of the moving end are identities; this happens when $A$ or $B$ is empty. The cases are exhaustive: they cover every consecutive pair of $X$, and the case $s\adj t$ covers ($\alpha$) and ($\beta$).
+\end{proof}
+
+Every move of this proof was replayed on $12\,000$ random instances with $6\le n\le 14$ (\texttt{review2/transposition\_test.py}), and all five cases occurred.
+
+\begin{lemma}[2-opt on paths; certificate-proved]\label{lem:2opt}
+Let $\delta(F)\ge n/2$, and let $X=(U,M,W)$ be a Hamiltonian path with $U,W$ non-empty. Suppose $\mathrm{last}(U)\adj\mathrm{last}(M)$ and $\mathrm{first}(M)\adj\mathrm{first}(W)$. Then $X\eqF(U,\rev M,W)$.
+\end{lemma}
+
+The derivation has depth $2$. In the human proof, the case of adjacent ends is three moves. The cases of a crossing pair inside $U$ or $W$, or at either junction of $M$, follow by short explicit chains; a $2$-opt of a Hamiltonian cycle is realised by a single backbite. The remaining case is the one where the crossing pair lies inside $M$. It needs a second application of Lemma~\ref{lem:crossing}, with $c=c'=s$, and its certificate has about fifty nodes. We do not consider that part human-readable.
+
+\section{A smaller certificate: reduction to paths at distance three}\label{sec:L3}
+
+This section gives a second proof of Theorem~\ref{thm:main}. Its human part is larger than that of the first proof, and its computer part is much smaller. It was found after the first proof had been formalized, and it is \emph{not} formalized in Lean. The research and the independent review are in the directory \nolinkurl{research-k3/} of the repository (\texttt{REPORT.md} and \texttt{review/REVIEW.md}). Theorems~A and~C were found by an AI agent and verified by a second, independent AI agent. No human has checked them (Section~\ref{sec:limitations}).
+
+\subsection{The statements \texorpdfstring{$(L_k)$}{(Lk)}}
+For Hamiltonian paths $X,X'$ of a graph $F$ on $n$ vertices, the \emph{edge distance} is
+\[
+  d(X,X'):=|E(X)\setminus E(X')|.
+\]
+Both paths have $n-1$ edges, so $d(X,X')=d(X',X)$. Moreover $d(X,X')=0$ if and only if $X'=X$ up to reversal, and $d(X,X')\le n-1$ always.
+
+\begin{definition}\label{def:Lk}
+Let $k\ge 0$. A graph $F$ satisfies $(L_k)$ if $X\eqF X'$ for any two Hamiltonian paths $X,X'$ of $F$ with $d(X,X')\le k$.
+\end{definition}
+
+Every graph satisfies $(L_0)$, and $(L_k)$ implies $(L_{k-1})$. $R(F)$ is connected if and only if $F$ satisfies $(L_{n-1})$. Statement (L4) of Remark~\ref{rem:L4} is $(L_4)$.
+
+\subsection{Theorem A: the Key Lemma follows from \texorpdfstring{$(L_3)$}{(L3)} in every graph}
+The configurations of Section~\ref{sec:reduction} make sense in any graph $F$ with $u\nadj v$. Their definition uses no degree condition. In this subsection $F$ is arbitrary.
+
+\begin{thmA}
+Let $F$ be any graph, and let $(F,u,v,P,j,c_1,c_2)$ be a configuration with exits $X=E_{c_1}(P)$ and $X'=E_{c_2}(P')$. Then there are Hamiltonian paths $X=Z_0,Z_1,\dots,Z_r=X'$ of $F$ with $r\le 3$ and $d(Z_{i-1},Z_i)\le 3$ for $1\le i\le r$.
+\end{thmA}
+
+So $X$ and $X'$ are joined by a chain of at most four Hamiltonian paths, and consecutive paths differ in at most three edges. Theorem~A uses neither the degree condition nor Lemma~\ref{lem:crossing}.
+
+\emph{Pieces and classes.} The marked internal boundaries $\{m,j-1\}\cup(\{c_1,c_2^*\}\cap[1,n-1])$ cut $P$ into pieces $K_1,\dots,K_k$, $k\in\{3,4,5\}$ (Section~\ref{sec:reduction}). The piece boundaries are numbered $0,\dots,k$, where boundary $b$ lies between $K_b$ and $K_{b+1}$, and $0$ and $k$ are the two ends of $P$. The \emph{class} of the configuration is the tuple $(k;e,c_w,c_1,c_2)$:
+\begin{itemize}
+\item $e$ is the piece boundary at $m$, so $u=\mathrm{last}(K_e)$ and $v=\mathrm{first}(K_{e+1})$;
+\item $c_w$ is the piece boundary at $j-1$, so $p_j=\mathrm{first}(K_{c_w+1})$ and $p_1=\mathrm{first}(K_1)$; then $P'=(\rev K_{c_w},\dots,\rev K_1,K_{c_w+1},\dots,K_k)$;
+\item $c_1$ is the piece boundary of $P$ at the exit index $c_1$;
+\item $c_2$ is the piece boundary of $P'$, counted along $P'$, at the exit index $c_2$.
+\end{itemize}
+There are $84$ classes. The first referee listed them by hand. Lean checks that the list is complete, in the theorem \texttt{classList\_complete}. The \emph{ports} of a piece $K$ are $\mathrm{first}(K)$ and $\mathrm{last}(K)$. They are the same vertex when $|K|=1$.
+
+\begin{enumerate}[label=(\alph*)]
+\item $X$ and $X'$ are \emph{arrangements} of the pieces: sequences that contain every piece once, each forward or reversed. This holds because $X$, $P'$ and $X'$ arise from $P$ by reversing blocks between marked boundaries (proof of Lemma~\ref{lem:R1}).
+\item Every hypothesis (H0)--(H3) that is not an edge inside a piece joins two ports. The vertices named in (H1)--(H3) are $p_1$, $p_j$, $u$, $v$ and the vertices next to the boundaries at $c_1$ and $c_2^*$, and all of them are ports.
+\end{enumerate}
+
+A \emph{junction} of an arrangement $Z$ is a pair of consecutive pieces of $Z$. It joins the last port of the first piece to the first port of the second. A pair of ports is \emph{known} if it is one of the hypotheses (H0)--(H3) or a junction of $X$ or of $X'$. An arrangement is \emph{valid} if each of its junctions is a known pair. The \emph{junction distance} of two arrangements $Z,Z'$ is the number of junctions of $Z$ that are not junctions of $Z'$, as unordered pairs of ports.
+
+\begin{lemma}[port identification]\label{lem:ports}
+Fix a class. In every configuration of that class, in every graph, a valid arrangement $Z$ is a Hamiltonian path of $F$, and $d(Z,Z')$ is at most the junction distance of $Z$ and $Z'$.
+\end{lemma}
+\begin{proof}
+$Z$ lists every vertex once. Two consecutive vertices inside a piece are consecutive in $P$, and they are not $u,v$, because $m$ is a piece boundary. So they are adjacent by (H0). Each junction is a known pair, hence an edge of $F$: the hypotheses hold in $F$, and $X,X'$ are paths of $F$. Thus $Z$ is a Hamiltonian path of $F$.
+
+Every arrangement contains all edges inside the pieces. So $E(Z)\setminus E(Z')$ consists of vertex pairs of junctions of $Z$. A junction of $Z$ that is also a junction of $Z'$ gives a common edge. Hence $d(Z,Z')$ is at most the number of the other junctions of $Z$. If a piece has one vertex, its two ports are the same vertex. Then a known pair is still an edge, and two different port pairs may become the same vertex pair, which can only lower $d(Z,Z')$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A]
+Appendix~\ref{app:chains} lists one chain for each class, $88$ chains in all.
+
+For $80$ classes the entry is a chain $X=Z_0,\dots,Z_r=X'$ of valid arrangements of the pieces, with $r\le 3$ and junction distance at most $3$ for each step. By Lemma~\ref{lem:ports} it is a chain of Hamiltonian paths of $F$ with $d(Z_{i-1},Z_i)\le 3$, in every configuration of the class, whatever the lengths of the pieces.
+
+The other four classes, numbers $60$, $61$, $82$ and $83$, all have $k=5$ and have no such chain. Let $K=K_{c_w+1}$ be the piece that starts at $w:=p_j$. There are two sub-cases, and the table gives one chain for each.
+\begin{itemize}
+\item $|K|=1$. Then $K=(w)$, and its two ports are the same vertex. The chain has $3$ arrangements. It is valid only because $\mathrm{first}(K)=\mathrm{last}(K)=w$.
+\item $|K|\ge 2$. Write $K=(w,K^\circ)$ and treat $w$ and $K^\circ$ as two units, with ports $w$ and $\mathrm{first}(K^\circ),\mathrm{last}(K^\circ)$. The pair $w\,\mathrm{first}(K^\circ)$ is an edge of $P$, hence a hypothesis (H0). The chain has $4$ arrangements of the six units.
+\end{itemize}
+Lemma~\ref{lem:ports} applies to the units as it does to the pieces, because its proof uses only that every unit is a run of $P$ that contains no boundary at $m$. If $|K|=2$, then $K^\circ$ has one vertex, which the last sentence of that proof covers.
+\end{proof}
+
+\emph{How to check the table.} For each class, write $P$ as $(K_1,\dots,K_k)$, mark $u,v,p_1,p_j$, read off $P'$, $X$, $X'$ and the hypotheses at port level, and then check that every junction of every arrangement is known and count the changed junctions. Two examples follow.
+
+\emph{Class $0=(3;1,2,0,0)$.} This is the class of the Example in Section~\ref{sec:reduction}. Here $P=(K_1,K_2,K_3)$, $u=\mathrm{last}(K_1)$, $v=\mathrm{first}(K_2)$ and $w=p_j=\mathrm{first}(K_3)$. Then $X=E_0(P)=(\rev K_1,K_2,K_3)$ and $X'=E_0(P')=(K_2,\rev K_1,K_3)$. The junctions of $X'$ that $X$ lacks are $u\,\mathrm{last}(K_2)$, which is (H3) for $c_2=0$, and $p_1w$, which is (H1). So the chain is the single step $X\to X'$ of junction distance $2$. The original certificate needs one split here, followed by up to six moves in each case.
+
+\emph{Class $60=(5;1,2,3,4)$, the four refined chains.} In class $60$ the piece $K=K_3$ starts at $w$, $X=(K_1,\rev K_3,\rev K_2,K_4,K_5)$ and $X'=(\rev K_2,\rev K_4,\rev K_3,K_1,K_5)$. The chains of the four refined classes, with $K^\circ$ as above, are:
+\begin{align*}
+&60,\ |K_3|=1: && (K_1,w,\rev K_2,K_4,K_5)\to(\rev K_1,w,\rev K_2,K_4,K_5)\to(\rev K_2,\rev K_4,w,K_1,K_5);\\
+&60,\ K_3=(w,K_3^\circ): && (K_1,\rev{(K_3^\circ)},w,\rev K_2,K_4,K_5)\to(K_3^\circ,\rev K_1,w,\rev K_2,K_4,K_5)\\
+& && \quad\to(K_3^\circ,K_4,K_2,w,K_1,K_5)\to(\rev K_2,\rev K_4,\rev{(K_3^\circ)},w,K_1,K_5);\\
+&61,\ |K_3|=1: && (K_1,\rev K_4,w,\rev K_2,K_5)\to(K_2,w,K_1,K_4,K_5)\to(\rev K_2,w,K_1,K_4,K_5);\\
+&61,\ K_3=(w,K_3^\circ): && (K_1,\rev K_4,\rev{(K_3^\circ)},w,\rev K_2,K_5)\to(K_3^\circ,K_4,\rev K_1,w,\rev K_2,K_5)\\
+& && \quad\to(K_3^\circ,K_2,w,K_1,K_4,K_5)\to(\rev K_2,\rev{(K_3^\circ)},w,K_1,K_4,K_5);\\
+&82,\ |K_4|=1: && (K_1,w,\rev K_3,\rev K_2,K_5)\to(\rev K_1,w,\rev K_3,\rev K_2,K_5)\to(\rev K_3,w,K_1,K_2,K_5);\\
+&82,\ K_4=(w,K_4^\circ): && (K_1,\rev{(K_4^\circ)},w,\rev K_3,\rev K_2,K_5)\to(K_4^\circ,\rev K_1,w,\rev K_3,\rev K_2,K_5)\\
+& && \quad\to(K_4^\circ,K_3,w,K_1,K_2,K_5)\to(\rev K_3,\rev{(K_4^\circ)},w,K_1,K_2,K_5);\\
+&83,\ |K_4|=1: && (K_1,K_2,w,\rev K_3,K_5)\to(\rev K_2,\rev K_1,w,\rev K_3,K_5)\to(\rev K_3,\rev K_2,w,K_1,K_5);\\
+&83,\ K_4=(w,K_4^\circ): && (K_1,K_2,\rev{(K_4^\circ)},w,\rev K_3,K_5)\to(K_4^\circ,\rev K_2,\rev K_1,w,\rev K_3,K_5)\\
+& && \quad\to(K_4^\circ,K_2,K_3,w,K_1,K_5)\to(\rev K_3,\rev K_2,\rev{(K_4^\circ)},w,K_1,K_5).
+\end{align*}
+For class $60$ with $|K_3|\ge2$ the hypotheses at port level are: (H0) for the junctions of $P$ other than $\mathrm{last}(K_1)\mathrm{first}(K_2)$, together with $w\,\mathrm{first}(K_3^\circ)$; (H1) $\mathrm{first}(K_1)\,w$; and the exit conditions of $c_1$ and $c_2$. The first step changes one junction: it drops $w\,\mathrm{first}(K_3^\circ)$. The second step changes three. The junctions of its target are $\mathrm{last}(K_3)\mathrm{first}(K_4)$ (H0), $\mathrm{last}(K_4)\mathrm{first}(K_2)$ (a junction of $X'$), $\mathrm{last}(K_2)\,w$ (H0), $w\,\mathrm{first}(K_1)$ (H1) and $\mathrm{last}(K_1)\mathrm{first}(K_5)$ (a junction of $X'$), and the two junctions at $w$ are already junctions of the previous arrangement. The third step changes one junction: $\mathrm{first}(K_3^\circ)\,w$ replaces $\mathrm{last}(K_2)\,w$.
+
+\emph{Step profiles.} Of the $80$ plain chains, $22$ have only steps of junction distance at most $1$. Another $32$ have exactly one step of distance $2$, and the remaining $26$ have exactly one step of distance $3$.
+
+\emph{What kind of proof this is.} The proof of Theorem~A is a finite table that a person can check line by line, together with Lemma~\ref{lem:ports}. It is not a conceptual proof. We do not know a reason why every class has such a chain, and we found no argument that avoids the case list. The table depends on the list of $84$ classes, which is checked by hand and in Lean.
+
+\emph{Machine checks.} The table was checked by two programs. \nolinkurl{research-k3/check_piece_table.py} specializes it to all $3304$ root worlds and checks the resulting chains. The reviewer's \nolinkurl{research-k3/review/thmA_check.py} works at vertex level from the definitions. For each abstract configuration it builds the graph whose edges are exactly the hypotheses (H0)--(H3), computes the class itself, instantiates the chain, and checks every arrangement and every step. It found no failure among all $97\,552$ possible configurations with $n\le 15$, in which all $84$ classes and all $88$ chains occur, nor among $161\,776$ random configurations with $16\le n\le 60$. The reviewer also checked the chains of classes $0$, $22$, $26$ and $60$ by hand.
+
+\subsection{Corollary B: the conjecture is equivalent to \texorpdfstring{$(L_3)$}{(L3)}}
+
+\begin{corB}
+Let $\mathcal G$ be the class of graphs with $\delta\ge n/2$, or the class of graphs that satisfy Ore's condition. Then $R(G)$ is connected for every $G\in\mathcal G$ if and only if every $G\in\mathcal G$ satisfies $(L_3)$. In particular, Conjecture~\ref{conj} is equivalent to $(L_3)$ for all graphs with $\delta\ge n/2$, and Theorem~\ref{thm:main} is equivalent to $(L_3)$ for all Ore graphs.
+\end{corB}
+\begin{proof}
+If $R(G)$ is connected, then $G$ satisfies $(L_k)$ for every $k$.
+
+Conversely, suppose that every graph in $\mathcal G$ satisfies $(L_3)$. Let $F\in\mathcal G$, and take any configuration in $F$. Theorem~A gives Hamiltonian paths $X=Z_0,\dots,Z_r=X'$ of $F$ with $d(Z_{i-1},Z_i)\le 3$. By $(L_3)$ in $F$, $Z_{i-1}\eqF Z_i$ for each $i$, and by (F1) $X\eqF X'$. By Section~\ref{sec:reduction} this is the Key Lemma for $F$. The Key Lemma gives (K1) and (K2). Lemma~\ref{lem:exits} uses Lemma~\ref{lem:crossing} only for the pair $(v,u)$, and $d(u)+d(v)\ge n$ holds in $F$. So Proposition~\ref{prop:edge} holds for $F$. Finally, $\mathcal G$ is closed under adding edges, so the induction on non-edges in the proof of Theorem~\ref{thm:main} goes through unchanged, with Lemma~\ref{lem:Kn} as its base.
+\end{proof}
+
+The step from $(L_3)$ to the Key Lemma uses no application of Lemma~\ref{lem:crossing}. In the proof of Corollary~B the crossing lemma is used only in Lemma~\ref{lem:exits}.
+
+\subsection{Theorem C: \texorpdfstring{$(L_1)\Rightarrow(L_2)\Rightarrow(L_3)$}{(L1) => (L2) => (L3)}}
+
+\begin{thmC}[computer-assisted]
+\begin{enumerate}[label=(\roman*)]
+\item Every graph satisfies $(L_1)$.
+\item Let $F$ be a graph with $\delta(F)\ge n/2$. If $F$ satisfies $(L_1)$, then $F$ satisfies $(L_2)$. If $F$ satisfies $(L_2)$, then $F$ satisfies $(L_3)$.
+\item Part~(ii) also holds for every graph $F$ that satisfies Ore's condition. The proof then uses Lemma~\ref{lem:crossing} only for distinct non-adjacent pairs.
+\end{enumerate}
+Hence every graph with $\delta\ge n/2$ and every Ore graph satisfies $(L_3)$.
+\end{thmC}
+
+With Corollary~B, Theorem~C gives a second proof of Theorem~\ref{thm:main}, and hence of Conjecture~\ref{conj}.
+
+\begin{proof}[Proof of (i)]
+Let $d(X,X')\le1$. If $d(X,X')=0$, then $X'=X$ up to reversal. Let $d(X,X')=1$, and let $f$ be the edge of $X$ that $X'$ lacks. Write $X=(A,B)$, where $f$ joins $\mathrm{last}(A)$ and $\mathrm{first}(B)$, and put $X=(x_1,\dots,x_n)$. Then $X'$ contains the paths $A$ and $B$ and one more edge $g$, which joins an end of $A$ to an end of $B$. There are four choices for $g$. The choice $g=f$ gives $X$ itself and is excluded. The other choices give the following paths.
+\begin{itemize}
+\item $X'=(\rev A,B)$. This is the backbite at $x_1$ with target $x_{|A|+1}$. If $|A|=1$, then $(\rev A,B)=X$; otherwise the target index is at least $3$.
+\item $X'=(A,\rev B)$. This is the mirror image of the previous case.
+\item $X'=(B,A)$. Here $g=x_1x_n$, and $|A|$ rotations (F2) give $X'$. Rotations need $n\ge 3$, and $d(X,X')=1$ forces $n\ge 3$.\qedhere
+\end{itemize}
+\end{proof}
+
+\emph{Pure worlds.} Let $k\in\{2,3\}$ and $d(X,X')=k$. Pairs with smaller distance are covered by $(L_{k-1})$. Cut $X$ into its maximal runs that $X'$ traverses contiguously and in one direction. There are exactly $k+1$ of these \emph{blocks}, and $X'$ is a signed permutation of the blocks that breaks all $k$ junctions of $X$. The ends of blocks that are endpoints of a junction of $X$ or of $X'$ become points. The other vertices of a block form at most one segment. The \emph{pure world} of $(X,X')$ has these items, the item sequences of $X$ and $X'$, the junctions of $X'$ as its set $E$, and $N=\emptyset$. Then $(F,X,X')$ is a model of its pure world. A block has $1$, $2$ or at least $3$ vertices, and the claim is invariant under reversing $X$, reversing $X'$ and exchanging $X$ and $X'$. Up to these symmetries there are $65$ pure worlds for $k=2$ and $1014$ for $k=3$.
+
+\emph{The calculus $M_k$.} Worlds, models and splits are those of Section~\ref{sec:calculus}, with the Dirac or the Ore split rule. Only the leaf rule changes. An arrangement of a world is \emph{valid} if each junction between consecutive items is a known-adjacent pair of points, or is a junction, between the same ends of the same items, of $\mathbf X$ or of $\mathbf X'$. A \emph{leaf of level $k$} is a chain $\mathbf X=Z_0,\dots,Z_r=\mathbf X'$ of valid arrangements in which consecutive ones have junction distance at most $k$. In every model a valid arrangement is a Hamiltonian path of the model graph $F$, and junction distance bounds edge distance, as in Lemma~\ref{lem:ports}. So each step of a leaf of level $k$ is an instance of $(L_k)$ in $F$, and each leaf gives $\mathbf X\eqF\mathbf X'$ in every model whose graph $F$ satisfies $(L_k)$. Splits are sound by the soundness lemma of Section~\ref{sec:calculus}. Hence if every pure $(L_k)$ world has a derivation in $M_{k-1}$, then $(L_{k-1})$ implies $(L_k)$ in every graph with $\delta\ge n/2$ (respectively in every Ore graph).
+
+\emph{The certificates.} Derivations of all $65+1014$ pure worlds in $M_1$ and $M_2$ were found by computer search, one set for the Dirac split rule and one for the Ore split rule. Table~\ref{tab:L3stats} compares them with the original certificates of Section~\ref{sec:calculus}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+ & (L2) in $M_1$ & (L3) in $M_2$ & total & original\\
+\midrule
+root worlds & 65 & 1014 & 1079 & 3304\\
+roots needing no split & 57 & 971 & 1028 & 2100\\
+split nodes & 12 & 57 & 69 & 2102\\
+maximal split depth & 2 & 2 & 2 & 3\\
+split cases, Dirac (Ore) & 434 (458) & 2154 (2241) & 2588 (2699) & 88\,066\\
+leaves, Dirac (Ore) & 477 (433) & 3062 (2914) & 3539 (3347) & 86\,866\\
+leaf steps, Dirac (Ore) & 2233 (2078) & 8010 (7748) & 10\,243 (9826) & \\
+backbite moves in leaves & & & & 601\,436\\
+\bottomrule
+\end{tabular}
+\caption{The certificates of Theorem~C. The last column is the original Dirac certificate of Table~\ref{tab:stats}, which has $88\,968$ nodes ($2102$ splits and $86\,866$ leaves). A leaf step of Theorem~C is an $(L_{k-1})$-step between valid arrangements, not a single backbite.}\label{tab:L3stats}
+\end{table}
+
+In round figures, the computer part of the second proof has $1079$ root worlds, $69$ splits, about $3500$ leaves and about $10\,000$ leaf steps. The original has $3304$ root worlds, $2102$ splits and $88\,968$ nodes. That is about $25$ times fewer nodes and $30$ times fewer splits. The figures do not compare like with like, because a leaf step of Theorem~C stands for a chain of backbites that the induction supplies, while a leaf move of the original is one backbite.
+
+\emph{How Theorem C is checked.} Theorem~C is computer-assisted.
+\begin{itemize}
+\item \nolinkurl{research-k3/check_macro.py} accepts all four certificate sets. It has its own leaf checker, and it enumerates the cases of each split with \nolinkurl{proof/verify.py}.
+\item The reviewer's \nolinkurl{research-k3/review/thmC_check.py} accepts them too. It shares no code with the search or with the first checker, enumerates the cases of Lemma~\ref{lem:crossing} itself, and checks the leaf rule and well-foundedness. Its case counts equal those of \texttt{check\_macro.py}. Negative controls (a dropped child, $c$ and $c'$ exchanged, a removed arrangement, leaves checked at too low a level, Dirac certificates checked in Ore mode) are rejected.
+\item The same script checks that the roots cover every pair: all $1722$ instances of $(L_2)$ and all $52\,454$ instances of $(L_3)$ with block lengths in $\{1,2,3,4\}$ are models of certified roots. Longer blocks give the same worlds as blocks of length $4$.
+\item The derivations were replayed as explicit backbite walks, and each move was checked against the definition of a backbite. The research agent replayed $39.7$ million pairs at distance $2$ and $3$ and $19.9$ million Key Lemma configurations on every Dirac graph with $7\le n\le 9$ and every Ore graph with $5\le n\le 9$, using all paths for $n\le7$ and random paths for $n=8,9$. The reviewer replayed $136\,821$ pairs and $202\,300$ configurations on random Dirac and Ore graphs with $5\le n\le 10$, with about $1.17$ million backbites checked. There was no failure. Control runs on graphs that satisfy neither condition fail at splits, as they should.
+\end{itemize}
+\textbf{Theorem~C is not formalized in Lean}, and neither are Theorem~A and Corollary~B. Its status is that of a finite certificate accepted by two independently written Python checkers. The first proof of Theorem~\ref{thm:main} is formalized in Lean (Section~\ref{sec:lean}); the second is not.
+
+\subsection{What remains for a computer-free proof}
+By Corollary~B, a computer-free proof of Conjecture~\ref{conj} is the same as a human proof of $(L_3)$ for graphs with $\delta\ge n/2$. Part~(i) of Theorem~C is proved by hand. Most pure worlds of part~(ii) close by rearrangement: a chain of smaller steps between valid arrangements, with no application of Lemma~\ref{lem:crossing}. For $(L_2)$ this takes $4$ chains at block level, which cover $39$ pure worlds, and $18$ chains at item level. For $(L_3)$ given $(L_2)$ it takes $38$ block chains, which cover $908$ pure worlds, and $63$ item-level chains. These are finite tables a person can check.
+
+The rest uses Lemma~\ref{lem:crossing}. It consists of $11$ block patterns. Write $X=(A,B,C)$ or $X=(A,B,C,D)$, where the letters are the maximal blocks common to $X$ and $X'$. The patterns are listed up to the symmetries of the claim, and the number in brackets is the number of pure worlds of the pattern that need a split.
+\begin{itemize}
+\item $(L_2)$, $3$ patterns, $8$ worlds, $12$ splits:
+  \begin{itemize}
+  \item the $2$-opt lemma $X'=(A,\rev B,C)$ [3]; its generic shape is the only root of depth $2$ and has $5$ split nodes;
+  \item the block swap $X'=(A,C,B)$ [3];
+  \item the double reversal $X'=(A,\rev B,\rev C)$ [2].
+  \end{itemize}
+\item $(L_3)$ given $(L_2)$, $8$ patterns, $43$ worlds, $57$ splits, with $X'$ one of
+\[
+\begin{array}{llll}
+(A,\rev B,D,C)\ [9], & (B,A,D,C)\ [7], & (A,\rev B,\rev C,\rev D)\ [6], & (\rev A,\rev B,D,C)\ [6],\\
+(A,\rev B,\rev C,D)\ [6], & (A,C,\rev B,D)\ [4], & (D,C,B,A)\ [3], & (A,C,B,D)\ [2].
+\end{array}
+\]
+\end{itemize}
+A human proof of these $11$ patterns, for all block lengths including blocks of one vertex, together with the split-free tables, would give a computer-free proof of Conjecture~\ref{conj}. The same holds for the Ore form. The reviewer checked by exhaustive search over valid arrangements that each of these $8+43$ worlds has no chain of smaller steps, so in this calculus Lemma~\ref{lem:crossing} is needed for them. This is a statement about this calculus and this leaf rule. It is not a lower bound for other proofs.
+
+The first pattern is Lemma~\ref{lem:2opt}. Section~\ref{sec:human} proves it by hand except for one case, the crossing pair inside the reversed block, which is the depth-$2$ world above. Lemma~\ref{lem:transp} is a $2$-opt whose middle block has two vertices.
+
+\begin{question}[hierarchy]\label{q:hier}
+For $k\ge4$, does every pure $(L_k)$ world have a derivation in $M_{k-1}$, with split depth bounded independently of $k$?
+\end{question}
+For $k=2,3$ the answer is yes (Theorem~C), with split depth $2$. For $k=4$ there are $23\,051$ pure worlds. A computer search closed $22\,872$ of them without a split and the other $179$ with one split each. That search kept no certificate and was not checked, so it is evidence only. A positive answer for all $k$ would prove Theorem~\ref{thm:main} directly, because $d(X,X')\le n-1$. So the question is at least as strong as the theorem, and it cannot be settled by a finite computation.
+
+\emph{Interpolation does not work at $k=3$.} One might try to avoid splits for $k\ge3$: given $d(X,X')=k$, find a Hamiltonian path $Y$ with $d(X,Y)<k$ and $d(Y,X')<k$, and conclude from $(L_{k-1})$. This would derive $(L_3)$ from $(L_2)$ without Lemma~\ref{lem:crossing}. It fails, even for Dirac graphs. Let $G$ be the $4$-regular graph on $\{0,\dots,7\}$ with neighbourhoods
+\[
+\begin{gathered}
+0\colon\{1,2,3,4\},\quad 1\colon\{0,2,4,6\},\quad 2\colon\{0,1,4,5\},\quad 3\colon\{0,5,6,7\},\\
+4\colon\{0,1,2,7\},\quad 5\colon\{2,3,6,7\},\quad 6\colon\{1,3,5,7\},\quad 7\colon\{3,4,5,6\},
+\end{gathered}
+\]
+and let $X=(1,2,0,4,7,6,5,3)$ and $X'=(1,4,0,2,5,6,7,3)$. Then $d(X,X')=3$, since $E(X)\setminus E(X')=\{12,47,35\}$. $G$ has $408$ Hamiltonian paths up to reversal, and none of them is within distance $2$ of both $X$ and $X'$. The $46$ paths within distance $2$ of $X'$ are at distance $3$, $4$ or $5$ from $X$. (Checked by \nolinkurl{research-k3/review/interp_witness.py}, and again by a separate short script.) In samples of $164\,003$ pairs with $4\le k\le 8$ on Dirac and Ore graphs with $n\le9$, an interpolating $Y$ always existed. So interpolation from $(L_3)$ upwards is not ruled out, but it would still need Theorem~C as its base, and it is not proved.
+
+\section{Sharpness}\label{sec:sharp}
+
+Kazazi's graphs $A_m(H_t)$ have $\delta=\lfloor n/2\rfloor-3$ and disconnected $R(G)$~\cite{Kazazi}. At small $n$ the true threshold is far below $n/2$. We computed $R(G)$ for every connected graph in the following families, and found it connected in every case:
+\begin{itemize}
+\item $n=5,6$ with $\delta\ge 2$;
+\item $n=7$ with $\delta\ge 3$ ($150$ graphs);
+\item $n=8$ with $\delta\ge3$ ($2589$ graphs);
+\item $n=9$ with $\delta\ge 3$ ($84\,242$ graphs);
+\item $n=9$ with $\delta\ge 4$ ($15\,471$ graphs).
+\end{itemize}
+The other group reports connectivity for all graphs with $n=10$, $\delta\ge 4$~\cite{Arma}.
+
+The smallest disconnected examples with $\delta\ge2$ have $7$ vertices: the graphs \texttt{FCXf\_} and \texttt{FCXkw} (graph6), both with a cut vertex. There are $40$ such graphs on $8$ vertices. A Hamiltonian $10$-vertex graph with disconnected $R(G)$ is reported in~\cite{Arma}. The degree threshold for connectivity of $R(G)$ is thus between $\lfloor n/2\rfloor-2$ and $\lceil n/2\rceil$ for large $n$; we do not know where in this range it lies.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{A computer-free proof.} Prove $(L_3)$ directly for graphs with $\delta\ge n/2$; by Corollary~B this is equivalent to Conjecture~\ref{conj}. Section~\ref{sec:L3} reduces this to the $11$ block patterns listed there, the first of which is the $2$-opt Lemma~\ref{lem:2opt}. Question~\ref{q:hier} asks whether the same method works for every $k$.
+\item \emph{Fixed-end conjecture.} Let $\delta(G)\ge n/2$ and let $b$ be a vertex. Are all Hamiltonian paths ending at $b$ connected by backbites at the other end only, that is, by P\'osa rotations with a fixed endpoint? This was verified for $n\le 10$~\cite{Arma}. It would imply Conjecture~\ref{conj} for $\delta\ge(n-1)/2$: add a universal vertex and fix it as the end. An unpublished attempt in our working files reduces it, for odd $n$, to smaller orders, and isolates one remaining step for even $n$. It is not proved.
+\item \emph{Below $n/2$.} Does $\delta(G)\ge(n-1)/2$ suffice? Does $\delta(G)\ge n/2-C$ suffice for some constant $C<3$?
+\item \emph{Property (O).} Call $G$ \emph{(O)} if every Hamiltonian path has adjacent ends or admits a backbite to a path with adjacent ends. Does (O) imply that $R(G)$ is connected? This holds for $n\le 9$ and for part of $n=10$ by exhaustive computation. Our derivations do not prove it, because they use Lemma~\ref{lem:crossing} for pairs other than the ends.
+\item \emph{Diameter.} The method gives no useful bound on the diameter of $R(G)$: each deleted edge multiplies walk lengths by a constant. Is the diameter polynomial, say $O(n^2)$ as in~\cite{Kazazi}?
+\end{enumerate}
+
+\section{Limitations and provenance}\label{sec:limitations}
+
+\begin{itemize}
+\item The Key Lemma is established by $3304$ machine-found derivation trees ($88\,968$ nodes) that no human has read. Trust in it rests on two independently written Python checkers. They implement the same calculus but share no code, and they agree on all counts. A conceptual error common to both, for instance in the meaning of a world, would not be caught by them. It would have to survive the end-to-end replays on concrete graphs, and the hand proofs of soundness in Section~\ref{sec:calculus}.
+\item The finite part of the reduction (Lemma~\ref{lem:R4}) is a computation, again in Python.
+\item Theorem~\ref{thm:main} and its Dirac case, including every certificate, are checked in Lean (Section~\ref{sec:lean}). This removes the need to trust the Python checkers and the reasoning of Sections~\ref{sec:prelim}--\ref{sec:reduction}, provided the Lean definitions say what the paper says. AI referees checked that, but no human has.
+\item The certificates are stored as Python pickles. They should be read only with a restricted unpickler.
+\item \emph{Section~\ref{sec:L3}.} Theorems~A and~C and Corollary~B were found by an AI agent (Claude Opus) and verified by a second, independent AI agent (\nolinkurl{research-k3/review/REVIEW.md}). No human has checked them. The proof of Theorem~A is a finite table, checked by hand on four classes by the reviewing agent and in full by two programs. Theorem~C rests on two Python checkers. Neither theorem is formalized in Lean; the Lean formalization covers only the first proof. The review found two errors in the agent's report, a wrong set in an inclusion (the conclusion was right) and a false suggestion that $(L_3)$ follows from $(L_2)$ by interpolation. Both are corrected in the report, and neither affects the statements here.
+\item This work was produced by AI systems (Claude models by Anthropic: a prover agent, two independent referee agents, and the author of this text), directed by the repository owner Estereg. It has \emph{not} been peer reviewed, and no human mathematician has checked it.
+\item The literature search (arXiv, GitHub, Zenodo, MathOverflow, general web; 27~November~2026) found no proof of the exact conjecture. Unindexed work cannot be excluded.
+\end{itemize}
+
+\subsection*{Acknowledgements}
+We thank A.~Kazazi for the problem and the clear exposition in~\cite{Kazazi}, and the authors of~\cite{Arma} for their public data.
+
+\appendix
+\raggedbottom
+\section{The 88 chains of Theorem A}\label{app:chains}
+
+This is the table \nolinkurl{research-k3/tables/KL_piece_chains.txt}, with the four refined chains written with named pieces. Each line gives the class number, the class $(k;e,c_w,c_1,c_2)$ of Section~\ref{sec:L3}, the step profile $s_3/s_2/r$, and the chain from $X$ to $X'$. Here $r$ is the number of steps, and $s_3$ and $s_2$ are the numbers of steps of junction distance $3$ and $2$; the other steps have distance at most $1$. \texttt{K2'} is the reversal of $K_2$. For the classes $60$, $61$, $82$ and $83$, \texttt{w} is the first vertex of the piece $K_{c_w+1}$, and \texttt{K3o} and \texttt{K4o} stand for $K_3^\circ$ and $K_4^\circ$, the rest of that piece. The table was converted from the source file by a script, and the converted table was checked again at vertex level on every configuration with $n\le 12$ by the reviewer's checker \nolinkurl{research-k3/review/thmA_check.py}.
+
+{\footnotesize
+\begin{verbatim}
+ 0  (3;1,2,0,0)  0/1/1  K1' K2 K3 -> K2 K1' K3
+ 1  (3;1,2,0,2)  0/0/1  K1' K2 K3 -> K2' K1 K3
+ 2  (3;1,2,0,3)  0/1/1  K1' K2 K3 -> K1' K3 K2
+ 3  (3;1,2,2,0)  0/0/1  K1 K2' K3 -> K2 K1' K3
+ 4  (3;1,2,2,2)  0/1/1  K1 K2' K3 -> K2' K1 K3
+ 5  (3;1,2,2,3)  0/0/2  K1 K2' K3 -> K1 K2' K3' -> K1' K3 K2
+ 6  (3;1,2,3,0)  0/1/1  K1 K3' K2' -> K2 K1' K3
+ 7  (3;1,2,3,2)  0/0/2  K1 K3' K2' -> K1' K2 K3 -> K2' K1 K3
+ 8  (3;1,2,3,3)  0/1/1  K1 K3' K2' -> K1' K3 K2
+ 9  (3;2,1,0,0)  0/1/1  K2' K1' K3 -> K2' K1 K3
+10  (3;2,1,0,1)  0/1/1  K2' K1' K3 -> K1' K2' K3
+11  (3;2,1,0,3)  0/0/2  K2' K1' K3 -> K1 K2 K3' -> K1' K2 K3'
+12  (3;2,1,1,0)  0/1/1  K1 K2' K3 -> K2' K1 K3
+13  (3;2,1,1,1)  0/0/1  K1 K2' K3 -> K1' K2' K3
+14  (3;2,1,1,3)  0/1/1  K1 K2' K3 -> K1' K2 K3'
+15  (3;2,1,3,0)  0/0/2  K1 K2 K3' -> K1 K3 K2' -> K2' K1 K3
+16  (3;2,1,3,1)  0/1/1  K1 K2 K3' -> K1' K2' K3
+17  (3;2,1,3,3)  0/0/1  K1 K2 K3' -> K1' K2 K3'
+18  (4;1,2,0,3)  0/1/2  K1' K2 K3 K4 -> K3' K2' K1 K4 -> K2' K3' K1 K4
+19  (4;1,2,2,3)  0/1/2  K1 K2' K3 K4 -> K2 K1' K3 K4 -> K2' K3' K1 K4
+20  (4;1,2,3,0)  0/1/2  K1 K3' K2' K4 -> K3' K1 K2' K4 -> K2 K1' K3 K4
+21  (4;1,2,3,2)  0/1/2  K1 K3' K2' K4 -> K1' K2 K3 K4 -> K2' K1 K3 K4
+22  (4;1,2,3,3)  1/0/1  K1 K3' K2' K4 -> K2' K3' K1 K4
+23  (4;1,2,3,4)  0/1/2  K1 K3' K2' K4 -> K1 K3' K2' K4' -> K1' K3 K4 K2
+24  (4;1,2,4,3)  0/1/2  K1 K4' K3' K2' -> K2' K3' K1 K4' -> K2' K3' K1 K4
+25  (4;1,3,0,1)  0/1/2  K1' K2 K3 K4 -> K1 K2' K3 K4 -> K3' K2 K1' K4
+26  (4;1,3,2,0)  0/0/3  K1 K2' K3 K4 -> K3' K2 K1' K4 -> K2' K3 K1' K4 -> K2 K3 K1' K4
+27  (4;1,3,2,1)  0/0/1  K1 K2' K3 K4 -> K3' K2 K1' K4
+28  (4;1,3,2,3)  0/1/2  K1 K2' K3 K4 -> K1' K2 K3 K4 -> K3' K2' K1 K4
+29  (4;1,3,2,4)  0/1/2  K1 K2' K3 K4 -> K1 K2' K4' K3' -> K1' K4 K2 K3
+30  (4;1,3,3,1)  0/0/3  K1 K3' K2' K4 -> K2 K3 K1' K4 -> K2' K3 K1' K4 -> K3' K2 K1' K4
+31  (4;1,3,4,1)  0/0/3  K1 K4' K3' K2' -> K1 K4' K3' K2 -> K1 K2' K3 K4 -> K3' K2 K1' K4
+32  (4;2,1,0,3)  0/1/2  K2' K1' K3 K4 -> K1 K2 K3' K4 -> K1' K2 K3' K4
+33  (4;2,1,1,3)  1/0/1  K1 K2' K3 K4 -> K1' K2 K3' K4
+34  (4;2,1,3,0)  0/1/2  K1 K2 K3' K4 -> K1' K2 K3' K4 -> K2' K1 K3 K4
+35  (4;2,1,3,1)  1/0/1  K1 K2 K3' K4 -> K1' K2' K3 K4
+36  (4;2,1,3,3)  0/0/1  K1 K2 K3' K4 -> K1' K2 K3' K4
+37  (4;2,1,3,4)  0/0/3  K1 K2 K3' K4 -> K1 K2 K4' K3 -> K1 K2 K4' K3' -> K1' K2 K4' K3'
+38  (4;2,1,4,3)  0/0/3  K1 K2 K4' K3' -> K1 K2 K4' K3 -> K1 K2 K3' K4 -> K1' K2 K3' K4
+39  (4;2,3,0,2)  0/0/3  K2' K1' K3 K4 -> K2 K1' K3 K4 -> K1 K2' K3 K4 -> K3' K2 K1' K4
+40  (4;2,3,1,0)  0/1/2  K1 K2' K3 K4 -> K3' K2 K1' K4 -> K3 K2' K1' K4
+41  (4;2,3,1,2)  0/0/1  K1 K2' K3 K4 -> K3' K2 K1' K4
+42  (4;2,3,1,3)  0/0/3  K1 K2' K3 K4 -> K2 K1' K3 K4 -> K2' K1' K3 K4 -> K3' K1 K2 K4
+43  (4;2,3,1,4)  0/0/3  K1 K2' K3 K4 -> K3' K2 K1' K4 -> K2 K1' K4 K3 -> K2' K1' K4 K3
+44  (4;2,3,3,2)  0/1/2  K1 K2 K3' K4 -> K3 K2' K1' K4 -> K3' K2 K1' K4
+45  (4;2,3,4,2)  0/1/2  K1 K2 K4' K3' -> K1 K2' K3 K4 -> K3' K2 K1' K4
+46  (4;3,1,0,2)  0/0/3  K3' K2' K1' K4 -> K3 K2' K1' K4 -> K1 K2 K3' K4 -> K1' K2 K3' K4
+47  (4;3,1,1,2)  0/1/2  K1 K3' K2' K4 -> K2' K1 K3' K4 -> K1' K2 K3' K4
+48  (4;3,1,2,0)  0/0/3  K1 K2 K3' K4 -> K1' K2 K3' K4 -> K3 K2' K1 K4 -> K3' K2' K1 K4
+49  (4;3,1,2,1)  0/1/2  K1 K2 K3' K4 -> K2' K1' K3' K4 -> K1' K3' K2' K4
+50  (4;3,1,2,2)  0/0/1  K1 K2 K3' K4 -> K1' K2 K3' K4
+51  (4;3,1,2,4)  0/1/2  K1 K2 K3' K4 -> K1' K2 K3' K4 -> K1' K2 K3 K4'
+52  (4;3,1,4,2)  0/1/2  K1 K2 K3 K4' -> K1' K2 K3 K4' -> K1' K2 K3' K4
+53  (4;3,2,0,1)  1/0/1  K3' K2' K1' K4 -> K2' K3' K1 K4
+54  (4;3,2,1,0)  1/0/1  K1 K3' K2' K4 -> K3' K1 K2 K4
+55  (4;3,2,1,1)  1/0/1  K1 K3' K2' K4 -> K2' K3' K1 K4
+56  (4;3,2,1,2)  0/1/2  K1 K3' K2' K4 -> K1' K3' K2' K4 -> K2' K1' K3' K4
+57  (4;3,2,1,4)  0/1/2  K1 K3' K2' K4 -> K1 K2 K3 K4' -> K2' K1' K3 K4'
+58  (4;3,2,2,1)  0/1/2  K1 K2 K3' K4 -> K2 K3' K1 K4 -> K2' K3' K1 K4
+59  (4;3,2,4,1)  0/1/2  K1 K2 K3 K4' -> K1 K4 K3' K2' -> K2' K3' K1 K4
+60  (5;1,2,3,4)  refined on K3 = first piece after boundary cw:
+  |K3| = 1,  K3 = (w):
+    K1 w K2' K4 K5 -> K1' w K2' K4 K5 -> K2' K4' w K1 K5
+  |K3| >= 2, K3 = (w, K3o):
+    K1 K3o' w K2' K4 K5 -> K3o K1' w K2' K4 K5 -> K3o K4 K2 w K1 K5 -> K2' K4' K3o' w K1 K5
+61  (5;1,2,4,3)  refined on K3 = first piece after boundary cw:
+  |K3| = 1,  K3 = (w):
+    K1 K4' w K2' K5 -> K2 w K1 K4 K5 -> K2' w K1 K4 K5
+  |K3| >= 2, K3 = (w, K3o):
+    K1 K4' K3o' w K2' K5 -> K3o K4 K1' w K2' K5 -> K3o K2 w K1 K4 K5 -> K2' K3o' w K1 K4 K5
+62  (5;1,3,2,4)  1/0/2  K1 K2' K3 K4 K5 -> K3' K2 K1' K4 K5 -> K3' K2' K4' K1 K5
+63  (5;1,3,4,1)  1/0/2  K1 K4' K3' K2' K5 -> K1 K2' K3 K4 K5 -> K3' K2 K1' K4 K5
+64  (5;1,4,2,1)  1/0/2  K1 K2' K3 K4 K5 -> K4' K3' K2 K1' K5 -> K4' K2 K3 K1' K5
+65  (5;1,4,3,2)  1/0/2  K1 K3' K2' K4 K5 -> K4' K2 K3 K1' K5 -> K4' K3' K2 K1' K5
+66  (5;2,1,3,4)  1/0/2  K1 K2 K3' K4 K5 -> K1' K2 K3' K4 K5 -> K1' K2 K4' K3' K5
+67  (5;2,1,4,3)  1/0/2  K1 K2 K4' K3' K5 -> K1' K2 K4' K3' K5 -> K1' K2 K3' K4 K5
+68  (5;2,3,1,4)  1/0/2  K1 K2' K3 K4 K5 -> K3' K2 K1' K4 K5 -> K3' K4' K1 K2 K5
+69  (5;2,3,4,2)  1/0/2  K1 K2 K4' K3' K5 -> K1 K2' K3 K4 K5 -> K3' K2 K1' K4 K5
+70  (5;2,4,1,1)  1/0/2  K1 K2' K3 K4 K5 -> K4' K3' K2 K1' K5 -> K4' K3 K2' K1' K5
+71  (5;2,4,3,3)  1/0/2  K1 K2 K3' K4 K5 -> K4' K3 K2' K1' K5 -> K4' K3' K2 K1' K5
+72  (5;3,1,2,4)  1/0/2  K1 K2 K3' K4 K5 -> K1' K2 K3' K4 K5 -> K1' K2 K3 K4' K5
+73  (5;3,1,4,2)  1/0/2  K1 K2 K3 K4' K5 -> K1' K2 K3 K4' K5 -> K1' K2 K3' K4 K5
+74  (5;3,2,1,4)  1/0/2  K1 K3' K2' K4 K5 -> K1 K2 K3 K4' K5 -> K2' K1' K3 K4' K5
+75  (5;3,2,4,1)  1/0/2  K1 K2 K3 K4' K5 -> K2' K1' K3 K4' K5 -> K2' K3' K1 K4 K5
+76  (5;3,4,1,2)  1/0/2  K1 K3' K2' K4 K5 -> K4' K2 K3 K1' K5 -> K4' K3 K2' K1' K5
+77  (5;3,4,2,3)  1/0/2  K1 K2 K3' K4 K5 -> K4' K3 K2' K1' K5 -> K4' K2 K3 K1' K5
+78  (5;4,1,2,3)  1/0/2  K1 K2 K4' K3' K5 -> K1' K2 K4' K3' K5 -> K1' K2 K3 K4' K5
+79  (5;4,1,3,2)  1/0/2  K1 K2 K3 K4' K5 -> K1' K2 K3 K4' K5 -> K1' K2 K4' K3' K5
+80  (5;4,2,1,3)  1/0/2  K1 K4' K3' K2' K5 -> K1 K2 K3 K4' K5 -> K2' K1' K3 K4' K5
+81  (5;4,2,3,1)  1/0/2  K1 K2 K3 K4' K5 -> K2' K1' K3 K4' K5 -> K2' K4' K3' K1 K5
+82  (5;4,3,1,1)  refined on K4 = first piece after boundary cw:
+  |K4| = 1,  K4 = (w):
+    K1 w K3' K2' K5 -> K1' w K3' K2' K5 -> K3' w K1 K2 K5
+  |K4| >= 2, K4 = (w, K4o):
+    K1 K4o' w K3' K2' K5 -> K4o K1' w K3' K2' K5 -> K4o K3 w K1 K2 K5 -> K3' K4o' w K1 K2 K5
+83  (5;4,3,2,2)  refined on K4 = first piece after boundary cw:
+  |K4| = 1,  K4 = (w):
+    K1 K2 w K3' K5 -> K2' K1' w K3' K5 -> K3' K2' w K1 K5
+  |K4| >= 2, K4 = (w, K4o):
+    K1 K2 K4o' w K3' K5 -> K4o K2' K1' w K3' K5 -> K4o K2 K3 w K1 K5 -> K3' K2' K4o' w K1 K5
+\end{verbatim}
+}
+
+\begin{thebibliography}{99}
+
+\bibitem{Arma}
+E.~\c{C}am et al.\ (directed AI work), \emph{Backbite reconfiguration: Kazazi's conjecture holds asymptotically}, GitHub repository \url{https://github.com/the-arma-of-owl/kazazi-backbite-asymptotic}, created 26 November 2026.
+
+\bibitem{Dirac}
+G.~A.~Dirac, \emph{Some theorems on abstract graphs}, Proc.\ London Math.\ Soc.\ (3) \textbf{2} (1952), 69--81.
+
+\bibitem{Kazazi}
+A.~Kazazi, \emph{Connectivity of the reconfiguration graph of Hamiltonian paths}, arXiv:2610.05068v1 [math.CO], 4 October 2026.
+
+\bibitem{KazaziThesis}
+A.~Kazazi, \emph{Reconfiguration of Hamiltonian paths and cycles in rectangular grid graphs}, PhD thesis, York University, 2025; arXiv:2601.06749.
+
+\bibitem{KPS}
+P.~Kleer, V.~Patel, and F.~Stroh, \emph{Switch-based Markov chains for sampling Hamiltonian cycles in dense graphs}, Electron.\ J.\ Combin.\ \textbf{27} (2020), no.~4, P4.29; arXiv:2011.09726.
+
+\bibitem{Mansfield}
+M.~L.~Mansfield, \emph{Monte Carlo studies of polymer chain dimensions in the melt}, J.\ Chem.\ Phys.\ \textbf{77} (1982), 1554--1559.
+
+\bibitem{NSW}
+R.~I.~Nishat, V.~Srinivasan, and S.~Whitesides, \emph{The Hamiltonian path graph is connected for simple $s,t$ paths in rectangular grid graphs}, J.\ Comb.\ Optim.\ \textbf{48} (2024), article 31; arXiv:2205.08025.
+
+\bibitem{OFJK}
+R.~Oberdorf, A.~Ferguson, J.~L.~Jacobsen, and J.~Kondev, \emph{Secondary structures in long compact polymers}, Phys.\ Rev.\ E \textbf{74} (2006), 051801; arXiv:cond-mat/0508094.
+
+\bibitem{Ore}
+O.~Ore, \emph{Note on Hamilton circuits}, Amer.\ Math.\ Monthly \textbf{67} (1960), 55.
+
+\bibitem{Takaoka}
+A.~Takaoka, \emph{Complexity of Hamiltonian cycle reconfiguration}, Algorithms \textbf{11} (2018), no.~9, 140.
+
+\end{thebibliography}
+
+\end{document}

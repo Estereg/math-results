@@ -1,0 +1,7 @@
+0 {'graphs': 1, 'ore': 1, 'ore_not_dirac': 0, 'ore_disconnected': 0, 'nonore_disconnected': 0, 'ore_empty': 0}
+1 {'graphs': 1, 'ore': 1, 'ore_not_dirac': 1, 'ore_disconnected': 0, 'nonore_disconnected': 0, 'ore_empty': 0}
+2 {'graphs': 2, 'ore': 1, 'ore_not_dirac': 0, 'ore_disconnected': 0, 'nonore_disconnected': 0, 'ore_empty': 0}
+3 {'graphs': 8, 'ore': 1, 'ore_not_dirac': 0, 'ore_disconnected': 0, 'nonore_disconnected': 0, 'ore_empty': 0}
+4 {'graphs': 64, 'ore': 10, 'ore_not_dirac': 0, 'ore_disconnected': 0, 'nonore_disconnected': 0, 'ore_empty': 0}
+5 {'graphs': 1024, 'ore': 86, 'ore_not_dirac': 60, 'ore_disconnected': 0, 'nonore_disconnected': 0, 'ore_empty': 0}
+6 {'graphs': 32768, 'ore': 1978, 'ore_not_dirac': 120, 'ore_disconnected': 0, 'nonore_disconnected': 720, 'ore_empty': 0}

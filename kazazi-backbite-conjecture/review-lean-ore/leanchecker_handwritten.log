@@ -1,0 +1,13 @@
+Kazazi.Defs rc=0 9s  
+Kazazi.Lemma1 rc=0 8s  
+Kazazi.Exits rc=0 8s  
+Kazazi.Reduction rc=0 8s  
+Kazazi.Ore.Basic rc=0 8s  
+Kazazi.Ore.Calc rc=0 17s  
+Kazazi.Ore.Reduction rc=0 21s  
+Kazazi.Ore.Theorem rc=0 21s  
+Kazazi.KL.Aligned rc=0 15s  
+Kazazi.KL.Reduce rc=0 75s  
+Kazazi.KL.Main rc=0 30s  
+Kazazi.KL.ClassesOre rc=0 23s  
+Kazazi.Theorem rc=0 21s  

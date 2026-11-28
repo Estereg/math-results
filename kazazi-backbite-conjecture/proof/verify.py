@@ -187,9 +187,18 @@ def implied(case, child):
     if not same(kinds, Xp, cXp): return False
     return set(cE) <= E and set(cNE) <= NE
 
-def verify(t, seen, stats):
+class Restricted(pickle.Unpickler):
+    # certificates are data: refuse every global except plain containers
+    def find_class(self, module, name):
+        if module == 'builtins' and name in ('set', 'frozenset', 'tuple', 'list', 'dict'):
+            return getattr(__import__('builtins'), name)
+        raise pickle.UnpicklingError('forbidden global %s.%s' % (module, name))
+
+def verify(t, seen, stats, onpath=None):
+    # seen: nodes fully verified; onpath: ancestors of t (a repeat there is a circular derivation)
+    if onpath is None: onpath = set()
+    if id(t) in onpath: raise Bad('circular certificate')
     if id(t) in seen: return
-    seen.add(id(t))
     w = t[1]; kinds, Xp, E, NE = w; k = len(kinds)
     E = set(E); NE = set(NE)
     if E & NE: raise Bad('contradictory world in certificate')
@@ -211,6 +220,7 @@ def verify(t, seen, stats):
             for p, q in zip(ch, ch[1:]):
                 if not is_arr(q) or not legal_step(kinds, E2, tuple(p), tuple(q)): raise Bad('illegal step %s -> %s in %s' % (p, q, w))
         stats['goal'] += 1; stats['steps'] += len(cx) + len(cxp) - 2
+        seen.add(id(t))
         return
     _, _, Y, c, c2, children = t
     if not is_arr(Y): raise Bad('Y is not an arrangement')
@@ -226,7 +236,10 @@ def verify(t, seen, stats):
         if not any(implied(case, kw) for kw in kids):
             raise Bad('case not covered: world %s Y=%s c=%s c2=%s case=%s' % (w, Y, c, c2, case))
     stats['go'] += 1; stats['cases'] += ncase
-    for (_, ch) in children: verify(ch, seen, stats)
+    onpath.add(id(t))
+    for (_, ch) in children: verify(ch, seen, stats, onpath)
+    onpath.discard(id(t))
+    seen.add(id(t))
 
 if __name__ == '__main__':
     check_roots = '--roots' in sys.argv
@@ -245,7 +258,7 @@ if __name__ == '__main__':
             expected[ci] = ws
         nexp = sum(len(v) for v in expected.values()); got = 0
     for fn in files:
-        cls, store = pickle.load(gzip.open(fn, 'rb'))
+        cls, store = Restricted(gzip.open(fn, 'rb')).load()
         ci = int(fn.split('_')[-1].split('.')[0])
         if check_roots:
             roots = {t[1] for t in store.values()}

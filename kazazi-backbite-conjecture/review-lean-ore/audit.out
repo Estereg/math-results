@@ -1,0 +1,31 @@
+kazazi_conjecture_7_8 : ∀ (V : Type u_1) [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj],
+  (∀ (v : V), Fintype.card V ≤ 2 * G.degree v) → ∀ (P Q : List V), IsHamPath G P → IsHamPath G Q → Reach G P Q
+Conjecture78 : Prop
+KeyLemma : Prop
+main_of_keyLemma : KeyLemma → Conjecture78
+keyLemma : KeyLemma
+'Kazazi.kazazi_conjecture_7_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.keyLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.main_of_keyLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.lemma1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.exit_of_junction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.ExitOf.mirror' depends on axioms: [propext, Quot.sound]
+'Kazazi.exits_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.keyLemma_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.prop4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.main_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.reach_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.checkLeaf_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.name_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.l1_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.KL.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.KL.model_toWorld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.KL.classList_complete' depends on axioms: [propext]
+'Kazazi.KL.classList_covers' depends on axioms: [propext]
+'Kazazi.KL.classList_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.KLCerts.K00.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.KLCerts.K83.ok' depends on axioms: [propext, Classical.choice, Quot.sound]

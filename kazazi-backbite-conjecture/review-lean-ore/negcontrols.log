@@ -1,0 +1,48 @@
+pos: (unmodified copy)
+pos: exit 0 (16s)
+move: diff:
+27c27
+< def c2 : Cert := (.leaf [.bb false 3,.bb false 4,.bb false 3,.bb false 4] [])
+---
+> def c2 : Cert := (.leaf [.bb false 4,.bb false 4,.bb false 3,.bb false 4] [])
+move: exit 1 (14s)
+/home/estereg/Descargas/math-results/kazazi-backbite-conjecture/review-lean-ore/Neg_move.lean:30:40: error: Tactic `decide` proved that the proposition
+  checkOre [] x2 c2 = true
+is false
+flip: diff:
+13c13
+< def c0 : Cert := (.leaf [.bb true 3,.bb true 3] [])
+---
+> def c0 : Cert := (.leaf [.bb false 3,.bb true 3] [])
+flip: exit 1 (12s)
+/home/estereg/Descargas/math-results/kazazi-backbite-conjecture/review-lean-ore/Neg_flip.lean:16:40: error: Tactic `decide` proved that the proposition
+  checkOre [] x0 c0 = true
+is false
+split_same: diff:
+62c62
+< def c7 : Cert := (.split [(0,false),(1,false),(2,false),(3,false),(4,false),(5,false),(6,false),(7,false)] (0,false) (7,true) (.cons (.name 7 true (.cons (.leaf [.rot false 3,.bb false 3,.bb false 5
+---
+> def c7 : Cert := (.split [(0,false),(1,false),(2,false),(3,false),(4,false),(5,false),(6,false),(7,false)] (0,false) (0,true) (.cons (.name 7 true (.cons (.leaf [.rot false 3,.bb false 3,.bb false 5
+split_same: exit 1 (26s)
+/home/estereg/Descargas/math-results/kazazi-backbite-conjecture/review-lean-ore/Neg_split_same.lean:65:40: error: Tactic `decide` proved that the proposition
+  checkOre [] x7 c7 = true
+is false
+split_other: diff:
+62c62
+< def c7 : Cert := (.split [(0,false),(1,false),(2,false),(3,false),(4,false),(5,false),(6,false),(7,false)] (0,false) (7,true) (.cons (.name 7 true (.cons (.leaf [.rot false 3,.bb false 3,.bb false 5
+---
+> def c7 : Cert := (.split [(0,false),(1,false),(2,false),(3,false),(4,false),(5,false),(6,false),(7,false)] (0,false) (6,false) (.cons (.name 7 true (.cons (.leaf [.rot false 3,.bb false 3,.bb false 
+split_other: exit 1 (9s)
+/home/estereg/Descargas/math-results/kazazi-backbite-conjecture/review-lean-ore/Neg_split_other.lean:65:40: error: Tactic `decide` proved that the proposition
+  checkOre [] x7 c7 = true
+is false
+split_arr: diff:
+62c62
+< def c7 : Cert := (.split [(0,false),(1,false),(2,false),(3,false),(4,false),(5,false),(6,false),(7,false)] (0,false) (7,true) (.cons (.name 7 true (.cons (.leaf [.rot false 3,.bb false 3,.bb false 5
+---
+> def c7 : Cert := (.split [(1,false),(0,false),(2,false),(3,false),(4,false),(5,false),(6,false),(7,false)] (0,false) (7,true) (.cons (.name 7 true (.cons (.leaf [.rot false 3,.bb false 3,.bb false 5
+split_arr: exit 1 (10s)
+/home/estereg/Descargas/math-results/kazazi-backbite-conjecture/review-lean-ore/Neg_split_arr.lean:65:40: error: Tactic `decide` proved that the proposition
+  checkOre [] x7 c7 = true
+is false
+copies deleted

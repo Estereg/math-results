@@ -1,0 +1,17 @@
+| run | graphs | mode, sample | instances replayed | L2/L3 replays | Lemma-1 splits replayed | backbites checked |
+|---|---|---|---|---|---|---|
+| dirac7pairs | 29 | pairs at distance 2-3, all paths X | 5826606 | 11541722 | 1411228 | 23477780 |
+| dirac8pairs | 424 | pairs at distance 2-3, 40 random X per graph | 5777387 | 11421658 | 1757087 | 25951767 |
+| dirac9pairs | 1165 | pairs at distance 2-3, 8 random X per graph | 7520788 | 15613790 | 2585736 | 36447820 |
+| ore5pairs | 5 | pairs at distance 2-3, all paths X | 4296 | 6252 | 0 | 11856 |
+| ore6pairs | 21 | pairs at distance 2-3, all paths X | 184922 | 331376 | 22634 | 655691 |
+| ore7pairs | 68 | pairs at distance 2-3, all paths X | 7534422 | 14794728 | 1822746 | 30294249 |
+| ore8pairs | 503 | pairs at distance 2-3, 20 random X per graph | 3411648 | 6741673 | 1042758 | 15354061 |
+| ore9pairs | 4942 | pairs at distance 2-3, 3 random X per graph | 9461075 | 19498601 | 3230958 | 45791865 |
+| dirac7kl | 29 | Key-Lemma configurations, all P | 3070228 | 206408 | 206408 | 9731170 |
+| dirac8kl | 424 | Key-Lemma configurations, 3 random P per (u,v) | 1059683 | 167478 | 141505 | 3713987 |
+| dirac9kl | 1165 | Key-Lemma configurations, 1 random P per (u,v) | 2155639 | 557963 | 434539 | 8776607 |
+| ore7kl | 68 | Key-Lemma configurations, all P | 5024174 | 348382 | 348382 | 15502755 |
+| ore8kl | 503 | Key-Lemma configurations, 2 random P per (u,v) | 815956 | 130347 | 109844 | 2857200 |
+| ore9kl | 4942 | Key-Lemma configurations, 1 random P per (u,v) | 7813767 | 1984213 | 1575696 | 31036805 |
+all chunks finished with "all replayed"

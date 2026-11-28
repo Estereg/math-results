@@ -1,0 +1,43 @@
+kazazi_ore : ∀ (V : Type u_1) [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+  (∀ (x y : V), x ≠ y → ¬G.Adj x y → Fintype.card V ≤ G.degree x + G.degree y) →
+    ∀ (P Q : List V), IsHamPath G P → IsHamPath G Q → Reach G P Q
+kazazi_conjecture_7_8_of_ore : ∀ (V : Type u_1) [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj],
+  (∀ (v : V), Fintype.card V ≤ 2 * G.degree v) → ∀ (P Q : List V), IsHamPath G P → IsHamPath G Q → Reach G P Q
+conjecture78_of_ore : Conjecture78
+ConjectureOre : Prop
+KeyLemmaOre : Prop
+main_of_keyLemmaOre : KeyLemmaOre → ConjectureOre
+keyLemmaOre : KeyLemmaOre
+@Ore : {V : Type u_1} → [Fintype V] → SimpleGraph V → Prop
+Calc.ValidOre : Calc.World → Prop
+'Kazazi.kazazi_ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.kazazi_conjecture_7_8_of_ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.conjecture78_of_ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.keyLemmaOre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.main_of_keyLemmaOre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.lemma1_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.lemma1_ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Ore.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Dirac.ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.four_le_card_ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.lemma3_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.lemma3_ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.exits_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.keyLemma_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.prop4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.main_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.main_ore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.checkLeaf_soundOre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.l1_sound_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.atom_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.ore_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.checkOre_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.Calc.checkNOre_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.KL.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.KL.classListOre_complete' depends on axioms: [propext]
+'Kazazi.KL.classListOre_covers' depends on axioms: [propext]
+'Kazazi.KL.classListOre_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.KLCertsOre.K00.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.KLCertsOre.K82.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kazazi.KLCertsOre.K83.ok' depends on axioms: [propext, Classical.choice, Quot.sound]

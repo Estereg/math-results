@@ -1,0 +1,3 @@
+roots: 3304
+(number of L3-steps, number of L2-steps) in the chain: {(0, 0): 2263, (0, 1): 585, (0, 2): 46, (1, 0): 410}
+chain length (steps): {0: 41, 1: 363, 2: 683, 3: 1006, 4: 840, 5: 218, 6: 106, 7: 41, 8: 6}

@@ -1,0 +1,5 @@
+L2: 8 block patterns (all blocks with >= 2 vertices); closed at block level by L1-chains: 4, not: 4
+L3: 47 block patterns (all blocks with >= 2 vertices); closed at block level by L2-chains: 38, not: 9
+L4: 368 block patterns (all blocks with >= 2 vertices); closed at block level by L3-chains: 342, not: 26
+pure L2 worlds: {'item-level chain': 18, 'needs Lemma 1': 8, 'block-level chain': 39}
+pure L3 worlds: {'block-level chain': 908, 'item-level chain': 63, 'needs Lemma 1': 43}

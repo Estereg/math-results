@@ -16,7 +16,7 @@ been peer reviewed by humans. Read each folder's report before relying on anythi
 | [`frankl-lean/`](frankl-lean/) | Monotone-weighted union-closed bound with constant (3 − √5)/2 (Lean 4) | kernel-checked, audited, independent kernel replay | unweighted bound known since 2022; weighted form likely folklore; no other complete formalization found | small (verification) |
 | [`liu-psd-hypothesis/`](liu-psd-hypothesis/) | Proof of the positive-semidefiniteness hypothesis of J. Liu, arXiv:2306.08824, Section V-A | written proof + exact arithmetic (finite part in Lean), independent referee: CORRECT | none found | modest |
 | [`graffiti-343/`](graffiti-343/) | Proof of *Written on the Wall II* (Graffiti.pc) Conjecture 343, with a paper | fully formalized in Lean 4 (343 with and without D₂ ≠ ∅, Theorem B, exact A(T̄), sharpness); exhaustive check n ≤ 28; AI referees (Claude, GPT): correct after one repaired gap | **not first:** levzzz5154/open-problems-lean published a Lean proof on 2026-11-27 14:24 UTC; no priority claimed | low |
-| [`kazazi-backbite-conjecture/`](kazazi-backbite-conjecture/) | Proof of Kazazi's Conjecture 7.8 (arXiv:2610.05068): δ(G) ≥ n/2 ⇒ backbite graph of Hamiltonian paths connected | computer-assisted (3304 certificates), independent AI referee: CORRECT; no human review, not formalised | only the asymptotic version δ ≥ (1/2+γ)n found elsewhere (2026-11-26); exact statement open as of 2026-11-27 | modest |
+| [`kazazi-backbite-conjecture/`](kazazi-backbite-conjecture/) | Proof of Kazazi's Conjecture 7.8 (arXiv:2610.05068): δ(G) ≥ n/2 ⇒ backbite graph of Hamiltonian paths connected | computer-assisted, **fully formalized in Lean 4**, including the stronger Ore-type form (d(x)+d(y) ≥ n). The Dirac and Ore certificates (3304 worlds each) are kernel-checked by checkers proved sound in Lean; standard axioms only. Two AI referees of the proof and two of the Lean statements against the paper. No human review | only the asymptotic version δ ≥ (1/2+γ)n found elsewhere (2026-11-26); exact statement open as of 2026-11-27 | modest |
 | [`already-solved-by-others/`](already-solved-by-others/) | Independent proofs of OEIS A402341, A400778 (rows 2–6), A401159 and a misread variant of Graffiti.pc 344 | correct, but **not first** | A402341 and A400778 were proved publicly on 2026-11-26; Graffiti.pc 342/344 on 2026-11-25 | kept for reference only |
 
 ## Details
@@ -56,6 +56,23 @@ The paper also determines A(T̄) exactly for every tree.
 All main statements are formalized in Lean 4 (`lean/Graffiti343/`) and depend only on the three
 standard axioms. The paper, reproduction instructions, computations and referee reports are in
 [`graffiti-343/`](graffiti-343/README.md).
+
+### Kazazi's Conjecture 7.8 (`kazazi-backbite-conjecture/`)
+If δ(G) ≥ n/2, then any two Hamiltonian paths of G are connected by backbite moves (Conjecture 7.8 of
+A. Kazazi, arXiv:2610.05068).
+- **The proof.** Induction on non-edges from Kₙ, using a crossing lemma valid for every pair of
+  vertices. The Key Lemma reduces to 3304 finite worlds, each with a machine-found derivation.
+- **Lean.** `lean/Kazazi/` proves the theorem in Lean 4 + Mathlib.
+  - The main theorem is `Kazazi.kazazi_conjecture_7_8`.
+  - The reduction and the completeness of the 84 classes are proved in Lean.
+  - The certificates are checked by the kernel (`decide +kernel`) against a derivation checker whose
+    soundness is proved in Lean.
+  - The proof uses only `propext`, `Classical.choice` and `Quot.sound`.
+- **Ore form.** `Kazazi.kazazi_ore` proves the stronger Ore-type statement (d(x) + d(y) ≥ n for
+  non-adjacent x ≠ y) from the Ore certificates alone. So Lean has two certificate-disjoint proofs of
+  Conjecture 7.8.
+- **Still open.** There is no human-readable proof of the Key Lemma. See
+  [`kazazi-backbite-conjecture/README.md`](kazazi-backbite-conjecture/README.md).
 
 ### Already solved by others (`already-solved-by-others/`)
 Proofs written before we found that others had published first. They are correct (independent referee)
