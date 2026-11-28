@@ -12,7 +12,9 @@ authors:
   - name: Estereg
 version: 1.0.0
 date-released: 2026-11-27
-license: MIT
+license:
+  - MIT
+  - CC-BY-4.0
 repository-code: https://github.com/Estereg/math-results
 url: https://github.com/Estereg/math-results/tree/main/graffiti-343
 abstract: >-
@@ -26,7 +28,7 @@ abstract: >-
   proof of the same conjecture (open-problems-lean, commit 5fac952e5e); our
   support proof follows that route, and the longest-path induction is
   separate. We do not know the order of first public disclosure, and no
-  priority is claimed. The package is MIT-licensed; the DejaVu fonts in
+  priority is claimed. The code is MIT-licensed and the paper and documents are CC BY 4.0; the DejaVu fonts in
   paper/fonts keep their own licence (paper/fonts/LICENSE-DejaVu).
 keywords:
   - total domination number

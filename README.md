@@ -105,4 +105,12 @@ docs/TASKS.md          the task log of the consolidation work: decisions, open i
 
 ## License
 
-MIT; see [`LICENSE`](LICENSE). The DejaVu fonts in `graffiti-343/paper/fonts/` keep their own license.
+- **Code** (Lean sources, Python, C and C++ programs, scripts, CI configuration): MIT; see [`LICENSE`](LICENSE).
+- **Papers and written documents** (everything in `*/paper/`, and the reports, reviews and notes in
+  Markdown): Creative Commons Attribution 4.0 International (CC BY 4.0); see
+  [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0). You may share and adapt them for any purpose, provided you
+  give appropriate credit.
+- **Third-party material keeps its own license.** The DejaVu fonts in `graffiti-343/paper/fonts/`
+  come with their license file. Downloaded third-party sources are not redistributed.
+
+Copyright (c) 2026 Estereg.

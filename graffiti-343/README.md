@@ -141,7 +141,7 @@ CI (`.github/workflows/ci.yml`) builds the Lean library, runs the hygiene and ax
 
 ## Licence
 
-The package is under the MIT licence of the repository ([`../LICENSE`](../LICENSE)). The DejaVu Sans
+The code is under the MIT licence ([`../LICENSE`](../LICENSE)). The paper and the written documents are under CC BY 4.0 ([`../LICENSE-CC-BY-4.0`](../LICENSE-CC-BY-4.0)). The DejaVu Sans
 Mono fonts in `paper/fonts/` keep their own licence, in
 [`paper/fonts/LICENSE-DejaVu`](paper/fonts/LICENSE-DejaVu).
 
