@@ -262,6 +262,8 @@ def main():
                     st["alt_reading_viol"] += 1
         print(n, st, flush=True)
     print("FAILURES:", fails)
+    if fails:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

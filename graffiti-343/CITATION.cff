@@ -21,10 +21,13 @@ abstract: >-
   satisfies gamma_t(T) <= A(complement of T) + ceil(c(<D2>)/2). The archive
   contains a self-contained paper (LaTeX source and PDF), a Lean 4 + Mathlib
   formalization whose main theorems depend only on the standard axioms,
-  exhaustive computational checks for all trees up to a stated order, and
-  independent AI referee reports. An independent Lean proof of the same
-  conjecture was published earlier by another party (levzzz5154,
-  open-problems-lean); no priority is claimed.
+  exhaustive computational checks for all trees up to stated orders, and
+  automated (AI) referee reports. levzzz5154 has a public machine-checked
+  proof of the same conjecture (open-problems-lean, commit 5fac952e5e); our
+  support proof follows that route, and the longest-path induction is
+  separate. We do not know the order of first public disclosure, and no
+  priority is claimed. The package is MIT-licensed; the DejaVu fonts in
+  paper/fonts keep their own licence (paper/fonts/LICENSE-DejaVu).
 keywords:
   - total domination number
   - annihilation number

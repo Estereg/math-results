@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Step-by-step machine check of the induction in the proof of Theorem B (REPORT.md, Section 4).
+"""Numerical case checks for the induction in the proof of Theorem B (REPORT.md, Section 4; paper, Appendix A).
 
-For every tree T with 3 <= n <= NMAX it follows the case distinction of the written proof literally, builds the
-reduced tree T', and asserts every claim the proof makes about that case:
-   - the case list is exhaustive,
-   - T' is a tree of the stated order,
+For every tree T with 3 <= n <= NMAX it selects a case of the written proof, builds the reduced tree T',
+and checks the numerical claims of that case:
+   - some case applies,
+   - T' is a tree with n' >= 3 (P5 and P6 are handled directly),
    - gamma_t(T) <= gamma_t(T') + k,
    - c2(T') <= c2(T) - (stated amount),
-   - if T' is an exceptional path P_{4j+2}, the stated shape / value of c2(T).
+   - if T' is an exceptional path P_{4j+2} and the gain does not absorb the +1: the case label when T itself is
+     exceptional, otherwise the case-specific condition on c2(T).
+It does not construct the lifted total dominating sets, does not check the asserted shape of T, and in
+Case 3A does not try every admissible sibling. This is supporting evidence, not a verification of the proof.
+Logs produced before this wording was changed print "every proof step verified"; read that as
+"numerical case checks passed".
 gamma_t by the greedy of verify342.py on a BFS ordering (cross-checked by brute force for n <= 11).
 usage: check_proofB.py NMAX
 """
@@ -212,4 +217,4 @@ if __name__ == '__main__':
             if n <= 11: assert gamma_t(adj) == gamma_t_brute(adj)
             assert holds(adj)
             check_tree(adj, stats); tot += 1
-        print(f'n={n}: {tot} trees, every proof step verified;', dict(sorted(stats.items())), flush=True)
+        print(f'n={n}: {tot} trees, numerical case checks passed;', dict(sorted(stats.items())), flush=True)

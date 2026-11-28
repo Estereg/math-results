@@ -2,6 +2,9 @@
 
 A proof of Conjecture 343 of E. DeLaViña's catalogue *Written on the Wall II* (WOWII), with a
 Lean 4 + Mathlib formalization, exhaustive computer checks and automated referee reports.
+The census of all trees with 3 ≤ n ≤ 28 checks Conjecture 343 (without D₂ ≠ ∅), Theorem B with
+exactly the paths P₄ₖ₊₂ as exceptions, the formula for A(T̄) and A(T̄) ≤ A(T). The support bound and
+the other results are checked on all trees with 3 ≤ n ≤ 20.
 
 > **343.** If T is a tree on n > 2 vertices with degree 2 vertices, then
 > γt ≤ A(T̄) + ⌈half of number of components of ⟨D₂⟩⌉, where D₂ = {v | deg(v) = 2}.
@@ -31,7 +34,7 @@ Every statement holds for every tree T with n ≥ 3.
 | Comparison | ⌊n/2⌋ ≤ A(T̄) ≤ A(T) | Lean: `half_le_compl_le_tree` |
 | Paths | lower bounds 2γt(Pₙ) ≥ n and γt(P₄ₖ₊₂) ≥ 2k+2; explicit upper bounds (paper, Lemma "paths") | Lean: `path_lower`, `exceptional_path_lower`, `two_mul_totalDominationNumber_le_path` |
 | Exact γt(Pₙ), c₂(Pₙ) = 1, necessity of the exception | γt(Pₙ) = ⌊n/2⌋ + [n ≡ 2 mod 4] + [n odd]; 2γt(P₄ₖ₊₂) = n + c₂ + 1 | Lean: `totalDominationNumber_of_path`, `numCompDegTwo_eq_one_of_path`, `theorem_B_eq_of_exceptional` |
-| Sharpness (paper Prop. 5.1) | P₄ₖ₊₂ and P₂ₘ₊₁ (m ≥ 3) attain equality in 343; the ceiling cannot become a floor; for even n off the exceptions, equality ⇔ 2γt = n + c₂ | Lean: `sharp_a` … `sharp_d'` |
+| Sharpness (paper Prop. 5.1) | (a)–(c): P₄ₖ₊₂ and P₂ₘ₊₁ (m ≥ 3) attain equality in 343; the ceiling cannot become a floor. (d): for even n, T not exceptional and D₂ ≠ ∅, equality in 343 ⇔ 2γt = n + c₂. (d′): the same without the hypothesis D₂ ≠ ∅ | Lean: `sharp_a`, `sharp_b`, `sharp_c`, `sharp_d` (d), `sharp_d'` (d′) |
 | Second proof of Theorem B | induction along longest paths (paper, Appendix A) | written proof only; refereed, not formalized |
 
 All Lean theorems above depend only on `propext`, `Classical.choice` and `Quot.sound`. The sources
@@ -40,12 +43,13 @@ contain no `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by` or `unsa
 **Importance.** Low. Conjecture 343 is a machine-generated inequality, and the arguments are elementary.
 
 **Priority.** We claim none.
-- `levzzz5154/open-problems-lean` (commit `5fac952e5e`, 2026-11-27 14:24 UTC) published a complete
-  Lean proof of 343, including the support bound 2γt ≤ n + s₂.
-- Our proof by induction was committed here at 04:45 UTC the same day. A commit time does not prove
-  when content became visible to others.
-- The first proof in the paper and our Lean formalization follow, in substance, the route of
-  `levzzz5154`.
+- `levzzz5154/open-problems-lean` has a public machine-checked proof of 343 at commit `5fac952e5e`
+  (commit time 2026-11-27 14:24:54 UTC), including the support bound 2γt ≤ n + s₂.
+- Our support proof, in the paper and in Lean, follows that route. The longest-path induction
+  (paper, Appendix A) is separate; it is in our first commit `ca64beb` (commit time 2026-11-27
+  04:45:32 UTC).
+- A commit time does not prove when content became visible to others. We do not know the order of
+  first public disclosure.
 
 See paper §1.4.
 
@@ -53,16 +57,26 @@ See paper §1.4.
 
 - **Who produced the work.** The mathematics, the code and the text were produced by AI systems,
   directed by the repository owner:
-  - Anthropic Claude models wrote the proofs, the formalization and the text;
-  - an OpenAI GPT model acted as an independent referee.
+  - Anthropic Claude models wrote the original proofs, most of the formalization and the text;
+  - an OpenAI GPT model (GPT-6.2 Astra) refereed the work and also contributed to it: the repaired
+    proof of the support bound in the case s₂ = 0, the census program `review/astra/census.cpp`,
+    and the Lean files `Complement.lean` and `PathLower.lean`.
+- **A contributor is not an independent reviewer of its own contribution.** The GPT referee's
+  reports are not an independent check of the support-bound repair, the census, `Complement.lean`
+  or `PathLower.lean`.
 - **All review is automated.** No human mathematician has checked this work, and it has not been
   peer reviewed.
 - **Referee reports** are in [`review/`](review/). [`review/README.md`](review/README.md) records which model
   wrote each report and whether it is independent of the material it reviews.
-  - The GPT referee (`astra/`) found a gap in the case s₂ = 0 of the support bound. The gap is now repaired.
-  - A fresh Claude referee (`opus-referee/`) found no mathematical error in the revised paper. It found
-    several descriptive errors, which are now corrected.
-  - `opus/` is the formalization author's own audit. It is not an independent review.
+  - The GPT referee (`astra/REVIEW.md`) found a gap in the case s₂ = 0 of the support bound and
+    supplied the repair now in the paper.
+  - A fresh Claude Opus 5.5 referee (`opus-referee/`) found no mathematical error in the revised paper.
+    It found several descriptive errors, which are now corrected. It did not audit `Sharp.lean`,
+    which was unfinished at the time.
+  - A GPT-6.2 Astra cross-review (`astra/CROSS_REVIEW.md`, 2026-11-28) checked the finished paper and
+    Lean files, including `Sharp.lean`, at commit `500894b`.
+  - `opus/` holds the formalization author's own audits (`LEAN_B.md`, `LEAN_SHARP.md`). They are not
+    independent reviews.
 - **What Lean does and does not guarantee.** The Lean proofs are machine-checked. Whether the Lean
   *definitions* match the catalogue's definitions (94, 31, 89, 100, 117) is argued in paper §7 and
   in two referee reports. That step cannot be machine-checked.
@@ -76,16 +90,20 @@ graffiti-343/
   zenodo.json          metadata for a Zenodo deposit
   paper/               graffiti343.tex, graffiti343.pdf
   computations/        exhaustive checkers and their logs
-    check343.py        main checker, all trees n ≤ 20 (Python, standard library only)
-    check_proofB.py    replays the case analysis of Appendix A, n ≤ 17 (needs networkx)
+    check343.py        main checker, all trees 3 ≤ n ≤ 20 (Python, standard library only)
+    check_proofB.py    numerical case checks for Appendix A, 3 ≤ n ≤ 17 (needs networkx)
     sweep_comp.py, verify342.py, verify343_ref.py, explore*.py, trees_ref.py
                        earlier exploration and cross-checks (need networkx)
     logs/
   review/              referee reports (see above)
-    astra/census.cpp   independent C++ checker, all trees n ≤ 28
+    astra/census.cpp   separate C++ census by the GPT referee, all trees 3 ≤ n ≤ 28
   notes/REPORT.md      the original working report (also covers WOWII 342 and 344)
   dl/                  catalogue JSON files (not redistributed; see .gitignore)
 ```
+
+`computations/logs/check_proofB_n17.log` and `review/astra/proof-replay.log` were produced before
+`check_proofB.py` changed its output wording; they print "every proof step verified", which means
+only that the numerical case checks passed (see the script's header).
 
 `notes/REPORT.md`, `review/referee-1/` and `review/verification-1/` predate the reorganization of 27–28 November 2026. Paths
 inside them refer to the old flat layout.
@@ -110,7 +128,7 @@ Each `#print axioms` line must read `[propext, Classical.choice, Quot.sound]`.
 Computations:
 
 ```sh
-python3 -I graffiti-343/computations/check343.py 20 13   # about 5 minutes; prints FAILURES: 0
+python3 -I graffiti-343/computations/check343.py 20 13   # about 5 minutes; prints FAILURES: 0, exits nonzero otherwise
 g++ -O3 -std=c++20 graffiti-343/review/astra/census.cpp -o census && ./census 28   # about 11 minutes; aborts on any failure
 pip install networkx && python3 graffiti-343/computations/check_proofB.py 17
 ```
@@ -119,6 +137,12 @@ Paper: `cd graffiti-343/paper && tectonic graffiti343.tex`.
 
 CI (`.github/workflows/ci.yml`) builds the Lean library, runs the hygiene and axiom audit, runs
 `check343.py` up to n = 16, and compiles the paper.
+
+## Licence
+
+The package is under the MIT licence of the repository ([`../LICENSE`](../LICENSE)). The DejaVu Sans
+Mono fonts in `paper/fonts/` keep their own licence, in
+[`paper/fonts/LICENSE-DejaVu`](paper/fonts/LICENSE-DejaVu).
 
 ## Citation
 
