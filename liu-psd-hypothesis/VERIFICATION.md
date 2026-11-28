@@ -4,6 +4,12 @@ Date: 2026-11-27. Object: `REPORT.md`, Part A (Theorems 1 and 2 and the Corollar
 
 > **Use of AI and review status (note added 2026-11-28).** This verification report was produced by an AI system (a Claude model, Anthropic), directed by the repository owner, like everything in this folder. The work has been reviewed only by AI referee agents (`referee/`, `review-2/`). No human mathematician has checked it, and it has not been peer reviewed. See [`README.md`](README.md).
 
+> **Note added 2026-11-28: prior work on Section 5(a) and Section 10.** A literature audit ([`review-lit/REVIEW.md`](review-lit/REVIEW.md)) found an anonymous, unrefereed Zenodo note of 2026-08-14, [doi:10.5281/zenodo.21938497](https://doi.org/10.5281/zenodo.21938497) (source: github.com/ipitchford/frankl-concavity-obstruction), that this report does not cite.
+>
+> - **Section 5(a).** The note's Thm 2.2 was the first public account of the gap in the proof of Liu's Theorem 12. It covers p(x) = 1 − x and every 0 < l ≤ 1, with a different direction from ours. Section 5(a) confirms the gap independently. It is not the first account.
+> - **Section 10.** The note's Thm 3.3 gives the repair for general laws, conditional on a PSD statement that it proves only for l² ≤ 123/500. With Theorem A, it holds at l = 1. What Section 10 adds is the Lean proof of the finitely supported version (`repair`) and the necessity of the hypothesis `∃ a ∈ A, a ≤ c` in that version (`not_repairAsPrinted`). The note's general statement does not need that hypothesis.
+> - **Section 3.** The note's Thm 4.1 is the closest partial result to Theorem A: a coercive bound for l² ≤ 123/500, after the same first step of dropping the Gram terms. It does not cover l = 1. No earlier proof at l = 1 was found.
+
 ## Verdict
 
 1. **The PSD hypothesis is true. It is now proved in Lean 4 + Mathlib with no `sorry`, no `native_decide` and no added axioms.** `Liu.psd_hypothesis : Liu.PSDHypothesis` depends only on `propext`, `Classical.choice` and `Quot.sound`. The Lean statement `Liu.PSDHypothesis` covers finitely supported signed measures (details in Section 4). **Since 2026-11-28 the statement for arbitrary finite signed Borel measures on `[0,1]` is also proved in Lean:** `Liu.psd_hypothesis_measure : Liu.PSDHypothesisMeasure`, with the same three axioms (Section 7). **Also since 2026-11-28, REPORT.md's Theorem 1 (the paper's Theorem A) is proved in Lean in full for finite signed Borel measures:** the coercivity constant 49/100, strict positivity, and the exact zero set (Section 8). **REPORT.md's Theorem 2 (every finite section of Liu's `[O_mn]_{m,n≥3}` is positive definite, printed as Theorem C in the paper) and the paper's divergence proposition are also proved in Lean,** with `O_mn` defined as the Taylor coefficients of the integrand of (78) and `t₀` as the real root of `t³ − t² + t + 1` (Section 9).
@@ -133,6 +139,8 @@ None in the theorems. The inaccuracies, all in remarks and confirmed independent
 
 ## 3. Prior art (searched 2026-11-27)
 
+> See the note of 2026-11-28 at the top: this search missed an anonymous Zenodo note with a partial PSD result (its Thm 4.1, for l² ≤ 123/500).
+
 - **arXiv still has only v1 of Liu's paper** ([abs page](https://arxiv.org/abs/2306.08824)). The abstract says "under numerically verified hypotheses".
 - **Costa–Sadhu, [arXiv:2610.02295](https://arxiv.org/abs/2610.02295)** (1 Oct 2026), *Beyond Liu's 0.382709 threshold for the union-closed sets conjecture*, with [Zenodo record 22640479](https://zenodo.org/records/22640479).
   - They prove `c_UC ≥ c_L > 0.382709087918735` (Liu's conjectured value) and `c_UC ≥ 0.3828852549667978`.
@@ -243,6 +251,8 @@ A grep of `lean/Liu/`, `lean/Liu.lean` and `lean/LiuHead.lean` finds no `sorry`,
 ## 5. The two issues the earlier referee raised about Liu's paper
 
 ### (a) Theorem 12: the gap is real
+
+> Note added 2026-11-28: this gap was first shown in an anonymous Zenodo note of 2026-08-14, doi:10.5281/zenodo.21938497, Thm 2.2. See the note at the top.
 
 - **Setting.** Theorem 12's proof fixes `c′`, `d` and restricts to `(P₀, P₁)` satisfying (76)–(77). These fix only the moments of the mixture `q̄P₀ + qP₁`. It then claims "From Lemma 11, … this is a concave functional on a convex set".
 - **The relevant term** is `β(q̄Φ(P₀) + qΦ(P₁))`, with `Φ(P) = ∫∫h(Π)dPdP`.
@@ -797,6 +807,8 @@ All 73 `#print axioms` lines show exactly `[propext, Classical.choice, Quot.soun
 - The paper's growth figures for `[x^n y^n] G(I)` are computations, not formalized. Lean proves the unboundedness that they illustrate.
 
 ## 10. The repair proposition in Lean, and the second referee's findings (added 2026-11-28)
+
+> Note added 2026-11-28: the repair for general laws is Thm 3.3 of an anonymous Zenodo note of 2026-08-14, doi:10.5281/zenodo.21938497, conditional there on a PSD statement for l² ≤ 123/500. This section formalizes the finitely supported version at l = 1. See the note at the top.
 
 This section records the response to the second referee report, `review-2/REVIEW.md`. Part 1 is documentation (findings F1–F5). Part 2 formalizes the paper's repair proposition (Proposition `prop:repair`, Proposition 7.1 of the compiled PDF), which the referee found correct as a proof but not formalized.
 

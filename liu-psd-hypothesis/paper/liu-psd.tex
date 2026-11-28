@@ -77,9 +77,9 @@ In arXiv:2306.08824 Liu improves the entropy method for Frankl's union-closed se
 \[
 -\iint h(I(x,y))\dd\mu(x)\dd\mu(y)\;\ge\;\frac{49}{100}\sum_{k\ge3}\frac{M_k^2}{k(k-1)}
 \]
-for every finite signed Borel measure $\mu$ on $[0,1]$ with $M_1=M_2=0$. The left side is strictly positive if also $M_0=0$ and $\mu\ne0$. Hence Liu's Lemma~11 holds at $l=1$, $p(x)=1-x$, with strict concavity. The proof has three steps. It discards a Gram term. It writes the rest as the diagonal $1/(m(m+1))$ plus the Taylor matrix of $\varphi((1-a)(1-b))$, $\varphi(q)=(1+q)\log(1+q)-q$, whose entries decay geometrically by an elementary weighted-$\ell^2$ argument. Finally, it checks a $38\times38$ rational head matrix in exact arithmetic. The whole of this theorem is formalized in Lean~4 with Mathlib for all finite signed Borel measures on $[0,1]$: the constant $49/100$, strict positivity, and the exact zero set $\{M_0\delta_0\}$ of the form on $\{M_1=M_2=0\}$. So is Lemma~11 at $l=1$ with strict concavity.
+for every finite signed Borel measure $\mu$ on $[0,1]$ with $M_1=M_2=0$. The left side is strictly positive if also $M_0=0$ and $\mu\ne0$. Hence Liu's Lemma~11 holds at $l=1$, $p(x)=1-x$, with strict concavity. A bound of the same type, for the kernel with $l^2\le123/500$ in place of $l=1$, was proved earlier in an anonymous note~\cite[Thm~4.1]{An26}. The proof has three steps. It discards a Gram term. It writes the rest as the diagonal $1/(m(m+1))$ plus the Taylor matrix of $\varphi((1-a)(1-b))$, $\varphi(q)=(1+q)\log(1+q)-q$, whose entries decay geometrically by an elementary weighted-$\ell^2$ argument. Finally, it checks a $38\times38$ rational head matrix in exact arithmetic. The whole of this theorem is formalized in Lean~4 with Mathlib for all finite signed Borel measures on $[0,1]$: the constant $49/100$, strict positivity, and the exact zero set $\{M_0\delta_0\}$ of the form on $\{M_1=M_2=0\}$. So is Lemma~11 at $l=1$ with strict concavity.
 
-We also prove that every finite section of Liu's coefficient matrix $[O_{mn}]_{m,n\ge3}$ is positive definite. It does not yield the hypothesis by termwise integration, because the monomial series diverges on part of $[0,1]^2$. Both facts, the positive definiteness and the divergence, are also formalized in Lean. We point out a gap in the proof of Liu's Theorem~12, where concavity fails for mixture weights $0<q<1$, and prove, also in Lean, a finitely supported repair with $11$ instead of $9$ parameters. We also point out an error in his formula~(80). We do not improve any bound for the conjecture. The constant of Liu's Theorem~13 has already been proved, by a different route, by Costa and Sadhu.
+We also prove that every finite section of Liu's coefficient matrix $[O_{mn}]_{m,n\ge3}$ is positive definite. It does not yield the hypothesis by termwise integration, because the monomial series diverges on part of $[0,1]^2$. Both facts, the positive definiteness and the divergence, are also formalized in Lean. The same anonymous note~\cite{An26} observed that the proof of Liu's Theorem~12 has a gap, where concavity fails for mixture weights $0<q<1$. We confirm the gap with a different direction. That note also gives a repair for general laws, with independently weighted components and $11$ instead of $9$ parameters, conditional on a PSD statement that it proves only for $l^2\le123/500$. With Theorem~A, the repair holds at $l=1$. We formalize its finitely supported version in Lean. We also point out an error in Liu's formula~(80), which we have not seen reported before. We do not improve any bound for the conjecture. The constant of Liu's Theorem~13 has already been proved, by a different route, by Costa, and by Costa and Sadhu.
 \end{abstract}
 
 \maketitle
@@ -87,7 +87,7 @@ We also prove that every finite section of Liu's coefficient matrix $[O_{mn}]_{m
 \section{Introduction}\label{sec:intro}
 
 \subsection{Background}
-The union-closed sets conjecture, usually attributed to Frankl, asserts that every finite union-closed family of sets that contains a nonempty set has an element that belongs to at least half of its members; see the survey of Bruhn and Schaudt~\cite{BS}. Gilmer~\cite{Gilmer} obtained the first constant lower bound for this proportion, $0.01$, by an entropy argument. Let $X$, $Y$ be i.i.d.\ uniform on the family. If every element is rare, the entropy of $X\cup Y$ is too large for $X\cup Y$ to lie in the family. Alweiss, Huang and Sellke~\cite{AHS}, Chase and Lovett~\cite{CL} and Sawin~\cite{Sawin} independently sharpened Gilmer's inequality and reached the constant $(3-\sqrt5)/2\approx0.38197$, the best possible for i.i.d.\ coupling. Sawin~\cite{Sawin} showed that this constant can be strictly improved by mixing the i.i.d.\ coupling with a maximal-entropy coupling. Cambie~\cite{Cambie} and Yu~\cite{Yu} evaluated that approach at about $0.38234$.
+The union-closed sets conjecture, usually attributed to Frankl, asserts that every finite union-closed family of sets that contains a nonempty set has an element that belongs to at least half of its members; see the survey of Bruhn and Schaudt~\cite{BS}. Gilmer~\cite{Gilmer} obtained the first constant lower bound for this proportion, $0.01$, by an entropy argument. Let $X$, $Y$ be i.i.d.\ uniform on the family. If every element is rare, the entropy of $X\cup Y$ is too large for $X\cup Y$ to lie in the family. Alweiss, Huang and Sellke~\cite{AHS}, Chase and Lovett~\cite{CL} and Sawin~\cite{Sawin} independently sharpened Gilmer's inequality and reached the constant $(3-\sqrt5)/2\approx0.38197$, the best possible for i.i.d.\ coupling. Pebody~\cite{Pebody} also reached this constant. Sawin~\cite{Sawin} showed that this constant can be strictly improved by mixing the i.i.d.\ coupling with a maximal-entropy coupling. Cambie~\cite{Cambie} and Yu~\cite{Yu} evaluated that approach at about $0.38234$.
 
 Liu~\cite{Liu} introduced \emph{conditionally i.i.d.}\ couplings, in which the two random sets are i.i.d.\ given an auxiliary random variable. He proved analytically that the constant $c^*\approx0.3823455$ can be strictly improved~\cite[Theorem~6]{Liu}. He then reduced the problem, under additional assumptions, to a $9$-dimensional optimization and concluded:
 
@@ -170,14 +170,14 @@ which follows from the computation of Section~\ref{sec:kernel} with $f\equiv0$. 
 \subsection{What this does and does not do}
 \begin{itemize}[leftmargin=1.5em]
 \item It proves Hypothesis~\ref{hyp}, the first of the two hypotheses of Liu's Theorem~13, and Lemma~11 for the instance $f(x)=x\bx$ that Liu uses in his numerics.
-\item It does \emph{not} prove Liu's Theorem~13. That theorem also needs the global-minimizer hypothesis of Section~V-B, which we do not address. It also needs the reduction of Theorem~12. We show in Section~\ref{sec:liu} that the proof of Theorem~12 has a gap for mixture weights $0<q<1$, which the Hypothesis does not close. We prove a repair in the finitely supported case (Proposition~\ref{prop:repair}, formalized in Lean) that leads to an $11$-parameter problem instead of Liu's $9$-parameter one. We have not solved that problem.
-\item It does \emph{not} improve any known bound for the union-closed sets conjecture. Costa and Sadhu~\cite{CS} have proved $c_{\mathrm{UC}}\ge c_{\mathrm L}>0.382709087918735$, where $c_{\mathrm L}$ is Liu's conjectured threshold, and the stronger bound $c_{\mathrm{UC}}\ge0.3828852549667978$. They combine different protocols within Liu's framework, so their proof does not use Hypothesis~\ref{hyp}. Jiang~\cite{Jiang} also gives a computer-assisted proof of the bound $0.38288525$, and describes Liu's value as obtained under numerically verified hypotheses. What remains of interest is the hypothesis itself: it confirms that Liu's grid eigenvalue computation reflects a true fact, and it makes Lemma~11 rigorous at $l=1$.
+\item It does \emph{not} prove Liu's Theorem~13. That theorem also needs the global-minimizer hypothesis of Section~V-B, which we do not address. It also needs the reduction of Theorem~12. The proof of Theorem~12 has a gap for mixture weights $0<q<1$, which the Hypothesis does not close. An anonymous note~\cite[Thm~2.2]{An26}, posted on 14~August 2026, was the first to show this. Section~\ref{sec:liu} confirms it independently, with a different direction. The same note proves a repair~\cite[Thm~3.3]{An26} that leads to an $11$-parameter problem instead of Liu's $9$-parameter one. That repair is conditional on a PSD statement which the note proves only for $l^2\le123/500$. With Theorem~\ref{thm:main} in its place, the repair holds at $l=1$. We prove the finitely supported version in Lean (Proposition~\ref{prop:repair}). We have not solved the $11$-parameter problem.
+\item It does \emph{not} improve any known bound for the union-closed sets conjecture. Costa~\cite{Costa} first proved $c_{\mathrm{UC}}\ge c_{\mathrm L}>0.382709087918735$, where $c_{\mathrm L}$ is Liu's conjectured threshold, and then $c_{\mathrm{UC}}\ge c_{\mathrm L}+2\cdot10^{-5}$. Costa and Sadhu~\cite{CS} proved the stronger bound $c_{\mathrm{UC}}\ge0.3828852549667978$. These proofs combine different protocols within Liu's framework and do not use Hypothesis~\ref{hyp}. Jiang~\cite{Jiang} also gives a computer-assisted proof of the bound $0.38288525$, and describes Liu's value as obtained under numerically verified hypotheses. Two unrefereed records claim the larger constant $0.38288525996\ldots$~\cite{BB,Maspero}. What remains of interest is the hypothesis itself: it confirms that Liu's grid eigenvalue computation reflects a true fact, and it makes Lemma~11 rigorous at $l=1$.
 \end{itemize}
 
-We found no earlier proof of the hypothesis. Our searches, up to 27 November 2026, covered arXiv (only version~1 of~\cite{Liu} exists), the papers citing~\cite{Liu} that we could identify, the full text of~\cite{CS}, which does not contain the word ``semidefinite'', and public research logs that list the hypothesis as unproved. We cannot exclude an unindexed proof.
+We found no earlier proof of the hypothesis at $l=1$. The closest result we know is~\cite[Thm~4.1]{An26}. For $l^2\le123/500$, that is $l\le0.496$, it proves a coercive bound of the same type as Theorem~\ref{thm:main}, under $M_0=M_1=M_2=0$, with the constant $1-U>0.4409$ in place of $49/100$. It starts with the step that also starts our proof: it drops the nonnegative Gram terms~\cite[(4.1)]{An26}. Its tail estimate~\cite[(4.5)]{An26} requires $4l^2<1$, so it does not reach $l=1$. Our searches, up to 28 November 2026, covered arXiv (only version~1 of~\cite{Liu} exists), Zenodo, GitHub, zbMATH, Crossref, MathOverflow and Mathematics Stack Exchange, the papers citing~\cite{Liu} that Semantic Scholar and OpenAlex list, the full texts of~\cite{Costa,CS}, neither of which contains the word ``semidefinite'', and public research logs that list the hypothesis as unproved. Our first search, up to 27 November 2026, missed~\cite{An26}. We did not query Google Scholar, and we cannot exclude other missed work.
 
 \subsection{Method}
-The proof uses Liu's own idea of reducing to a coefficient matrix, but avoids expanding the full integrand. Section~\ref{sec:kernel} splits $-h(I)$ into four kinds of terms: terms that vanish under $M_1=M_2=0$, a Gram term $\sum(\int x^k\bx^{\,i}\dd\mu)^2\ge0$, the function $G(xy)$ with $G(t)=(1-t)\log(1-t)+t$, and $xy\,\varphi(\bx\by)$ with $\varphi(q)=(1+q)\log(1+q)-q$. The singular behaviour of $h$ at $I=1$ is contained in the Gram term. What remains is a quadratic form $\sum E_{mn}M_{m+1}M_{n+1}$. Here $E=D+W$, $D=\operatorname{diag}(1/(m(m+1)))$, and $W$ is the Taylor matrix of $F(a,b)=\varphi((1-a)(1-b))$ (Section~\ref{sec:coeff}). The entries of $W$ decay like $(5/7)^{m+n}$, while $D$ decays only like $m^{-2}$, so the tail of $E$ is dominated by its diagonal. An exact computation on the first $38$ indices completes the proof (Sections~\ref{sec:head}--\ref{sec:proof}).
+The proof uses Liu's own idea of reducing to a coefficient matrix, but avoids expanding the full integrand. Section~\ref{sec:kernel} splits $-h(I)$ into four kinds of terms: terms that vanish under $M_1=M_2=0$, a Gram term $\sum(\int x^k\bx^{\,i}\dd\mu)^2\ge0$, the function $G(xy)$ with $G(t)=(1-t)\log(1-t)+t$, and $xy\,\varphi(\bx\by)$ with $\varphi(q)=(1+q)\log(1+q)-q$. The singular behaviour of $h$ at $I=1$ is contained in the Gram term. Discarding the Gram term is also the first step in~\cite[(4.1)]{An26}. What remains is a quadratic form $\sum E_{mn}M_{m+1}M_{n+1}$. Here $E=D+W$, $D=\operatorname{diag}(1/(m(m+1)))$, and $W$ is the Taylor matrix of $F(a,b)=\varphi((1-a)(1-b))$ (Section~\ref{sec:coeff}). The entries of $W$ decay like $(5/7)^{m+n}$, while $D$ decays only like $m^{-2}$, so the tail of $E$ is dominated by its diagonal. An exact computation on the first $38$ indices completes the proof (Sections~\ref{sec:head}--\ref{sec:proof}).
 
 \section{The kernel and a first reduction}\label{sec:kernel}
 
@@ -505,9 +505,11 @@ So Theorem~\ref{thm:O} cannot be turned into a proof of Hypothesis~\ref{hyp} by 
 
 \section{Remarks on Liu's paper}\label{sec:liu}
 
-We record two points about~\cite{Liu}. Neither affects Hypothesis~\ref{hyp} or its proof. Both concern the path from Lemma~11 to Theorem~13. We state them because anyone who wants to complete that path will need them.
+We record two points about~\cite{Liu}. The first was published before us, in~\cite{An26}. Neither affects Hypothesis~\ref{hyp} or its proof. Both concern the path from Lemma~11 to Theorem~13. We state them because anyone who wants to complete that path will need them.
 
 \subsection{A gap in the proof of Theorem~12}
+This gap was first described by an anonymous note~\cite[Section~2]{An26}, posted on Zenodo on 14~August 2026. Its Theorem~2.2 treats $p(x)=1-x$ and every $0<l\le1$. In the variable $x=\bs$, it takes $q=\frac12$, $P=\frac12\delta_1+\frac14\delta_0+\frac14\delta_{1/2}$, $\nu=\delta_0-\delta_{1/2}$ and $(P_0,P_1)=(P+t\nu,P-t\nu)$. This keeps the mixture fixed, and the second derivative of the objective along it is $2\beta h\bigl((4+l^2)/16\bigr)>0$. We found the gap without knowing of~\cite{An26}, with the different direction below. We keep our account as an independent confirmation. It adds only the extension to every polynomial $p$ for small $l$.
+
 Theorem~12 of~\cite{Liu} considers the optimization (43) over couplings of the form (45), $P_{SR_2}=qP_1\otimes P_1+\bar qP_0\otimes P_0$, with $c,\beta,q$ fixed. Writing $\Psi(P)=\iint h(\bs\bt)\dd P\dd P$ and $\Phi$ as in Corollary~\ref{cor:lemma11}, the objective is
 \[
 J(P_0,P_1)=\bar\beta\,\Psi(\bar qP_0+qP_1)+\beta\bigl(\bar q\,\Phi(P_0)+q\,\Phi(P_1)\bigr)-\int h\dd(\bar qP_0+qP_1).
@@ -526,7 +528,7 @@ For $\delta=\delta_{x=0.9}-\delta_{x=0.3}$ the same expression is $\Phi(\delta,\
 
 This is a gap in the proof, not a counterexample to the conclusion of Theorem~12. For $q\in\{0,1\}$ only one component is present and the argument goes through. Liu's conjectured minimizer in Section~V-B has $q=0$. But the $9$-dimensional problem (81)--(82) ranges over all $q\in[0,1]$, and the reduction to it is used for every $q$.
 
-\begin{proposition}[a repair, finitely supported case]\label{prop:repair}
+\begin{proposition}[the repair of~{\cite[Thm~3.3]{An26}}, finitely supported case, at $l=1$]\label{prop:repair}
 Let $f(x)=x\bx$, and fix $c,\beta\in[0,1]$, $q\in[0,1]$ and a finite set $A\subset[0,1]$ with $\min A\le c$. Among pairs $(P_0,P_1)$ of probability measures supported on $A$ with $E_{\bar qP_0+qP_1}[S]\le c$, the infimum of $J$ is attained at a pair in which each of $P_0$ and $P_1$ has at most three atoms, with weights chosen independently.
 \end{proposition}
 
@@ -534,9 +536,9 @@ Let $f(x)=x\bx$, and fix $c,\beta\in[0,1]$, $q\in[0,1]$ and a finite set $A\subs
 The feasible set is nonempty: if $a\in A$ and $a\le c$, then $P_0=P_1=\delta_a$ is admissible. It is compact and $J$ is continuous, so the infimum is attained. Let $(P_0^*,P_1^*)$ be a minimizer, and fix the four numbers $c_j=E_{P_j^*}[S]$ and $d_j=E_{P_j^*}[f(\bar S)]$, $j=0,1$. The set $K_j$ of probability vectors on $A$ with these two moments is a polytope. Its vertices have at most $3$ nonzero entries, because a vertex is a basic feasible solution of a system with $3$ equality constraints. On $K_0\times K_1$, the map $J$ is concave. Along a segment in $K_0\times K_1$ with directions $(\delta_0,\delta_1)$, each $\delta_j$ satisfies $M_0=M_1=M_2=0$, so $\Phi(P_j)$ is concave there by Corollary~\ref{cor:lemma11}. The mixture direction $\nu=\bar q\delta_0+q\delta_1$ has $\int\dd\nu=\int s\dd\nu=0$, so $\Psi$ is concave there by the result of Alweiss, Huang and Sellke (the identity recalled after Theorem~\ref{thm:O}, applied with $M_1=0$). The remaining term is linear, and all of $K_0\times K_1$ satisfies the constraint on $E[S]$. A concave function on a polytope attains its minimum at a vertex. So the minimum over $K_0\times K_1$, which equals $J(P_0^*,P_1^*)$, is attained at a pair of vertices.
 \end{proof}
 
-The hypothesis $\min A\le c$ says exactly that some pair is admissible: if every atom exceeds $c$, so does every mean. It cannot be dropped. For $A=\{1\}$ and $c=\tfrac12$ no pair is admissible, so no infimum is attained. The hypothesis $c\le1$ is not used. Proposition~\ref{prop:repair}, the necessity of $\min A\le c$ and this counterexample are formalized in Lean (Section~\ref{sec:lean-repair}). The Lean proof removes one atom at a time instead of passing to a vertex. At a minimizer where $P_0$ has at least four atoms, it picks a nonzero signed measure $v$ on those atoms with $\int\dd v=\int s\dd v=\int f(\bs)\dd v=0$. Along $P_0+\tau v$, the function $J$ is a quadratic in $\tau$ with leading coefficient $\le0$, so one end of the admissible segment is again a minimizer, with fewer atoms.
+Anonymous~\cite[Thm~3.3]{An26} proves the same reduction for general laws on $[0,1]$, by the same slicing into two-moment sets of each component; see below. The hypothesis $\min A\le c$ says exactly that some pair is admissible: if every atom exceeds $c$, so does every mean. It cannot be dropped. For $A=\{1\}$ and $c=\tfrac12$ no pair is admissible, so no infimum is attained. Our first statement of Proposition~\ref{prop:repair} omitted this hypothesis. The general statement of~\cite{An26} needs no such hypothesis, because there the point mass at $s=0$ is always admissible. The hypothesis $c\le1$ is not used. Proposition~\ref{prop:repair}, the necessity of $\min A\le c$ and this counterexample are formalized in Lean (Section~\ref{sec:lean-repair}). The Lean proof removes one atom at a time instead of passing to a vertex. At a minimizer where $P_0$ has at least four atoms, it picks a nonzero signed measure $v$ on those atoms with $\int\dd v=\int s\dd v=\int f(\bs)\dd v=0$. Along $P_0+\tau v$, the function $J$ is a quadratic in $\tau$ with leading coefficient $\le0$, so one end of the admissible segment is again a minimizer, with fewer atoms.
 
-The resulting family has $P_0=\sum_{i\le3}a_i\delta_{b_i}$ and $P_1=\sum_{i\le3}a'_i\delta_{b'_i}$. It has $2+2$ free weights, $3+3$ atoms and $q$: $11$ parameters, against $9$ in~\cite[(74)--(75)]{Liu}. Passing from finitely supported to general $(P_0,P_1)$ needs an approximation argument, which Liu sketches in the proof of Theorem~12 by reference to~\cite[Lemma~6]{AHS} (numbering of the arXiv version). We have not checked that step. We have not attempted the $11$-parameter global minimization either. Liu's conjectured minimizer has $q=0$ and also lies in the larger family. So Liu's route to Theorem~13 would need the global-minimizer hypothesis to hold on the larger family.
+The resulting family has $P_0=\sum_{i\le3}a_i\delta_{b_i}$ and $P_1=\sum_{i\le3}a'_i\delta_{b'_i}$. It has $2+2$ free weights, $3+3$ atoms and $q$: $11$ parameters, against $9$ in~\cite[(74)--(75)]{Liu}. For general $(P_0,P_1)$ the reduction is~\cite[Thm~3.3]{An26}. It fixes the two moments of each component, minimizes over each slice in turn, and takes extreme points of the slice, which have at most three atoms. It is stated for the parameters fixed in that note ($l^2=123/500$, $c=153/400$ and a fixed $\beta$), and it is conditional on~\cite[Thm~3.2]{An26}, the PSD statement for the kernel with $l^2\le123/500$. The argument uses the kernel only through that statement, whose role at $l=1$ is played by Corollary~\ref{cor:lemma11}. So~\cite[Thm~3.3]{An26} together with Theorem~\ref{thm:main} gives the repair for general laws at $l=1$, the case of Liu's Theorem~13. We have read this argument but have not formalized it. Moffat~\cite{Moffat} uses the same per-component slicing for a different kernel (his ``atom budget'' proposition), under a numerical hypothesis analogous to Hypothesis~\ref{hyp}. We have not attempted the $11$-parameter global minimization. Liu's conjectured minimizer has $q=0$ and also lies in the larger family. So Liu's route to Theorem~13 would need the global-minimizer hypothesis to hold on the larger family.
 
 \subsection{Formula (80)}
 Liu's formula (80) is presented as the coefficient of $x^my^n$ in $\log(1-I)$:
@@ -550,7 +552,7 @@ Liu's posted Matlab code \url{https://jingbol.web.illinois.edu/frankl7.m}, which
 \section{Machine verification}\label{sec:lean}
 
 \subsection{What is formalized}
-The repository contains a Lean~4 development~\cite{Lean4} using Mathlib~\cite{Mathlib}: Lean \fn{v4.35.0}, Mathlib tag \fn{v4.35.0}, library \texttt{Liu} in \fn{lean/Liu/}, about $4000$ lines. Together with the pre-existing kernel computation \fn{lean/LiuHead.lean}, which uses core Lean only and \lean{decide +kernel}, it proves Hypothesis~\ref{hyp}, Theorem~\ref{thm:main} and Corollary~\ref{cor:lemma11} for all finite signed Borel measures on $[0,1]$ (Section~\ref{sec:lean-measure}), Theorem~\ref{thm:O} and Proposition~\ref{prop:diverge} (Section~\ref{sec:lean-O}), and Proposition~\ref{prop:repair} (Section~\ref{sec:lean-repair}). The first statement to be formalized was the finitely supported case, for signed measures $\mu=\sum_ic_i\delta_{s_i}$. It is in \fn{Liu/Defs.lean}: We omit the implicit arguments \lean{\{ι : Type*\} [Fintype ι]} of \lean{negForm} and \lean{IsTangent} and shorten the comments.
+The repository contains a Lean~4 development~\cite{Lean4} using Mathlib~\cite{Mathlib}: Lean \fn{v4.35.0}, Mathlib tag \fn{v4.35.0}, library \texttt{Liu} in \fn{lean/Liu/}, about $4000$ lines. Together with the pre-existing kernel computation \fn{lean/LiuHead.lean}, which uses core Lean only and \lean{decide +kernel}, it proves Hypothesis~\ref{hyp}, Theorem~\ref{thm:main} and Corollary~\ref{cor:lemma11} for all finite signed Borel measures on $[0,1]$ (Section~\ref{sec:lean-measure}), Theorem~\ref{thm:O} and Proposition~\ref{prop:diverge} (Section~\ref{sec:lean-O}), and Proposition~\ref{prop:repair}, the finitely supported version of the repair of~\cite[Thm~3.3]{An26} at $l=1$ (Section~\ref{sec:lean-repair}). The first statement to be formalized was the finitely supported case, for signed measures $\mu=\sum_ic_i\delta_{s_i}$. It is in \fn{Liu/Defs.lean}: We omit the implicit arguments \lean{\{ι : Type*\} [Fintype ι]} of \lean{negForm} and \lean{IsTangent} and shorten the comments.
 \begin{Verbatim}[fontsize=\small]
 def h (t : ℝ) : ℝ := -t * log t - (1 - t) * log (1 - t)   -- Real.log, log 0 = 0
 def f (x : ℝ) : ℝ := x * (1 - x)
@@ -759,7 +761,7 @@ The axiom report for the main new theorems is:
 The audit file prints the axioms of all $73$ new theorems and lemmas. Each depends on exactly \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
 
 \subsection{Proposition~\ref{prop:repair}}\label{sec:lean-repair}
-The file \fn{Liu/Repair.lean} formalizes Proposition~\ref{prop:repair}. A probability measure supported on the finite set $A$ is $\sum_{a\in A}p(a)\,\delta_a$, so it is a probability vector \lean{p : A → ℝ}, and the atoms are the elements of $A$. The objective $J$ of Section~\ref{sec:liu}, the admissible pairs and the statements are, from the source (\lean{h}, \lean{f} and \lean{Pi00} as in Section~\ref{sec:lean}; implicit arguments omitted):
+The file \fn{Liu/Repair.lean} formalizes Proposition~\ref{prop:repair}. The general-law statement~\cite[Thm~3.3]{An26} is not formalized. A probability measure supported on the finite set $A$ is $\sum_{a\in A}p(a)\,\delta_a$, so it is a probability vector \lean{p : A → ℝ}, and the atoms are the elements of $A$. The objective $J$ of Section~\ref{sec:liu}, the admissible pairs and the statements are, from the source (\lean{h}, \lean{f} and \lean{Pi00} as in Section~\ref{sec:lean}; implicit arguments omitted):
 \begin{Verbatim}[fontsize=\footnotesize]
 def IsProb (p : ι → ℝ) : Prop := (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1
 def Phi (s p : ι → ℝ) : ℝ := ∑ i, ∑ j, p i * p j * h (Pi00 (s i) (s j))
@@ -780,7 +782,7 @@ def RepairStatement : Prop :=
       ∀ p0' p1' : A → ℝ, RepairFeasible c q (fun a : A => (a : ℝ)) p0' p1' →
         Jobj β q (fun a : A => (a : ℝ)) p0 p1 ≤ Jobj β q (fun a : A => (a : ℝ)) p0' p1'
 \end{Verbatim}
-\lean{RepairAsPrinted} is the same statement without the hypothesis \lean{∃ a ∈ A, a ≤ c}. The output of \lean{\#check} in \fn{Liu/AuditRepair.lean}, recorded in \fn{liu-psd-hypothesis/verify/lean_audit_repair.out} (line breaks adjusted), is:
+\lean{RepairAsPrinted} is the same statement without the hypothesis \lean{∃ a ∈ A, a ≤ c}, as it was first printed in this paper. The output of \lean{\#check} in \fn{Liu/AuditRepair.lean}, recorded in \fn{liu-psd-hypothesis/verify/lean_audit_repair.out} (line breaks adjusted), is:
 \begin{Verbatim}[fontsize=\footnotesize]
 repair : RepairStatement
 not_repairAsPrinted : ¬RepairAsPrinted
@@ -802,7 +804,7 @@ not_repairAsPrinted : ¬RepairAsPrinted
 \subsection{What is not formalized}
 \begin{enumerate}[label=(\arabic*)]
 \item The Hilbert--Schmidt estimate of Lemma~\ref{lem:tail} and the Cauchy-estimate route of Remark~\ref{rem:cauchy}. Lean replaces both by the row-sum test described above.
-\item \emph{Section~\ref{sec:liu}}, apart from Proposition~\ref{prop:repair}: Liu's Theorems~12 and~13, the numbers that show the gap in the proof of Theorem~12, the passage from finitely supported to general $(P_0,P_1)$, the count of $11$ parameters, and the remarks on formula~(80) and on Liu's code. Proposition~\ref{prop:repair} is formalized (Section~\ref{sec:lean-repair}). Its proof uses the identity of Alweiss, Huang and Sellke only in the form of an inequality for finitely supported measures, and Lean proves that inequality (\lean{Psi\_nonpos}).
+\item \emph{Section~\ref{sec:liu}}, apart from Proposition~\ref{prop:repair}: Liu's Theorems~12 and~13, the numbers that show the gap in the proof of Theorem~12, the passage from finitely supported to general $(P_0,P_1)$, which is~\cite[Thm~3.3]{An26} with Theorem~\ref{thm:main}, the count of $11$ parameters, and the remarks on formula~(80) and on Liu's code. Proposition~\ref{prop:repair} is formalized (Section~\ref{sec:lean-repair}). Its proof uses the identity of Alweiss, Huang and Sellke only in the form of an inequality for finitely supported measures, and Lean proves that inequality (\lean{Psi\_nonpos}).
 \item The numerical remarks of Section~\ref{sec:matrix}: the growth of $[x^ny^n]\,G(I)$, the exact $LDL^{\mathsf T}$ checks of $[O_{mn}]_{3\le m,n\le41}$ and $[O_{mn}]_{2\le m,n\le41}$, and the positive definiteness of sections that contain the row $m=2$. Theorem~\ref{thm:O} concerns $m,n\ge3$ only, as does Liu's condition.
 \item Remark~\ref{rem:sharp} (sharpness), which is experimental.
 \end{enumerate}
@@ -828,8 +830,8 @@ The Lean commands build \texttt{LiuHead} and the \texttt{Liu} modules and run \f
 \item The head (Lemma~\ref{lem:head}) is a computer-assisted step. It is checked in exact arithmetic by several independent programs and in the Lean kernel.
 \item The numbers in Section~\ref{sec:liu} that exhibit indefiniteness are floating-point evaluations of explicit closed-form expressions. They are far from rounding level.
 \item We take Liu's formulation from arXiv:2306.08824v1. We did not consult the CISS 2024 proceedings version. If that version states the hypothesis differently, the correspondence should be rechecked. Theorem~\ref{thm:main} requires only $M_1=M_2=0$, which is weaker than Liu's constraints.
-\item Our novelty claim rests on literature and web searches up to 27 November 2026, not on a complete review.
-\item Our discussion of Theorem~12 identifies a gap in a proof. It does not show that the conclusion of Theorem~12 is false. Proposition~\ref{prop:repair} covers the finitely supported case only.
+\item Our novelty claim rests on literature and web searches up to 28 November 2026, not on a complete review. The first version of this paper, of 27 November 2026, missed the anonymous note~\cite{An26} and presented the gap in Theorem~12 and its repair as our own findings. A literature audit of 28 November 2026 found the note, and this version credits it. We cannot exclude other missed work.
+\item The gap in the proof of Theorem~12 was first identified in~\cite{An26}. Neither that note nor this paper shows that the conclusion of Theorem~12 is false. Proposition~\ref{prop:repair} covers the finitely supported case only. The general case is~\cite[Thm~3.3]{An26} combined with Theorem~\ref{thm:main}. Lean does not check that combination.
 \end{itemize}
 
 \subsection*{Acknowledgements}
@@ -837,11 +839,22 @@ We thank J.~Liu for a clear paper with explicit statements of its hypotheses, an
 
 \begin{thebibliography}{99}
 
+\bibitem{An26}
+Anonymous,
+\emph{A concavity obstruction and repaired support reductions in a Frankl entropy programme},
+version 0.2.0-candidate, Zenodo, 14~August 2026, doi:\nolinkurl{10.5281/zenodo.21938497}.
+Source: \url{https://github.com/ipitchford/frankl-concavity-obstruction}, tag \texttt{v0.2.0-candidate}. Not peer reviewed.
+
 \bibitem{AHS}
 R.~Alweiss, B.~Huang and M.~Sellke,
 \emph{Improved lower bound for Frankl's union-closed sets conjecture},
 Electron.\ J.\ Combin.\ \textbf{31}(3) (2024), Paper No.\ P3.35, doi:10.37236/12232.
 Preprint arXiv:2211.11731, 2022 (version~1 titled \emph{Improved lower bound for the union-closed sets conjecture}).
+
+\bibitem{BB}
+D.~Bhattacharjee and U.~Bhattacharya,
+\emph{Attaining the entropy limit for union-closed families: paper, interval verification and checks},
+version 1.2.1, Zenodo, 25~October 2026, doi:\nolinkurl{10.5281/zenodo.23645724} (all versions: doi:\nolinkurl{10.5281/zenodo.23480218}). Not peer reviewed.
 
 \bibitem{BS}
 H.~Bruhn and O.~Schaudt,
@@ -858,11 +871,16 @@ Z.~Chase and S.~Lovett,
 \emph{Approximate union closed conjecture},
 arXiv:2211.11689, 2022.
 
+\bibitem{Costa}
+S.~Costa,
+\emph{Beyond Liu's $0.382709$ threshold for the union-closed sets conjecture},
+Zenodo, 23~August 2026, doi:\nolinkurl{10.5281/zenodo.22072655}.
+
 \bibitem{CS}
 S.~Costa and A.~Sadhu,
 \emph{Beyond Liu's $0.382709$ threshold for the union-closed sets conjecture},
 arXiv:2610.02295, 2026.
-An earlier Zenodo record by the same authors, dated 7~September 2026, has the different title \emph{Near-optimal mean-weighted product bounds for the union-closed sets conjecture}; doi:\nolinkurl{10.5281/zenodo.22640479}.
+Also on Zenodo, all versions: doi:\nolinkurl{10.5281/zenodo.22640478}. Its first version, of 7~September 2026, has the title \emph{Near-optimal mean-weighted product bounds for the union-closed sets conjecture}.
 
 \bibitem{Gilmer}
 J.~Gilmer,
@@ -878,17 +896,32 @@ arXiv:2609.08291, 2026.
 J.~Liu,
 \emph{Improving the lower bound for the union-closed sets conjecture via conditionally IID coupling},
 arXiv:2306.08824v1, 2023.
-Also in: 2024 58th Annual Conference on Information Sciences and Systems (CISS), IEEE, 2024, doi:10.1109/CISS59072.2024.10480167 (not consulted).
+Also in: 2024 58th Annual Conference on Information Sciences and Systems (CISS), IEEE, 2024, pp.~1--6, doi:\nolinkurl{10.1109/CISS59072.2024.10480167} (not consulted).
 
 \bibitem{Lean4}
 L.~de Moura and S.~Ullrich,
 \emph{The Lean~4 theorem prover and programming language},
 in: Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ \textbf{12699}, Springer, 2021, 625--635.
 
+\bibitem{Maspero}
+G.~Maspero,
+\emph{A refined entropy bound for union-closed families},
+16~October 2026, \url{https://github.com/gregomaspero/union-closed-entropy-bound}. Not peer reviewed.
+
 \bibitem{Mathlib}
 The mathlib Community,
 \emph{The Lean mathematical library},
 in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, 367--381.
+
+\bibitem{Moffat}
+A.~Moffat,
+\emph{The ceiling of the single-letter entropy method for the union-closed sets conjecture, and a protocol that reaches it},
+September 2026, \url{https://github.com/moffatstudio/union-closed-constant}, releases v1.0--v1.2. Not peer reviewed.
+
+\bibitem{Pebody}
+L.~Pebody,
+\emph{Extension of a method of Gilmer},
+arXiv:2211.13139, 2022.
 
 \bibitem{Sawin}
 W.~Sawin,

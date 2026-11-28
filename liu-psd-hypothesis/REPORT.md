@@ -12,6 +12,15 @@ Date: 2026-11-27. All computations that a proof relies on are exact (rationals /
 > - **Paths.** File paths in this report refer to the author's working directory before the consolidation into this repository. `papers/`, `problems/union-closed/ATTACK.md`, the Part B programs (`luraz.py`, `isl_closure.py`, `luraz_crosscheck.py`, `isl_out.txt`, `isl_pieces.txt`) and `venv/` are not in this repository. The Part A scripts are in `liu/`.
 > - **Section 2: "`[O_{mn}]_{m,n≥3}` positive semidefinite" as "a sufficient form".** Imprecise. Positive semidefiniteness of `[O]` does not give the hypothesis by term-by-term integration, because the monomial series diverges on part of `[0,1]²` (`liuO_not_summable`). Both statements are now proved, separately.
 
+> **Note added 2026-11-28: prior work.** A literature audit ([`review-lit/REVIEW.md`](review-lit/REVIEW.md)) found an anonymous, unrefereed Zenodo note of 2026-08-14, [doi:10.5281/zenodo.21938497](https://doi.org/10.5281/zenodo.21938497) (source: github.com/ipitchford/frankl-concavity-obstruction), that this report does not cite.
+>
+> - **Theorem 12.** Its Thm 2.2 shows the gap in the proof of Liu's Theorem 12, for p(x) = 1 − x and every 0 < l ≤ 1. It was the first to do so. Our account of the gap, which uses a different direction, is an independent confirmation.
+> - **The repair.** Its Thm 3.3 gives the repaired reduction, with independently weighted components and 11 parameters, for general laws. It is conditional on a PSD statement that the note proves only for l² ≤ 123/500. With our Theorem 1 (the paper's Theorem A), it holds at l = 1. Our contribution there is the Lean formalization of the finitely supported version, and the hypothesis that version needs.
+> - **Section 3, Remarks.** "The new ingredients are: discarding `G(I) − G(xy)` as a Gram term". Not new: the note's Thm 4.1 starts with the same step (its (4.1)) and proves a coercive bound of the same type for l² ≤ 123/500. It does not reach l = 1. The other ingredients listed there are not in the note.
+> - **Section 1 and Section 7.** The constant of Liu's Theorem 13 was first proved by S. Costa alone (Zenodo, doi:10.5281/zenodo.22072655, 2026-08-23), before Costa–Sadhu.
+>
+> The paper, `README.md` and `VERIFICATION.md` now give this credit.
+
 ## 0. Summary
 
 | | Statement | Outcome | New? |

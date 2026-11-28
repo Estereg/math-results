@@ -38,7 +38,7 @@ Numbering follows the paper. The paper's Theorem C is `Liu.theoremB` in Lean and
 | Corollary B | Liu's Lemma 11 at l = 1, f(x) = x(1 − x): strict concavity on the constraint set | `Liu.lemma11_l1_measure`, `Liu.lemma11_l1_measure_strict`; finitely supported `Liu.lemma11_l1` |
 | Theorem C | every section [O_mn]_{3≤m,n≤L} of Liu's coefficient matrix is positive definite | `Liu.theoremB`, `Liu.theoremB_principal` |
 | Proposition (divergence) | the monomial series of (78) diverges on part of [0, 1]², so Theorem C does not give the hypothesis by termwise integration | `Liu.liuO_not_summable`, `Liu.liuO_unbounded`, `Liu.liuO_diverge_of_gt` |
-| Proposition (repair) | a finitely supported repair of Liu's Theorem 12, with 11 parameters instead of 9 | `Liu.repair`; the statement as first printed is false: `Liu.not_repairAsPrinted` |
+| Proposition (repair) | the finitely supported version, at l = 1, of the repair of Liu's Theorem 12 given by Anonymous (2026), Thm 3.3: 11 parameters instead of 9 | `Liu.repair`; our first statement lacked the hypothesis min A ≤ c and is false: `Liu.not_repairAsPrinted` |
 
 All the Lean theorems above depend only on `propext`, `Classical.choice` and `Quot.sound`. The
 audit files are `lean/Liu/Audit.lean`, `AuditMeasure.lean`, `AuditCoercive.lean`, `AuditTheoremB.lean`
@@ -48,8 +48,8 @@ and `AuditRepair.lean`; their recorded outputs are in [`verify/`](verify/).
 - the Hilbert–Schmidt estimate of the tail lemma and the Cauchy-estimate remark (Lean uses a different
   argument);
 - the rest of the section on Liu's paper: the gap in the proof of Liu's Theorem 12, the numbers that
-  show it, the passage from finitely supported to general measures, the count of 11 parameters, and
-  the remarks on Liu's formula (80) and on his code;
+  show it, the passage from finitely supported to general measures (Anonymous 2026, Thm 3.3, combined
+  with Theorem A), the count of 11 parameters, and the remarks on Liu's formula (80) and on his code;
 - the numerical remarks on [O_mn], including the exact LDLᵀ checks up to 41 and the sections that
   contain the row m = 2;
 - the sharpness remark, which is experimental.
@@ -57,12 +57,40 @@ and `AuditRepair.lean`; their recorded outputs are in [`verify/`](verify/).
 **What this does not do.**
 - It does not prove Liu's Theorem 13. That theorem also needs the global-minimizer hypothesis of §V-B,
   and the reduction of his Theorem 12, whose proof has a gap for mixture weights 0 < q < 1.
-- It does not improve any bound for the union-closed sets conjecture. S. Costa and A. Sadhu
-  (arXiv:2610.02295) proved Liu's threshold, and a stronger bound, by a different route that does not
-  use this hypothesis.
+- It does not improve any bound for the union-closed sets conjecture. S. Costa (Zenodo,
+  [doi:10.5281/zenodo.22072655](https://doi.org/10.5281/zenodo.22072655), 2026-08-23) first proved Liu's
+  threshold. S. Costa and A. Sadhu (arXiv:2610.02295) proved a stronger bound. Neither uses this hypothesis.
 
-**Importance.** Modest. **Originality.** No earlier proof of the hypothesis was found in a bounded
-literature and web search up to 27 November 2026 (`VERIFICATION.md` §3).
+## Prior work on the gap and the repair (note added 2026-11-28)
+
+The first version of this folder, of 27 November 2026, presented the gap in Liu's Theorem 12 and its
+repair as our own findings. Both were published earlier. A literature audit
+([`review-lit/REVIEW.md`](review-lit/REVIEW.md)) found an anonymous, unrefereed note, *A concavity
+obstruction and repaired support reductions in a Frankl entropy programme*, Zenodo, 2026-08-14,
+[doi:10.5281/zenodo.21938497](https://doi.org/10.5281/zenodo.21938497), with source at
+[github.com/ipitchford/frankl-concavity-obstruction](https://github.com/ipitchford/frankl-concavity-obstruction).
+
+- **The gap.** Its Thm 2.2 is the first public account. For p(x) = 1 − x and every 0 < l ≤ 1, it
+  gives an admissible direction of positive curvature under Liu's aggregate constraints (76)–(77).
+  Our paper uses a different direction. We keep it as an independent confirmation.
+- **The repair.** Its Thm 3.3 gives the reduction to independently weighted components with at most
+  three atoms each, 11 parameters, for general laws. It is conditional on a PSD statement that the note
+  proves only for l² ≤ 123/500. Their Thm 3.3 together with our Theorem A gives the repair at l = 1.
+  What remains ours is the Lean formalization of the finitely supported version (`Liu.repair`), and the
+  fact that this version needs the hypothesis min A ≤ c (some admissible pair exists), which our first statement omitted
+  (`Liu.not_repairAsPrinted`). Their general statement does not need that hypothesis, because there a
+  point mass at s = 0 is always admissible.
+- **The PSD hypothesis.** Its Thm 4.1 is the closest partial result to our Theorem A: a coercive bound
+  of the same type for l² ≤ 123/500, by the same first step of dropping the Gram terms. It does not
+  cover Liu's case l = 1.
+
+A. Moffat (GitHub `moffatstudio/union-closed-constant`, September 2026) uses the same per-component
+slicing for another kernel.
+
+**Importance.** Modest. **Originality.** No earlier proof of the hypothesis at l = 1 was found in a
+bounded literature and web search up to 28 November 2026 (`VERIFICATION.md` §3 and
+[`review-lit/REVIEW.md`](review-lit/REVIEW.md)). The gap in Liu's Theorem 12 and the repair are not
+original; see above.
 
 ## Reviews
 
@@ -75,6 +103,9 @@ literature and web search up to 27 November 2026 (`VERIFICATION.md` §3).
   rechecked the paper, the scripts and the Lean statements; all main Lean theorems faithful, no
   mathematical error, six minor findings, since fixed. It found that the repair proposition was false
   as first printed.
+- [`review-lit/REVIEW.md`](review-lit/REVIEW.md) (2026-11-28): an independent AI literature audit. It
+  found the anonymous Zenodo note above, which our first version did not cite. Its queries are in
+  [`review-lit/QUERY_LOG.md`](review-lit/QUERY_LOG.md).
 
 [`REPORT.md`](REPORT.md) is the original working report of 2026-11-27. Some of its statements are
 superseded; its header lists them. Reviews dated before 28 November 2026 cite the paper at
@@ -110,7 +141,14 @@ numeric checks and the referee scripts are manual only.
 - J. Liu: the conditionally-IID coupling framework, the hypothesis, its numerical verification and the
   coefficient matrix [O_mn] (arXiv:2306.08824).
 - R. Alweiss, B. Huang and M. Sellke: the identity for the i.i.d. coupling that Theorem A generalizes.
-- S. Costa and A. Sadhu (arXiv:2610.02295): a separate proof of Liu's threshold, by a different route.
+- Anonymous, Zenodo [doi:10.5281/zenodo.21938497](https://doi.org/10.5281/zenodo.21938497) (2026-08-14): the first account of the gap in the proof of Liu's Theorem 12
+  (Thm 2.2), the repair with independent weights for general laws (Thm 3.3), and a PSD bound for
+  l² ≤ 123/500 (Thm 4.1).
+- S. Costa (Zenodo, doi:10.5281/zenodo.22072655, 2026-08-23): the first proof of Liu's threshold.
+- S. Costa and A. Sadhu (arXiv:2610.02295; Zenodo, doi:10.5281/zenodo.22640478): a stronger bound, by a
+  different route.
+- A. Moffat (GitHub `moffatstudio/union-closed-constant`, 2026): the same per-component slicing for
+  another kernel.
 
 ## Licence
 
