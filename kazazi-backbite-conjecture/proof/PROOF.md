@@ -53,6 +53,11 @@ that it holds for *all* pairs of vertices and all orderings; e.g. for c = c′: 
 to an end of any Hamiltonian path or has two consecutive vertices of the path as neighbours. The proof
 only uses d(c)+d(c′) ≥ n; see §9.2 for the version under Ore's condition.)
 
+**Credit (added 2026-11-28).** Lemma 1 is not new: it follows directly from the path-insertion count of
+É. Flandrin, H. Li and J. Shu, *A sufficient condition for cyclability in directed graphs*, LRI Research
+Report 1341 (2002), Lemma 3.2 (journal version: Discrete Math. 307 (2007) 1291–1297,
+doi:10.1016/j.disc.2005.11.066). The reduction is in `review-lit/REVIEW.md` and in the paper (Remark 2.2).
+
 ### Lemma 2
 R(K_n) is connected.
 
@@ -303,10 +308,14 @@ Together with §5 this proves the Key Lemma, hence the Theorem.
 **Adjacent transposition.** Let δ(G) ≥ n/2 and let X = (A, a, v, w, b, B) be a Hamiltonian path
 (A, B arbitrary, possibly empty runs) with a ~ w and v ~ b. Then X ≈ X′ := (A, a, w, v, b, B).
 
-*Proof.* Let s, t be the first and last vertex of X and apply Lemma 1 to the ordering X with c = s,
-c′ = t (the classical crossing; (α), (β) both say s ~ t).
+*Proof.* Let s, t be the first and last vertex of X = (y_1,…,y_n). First handle the case s ~ t (below).
+Otherwise apply Lemma 1 to the ordering X with c = s = y_1 and c′ = t = y_n (the classical crossing).
+Here (α) and (β) would be the loops s ~ s and t ~ t, so they fail, and (γ) gives an index i with
+s ~ y_{i+1} and t ~ y_i. The end indices cannot witness it: i = 1 or i = n−1 would give s ~ t. So
+2 ≤ i ≤ n−2, and (x, x′) = (y_i, y_{i+1}) is a consecutive pair of X.
 
-* s ~ t. Then X + st and X′ + st are Hamiltonian cycles C, C′ with C′ = C − av − wb + aw + vb. By (F2),
+* s ~ t. Then X + st and X′ + st are Hamiltonian cycles C, C′ with C′ = C − av − wb + aw + vb (a cycle
+  2-opt; compare Fact B of Çam, `the-arma-of-owl/kazazi-backbite-asymptotic`, v1.1). By (F2),
   X ≈ C − av = (v, w, b, B, A, a); the backbite at a with target w gives (v, w, a, A^R, B^R, b) = C′ − vb,
   and X′ ≈ C′ − vb by (F2).
 * s ~ x′, t ~ x for consecutive x, x′ inside A or inside B (or x′ = a, or x = b). The backbite at s with
@@ -315,7 +324,10 @@ c′ = t (the classical crossing; (α), (β) both say s ~ t).
 * s ~ v, t ~ a (pair (a, v)): (A,a,v,w,b,B) → (a,A^R,v,w,b,B) [s→v]; its ends a, t are adjacent, rotate to
   (b,B,a,A^R,v,w); → (A,a,B^R,b,v,w) [b→v]; → (A,a,w,v,b,B) [w→a]. The pair (w, b) is symmetric.
 * s ~ w, t ~ v (pair (v, w)): (A,a,v,w,b,B) → (v,a,A^R,w,b,B) [s→w]; its ends v, t are adjacent, rotate to
-  (a,A^R,w,b,B,v); → (A,a,w,b,B,v) [a→w]; → (A,a,w,v,B^R,b) [v→w]; → (A,a,w,v,b,B) [b→v]. ∎
+  (a,A^R,w,b,B,v); → (A,a,w,b,B,v) [a→w]; → (A,a,w,v,B^R,b) [v→w]; → (A,a,w,v,b,B) [b→v].
+
+The cases are exhaustive: s ~ t is treated first, and otherwise the crossing pair (x, x′) is one of
+the consecutive pairs of X, all of which are covered. ∎
 
 This is the pattern of every derivation: one application of Lemma 1, then in each case a short
 explicit sequence of block moves. For longer blocks the classical crossing is not enough: for the

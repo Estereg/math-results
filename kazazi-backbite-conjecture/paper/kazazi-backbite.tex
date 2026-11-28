@@ -35,47 +35,55 @@
 \address{Repository \texttt{math-results}, directory \texttt{kazazi-backbite-conjecture}}
 \thanks{This work was produced by AI systems (Claude models, Anthropic) directed by the repository owner (Estereg). It has \emph{not} been peer reviewed. See Section~\ref{sec:limitations}.}
 
-\date{27 November 2026; Section~\ref{sec:L3} and Appendix~\ref{app:chains} added 28 November 2026}
+\date{27 November 2026; Section~\ref{sec:L3} and Appendix~\ref{app:chains} added, and credits to earlier and parallel work revised, 28 November 2026}
 
 \begin{document}
 
 \begin{abstract}
 A backbite on a Hamiltonian path $w_1\cdots w_n$ of a graph $G$ adds an edge $w_1w_k$ ($k\ge 3$) of $G$ and deletes $w_{k-1}w_k$. Kazazi (arXiv:2610.05068) proved that the backbite reconfiguration graph $R(G)$ of the Hamiltonian paths is connected when $G$ contains the square of a Hamiltonian path, hence when $\delta(G)\ge\lceil(2n-1)/3\rceil$, and conjectured that $\delta(G)\ge n/2$ suffices (Conjecture~7.8). We give a computer-assisted proof of this conjecture, and of the stronger statement under Ore's condition $d(x)+d(y)\ge n$ for all non-adjacent $x\ne y$.
 
-The proof is an induction on the number of non-edges. Its human part rests on a crossing lemma that holds for \emph{every} pair of vertices and \emph{every} ordering of the vertex set. It reduces the inductive step to a Key Lemma about Hamiltonian paths that differ in at most four edges. We prove that the Key Lemma splits into finitely many symbolic statements (``worlds''). Each world has a derivation of depth at most three in a small, sound calculus of block backbites and case splits by the crossing lemma. The $3304$ derivations were found by computer search and are checked by two independently written verifiers.
+The proof is an induction on the number of non-edges. Its written part rests on a crossing lemma that holds for \emph{any} pair of vertices whose degrees sum to at least $n$, not only the two ends of a path, and for \emph{any} ordering of the vertex set. This lemma follows from a known path-insertion count of Flandrin, Li and Shu. The argument reduces the inductive step to a Key Lemma about Hamiltonian paths $X,X'$ with $|E(X)\setminus E(X')|\le 4$. We prove that the Key Lemma splits into finitely many symbolic statements (``worlds''); one step of this reduction is a computer-checked coverage lemma. Each world has a derivation of depth at most three in a small, sound calculus of block backbites and case splits by the crossing lemma. The $3304$ derivations were found by computer search and are checked by two independently written verifiers.
 
-We also show that, for graphs with $\delta\ge n/2$, the theorem is equivalent to a local statement (L3): any two Hamiltonian paths that differ in at most three edges are connected by backbites. The reduction to (L3) holds in every graph, and its proof is a finite table that can be checked by hand. A second certificate, for (L3) itself, is about $25$ times smaller than the first one. It gives a second computer-assisted proof. Both proofs are formalized in Lean~4. We record sharpness data and open problems.
+We also show that, in an arbitrary graph, the two paths compared in the Key Lemma are joined by at most three steps, each replacing at most three edges; the proof is a finite table that can be checked by hand. Hence, for the class of graphs with $\delta\ge n/2$, and for the class of Ore graphs, the theorem is equivalent to a local statement (L3) for every graph of the class: any two Hamiltonian paths $X,X'$ with $|E(X)\setminus E(X')|\le 3$ are connected by backbites. A second certificate, for (L3) itself, has roughly $25$ times fewer derivation nodes than the first one, although its leaves do more work. It gives a second computer-assisted proof. Both are formalized in Lean~4, which gives three Lean routes to the conjecture and two to the Ore form. We record sharpness data and open problems.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction}
+\section{Introduction}\label{sec:intro}
 
 Let $G$ be a finite simple graph on $n$ vertices. A \emph{backbite} on a Hamiltonian path $H=w_1w_2\cdots w_n$ of $G$ chooses an end, say $w_1$, and an index $k\ge 3$ with $w_1w_k\in E(G)$. It adds the edge $w_1w_k$ and deletes $w_{k-1}w_k$. The result
 \[
   w_{k-1}w_{k-2}\cdots w_1\,w_k w_{k+1}\cdots w_n
 \]
-is again a Hamiltonian path. Backbites at $w_n$ are defined symmetrically. The \emph{reconfiguration graph} $R(G)$ has the Hamiltonian paths of $G$ as vertices, where a path and its reversal are the same vertex. Two paths are adjacent when one backbite turns one into the other. The move comes from Monte Carlo simulation of lattice polymers~\cite{Mansfield,OFJK}, and it is the rotation of P\'osa's rotation--extension method. Oberdorf, Ferguson, Jacobsen and Kondev used it to sample compact polymers and noted that its ergodicity was not known~\cite{OFJK}.
+is again a Hamiltonian path. Backbites at $w_n$ are defined symmetrically. The \emph{reconfiguration graph} $R(G)$ has the Hamiltonian paths of $G$ as vertices, where a path and its reversal are the same vertex. Two paths are adjacent when one backbite turns one into the other. Mansfield introduced the move for Monte Carlo simulation of polymer melts~\cite{Mansfield}, and later used it for Hamilton cycles and paths on lattices~\cite{Mansfield94,Mansfield06}. It is the rotation of P\'osa's rotation--extension method~\cite{Posa}. Oberdorf, Ferguson, Jacobsen and Kondev used it to sample compact polymers~\cite{OFJK}. They separate detailed balance from ergodicity, for which they give numerical evidence; they do not prove irreducibility for arbitrary lattice sizes. The pivot algorithm, whose ergodicity Madras and Sokal proved~\cite{MadrasSokal}, is a different dynamics: a lattice symmetry moves part of a self-avoiding walk and can change the sites it occupies. That result says nothing about backbites. Connectivity of $R(G)$ gives irreducibility of any Markov chain on the Hamiltonian paths of $G$ that puts positive probability on every legal backbite. By itself it gives no uniform stationary measure, no aperiodicity and no bound on the mixing time.
 
-Kazazi~\cite{Kazazi} proved that $R(G)$ is connected, with diameter $O(n^2)$, whenever $G$ contains the square of a Hamiltonian path as a spanning subgraph. By a theorem of Fan and Kierstead on square-paths (cited in~\cite{Kazazi}), this includes every graph with $\delta(G)\ge\lceil (2n-1)/3\rceil$. He also constructed, for every $n\ge 8$ and $1\le m\le\lfloor n/2\rfloor-3$, graphs with $\kappa=\lambda=\delta=m$ and disconnected $R(G)$. He conjectured:
+Kazazi~\cite{Kazazi} proved that $R(G)$ is connected, with diameter $O(n^2)$, whenever $G$ contains the square of a Hamiltonian path as a spanning subgraph. By a theorem of Fan and Kierstead on square-paths~\cite{FanKierstead}, this includes every graph with $\delta(G)\ge\lceil (2n-1)/3\rceil$. He also constructed, for every $n\ge 8$ and $1\le m\le\lfloor n/2\rfloor-3$, graphs with $\kappa=\lambda=\delta=m$ and disconnected $R(G)$. He conjectured:
 
 \begin{conjecture}[Kazazi~{\cite[Conjecture 7.8]{Kazazi}}]\label{conj}
 Let $G$ be a graph on $n$ vertices with minimum degree at least $n/2$. Then $R(G)$ is connected, that is, any two Hamiltonian paths of $G$ can be reconfigured into one another by a sequence of backbite moves.
 \end{conjecture}
 
-Kazazi credits Alan Sokal with posing the question~\cite{Kazazi}. An asymptotic version was proved very recently, in a public repository by another group~\cite{Arma}: $\delta(G)\ge(1/2+\gamma)n$ suffices for $n\ge n_0(\gamma)$. That work also verifies the conjecture for $n\le 12$, and it states that the exact conjecture remains open.
+Kazazi credits Alan Sokal with posing the question~\cite{Kazazi}. The hypothesis is Dirac's condition~\cite{Dirac}. Our main theorem uses Ore's weaker condition~\cite{Ore}. Both conditions were introduced to guarantee that a Hamiltonian cycle \emph{exists}, and here they are used for a different purpose.
 
 \begin{theorem}[main result; computer-assisted]\label{thm:main}
 Let $G$ be a graph on $n$ vertices such that $d(x)+d(y)\ge n$ for every two distinct non-adjacent vertices $x,y$. Then $R(G)$ is connected. In particular Conjecture~\ref{conj} holds.
 \end{theorem}
 
-\subsection*{What is proved by hand and what by computer}
-Sections~\ref{sec:prelim}--\ref{sec:reduction} are a complete human proof that Theorem~\ref{thm:main} follows from a finite list of symbolic statements, the root worlds of Section~\ref{sec:reduction}. The proof that these statements hold is a set of $3304$ derivation trees for the Dirac case, and another $3304$ for the Ore case. They are written in the calculus of Section~\ref{sec:calculus}, whose soundness we prove. The trees were found by computer search and checked by two independently written programs. The finite part of the reduction (Lemma~\ref{lem:R4}) is a separate exhaustive computation. Section~\ref{sec:checks} lists precisely what each program checks. Theorem~\ref{thm:main} and its Dirac case (Conjecture~\ref{conj}) are also formalized in Lean~4 with Mathlib, including the reduction and both sets of certificates (Section~\ref{sec:lean}).
+\subsection*{Earlier and parallel work}
+We searched for earlier work up to 28 November 2026 (Section~\ref{sec:limitations}). We found no earlier proof of Conjecture~\ref{conj} or of Theorem~\ref{thm:main} in the sources searched. Three public records overlap with parts of this paper. Each leaves the exact case open.
+\begin{itemize}
+\item \emph{\c{C}am~\cite{Arma}} (v1.1, 26 November 2026) proves that for every fixed $\gamma>0$, $\delta(G)\ge(1/2+\gamma)n$ suffices for $n\ge n_0(\gamma)$. The argument does not allow $\gamma=0$. The manuscript reports exhaustive verification of the conjecture for $n\le 12$. Its Fact~A is the crossing count at the two ends of a path, and it derives from it that under Ore's condition every Hamiltonian path has adjacent ends or is one backbite away from such a path. Its Fact~B realizes the reversal of an interval of a Hamiltonian \emph{cycle} by a backbite. The manuscript also proposes a fixed-end conjecture and gives counterexamples to a closure version of the problem. We cite these where we use or discuss them. According to its account of how it was produced, \c{C}am directed the work, an OpenAI model proposed the proof of the asymptotic theorem, and Claude (Anthropic) ran the computations, checked the proof and wrote the text.
+\item \emph{Garib~\cite{Garib}} (commit \texttt{dd680f4}, 27 November 2026) also proves the asymptotic statement for every fixed positive surplus. At the exact threshold, Garib proves that $R(G)$ is connected for every graph $G$ with $\delta(G)\ge n/2$ that contains a spanning $K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$. This family contains every Dirac graph with an independent set of size $\lfloor n/2\rfloor$, and in particular the triangle-free graphs $K_{h,h}$, to which Kazazi's theorem does not apply. The record also reports a computer check of all graphs with at most $11$ vertices. The proof descends to a spanning Dirac subgraph, connects a bounded core by Euler tours, and then adds the remaining vertices one at a time. Theorem~\ref{thm:main} contains his exact-threshold result, but the methods are different. Our method deletes edges from $K_n$ one at a time. The repository credits Garib together with Claude (Anthropic) and an OpenAI model.
+\item \emph{The trureturing record~\cite{Trureturing}} (issue \#20137, 22 October 2026) contains a preregistration of the conjecture and a research report. The report proves, by the endpoint crossing count, that every Hamiltonian path of a graph can be moved by backbites to a Hamiltonian path of any spanning Dirac subgraph, using only edges of that subgraph. It reduces the conjecture to connecting edge-deletions of different Hamiltonian cycles, and it gives a $16$-vertex graph of minimum degree $2$ in which two Hamiltonian cycles lie in different components. As a possible bridge, it names the statement that adding a non-edge $uv$ with $d(u)+d(v)\ge n$ cannot merge two components. In that generality the statement is false (Remark~\ref{rem:closure}). The report proves no such statement, and it states explicitly that different reductions are not shown to land in the same component. Proposition~\ref{prop:edge} proves the statement when the whole graph satisfies Ore's condition.
+\end{itemize}
 
-Section~\ref{sec:L3} gives a second proof with a smaller computer part. It proves by hand, with a finite table, that in every graph the Key Lemma follows from (L3). It then proves (L3) for Dirac and Ore graphs with a certificate that has $69$ applications of the crossing lemma. The original certificate has $2102$. The second proof is checked by two Python programs, and Theorems~A and~C and Corollary~B are also formalized in Lean, which gives a third Lean proof of Conjecture~\ref{conj} and a second Lean proof of Theorem~\ref{thm:main} (Section~\ref{sec:lean}).
+\subsection*{What is proved in writing and what by computer}
+Sections~\ref{sec:prelim}--\ref{sec:reduction} give a written argument that Theorem~\ref{thm:main} follows from a finite list of symbolic statements, the root worlds of Section~\ref{sec:reduction}. One step of this argument is a computer-checked coverage lemma (Lemma~\ref{lem:R4}). The proof that these statements hold is a set of $3304$ derivation trees for the Dirac case, and another $3304$ for the Ore case. They are written in the calculus of Section~\ref{sec:calculus}, whose soundness we prove. The trees were found by computer search and checked by two independently written programs. The coverage lemma is a separate exhaustive computation. Section~\ref{sec:checks} lists precisely what each program checks. Theorem~\ref{thm:main} and its Dirac case (Conjecture~\ref{conj}) are also formalized in Lean~4~\cite{Lean4} with mathlib~\cite{mathlib}, including the reduction and both sets of certificates (Section~\ref{sec:lean}).
+
+Section~\ref{sec:L3} gives a second proof with a smaller computer part. It proves, with a finite table that can be checked by hand, that in every graph the two paths compared in the Key Lemma are joined by at most three steps of edge distance at most three (Theorem~A). For the class of Dirac graphs, and for the class of Ore graphs, the Key Lemma therefore follows from (L3) (Corollary~B). It then proves (L3) for Dirac and Ore graphs with a certificate that has $69$ applications of the crossing lemma. The original certificate has $2102$. The second proof is checked by two Python programs. Theorems~A and~C and Corollary~B are also formalized in Lean. This gives a third Lean route to Conjecture~\ref{conj} and a second Lean route to Theorem~\ref{thm:main} (Section~\ref{sec:lean}). The routes share definitions, reductions and mathematical ideas, so they are not independent mathematical proofs.
 
 \subsection*{Context}
-Reconfiguration of Hamiltonian cycles by \emph{switches} (replacing $k$ cycle edges by $k$ non-cycle edges) is PSPACE-complete for $k=2$ in general graphs (Takaoka~\cite{Takaoka}). Kleer, Patel and Stroh~\cite{KPS} proved that switches of size at most $10$ connect the Hamiltonian cycles of every graph with $\delta(G)\ge n/2+7$. They also showed that $2$-switches do not suffice for all graphs with $\delta(G)>n/2$. For Hamiltonian paths in rectangular grid graphs see Nishat, Srinivasan and Whitesides~\cite{NSW} and Kazazi's thesis~\cite{KazaziThesis}. Our method uses neither a canonical path, as in~\cite{Kazazi}, nor a switch chain. It deletes edges one at a time from $K_n$.
+Reconfiguration of Hamiltonian cycles by \emph{switches} (replacing $k$ cycle edges by $k$ non-cycle edges) is PSPACE-complete for $k=2$ in general graphs (Takaoka~\cite{Takaoka}). Kleer, Patel and Stroh~\cite{KPS} proved that switches of size at most $10$ connect the Hamiltonian cycles of every graph with $\delta(G)\ge n/2+7$. They also showed that $2$-switches do not suffice for all graphs with $\delta(G)>n/2$. P\'osa's rotation--extension method~\cite{Posa} uses rotations to find new endpoints or longer paths; it does not say that all Hamiltonian paths lie in one orbit. A Hamiltonian path is a spanning tree of maximum degree two, and single-edge flips of such trees give the same components as backbites (Kazazi's introduction~\cite{Kazazi}). For reconfiguration of spanning trees under degree constraints see Bousquet et al.~\cite{BIKMOSW}; their hardness results for bounded maximum degree concern bounds of at least three. For Hamiltonian paths in rectangular grid graphs, Nishat, Srinivasan and Whitesides~\cite{NSW} prove connectivity for a restricted family of $s,t$ paths, which they call \emph{simple}, under operations that switch squares, and Kazazi's dissertation~\cite{KazaziThesis} combines backbites with switches. Neither result concerns backbites alone. Rectangular grids also have corners of degree two, so they fall outside Theorem~\ref{thm:main}. Our method uses neither a canonical path, as in~\cite{Kazazi}, nor a switch chain. It deletes edges one at a time from $K_n$.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -84,7 +92,7 @@ Throughout, $x\adj y$ means adjacency and $\rev{S}$ is the reversal of a sequenc
 \begin{enumerate}[label=(F\arabic*)]
 \item Backbites are invertible: after the backbite with target $w_k$, the backbite at the new end $w_{k-1}$ with target $w_k$ restores the path. Hence $\eqF$ is an equivalence relation.
 \item \emph{Rotation.} Let $P=(w_1,\dots,w_n)$ with $n\ge 3$ and $w_1\adj w_n$. Then for every $t$
-\[(w_{t+1},\dots,w_n,w_1,\dots,w_t)\eqF P.\] Indeed, the backbite at $w_n$ with target $w_1$ gives $(w_1,w_n,\dots,w_2)$, which is the reversal of $(w_2,\dots,w_n,w_1)$; now iterate.
+\[(w_{t+1},\dots,w_n,w_1,\dots,w_t)\eqF P.\] Indeed, the backbite at $w_n$ with target $w_1$ gives $(w_1,w_n,\dots,w_2)$, which is the reversal of $(w_2,\dots,w_n,w_1)$; now iterate. This calculation is Kazazi's Observation~2.1~\cite{Kazazi}.
 \item If a backbite turns $P$ into $P'$, then $E(P')=E(P)-f+g$ for an edge $f$ of $P$ and an edge $g$ of $G$ not in $P$.
 \end{enumerate}
 
@@ -100,7 +108,19 @@ Let $F$ be a graph on $n$ vertices, let $y_1,\dots,y_n$ be any ordering of $V(F)
 Suppose ($\alpha$) and ($\beta$) fail. Every neighbour of $c$ is some $y_{i+1}$ with $1\le i\le n-1$, so $I=\{i\in[1,n-1]: c\adj y_{i+1}\}$ has $d(c)$ elements. Similarly $I'=\{i\in[1,n-1]:c'\adj y_i\}$ has $d(c')$ elements. Since $d(c)+d(c')\ge n>n-1$, the sets $I$ and $I'$ meet.
 \end{proof}
 
-For $c=y_1$ and $c'=y_n$ on a Hamiltonian path this is the classical P\'osa--Ore crossing. The point of Lemma~\ref{lem:crossing} is that it holds for \emph{all} pairs and \emph{all} orderings. If $\delta(F)\ge n/2$ it applies to every pair, including $c=c'$. Under Ore's condition it applies to every pair of distinct non-adjacent vertices.
+For $c=y_1$ and $c'=y_n$ on a Hamiltonian path this is the classical crossing argument of Ore and P\'osa~\cite{Ore,Posa}. In this endpoint form it is \c{C}am's Fact~A~\cite{Arma}, which counts at least $d(y_1)+d(y_n)-(n-1)$ crossings and derives that under Ore's condition every Hamiltonian path has adjacent ends or is one backbite away from such a path. We do not claim that consequence as new. What we use is that Lemma~\ref{lem:crossing} holds for \emph{any} pair with $d(c)+d(c')\ge n$, not only the two ends of a path, and for \emph{any} ordering. If $\delta(F)\ge n/2$ it applies to every pair, including $c=c'$. Under Ore's condition the degree-sum hypothesis is guaranteed only for pairs of distinct non-adjacent vertices, so the lemma applies to those pairs.
+
+\begin{remark}[Lemma~\ref{lem:crossing} is a known path-insertion count]\label{rem:FLS}
+Lemma~\ref{lem:crossing} follows from a path-insertion lemma of Flandrin, Li and Shu~\cite[Lemma~3.2]{FLS}. That lemma says the following. Let $D$ be a digraph, let $p_1\to p_2\to\dots\to p_n$ be a directed path in $D$, and let $z$ be a vertex off the path that cannot be inserted, that is, there is no $i$ with $p_i\to z\to p_{i+1}$. Then the number of arcs between $z$ and the path is at most $n-1+\mathbf 1_{z\to p_1}+\mathbf 1_{p_n\to z}$.
+
+To deduce Lemma~\ref{lem:crossing}, take fresh copies $p_1,\dots,p_n$ of $y_1,\dots,y_n$ and the directed path $p_1\to\dots\to p_n$, whether or not $(y_i)$ is a path of $F$. Add a fresh vertex $z$, an arc $p_i\to z$ whenever $c'\adj y_i$, and an arc $z\to p_i$ whenever $c\adj y_i$. Both arcs may occur. Then:
+\begin{itemize}
+\item the number of arcs between $z$ and the path is $d(c)+d(c')$;
+\item an insertion $p_i\to z\to p_{i+1}$ is exactly alternative ($\gamma$);
+\item the indicators $\mathbf 1_{z\to p_1}$ and $\mathbf 1_{p_n\to z}$ are exactly alternatives ($\alpha$) and ($\beta$).
+\end{itemize}
+If ($\gamma$) fails, the lemma gives $d(c)+d(c')\le n-1+\mathbf 1_{(\alpha)}+\mathbf 1_{(\beta)}$. If ($\alpha$) and ($\beta$) also fail, then $d(c)+d(c')\le n-1$, a contradiction. This covers $c=c'$, overlapping neighbourhoods, and orderings that are not paths of $F$. The lemma of~\cite{FLS} needs neither acyclicity nor strong connectivity of the auxiliary digraph. So Lemma~\ref{lem:crossing} is not new. We state it in the form above because in the certificate search the two neighbourhoods can be queried at arbitrary vertices and along arbitrary orderings.
+\end{remark}
 
 \begin{lemma}\label{lem:Kn}
 $R(K_n)$ is connected.
@@ -110,6 +130,8 @@ For $n\le 2$ there is one path. Let $n\ge 3$, and fix $T=(t_1,\dots,t_n)$. Among
 
 If $k=0$: for $j<r$ the backbite at $y_1$ with target $y_{j+1}$ produces a path starting with $y_j=t_1$, and for $j=r$ the reversal starts with $t_1$. If $k\ge 1$ and $j=r$: the backbite at $y_r$ with target $t_k$ gives $(t_1,\dots,t_k,y_r,\dots,y_1)$. If $k\ge1$ and $2\le j<r$: the backbite at $y_r$ with target $y_{j-1}$ gives a path with the same prefix that ends in $y_j$, and the previous case applies. Each case contradicts maximality.
 \end{proof}
+
+Lemma~\ref{lem:Kn} is known. It follows from Kazazi's theorem, because $K_n$ contains the square of a Hamiltonian path~\cite{Kazazi}. Directly, a reversal of a proper prefix of length at least $2$ is a backbite in $K_n$, and reversal of the whole path is free, so Lemma~\ref{lem:Kn} is the statement that prefix reversals generate all orderings. Compare the prefix-reversal sorting problem of Gates and Papadimitriou~\cite{GatesPapadimitriou}.
 
 \section{Exits and the edge-deletion step}\label{sec:exits}
 
@@ -176,8 +198,8 @@ Otherwise pick non-adjacent $u,v$. The graph $J=G+uv$ satisfies Ore's condition 
 For $n\ge 3$, an Ore graph is Hamiltonian~\cite{Dirac,Ore}, so $R(G)\neq\emptyset$. The statement is therefore never vacuous.
 \end{proof}
 
-\begin{remark}
-Proposition~\ref{prop:edge} is false if only $u$ and $v$ satisfy the degree condition. There are counterexamples with minimum degree $1$ on $7$ and $8$ vertices. The Key Lemma needs the crossing lemma for many pairs of vertices other than $\{u,v\}$. This is also why a Bondy--Chv\'atal closure version does not follow from this method.
+\begin{remark}\label{rem:closure}
+Proposition~\ref{prop:edge} is false if only $u$ and $v$ satisfy the degree condition. We found counterexamples with minimum degree $1$ on $7$ and $8$ vertices. \c{C}am~\cite[\S6]{Arma} reports counterexamples to the closure statement ``$R(G+uv)$ connected implies $R(G)$ connected whenever $d(u)+d(v)\ge n$'' on $7$ vertices, and to the same statement with threshold $n+1$ on $9$ vertices. The Key Lemma needs the crossing lemma for many pairs of vertices other than $\{u,v\}$. This is why an analogue of the Bondy--Chv\'atal closure~\cite{BondyChvatal} does not follow from this method. The closure theorem itself is not affected: it concerns the existence of a Hamiltonian cycle, not the lifting of a walk of backbites after an edge is removed.
 \end{remark}
 
 \begin{remark}[a local reformulation; strengthened to (L3) in Section~\ref{sec:L3}]\label{rem:L4}
@@ -191,9 +213,9 @@ Then $E(X)\setminus E(X')\subseteq\{g_1,g_1',h,f_2\}$. Consequently, for the cla
 \begin{itemize}[leftmargin=3em]
 \item[(L4)] any two Hamiltonian paths $X,X'$ with $|E(X)\setminus E(X')|\le 4$ satisfy $X\eqF X'$.
 \end{itemize}
-One direction is trivial. For the other, (L4) for all graphs in the class implies the Key Lemma, hence Proposition~\ref{prop:edge}, hence the theorem. The analogous statement (L1) holds in every graph: two Hamiltonian paths differing in one edge are related by one backbite or one rotation. (L2) contains the ``2-opt'' lemma of Section~\ref{sec:human}.
+One direction is trivial. For the other, (L4) for all graphs in the class implies the Key Lemma, hence Proposition~\ref{prop:edge}, hence the theorem. This equivalence is quantified over the whole class, which is closed under adding edges; it is not a statement about a single graph. The analogous statement (L1) holds in every graph: two Hamiltonian paths that differ by one edge replacement are related by one backbite or one rotation. This is known from Kazazi's introduction and Observation~2.1~\cite{Kazazi} (Theorem~C(i) below). (L2) contains the ``2-opt'' lemma of Section~\ref{sec:human}.
 
-\emph{Three edges suffice.} Theorem~A of Section~\ref{sec:L3} shows that, in every graph, $X$ and $X'$ are joined by at most three steps between Hamiltonian paths, each step changing at most three edges. Hence (L4) may be replaced by the weaker statement (L3) (Corollary~B): for the class of graphs with $\delta\ge n/2$, or the class of Ore graphs, Theorem~\ref{thm:main} is equivalent to (L3). For two exits of the same $P$ there is a direct bound. Write $E(E_c(P))=(E(P)\setminus\{e,f_c\})\cup\{g_c,g_c'\}$, where $f_c$ is the edge of $P$ cut at $c$ and $g_c,g_c'$ are the new junctions (for $c\in\{0,n\}$ there is no $f_c$ and only one new junction). Then $E(E_c(P))\setminus E(E_{c'}(P))\subseteq\{g_c,g_c',f_{c'}\}$, so (K2) follows from (L3) directly. A direct proof of (L3) would give a computer-free proof of the conjecture.
+\emph{Three edges suffice.} Theorem~A of Section~\ref{sec:L3} shows that, in every graph and with no degree condition, $X$ and $X'$ are joined by at most three steps between Hamiltonian paths, each step replacing at most three edges. Hence, for the class of graphs with $\delta\ge n/2$, or the class of Ore graphs, Theorem~\ref{thm:main} is equivalent to (L3) for every graph of the class (Corollary~B). For two exits of the same $P$ there is a direct bound. Write $E(E_c(P))=(E(P)\setminus\{e,f_c\})\cup\{g_c,g_c'\}$, where $f_c$ is the edge of $P$ cut at $c$ and $g_c,g_c'$ are the new junctions (for $c\in\{0,n\}$ there is no $f_c$ and only one new junction). Then $E(E_c(P))\setminus E(E_{c'}(P))\subseteq\{g_c,g_c',f_{c'}\}$, so (K2) follows from (L3) directly. A direct proof of (L3) would give a computer-free proof of the conjecture.
 \end{remark}
 
 \section{Reduction of the Key Lemma to finitely many worlds}\label{sec:reduction}
@@ -388,14 +410,20 @@ moves checked & 601\,436 & 581\,295\\
 \item \textbf{Certificates, verifier B} (\texttt{referee/checker.py}). It was written by a different agent without reading verifier A, and it reads the pickles only through a restricted unpickler. It requires children to precede their parents, which enforces well-foundedness. It accepts all $88\,968$ Dirac nodes. Its Ore-mode variant (\texttt{review2/checker\_ore.py}), whose only change is the split rule, accepts all Ore nodes with exactly the counts of Table~\ref{tab:stats}. As a negative control it rejects the Dirac certificates, which use $c=c'$.
 \item \textbf{Reduction} (Lemma~\ref{lem:R4}). The check is \texttt{review2/reduction\_check.py}, which is independent of the generator. A further independent re-derivation of the $84$ classes and $3304$ worlds is in \texttt{referee/}.
 \item \textbf{End-to-end tests.} The certificates were replayed on concrete graphs. For all Dirac graphs with $n\le 7$, all configurations were tested ($3.2\cdot10^6$). In addition, $469\,493$ random configurations with $5\le n\le 22$ were tested. The definitions of Sections~\ref{sec:exits}--\ref{sec:reduction} were tested literally on all Dirac graphs with $n\le 9$: Proposition~\ref{prop:edge} and the Key Lemma, $1.1\cdot 10^{10}$ exit pairs at $n=9$. Negative controls show that the harness fails without the degree condition.
-\item \textbf{Brute force.} $R(G)$ is connected for all graphs with $\delta\ge n/2$ and $n\le 10$, and for all edge-minimal ones with $n=11$. The other group reports exhaustive verification for $n\le 12$~\cite{Arma}.
+\item \textbf{Brute force.} $R(G)$ is connected for all graphs with $\delta\ge n/2$ and $n\le 10$, and for all edge-minimal ones with $n=11$. \c{C}am reports exhaustive verification for $n\le 12$~\cite{Arma}, and Garib for $n\le 11$~\cite{Garib}. The graphs for our exhaustive tests were generated with \texttt{geng} from the nauty package~\cite{nauty}; the version of \texttt{geng} was not recorded.
 \item \textbf{Lean.} Theorem~\ref{thm:main} and Conjecture~\ref{conj}, the reduction and both certificate sets are checked in Lean (Section~\ref{sec:lean}).
 \item \textbf{Second proof} (Section~\ref{sec:L3}). The table of Theorem~A is checked at world level and at vertex level by two programs. The certificates of Theorem~C are checked by two independent Python checkers and replayed on concrete graphs. Theorems~A and~C and Corollary~B are also checked in Lean (Section~\ref{sec:lean}).
 \end{enumerate}
 
 \section{Formalization in Lean}\label{sec:lean}
 
-The directory \texttt{lean/Kazazi/} of the repository contains a proof of Conjecture~\ref{conj}, the Dirac case of Theorem~\ref{thm:main}, in Lean~4 (v4.35.0) with Mathlib. The main theorem is
+The directory \texttt{lean/Kazazi/} of the repository contains a proof of Conjecture~\ref{conj}, the Dirac case of Theorem~\ref{thm:main}, in Lean~4~\cite{Lean4} (v4.35.0) with mathlib~\cite{mathlib} (commit \texttt{56a0058}, tag \texttt{v4.35.0}). There are three routes to Conjecture~\ref{conj} and two to Theorem~\ref{thm:main}. Their entry points are:
+\begin{itemize}
+\item the direct route: \texttt{kazazi\_conjecture\_7\_8};
+\item the route through the Ore certificates: \texttt{kazazi\_ore}, and for the Dirac case\\ \texttt{kazazi\_conjecture\_7\_8\_of\_ore};
+\item the route through (L3): \texttt{kazazi\_ore\_via\_L3}, and for the Dirac case\\ \texttt{kazazi\_conjecture\_7\_8\_via\_L3}.
+\end{itemize}
+The routes share definitions, reductions and ideas, so they are not independent mathematical proofs. The main theorem is
 \begin{verbatim}
 theorem kazazi_conjecture_7_8 (V : Type*) [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] :
@@ -404,13 +432,15 @@ theorem kazazi_conjecture_7_8 (V : Type*) [Fintype V] [DecidableEq V]
 \end{verbatim}
 Here \texttt{IsHamPath} says that $P$ lists every vertex once, with consecutive vertices adjacent. \texttt{Reach} is the reflexive--transitive closure of three steps: a backbite at the first end ($k\ge3$), a backbite at the last end, and reversal. Reversal encodes the identification of a path with its reversal in $R(G)$. The hypothesis is exactly $\delta(G)\ge n/2$.
 
-The human part of the proof is proved in Lean: Lemma~\ref{lem:crossing}, the exits, Proposition~\ref{prop:edge}, the reduction of Section~\ref{sec:reduction}, and the completeness of the $84$ classes (checked by kernel evaluation). The certificates are handled by a derivation checker written in Lean, whose soundness theorem \texttt{check\_sound} is proved once. An untrusted script translates the $3304$ derivation trees into Lean terms, and the Lean kernel evaluates the checker on each of them with \texttt{decide +kernel}. So neither the Python checkers nor the translation script are trusted.
+The written part of the proof is proved in Lean: Lemma~\ref{lem:crossing}, the exits, Proposition~\ref{prop:edge}, the reduction of Section~\ref{sec:reduction}, and the completeness of the $84$ classes (checked by kernel evaluation). The certificates are handled by a derivation checker written in Lean, whose soundness theorem \texttt{check\_sound} is proved once. An untrusted script translates the $3304$ derivation trees into Lean terms, and the Lean kernel evaluates the checker on each of them with \texttt{decide +kernel}. So neither the Python checkers nor the translation script are trusted.
 
 \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The sources contain no \texttt{sorry}, \texttt{native\_decide} or added axiom. Checking all certificates takes about two hours on one core.
 
-An independent AI referee compared these definitions with the text of~\cite{Kazazi}, symbol by symbol, and compared the move sets exhaustively on small graphs (\nolinkurl{kazazi-backbite-conjecture/review-lean/}). It stated the conjecture again from the paper, with $R(G)$ as a graph on Hamiltonian paths modulo reversal, and derived that statement from \texttt{kazazi\_conjecture\_7\_8} in Lean. \emph{The Ore form.} The theorem \texttt{kazazi\_ore} proves Theorem~\ref{thm:main} itself: under $d(x)+d(y)\ge n$ for all distinct non-adjacent $x,y$ (in Lean, \texttt{Fintype.card V <= G.degree x + G.degree y}), any two Hamiltonian paths are joined by \texttt{Reach}. It uses the Ore certificates and a checker \texttt{checkOre} whose split rule applies the crossing lemma only to distinct non-adjacent pairs, with soundness proved in Lean. It loads none of the Dirac certificates, so Lean contains two proofs of Conjecture~\ref{conj} with no certificate in common (\texttt{kazazi\_conjecture\_7\_8\_of\_ore}). A second AI referee checked the Ore statement against Theorem~\ref{thm:main} and replayed all $84$ Ore certificate modules in the kernel (\nolinkurl{kazazi-backbite-conjecture/review-lean-ore/}).
+An independent AI referee compared these definitions with the text of~\cite{Kazazi}, symbol by symbol, and compared the move sets exhaustively on small graphs (\nolinkurl{kazazi-backbite-conjecture/review-lean/}). It stated the conjecture again from the paper, with $R(G)$ as a graph on Hamiltonian paths modulo reversal, and derived that statement from \texttt{kazazi\_conjecture\_7\_8} in Lean. \emph{The Ore form.} The theorem \texttt{kazazi\_ore} proves Theorem~\ref{thm:main} itself: under $d(x)+d(y)\ge n$ for all distinct non-adjacent $x,y$ (in Lean, \texttt{Fintype.card V <= G.degree x + G.degree y}), any two Hamiltonian paths are joined by \texttt{Reach}. It uses the Ore certificates and a checker \texttt{checkOre} whose split rule applies the crossing lemma only to distinct non-adjacent pairs, with soundness proved in Lean. It loads none of the Dirac certificates, so Lean contains two routes to Conjecture~\ref{conj} with no certificate in common (\texttt{kazazi\_conjecture\_7\_8\_of\_ore}). A second AI referee checked the Ore statement against Theorem~\ref{thm:main} and replayed all $84$ Ore certificate modules in the kernel (\nolinkurl{kazazi-backbite-conjecture/review-lean-ore/}).
 
-\emph{The second proof.} The directory \texttt{lean/Kazazi/L3/} formalizes Section~\ref{sec:L3}. The edge distance is \texttt{edgeDist P Q}, the number of undirected edges of $P$ that are not edges of $Q$, and $(L_k)$ is \texttt{Lk F k}. Theorem~A is \texttt{thmA}. It has the hypotheses of the Key Lemma in an arbitrary graph, with no degree condition, and gives Hamiltonian paths $E=Z_0,\dots,Z_r=E'$ with $r\le3$ and edge distance at most $3$ between consecutive ones. Its proof is the reduction of Section~\ref{sec:reduction} together with the $88$ chains of Appendix~\ref{app:chains}, which a checker with proved soundness accepts by kernel evaluation. Corollary~B is \texttt{corB\_dirac} and \texttt{corB\_ore}. For Theorem~C, the calculus $M_k$ is a checker with chain leaves, the move leaves of Section~\ref{sec:calculus}, the naming rule and the Dirac or the Ore split, and its soundness is proved once. The pure cover is proved in Lean, not computed: every pair at edge distance $k$ is a model of a world with one segment per block, and the naming rule turns that world into the pure worlds. The certificates of the pure worlds, and their images under the symmetries of the claim, are translated by an untrusted script and checked by the kernel. Part~(i) of Theorem~C is proved in Lean for every graph, with move leaves. The final theorems \texttt{kazazi\_conjecture\_7\_8\_via\_L3} and \texttt{kazazi\_ore\_via\_L3} load none of the certificates of the first proof. So Lean contains three proofs of Conjecture~\ref{conj} and two of Theorem~\ref{thm:main}. Their axioms are again \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and checking the certificates of the second proof takes about $34$ minutes on one core. No human has compared these Lean statements with this section.
+\emph{The second proof.} The directory \texttt{lean/Kazazi/L3/} formalizes Section~\ref{sec:L3}. The edge distance is \texttt{edgeDist P Q}, the number of undirected edges of $P$ that are not edges of $Q$, and $(L_k)$ is \texttt{Lk F k}. Theorem~A is \texttt{thmA}. It has the hypotheses of the Key Lemma in an arbitrary graph, with no degree condition, and gives Hamiltonian paths $E=Z_0,\dots,Z_r=E'$ with $r\le3$ and edge distance at most $3$ between consecutive ones. Its proof is the reduction of Section~\ref{sec:reduction} together with the $88$ chains of Appendix~\ref{app:chains}, which a checker with proved soundness accepts by kernel evaluation. Corollary~B is \texttt{corB\_dirac} and \texttt{corB\_ore}. For Theorem~C, the calculus $M_k$ is a checker with chain leaves, the move leaves of Section~\ref{sec:calculus}, the naming rule and the Dirac or the Ore split, and its soundness is proved once. The pure cover is proved in Lean, not computed: every pair at edge distance $k$ is a model of a world with one segment per block, and the naming rule turns that world into the pure worlds. The certificates of the pure worlds, and their images under the symmetries of the claim, are translated by an untrusted script and checked by the kernel. Part~(i) of Theorem~C is proved in Lean for every graph, with move leaves. The final theorems \texttt{kazazi\_conjecture\_7\_8\_via\_L3} and \texttt{kazazi\_ore\_via\_L3} load none of the certificates of the first proof. So Lean contains three routes to Conjecture~\ref{conj} and two to Theorem~\ref{thm:main}. Their axioms are again \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and checking the certificates of the second proof takes about $34$ minutes on one core. A third AI referee checked these statements against Section~\ref{sec:L3}, replayed all $54$ modules of this route in the kernel, and checked that they do not import the certificates of the first proof (\nolinkurl{kazazi-backbite-conjecture/review-lean-l3/}). No human has compared these Lean statements with this section.
+
+The kernel check establishes that the Lean theorems follow from the Lean definitions. Whether those definitions say what this paper says is a separate question, and only AI referees have checked it.
 
 \section{Which hypothesis is used}\label{sec:hyp}
 
@@ -418,7 +448,7 @@ The only place where the degree condition enters is Lemma~\ref{lem:crossing}. It
 
 The Dirac certificates use pairs with $c=c'$, and these need $2d(c)\ge n$. The Ore certificates use only distinct non-adjacent pairs, and Ore's condition is preserved under adding edges. Hence Theorem~\ref{thm:main} is proved under Ore's condition, which contains Conjecture~\ref{conj}. The two certificate sets are independent derivations.
 
-Nothing is proved for weaker hypotheses: $\delta\ge(n-1)/2$, Chv\'atal-type degree sequences, or completeness of the Bondy--Chv\'atal closure. With $d(c)+d(c')=n-1$ the count in Lemma~\ref{lem:crossing} no longer forces an intersection.
+Nothing is proved for weaker hypotheses: $\delta\ge(n-1)/2$, Chv\'atal-type degree sequences, or completeness of the Bondy--Chv\'atal closure~\cite{BondyChvatal}. With $d(c)+d(c')=n-1$ the count in Lemma~\ref{lem:crossing} no longer forces an intersection.
 
 \section{Human-readable fragments}\label{sec:human}
 
@@ -428,9 +458,9 @@ We were unable to find a computer-free proof of the Key Lemma. Two lemmas of the
 Let $\delta(F)\ge n/2$, and let $X=(A,a,v,w,b,B)$ be a Hamiltonian path, where $A$ and $B$ are possibly empty runs, with $a\adj w$ and $v\adj b$. Then $X\eqF X':=(A,a,w,v,b,B)$.
 \end{lemma}
 \begin{proof}
-Let $s$ and $t$ be the first and last vertices of $X$. Apply Lemma~\ref{lem:crossing} to the ordering $X$ with $c=s$ and $c'=t$.
+Let $s$ and $t$ be the first and last vertices of $X$. We first treat the case $s\adj t$. Otherwise we apply Lemma~\ref{lem:crossing} to the ordering $X=(y_1,\dots,y_n)$ with $c=s=y_1$ and $c'=t=y_n$. Alternatives ($\alpha$) and ($\beta$) would say $s\adj s$ and $t\adj t$, which is impossible, so ($\gamma$) holds: $s\adj y_{i+1}$ and $t\adj y_i$ for some $i$. The end indices cannot witness it, since $i=1$ and $i=n-1$ would both give $s\adj t$. So $2\le i\le n-2$, and we call $(x,x')=(y_i,y_{i+1})$ a crossing pair.
 
-\emph{Case $s\adj t$.} Then $C=X+st$ and $C'=X'+st$ are Hamiltonian cycles, with $C'=C-av-wb+aw+vb$. By (F2), $X\eqF C-av=(v,w,b,B,A,a)$. The backbite at $a$ with target $w$ gives $(v,w,a,\rev A,\rev B,b)=C'-vb$, and $C'-vb\eqF X'$ by (F2).
+\emph{Case $s\adj t$.} Then $C=X+st$ and $C'=X'+st$ are Hamiltonian cycles, with $C'=C-av-wb+aw+vb$; this is a $2$-opt of the cycle (compare \c{C}am's Fact~B~\cite{Arma}). By (F2), $X\eqF C-av=(v,w,b,B,A,a)$. The backbite at $a$ with target $w$ gives $(v,w,a,\rev A,\rev B,b)=C'-vb$, and $C'-vb\eqF X'$ by (F2).
 
 \emph{Case: a crossing pair $(x,x')$ with $s\adj x'$ and $t\adj x$ lies inside $A$ (possibly $x'=a$) or inside $B$ (possibly $x=b$).} The backbite at $s$ with target $x'$ applies to both $X$ and $X'$. It produces two paths with adjacent ends, in which $(a,v,w,b)$, respectively $(a,w,v,b)$, are still consecutive (possibly reversed, with the same hypotheses). Conclude by the first case.
 
@@ -451,7 +481,7 @@ Let $s$ and $t$ be the first and last vertices of $X$. Apply Lemma~\ref{lem:cros
 &\to (A,a,w,v,\rev B,b) &&\text{backbite at $v$, target $w$;}\\
 &\to (A,a,w,v,b,B) &&\text{backbite at $b$, target $v$.}
 \end{align*}
-Steps whose target is the neighbour of the moving end are identities; this happens when $A$ or $B$ is empty. The cases are exhaustive: they cover every consecutive pair of $X$, and the case $s\adj t$ covers ($\alpha$) and ($\beta$).
+Steps whose target is the neighbour of the moving end are identities; this happens when $A$ or $B$ is empty. The cases are exhaustive: the case $s\adj t$ was treated first, and otherwise the crossing pair is one of the consecutive pairs of $X$, all of which are covered.
 \end{proof}
 
 Every move of this proof was replayed on $12\,000$ random instances with $6\le n\le 14$ (\texttt{review2/transposition\_test.py}), and all five cases occurred.
@@ -460,18 +490,18 @@ Every move of this proof was replayed on $12\,000$ random instances with $6\le n
 Let $\delta(F)\ge n/2$, and let $X=(U,M,W)$ be a Hamiltonian path with $U,W$ non-empty. Suppose $\mathrm{last}(U)\adj\mathrm{last}(M)$ and $\mathrm{first}(M)\adj\mathrm{first}(W)$. Then $X\eqF(U,\rev M,W)$.
 \end{lemma}
 
-The derivation has depth $2$. In the human proof, the case of adjacent ends is three moves. The cases of a crossing pair inside $U$ or $W$, or at either junction of $M$, follow by short explicit chains; a $2$-opt of a Hamiltonian cycle is realised by a single backbite. The remaining case is the one where the crossing pair lies inside $M$. It needs a second application of Lemma~\ref{lem:crossing}, with $c=c'=s$, and its certificate has about fifty nodes. We do not consider that part human-readable.
+The derivation has depth $2$. In the written proof, the case of adjacent ends is three moves. The cases of a crossing pair inside $U$ or $W$, or at either junction of $M$, follow by short explicit chains. A $2$-opt of a Hamiltonian cycle is realised by a single backbite; this is \c{C}am's Fact~B~\cite{Arma}, and Garib uses the same step~\cite{Garib}. Fact~B concerns a cycle. It does not by itself realise the corresponding reversal inside a prescribed open path, which is what Lemma~\ref{lem:2opt} asserts. The remaining case is the one where the crossing pair lies inside $M$. It needs a second application of Lemma~\ref{lem:crossing}, with $c=c'=s$, and its certificate has about fifty nodes. We do not consider that part human-readable.
 
 \section{A smaller certificate: reduction to paths at distance three}\label{sec:L3}
 
-This section gives a second proof of Theorem~\ref{thm:main}. Its human part is larger than that of the first proof, and its computer part is much smaller. It was found after the first proof had been formalized. It is formalized in Lean as well (Section~\ref{sec:lean}, \emph{The second proof}). The research and the independent review are in the directory \nolinkurl{research-k3/} of the repository (\texttt{REPORT.md} and \texttt{review/REVIEW.md}). Theorems~A and~C were found by an AI agent and verified by a second, independent AI agent. No human has checked them (Section~\ref{sec:limitations}).
+This section gives a second proof of Theorem~\ref{thm:main}. Its written part is larger than that of the first proof, and its computer part is much smaller. It was found after the first proof had been formalized. It is formalized in Lean as well (Section~\ref{sec:lean}, \emph{The second proof}). The research and the independent review are in the directory \nolinkurl{research-k3/} of the repository (\texttt{REPORT.md} and \texttt{review/REVIEW.md}). Theorems~A and~C were found by an AI agent and verified by a second, independent AI agent. No human has checked them (Section~\ref{sec:limitations}).
 
 \subsection{The statements \texorpdfstring{$(L_k)$}{(Lk)}}
 For Hamiltonian paths $X,X'$ of a graph $F$ on $n$ vertices, the \emph{edge distance} is
 \[
   d(X,X'):=|E(X)\setminus E(X')|.
 \]
-Both paths have $n-1$ edges, so $d(X,X')=d(X',X)$. Moreover $d(X,X')=0$ if and only if $X'=X$ up to reversal, and $d(X,X')\le n-1$ always.
+Both paths have $n-1$ edges, so $d(X,X')=d(X',X)$, and $d(X,X')$ is the number of \emph{replacements}: $X'$ arises from the edge set of $X$ by replacing $d(X,X')$ edges. The symmetric difference has $2d(X,X')$ edges, and $d(X,X')$ is not a number of backbites. Moreover $d(X,X')=0$ if and only if $X'=X$ up to reversal, and $d(X,X')\le n-1$ always.
 
 \begin{definition}\label{def:Lk}
 Let $k\ge 0$. A graph $F$ satisfies $(L_k)$ if $X\eqF X'$ for any two Hamiltonian paths $X,X'$ of $F$ with $d(X,X')\le k$.
@@ -486,7 +516,7 @@ The configurations of Section~\ref{sec:reduction} make sense in any graph $F$ wi
 Let $F$ be any graph, and let $(F,u,v,P,j,c_1,c_2)$ be a configuration with exits $X=E_{c_1}(P)$ and $X'=E_{c_2}(P')$. Then there are Hamiltonian paths $X=Z_0,Z_1,\dots,Z_r=X'$ of $F$ with $r\le 3$ and $d(Z_{i-1},Z_i)\le 3$ for $1\le i\le r$.
 \end{thmA}
 
-So $X$ and $X'$ are joined by a chain of at most four Hamiltonian paths, and consecutive paths differ in at most three edges. Theorem~A uses neither the degree condition nor Lemma~\ref{lem:crossing}.
+So $X$ and $X'$ are joined by a chain of at most four Hamiltonian paths, and consecutive paths differ by at most three edge replacements. Theorem~A uses neither the degree condition nor Lemma~\ref{lem:crossing}.
 
 \emph{Pieces and classes.} The marked internal boundaries $\{m,j-1\}\cup(\{c_1,c_2^*\}\cap[1,n-1])$ cut $P$ into pieces $K_1,\dots,K_k$, $k\in\{3,4,5\}$ (Section~\ref{sec:reduction}). The piece boundaries are numbered $0,\dots,k$, where boundary $b$ lies between $K_b$ and $K_{b+1}$, and $0$ and $k$ are the two ends of $P$. The \emph{class} of the configuration is the tuple $(k;e,c_w,c_1,c_2)$:
 \begin{itemize}
@@ -577,6 +607,8 @@ The step from $(L_3)$ to the Key Lemma uses no application of Lemma~\ref{lem:cro
 Hence every graph with $\delta\ge n/2$ and every Ore graph satisfies $(L_3)$.
 \end{thmC}
 
+Part~(i) is not new. Kazazi's introduction and Observation~2.1~\cite{Kazazi} already explain that single-edge exchanges between Hamiltonian paths and backbite reachability give the same components: an exchange is either a backbite or closes a cycle and changes which edge of the cycle is missing. We include a self-contained proof.
+
 With Corollary~B, Theorem~C gives a second proof of Theorem~\ref{thm:main}, and hence of Conjecture~\ref{conj}.
 
 \begin{proof}[Proof of (i)]
@@ -613,7 +645,7 @@ backbite moves in leaves & & & & 601\,436\\
 \caption{The certificates of Theorem~C. The last column is the original Dirac certificate of Table~\ref{tab:stats}, which has $88\,968$ nodes ($2102$ splits and $86\,866$ leaves). A leaf step of Theorem~C is an $(L_{k-1})$-step between valid arrangements, not a single backbite.}\label{tab:L3stats}
 \end{table}
 
-In round figures, the computer part of the second proof has $1079$ root worlds, $69$ splits, about $3500$ leaves and about $10\,000$ leaf steps. The original has $3304$ root worlds, $2102$ splits and $88\,968$ nodes. That is about $25$ times fewer nodes and $30$ times fewer splits. The figures do not compare like with like, because a leaf step of Theorem~C stands for a chain of backbites that the induction supplies, while a leaf move of the original is one backbite.
+In round figures, the computer part of the second proof has $1079$ root worlds, $69$ splits, about $3500$ leaves and about $10\,000$ leaf steps. The original has $3304$ root worlds, $2102$ splits and $88\,968$ nodes. In this comparison the second certificate has roughly $25$ times fewer derivation nodes and $30$ times fewer splits. The figures do not compare like with like, because a leaf step of Theorem~C stands for a chain of backbites that the induction supplies, while a leaf move of the original is one backbite. So the second certificate is smaller, but its leaves do more work.
 
 \emph{How Theorem C is checked.} Theorem~C is computer-assisted.
 \begin{itemize}
@@ -625,7 +657,7 @@ In round figures, the computer part of the second proof has $1079$ root worlds, 
 \textbf{Theorems~A and~C and Corollary~B are formalized in Lean} (Section~\ref{sec:lean}, \emph{The second proof}). The table of Theorem~A and the certificates of Theorem~C are checked there by kernel evaluation of checkers whose soundness is proved in Lean, so the Python checkers above are not needed for them.
 
 \subsection{What remains for a computer-free proof}
-By Corollary~B, a computer-free proof of Conjecture~\ref{conj} is the same as a human proof of $(L_3)$ for graphs with $\delta\ge n/2$. Part~(i) of Theorem~C is proved by hand. Most pure worlds of part~(ii) close by rearrangement: a chain of smaller steps between valid arrangements, with no application of Lemma~\ref{lem:crossing}. For $(L_2)$ this takes $4$ chains at block level, which cover $39$ pure worlds, and $18$ chains at item level. For $(L_3)$ given $(L_2)$ it takes $38$ block chains, which cover $908$ pure worlds, and $63$ item-level chains. These are finite tables a person can check.
+By Corollary~B, a computer-free proof of Conjecture~\ref{conj} is the same as a computer-free proof of $(L_3)$ for graphs with $\delta\ge n/2$. Part~(i) of Theorem~C is proved by hand. Most pure worlds of part~(ii) close by rearrangement: a chain of smaller steps between valid arrangements, with no application of Lemma~\ref{lem:crossing}. For $(L_2)$ this takes $4$ chains at block level, which cover $39$ pure worlds, and $18$ chains at item level. For $(L_3)$ given $(L_2)$ it takes $38$ block chains, which cover $908$ pure worlds, and $63$ item-level chains. These are finite tables a person can check.
 
 The rest uses Lemma~\ref{lem:crossing}. It consists of $11$ block patterns. Write $X=(A,B,C)$ or $X=(A,B,C,D)$, where the letters are the maximal blocks common to $X$ and $X'$. The patterns are listed up to the symmetries of the claim, and the number in brackets is the number of pure worlds of the pattern that need a split.
 \begin{itemize}
@@ -643,14 +675,14 @@ The rest uses Lemma~\ref{lem:crossing}. It consists of $11$ block patterns. Writ
 \end{array}
 \]
 \end{itemize}
-A human proof of these $11$ patterns, for all block lengths including blocks of one vertex, together with the split-free tables, would give a computer-free proof of Conjecture~\ref{conj}. The same holds for the Ore form. The reviewer checked by exhaustive search over valid arrangements that each of these $8+43$ worlds has no chain of smaller steps, so in this calculus Lemma~\ref{lem:crossing} is needed for them. This is a statement about this calculus and this leaf rule. It is not a lower bound for other proofs.
+A computer-free proof of these $11$ patterns, for all block lengths including blocks of one vertex, together with the split-free tables, would give a computer-free proof of Conjecture~\ref{conj}. The same holds for the Ore form. The reviewer checked by exhaustive search over valid arrangements that each of these $8+43$ worlds has no chain of smaller steps, so in this calculus Lemma~\ref{lem:crossing} is needed for them. This is a statement about this calculus and this leaf rule. It is not a lower bound for other proofs.
 
 The first pattern is Lemma~\ref{lem:2opt}. Section~\ref{sec:human} proves it by hand except for one case, the crossing pair inside the reversed block, which is the depth-$2$ world above. Lemma~\ref{lem:transp} is a $2$-opt whose middle block has two vertices.
 
 \begin{question}[hierarchy]\label{q:hier}
 For $k\ge4$, does every pure $(L_k)$ world have a derivation in $M_{k-1}$, with split depth bounded independently of $k$?
 \end{question}
-For $k=2,3$ the answer is yes (Theorem~C), with split depth $2$. For $k=4$ there are $23\,051$ pure worlds. A computer search closed $22\,872$ of them without a split and the other $179$ with one split each. That search kept no certificate and was not checked, so it is evidence only. A positive answer for all $k$ would prove Theorem~\ref{thm:main} directly, because $d(X,X')\le n-1$. So the question is at least as strong as the theorem, and it cannot be settled by a finite computation.
+For $k=2,3$ the answer is yes (Theorem~C), with split depth $2$. For $k=4$ there are $23\,051$ pure worlds. A computer search closed $22\,872$ of them without a split and the other $179$ with one split each. That search kept no certificate and was not checked, so it is evidence only. A positive answer for all $k$ would prove Theorem~\ref{thm:main} directly, because $d(X,X')\le n-1$. So the question is at least as strong as the theorem. Checking finitely many individual values of $k$ does not answer it without an argument that is uniform in $k$.
 
 \emph{Interpolation does not work at $k=3$.} One might try to avoid splits for $k\ge3$: given $d(X,X')=k$, find a Hamiltonian path $Y$ with $d(X,Y)<k$ and $d(Y,X')<k$, and conclude from $(L_{k-1})$. This would derive $(L_3)$ from $(L_2)$ without Lemma~\ref{lem:crossing}. It fails, even for Dirac graphs. Let $G$ be the $4$-regular graph on $\{0,\dots,7\}$ with neighbourhoods
 \[
@@ -671,34 +703,34 @@ Kazazi's graphs $A_m(H_t)$ have $\delta=\lfloor n/2\rfloor-3$ and disconnected $
 \item $n=9$ with $\delta\ge 3$ ($84\,242$ graphs);
 \item $n=9$ with $\delta\ge 4$ ($15\,471$ graphs).
 \end{itemize}
-The other group reports connectivity for all graphs with $n=10$, $\delta\ge 4$~\cite{Arma}.
+\c{C}am reports connectivity for all graphs with $n=10$, $\delta\ge 4$~\cite[\S6]{Arma}. Garib reports it for all graphs with $n=7$, $\delta\ge3$ and with $n=9$, $\delta\ge4$~\cite{Garib}, which overlaps with our list.
 
-The smallest disconnected examples with $\delta\ge2$ have $7$ vertices: the graphs \texttt{FCXf\_} and \texttt{FCXkw} (graph6), both with a cut vertex. There are $40$ such graphs on $8$ vertices. A Hamiltonian $10$-vertex graph with disconnected $R(G)$ is reported in~\cite{Arma}. The degree threshold for connectivity of $R(G)$ is thus between $\lfloor n/2\rfloor-2$ and $\lceil n/2\rceil$ for large $n$; we do not know where in this range it lies.
+The smallest disconnected examples with $\delta\ge2$ have $7$ vertices: the graphs \texttt{FCXf\_} and \texttt{FCXkw} (graph6), both with a cut vertex. There are $40$ such graphs on $8$ vertices. \c{C}am reports a Hamiltonian $10$-vertex graph with disconnected $R(G)$~\cite[\S6]{Arma}. The degree threshold for connectivity of $R(G)$ is thus between $\lfloor n/2\rfloor-2$ and $\lceil n/2\rceil$ for large $n$; we do not know where in this range it lies.
 
 \section{Open problems}\label{sec:open}
 
 \begin{enumerate}
 \item \emph{A computer-free proof.} Prove $(L_3)$ directly for graphs with $\delta\ge n/2$; by Corollary~B this is equivalent to Conjecture~\ref{conj}. Section~\ref{sec:L3} reduces this to the $11$ block patterns listed there, the first of which is the $2$-opt Lemma~\ref{lem:2opt}. Question~\ref{q:hier} asks whether the same method works for every $k$.
-\item \emph{Fixed-end conjecture.} Let $\delta(G)\ge n/2$ and let $b$ be a vertex. Are all Hamiltonian paths ending at $b$ connected by backbites at the other end only, that is, by P\'osa rotations with a fixed endpoint? This was verified for $n\le 10$~\cite{Arma}. It would imply Conjecture~\ref{conj} for $\delta\ge(n-1)/2$: add a universal vertex and fix it as the end. An unpublished attempt in our working files reduces it, for odd $n$, to smaller orders, and isolates one remaining step for even $n$. It is not proved.
+\item \emph{Fixed-end conjecture.} Let $\delta(G)\ge n/2$ and let $b$ be a vertex. Are all Hamiltonian paths ending at $b$ connected by backbites at the other end only, that is, by P\'osa rotations with a fixed endpoint? This conjecture was proposed by \c{C}am~\cite[\S6]{Arma}, who verified it for $n\le 10$ and reports that the property fails for some graphs with $\delta=(n-1)/2$ on $7$ and $9$ vertices. It implies Conjecture~\ref{conj}~\cite{Arma}. It would imply Conjecture~\ref{conj} for $\delta\ge(n-1)/2$: add a universal vertex and fix it as the end. An unpublished attempt in our working files reduces it, for odd $n$, to smaller orders, and isolates one remaining step for even $n$. It is not proved.
 \item \emph{Below $n/2$.} Does $\delta(G)\ge(n-1)/2$ suffice? Does $\delta(G)\ge n/2-C$ suffice for some constant $C<3$?
-\item \emph{Property (O).} Call $G$ \emph{(O)} if every Hamiltonian path has adjacent ends or admits a backbite to a path with adjacent ends. Does (O) imply that $R(G)$ is connected? This holds for $n\le 9$ and for part of $n=10$ by exhaustive computation. Our derivations do not prove it, because they use Lemma~\ref{lem:crossing} for pairs other than the ends.
-\item \emph{Diameter.} The method gives no useful bound on the diameter of $R(G)$: each deleted edge multiplies walk lengths by a constant. Is the diameter polynomial, say $O(n^2)$ as in~\cite{Kazazi}?
+\item \emph{Property (O).} Call $G$ \emph{(O)} if every Hamiltonian path has adjacent ends or admits a backbite to a path with adjacent ends. Every Ore graph on at least $3$ vertices is (O); this is the endpoint case of Lemma~\ref{lem:crossing}, stated as a consequence of Fact~A in~\cite{Arma}. Does (O) imply that $R(G)$ is connected? This holds for $n\le 9$ and for part of $n=10$ by exhaustive computation. Our derivations do not prove it, because they use Lemma~\ref{lem:crossing} for pairs other than the ends.
+\item \emph{Diameter.} The method gives no useful bound on the diameter of $R(G)$: each deleted edge multiplies walk lengths by a constant. Is the diameter polynomial, say $O(n^2)$ as in~\cite{Kazazi}? For the square $P_n^2$ of a path, Yonezu~\cite{Yonezu} gives an exact formula for the diameter of $R(P_n^2)$, which is linear in $n$ (an AI-assisted preprint that has not been refereed). That formula is specific to $P_n^2$ and says nothing about general Dirac graphs.
 \end{enumerate}
 
 \section{Limitations and provenance}\label{sec:limitations}
 
 \begin{itemize}
-\item The Key Lemma is established by $3304$ machine-found derivation trees ($88\,968$ nodes) that no human has read. Trust in it rests on two independently written Python checkers. They implement the same calculus but share no code, and they agree on all counts. A conceptual error common to both, for instance in the meaning of a world, would not be caught by them. It would have to survive the end-to-end replays on concrete graphs, and the hand proofs of soundness in Section~\ref{sec:calculus}.
+\item The Key Lemma is established by $3304$ machine-found derivation trees ($88\,968$ nodes) that no human has read. On the Python route, trust in it rests on two independently written Python checkers. They implement the same calculus but share no code, and they agree on all counts. A conceptual error common to both, for instance in the meaning of a world, would not be caught by them. It would have to survive the end-to-end replays on concrete graphs, and the written proofs of soundness in Section~\ref{sec:calculus}. The Lean route (next items) does not depend on these checkers.
 \item The finite part of the reduction (Lemma~\ref{lem:R4}) is a computation, again in Python.
 \item Theorem~\ref{thm:main} and its Dirac case, including every certificate, are checked in Lean (Section~\ref{sec:lean}). This removes the need to trust the Python checkers and the reasoning of Sections~\ref{sec:prelim}--\ref{sec:reduction}, provided the Lean definitions say what the paper says. AI referees checked that, but no human has.
 \item The certificates are stored as Python pickles. They should be read only with a restricted unpickler.
 \item \emph{Section~\ref{sec:L3}.} Theorems~A and~C and Corollary~B were found by an AI agent (Claude Opus) and verified by a second, independent AI agent (\nolinkurl{research-k3/review/REVIEW.md}). No human has checked them. The proof of Theorem~A is a finite table, checked by hand on four classes by the reviewing agent and in full by two programs. Theorem~C rests on two Python checkers and on its Lean formalization. Both theorems and Corollary~B are formalized in Lean (Section~\ref{sec:lean}); an AI agent wrote that formalization, and no human has checked that its definitions match this section. The review found two errors in the agent's report, a wrong set in an inclusion (the conclusion was right) and a false suggestion that $(L_3)$ follows from $(L_2)$ by interpolation. Both are corrected in the report, and neither affects the statements here.
-\item This work was produced by AI systems (Claude models by Anthropic: a prover agent, two independent referee agents, and the author of this text), directed by the repository owner Estereg. It has \emph{not} been peer reviewed, and no human mathematician has checked it.
-\item The literature search (arXiv, GitHub, Zenodo, MathOverflow, general web; 27~November~2026) found no proof of the exact conjecture. Unindexed work cannot be excluded.
+\item This work was produced by AI systems (Claude models by Anthropic: a prover agent, several independent referee agents, and the author of this text), directed by the repository owner Estereg. It has \emph{not} been peer reviewed, and no human mathematician has checked it.
+\item The first literature search (arXiv, GitHub, Zenodo, MathOverflow, general web) was made on 27~November~2026. A second literature audit, also by an AI agent, was made on 28~November~2026 (\nolinkurl{kazazi-backbite-conjecture/review-lit/}). It also searched zbMATH Open, Crossref, OpenAlex, Math StackExchange, OEIS, and conference and university sources, by the names of the operations as well as by the conjecture. Neither search found an earlier proof of the full Dirac or Ore statement in the sources searched. The second audit found the earlier insertion lemma of Remark~\ref{rem:FLS}, the earlier account of Theorem~C(i) in~\cite{Kazazi}, and the overlapping records~\cite{Arma,Garib,Trureturing} described in Section~\ref{sec:intro}. Ranked results, partial code indexing, varying terminology, publication lag and unpublished work limit any such search. It is not a finding about priority.
 \end{itemize}
 
 \subsection*{Acknowledgements}
-We thank A.~Kazazi for the problem and the clear exposition in~\cite{Kazazi}, and the authors of~\cite{Arma} for their public data.
+We thank A.~Kazazi for the problem and the clear exposition in~\cite{Kazazi}, and E.~\c{C}am~\cite{Arma} and A.~Garib~\cite{Garib} for making their results and data public.
 
 \appendix
 \raggedbottom
@@ -813,35 +845,80 @@ This is the table \nolinkurl{research-k3/tables/KL_piece_chains.txt}, with the f
 
 \begin{thebibliography}{99}
 
+\bibitem{BIKMOSW}
+N.~Bousquet, T.~Ito, Y.~Kobayashi, H.~Mizuta, P.~Ouvrard, A.~Suzuki, and K.~Wasa, \emph{Reconfiguration of spanning trees with degree constraints or diameter constraints}, Algorithmica \textbf{85} (2023), 2779--2816, \href{https://doi.org/10.1007/s00453-023-01117-z}{doi:10.1007/s00453-023-01117-z}.
+
+\bibitem{BondyChvatal}
+J.~A.~Bondy and V.~Chv\'atal, \emph{A method in graph theory}, Discrete Math.\ \textbf{15} (1976), 111--135, \href{https://doi.org/10.1016/0012-365X(76)90078-9}{doi:10.1016/0012-365X(76)90078-9}.
+
 \bibitem{Arma}
-E.~\c{C}am et al.\ (directed AI work), \emph{Backbite reconfiguration: Kazazi's conjecture holds asymptotically}, GitHub repository \url{https://github.com/the-arma-of-owl/kazazi-backbite-asymptotic}, created 26 November 2026.
+E.~\c{C}am, \emph{Backbite reconfiguration of Hamiltonian paths: the minimum-degree threshold is asymptotically $n/2$}, version~1.1, 26 November 2026. Manuscript \texttt{paper/asymptotic\_threshold.md} in the GitHub repository \url{https://github.com/the-arma-of-owl/kazazi-backbite-asymptotic}, commit \texttt{61cc337b22a440f266c6b359782524ee2e40d063}. Produced with AI assistance; see the manuscript's account of how it was produced.
 
 \bibitem{Dirac}
-G.~A.~Dirac, \emph{Some theorems on abstract graphs}, Proc.\ London Math.\ Soc.\ (3) \textbf{2} (1952), 69--81.
+G.~A.~Dirac, \emph{Some theorems on abstract graphs}, Proc.\ London Math.\ Soc.\ (3) \textbf{2} (1952), 69--81, \href{https://doi.org/10.1112/plms/s3-2.1.69}{doi:10.1112/plms/s3-2.1.69}.
+
+\bibitem{FanKierstead}
+G.~Fan and H.~A.~Kierstead, \emph{Hamiltonian square-paths}, J.\ Combin.\ Theory Ser.~B \textbf{67} (1996), 167--182, \href{https://doi.org/10.1006/jctb.1996.0039}{doi:10.1006/jctb.1996.0039}.
+
+\bibitem{FLS}
+\'E.~Flandrin, H.~Li, and J.~Shu, \emph{A sufficient condition for cyclability in directed graphs}, Rapport de Recherche no.~1341, LRI, CNRS--Universit\'e Paris-Sud, November 2002, \url{https://www.lri.fr/~bibli/Rapports-internes/2002/RR1341.pdf} (archived copy: \url{http://web.archive.org/web/20260608083153/https://www.lri.fr/~bibli/Rapports-internes/2002/RR1341.pdf}). Journal version: H.~Li, E.~Flandrin, and J.~Shu, Discrete Math.\ \textbf{307} (2007), 1291--1297, \href{https://doi.org/10.1016/j.disc.2005.11.066}{doi:10.1016/j.disc.2005.11.066}. The lemma number cited refers to the report.
+
+\bibitem{Garib}
+A.~Garib, \emph{Backbite connectivity above the Dirac threshold}, result~2 in the GitHub repository \url{https://github.com/Repla09/solved-conjectures}, commit \texttt{dd680f435556c50fff5f8797b1d3ab5552adb676}, 27 November 2026 (files \texttt{results/backbite-dirac/README.md} and \texttt{PROOF.md}). The repository credits Alpar Garib together with Claude (Anthropic) and an OpenAI model.
+
+\bibitem{GatesPapadimitriou}
+W.~H.~Gates and C.~H.~Papadimitriou, \emph{Bounds for sorting by prefix reversal}, Discrete Math.\ \textbf{27} (1979), 47--57, \href{https://doi.org/10.1016/0012-365X(79)90068-2}{doi:10.1016/0012-365X(79)90068-2}.
 
 \bibitem{Kazazi}
-A.~Kazazi, \emph{Connectivity of the reconfiguration graph of Hamiltonian paths}, arXiv:2610.05068v1 [math.CO], 4 October 2026.
+A.~Kazazi, \emph{Connectivity of the reconfiguration graph of Hamiltonian paths}, arXiv:2610.05068v1 [math.CO], posted 4 October 2026 (the manuscript is dated 24 September 2026).
 
 \bibitem{KazaziThesis}
-A.~Kazazi, \emph{Reconfiguration of Hamiltonian paths and cycles in rectangular grid graphs}, PhD thesis, York University, 2025; arXiv:2601.06749.
+A.~Kazazi, \emph{Reconfiguration of Hamiltonian paths and cycles in rectangular grid graphs}, arXiv:2601.06749, January 2026 (the author's dissertation). The York University deposit of the dissertation, \href{https://hdl.handle.net/10315/43571}{hdl:10315/43571} (copyright 2025), has the title \emph{Reconfiguration of Hamiltonian cycles and paths in rectangular grid graphs}. We cite the arXiv edition.
 
 \bibitem{KPS}
-P.~Kleer, V.~Patel, and F.~Stroh, \emph{Switch-based Markov chains for sampling Hamiltonian cycles in dense graphs}, Electron.\ J.\ Combin.\ \textbf{27} (2020), no.~4, P4.29; arXiv:2011.09726.
+P.~Kleer, V.~Patel, and F.~Stroh, \emph{Switch-based Markov chains for sampling Hamiltonian cycles in dense graphs}, Electron.\ J.\ Combin.\ \textbf{27} (2020), no.~4, P4.29, \href{https://doi.org/10.37236/9503}{doi:10.37236/9503}; arXiv:2011.09726.
+
+\bibitem{MadrasSokal}
+N.~Madras and A.~D.~Sokal, \emph{The pivot algorithm: a highly efficient Monte Carlo method for the self-avoiding walk}, J.\ Stat.\ Phys.\ \textbf{50} (1988), 109--186, \href{https://doi.org/10.1007/BF01022990}{doi:10.1007/BF01022990}.
 
 \bibitem{Mansfield}
-M.~L.~Mansfield, \emph{Monte Carlo studies of polymer chain dimensions in the melt}, J.\ Chem.\ Phys.\ \textbf{77} (1982), 1554--1559.
+M.~L.~Mansfield, \emph{Monte Carlo studies of polymer chain dimensions in the melt}, J.\ Chem.\ Phys.\ \textbf{77} (1982), 1554--1559, \href{https://doi.org/10.1063/1.443937}{doi:10.1063/1.443937}.
+
+\bibitem{Mansfield94}
+M.~L.~Mansfield, \emph{Knots in Hamilton cycles}, Macromolecules \textbf{27} (1994), 5924--5926, \href{https://doi.org/10.1021/ma00098a057}{doi:10.1021/ma00098a057}.
+
+\bibitem{Mansfield06}
+M.~L.~Mansfield, \emph{Unbiased sampling of lattice Hamilton path ensembles}, J.\ Chem.\ Phys.\ \textbf{125} (2006), 154103, \href{https://doi.org/10.1063/1.2357935}{doi:10.1063/1.2357935}.
+
+\bibitem{mathlib}
+The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), 367--381, \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}; arXiv:1910.09336. We use mathlib at commit \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+
+\bibitem{nauty}
+B.~D.~McKay and A.~Piperno, \emph{Practical graph isomorphism, II}, J.\ Symbolic Comput.\ \textbf{60} (2014), 94--112, \href{https://doi.org/10.1016/j.jsc.2013.09.003}{doi:10.1016/j.jsc.2013.09.003}. Software: nauty and Traces, \url{https://pallini.di.uniroma1.it/}.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich, \emph{The Lean~4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Computer Science, Springer, 2021, 625--635, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}. We use Lean v4.35.0.
 
 \bibitem{NSW}
-R.~I.~Nishat, V.~Srinivasan, and S.~Whitesides, \emph{The Hamiltonian path graph is connected for simple $s,t$ paths in rectangular grid graphs}, J.\ Comb.\ Optim.\ \textbf{48} (2024), article 31; arXiv:2205.08025.
+R.~I.~Nishat, V.~Srinivasan, and S.~Whitesides, \emph{The Hamiltonian path graph is connected for simple $s,t$ paths in rectangular grid graphs}, J.\ Comb.\ Optim.\ \textbf{48} (2024), article 31, \href{https://doi.org/10.1007/s10878-024-01207-w}{doi:10.1007/s10878-024-01207-w}; arXiv:2205.08025.
 
 \bibitem{OFJK}
-R.~Oberdorf, A.~Ferguson, J.~L.~Jacobsen, and J.~Kondev, \emph{Secondary structures in long compact polymers}, Phys.\ Rev.\ E \textbf{74} (2006), 051801; arXiv:cond-mat/0508094.
+R.~Oberdorf, A.~Ferguson, J.~L.~Jacobsen, and J.~Kondev, \emph{Secondary structures in long compact polymers}, Phys.\ Rev.\ E \textbf{74} (2006), 051801, \href{https://doi.org/10.1103/PhysRevE.74.051801}{doi:10.1103/PhysRevE.74.051801}; preprint arXiv:cond-mat/0508094 (2005).
 
 \bibitem{Ore}
-O.~Ore, \emph{Note on Hamilton circuits}, Amer.\ Math.\ Monthly \textbf{67} (1960), 55.
+O.~Ore, \emph{Note on Hamilton circuits}, Amer.\ Math.\ Monthly \textbf{67} (1960), 55, \href{https://doi.org/10.2307/2308928}{doi:10.2307/2308928}.
+
+\bibitem{Posa}
+L.~P\'osa, \emph{Hamiltonian circuits in random graphs}, Discrete Math.\ \textbf{14} (1976), 359--364, \href{https://doi.org/10.1016/0012-365X(76)90068-6}{doi:10.1016/0012-365X(76)90068-6}.
 
 \bibitem{Takaoka}
-A.~Takaoka, \emph{Complexity of Hamiltonian cycle reconfiguration}, Algorithms \textbf{11} (2018), no.~9, 140.
+A.~Takaoka, \emph{Complexity of Hamiltonian cycle reconfiguration}, Algorithms \textbf{11} (2018), no.~9, 140, \href{https://doi.org/10.3390/a11090140}{doi:10.3390/a11090140}.
+
+\bibitem{Trureturing}
+The Omega Institute, \emph{Preregister: Kazazi Conjecture 7.8 -- backbite connectivity for every graph of minimum degree at least $n/2$}, GitHub issue \#20137 in \url{https://github.com/the-omega-institute/trureturing}, opened 22 October 2026, with a research report added the same day. According to the record, a Codex CLI agent wrote the preregistration.
+
+\bibitem{Yonezu}
+R.~Yonezu, \emph{Exact backbite diameter of squared paths}, version~0.4, Zenodo, 22 October 2026, \href{https://doi.org/10.5281/zenodo.23548698}{doi:10.5281/zenodo.23548698}. AI-assisted preprint, not refereed.
 
 \end{thebibliography}
 

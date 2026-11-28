@@ -1,0 +1,86 @@
+2026-11-28. General web-search queries (database and CLI queries are in the other logs):
+1. "Hamiltonian" "backbite" graph proof Dirac Ore Kazazi Hamiltonian path reconfiguration 2026
+2. "Hamiltonian cycles" reconfiguration Dirac graphs switch irreducible k-switch 2025 2026 component local transformations dense graphs
+3. Hamiltonian paths rotation graph path transformation Hamiltonian paths Pósa rotations connectivity graph path graphs edge exchange
+4. compact Hamiltonian walks backbite algorithm ergodicity Sokal Mansfield Hamiltonian walks grid Jacobsen ergodic proof counterexample
+5. Sokal backbite Hamiltonian walks ergodicity "backbite" Madras compact polymers algorithm historical Wall Mandel
+6. Mansfield 1982 "backbite" 1994 Hamilton paths Simulations dense Hamiltonian walks 2006 ergodicity results grid Jacobsen 3D
+7. "Hamiltonian" "backbite" irreducible grid proof rectangles conjecture MathOverflow Sokal question grid reconfiguration
+8. Kazazi Hamiltonian paths thesis university dissertation repository grid Kazazi Fan Kierstead Hamiltonian square-paths
+9. "Hamiltonian path" "edge flips" spanning trees degree two reconfiguration Dirac Ore Hamilton paths edge exchange 2025 2026
+10. Hamiltonian path flip graph connected spanning paths rotations "path graph" complete bipartite graph Hamilton paths reconfiguration bounded degree spanning tree
+11. "Hamiltonian" "closure" reconfiguration paths Bondy Chvátal switches "degree sum" path reconfiguration 2-opt
+12. Hamiltonian path "backbite" Sokal algorithm Madras Sokal compact Hamiltonian walks slithering snake bilocal ergodicity fixed length
+13. path insertion lemma digraph d minus d plus endpoints path can be inserted into another path consecutive vertices Bondy Thomassen insertion lemma degree sum path vertex
+14. Mansfield backbite 1982 Monte Carlo studies of polymer chain dimensions in the melt DOI 1994 Isolated polymer chains on the surface of a crystal lamella Hamilton paths
+15. Alan Sokal Monte Carlo methods self avoiding walk backbite compact Hamiltonian sampling Madras Sokal pivot algorithm ergodicity original
+16. Hamiltonian paths backbite dense degree threshold Pósa rotation Dirac successful proof "switch graph of Hamiltonian paths" edge distance three
+17. "Hamiltonian Cycles and Markov Chains" Hamiltonian paths moves chain Hamiltonian paths dense graphs degree Markov chain Jerrum subset
+18. Markov chain Hamilton paths and cycles dense graphs Dyer Frieze Jerrum Broder switch Hamiltonian paths "paths and cycles" sampling degree
+19. Mansfield Macromolecules 27 5924 Hamilton paths 1994 title ergodic smaller lattices 2006 Jacobsen 2008 compact polymers
+20. "Pósa" Hamiltonian paths "exchange graph" Thomason lollipop Hamiltonian cycles uniquely edge colourable graphs Hamiltonian paths exchange
+21. "Mansfield" "5924" Hamilton walks 1994 Monte Carlo protein folding DOI knot lattice
+22. "Unbiased sampling of lattice Hamilton path ensembles" ergodicity all small enough except proof all configurations square
+23. "Jacobsen" Hamiltonian walks cubic lattice algorithm ergodicity single compact polymer 2008 arxiv
+24. "Knots in Hamilton Cycles" Mansfield 10.1021 Macromolecules
+25. Oberdorf Ferguson Jacobsen Kondev Secondary structures in long compact polymers published corrigendum ergodicity Hamiltonian walks erratum
+26. site:arxiv.org "Kazazi" "Dirac" "backbite" "Ore" 2025 2026 backbite conjecture proof
+27. Pósa rotation heuristic Shields thesis path rotation hamiltonian connectivity Dirac
+28. Gates Papadimitriou bounds sorting by prefix reversal 1979 doi pancake sorting
+
+Retained primary sources (see report for what each supports):
+https://arxiv.org/html/2610.05068v1
+https://www.lri.fr/~bibli/Rapports-internes/2002/RR1341.pdf
+https://doi.org/10.1016/0012-365X(79)90068-2
+https://github.com/Repla09/solved-conjectures/blob/dd680f435556c50fff5f8797b1d3ab5552adb676/results/backbite-dirac/README.md
+https://github.com/Repla09/solved-conjectures/blob/dd680f435556c50fff5f8797b1d3ab5552adb676/results/backbite-dirac/PROOF.md
+https://github.com/the-arma-of-owl/kazazi-backbite-asymptotic/blob/61cc337b22a440f266c6b359782524ee2e40d063/paper/asymptotic_threshold.md
+https://github.com/the-arma-of-owl/kazazi-backbite-asymptotic/tree/61cc337b22a440f266c6b359782524ee2e40d063
+https://github.com/the-omega-institute/trureturing/issues/20137
+https://doi.org/10.1016/j.disc.2005.11.066
+https://www.cs.rhul.ac.uk/books/dbook/mainNP.pdf#page=266
+https://arxiv.org/abs/2610.05068
+https://doi.org/10.1016/0012-365X(76)90078-9
+https://doi.org/10.1016/0012-365X(76)90068-6
+https://doi.org/10.1016/S0167-5060(08)70511-9
+https://doi.org/10.5281/zenodo.24621624
+https://github.com/PEIWEIWU-AYS/cubic-posa-rotation-traps
+https://doi.org/10.1007/s00453-023-01117-z
+https://doi.org/10.4230/LIPIcs.STACS.2022.15
+https://doi.org/10.37236/9503
+https://doi.org/10.3390/a11090140
+https://doi.org/10.1137/S009753979426112X
+https://arxiv.org/abs/2604.17911
+https://doi.org/10.1002/jgt.3190110312
+https://arxiv.org/abs/2205.08025
+https://doi.org/10.7155/jgaa.00624
+https://arxiv.org/abs/2601.06749
+https://arxiv.org/abs/2601.06731
+https://doi.org/10.5281/zenodo.23548698
+https://arxiv.org/abs/2502.00489
+https://arxiv.org/abs/2607.10399
+https://doi.org/10.1063/1.443937
+https://doi.org/10.1021/ma00098a057
+https://doi.org/10.1063/1.2357935
+https://doi.org/10.1103/PhysRevE.74.051801
+https://arxiv.org/abs/0709.2323
+https://clisby.net/projects/hamiltonian_path/
+https://doi.org/10.1007/BF01022990
+https://arxiv.org/abs/hep-lat/9405016
+https://github.com/the-arma-of-owl/kazazi-backbite-asymptotic/blob/61cc337b22a440f266c6b359782524ee2e40d063/CITATION.cff
+https://arxiv.org/abs/2610.05068v1
+https://hdl.handle.net/10315/43571
+https://doi.org/10.1112/plms/s3-2.1.69
+https://doi.org/10.2307/2308928
+https://arxiv.org/abs/2011.09726
+https://arxiv.org/abs/cond-mat/0508094
+https://doi.org/10.1007/s10878-024-01207-w
+https://doi.org/10.1006/jctb.1996.0039
+https://doi.org/10.1007/978-3-030-79876-5_37
+https://arxiv.org/abs/1910.09336
+https://pallini.di.uniroma1.it/
+https://doi.org/10.1016/j.jsc.2013.09.003
+https://github.com/the-arma-of-owl/kazazi-backbite-asymptotic/issues/1
+https://github.com/Repla09/solved-conjectures/issues
+https://github.com/PEIWEIWU-AYS/cubic-posa-rotation-traps/issues
+Other opens/probes: arXiv abstract IDs 2011.09726, 2205.08025, cond-mat/0508094, 2610.05068, 2601.06749, 2604.17911, 2607.10399, 1910.09336, 2502.00489; author PDF RR1341 lines on Lemma 3.2; author PDF mainNP.pdf Lemma 5.6.24; institutional York metadata /items/bfbed32c-31d4-4f77-a293-36f17d323c9a/full; PubMed 17059235 (limited rendering); DOI resolver for Hendry and Li et al. not rendered, Crossref records retrieved; lean-lang.org/papers/lean4/ unavailable, used Crossref DOI instead. Zenodo 24621624 direct web rendering failed, API 039.dat succeeded. Arma repository, pinned README, paper, CITATION.cff, issue 1; Repla09 result README, PROOF.md, root credits, commit dd680f4; trureturing issues 20137 (result in body, not comments) and 23772 (unrelated). Findings also compared to the local sources named in the brief.

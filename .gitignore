@@ -9,9 +9,12 @@ liu-psd-hypothesis/dl/
 liu-psd-hypothesis/dl-priorart/
 graffiti-343/dl/
 # LaTeX build by-products
-papers/**/*.aux
-papers/**/*.log
-papers/**/*.out
+*/paper/*.aux
+*/paper/*.log
+*/paper/*.out
+# archives written by scripts/make_archive.sh
+*.tar.gz
+*.tar.gz.sha256
 # union-closed check by-products
 frankl-lean/checks/*.bin
 frankl-lean/checks/enum
@@ -19,3 +22,6 @@ frankl-lean/checks/enum_min
 frankl-lean/checks/*.out
 # third-party downloads made by reviewers
 liu-psd-hypothesis/review-2/dl-*/
+# third-party downloads made by literature reviewers
+**/review-lit/dl-*/
+**/review-lit/dl*/

@@ -1,0 +1,41 @@
+gh search repos "2610.05068"
+https://github.com/the-arma-of-owl/kazazi-backbite-asymptotic
+exit=0
+gh search repos "backbite" "Kazazi"
+exit=0
+gh search repos "kazazi_conjecture_7_8"
+exit=0
+gh search repos "backbite" "Ore"
+exit=0
+gh search repos kazazi-backbite
+https://github.com/the-arma-of-owl/kazazi-backbite-asymptotic
+exit=0
+gh search issues "2610.05068"
+exit=0
+gh search issues "backbite" "Kazazi"
+https://github.com/the-omega-institute/trureturing/issues/20137
+exit=0
+gh search issues "kazazi_conjecture_7_8"
+https://github.com/the-omega-institute/trureturing/issues/20137
+https://github.com/the-omega-institute/trureturing/issues/23772
+exit=0
+gh search issues "backbite" "Ore"
+exit=0
+gh search issues kazazi-backbite
+https://github.com/the-arma-of-owl/kazazi-backbite-asymptotic/issues/1
+https://github.com/the-omega-institute/trureturing/issues/20137
+exit=0
+gh search code "2610.05068"
+exit=0
+gh search code "backbite" "Kazazi"
+exit=0
+gh search code "kazazi_conjecture_7_8"
+exit=0
+gh search code "backbite" "Ore"
+exit=0
+gh search code kazazi-backbite
+https://github.com/the-arma-of-owl/kazazi-backbite-asymptotic/blob/61cc337b22a440f266c6b359782524ee2e40d063/README.md
+https://github.com/the-arma-of-owl/kazazi-backbite-asymptotic/blob/61cc337b22a440f266c6b359782524ee2e40d063/verification/astra/README.md
+https://github.com/the-arma-of-owl/kazazi-backbite-asymptotic/blob/61cc337b22a440f266c6b359782524ee2e40d063/CITATION.cff
+https://github.com/the-arma-of-owl/davidson-conjecture-4-3-counterexample/blob/1b090b21055ec8bad34711fba89ab642b03713be/verification/astra/README.md
+exit=0

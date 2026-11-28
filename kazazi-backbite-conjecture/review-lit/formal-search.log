@@ -1,0 +1,8 @@
+backbite repo:google-deepmind/formal-conjectures 0 []
+ 
+Kazazi repo:google-deepmind/formal-conjectures 0 []
+ 
+kazazi_ore language:Lean 0 []
+ 
+backbite language:Lean 0 [{"url":"https://github.com/linglib-community/linglib/blob/177da2757ee6c303490b46f2886a2c68ab065853/Linglib/Data/VerbClasses/Levin1993.lean"},{"url":"https://github.com/linglib-community/linglib/blob/177da2757ee6c303490b46f2886a2c68ab065853/Linglib/Data/VerbClasses/Levin1993/Index.lean"}]
+ 
