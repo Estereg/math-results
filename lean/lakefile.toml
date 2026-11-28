@@ -1,6 +1,6 @@
 name = "math_results"
 version = "0.1.0"
-defaultTargets = ["FranklA", "FranklB", "FranklC", "FranklD", "FranklE", "FranklF", "FranklG", "FranklH", "EntIneq", "FranklI", "FranklJ", "Sharp1", "FranklK", "Graffiti343", "LiuHead", "Liu", "FranklLP", "FranklDual", "FranklKernel", "FranklStatement", "FranklLocal", "FranklC1", "FranklOpt", "FranklKernelR", "FranklC1Any", "FranklPoonen"]
+defaultTargets = ["FranklA", "FranklB", "FranklC", "FranklD", "FranklE", "FranklF", "FranklG", "FranklH", "EntIneq", "FranklI", "FranklJ", "Sharp1", "FranklK", "Graffiti343", "LiuHead", "Liu", "FranklLP", "FranklDual", "FranklKernel", "FranklStatement", "FranklLocal", "FranklC1", "FranklOpt", "FranklKernelR", "FranklC1Any", "FranklPoonen", "FranklTransfer", "FranklRemarks", "FranklSmall", "FranklEquidist"]
 
 [[require]]
 name = "mathlib"
@@ -87,3 +87,15 @@ name = "FranklC1Any"
 
 [[lean_lib]]
 name = "FranklPoonen"
+
+[[lean_lib]]
+name = "FranklTransfer"
+
+[[lean_lib]]
+name = "FranklRemarks"
+
+[[lean_lib]]
+name = "FranklSmall"
+
+[[lean_lib]]
+name = "FranklEquidist"

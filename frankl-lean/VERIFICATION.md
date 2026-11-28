@@ -1,6 +1,6 @@
 # Verification of the union-closed (Frankl) results
 
-Date: 2026-11-27. Toolchain `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0` (the pins of `lean/`).
+Date: 2026-11-27; updated 2026-11-28 ([F2](#f2-formalizations), [F8](#f8-formalizations)). Toolchain `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0` (the pins of `lean/`).
 Scope: every claim about union-closed families made in `frankl-lean/README.md`, `notes/PROOF.md`,
 `notes/ADDENDA.md`, `notes/README.md`, `REFEREE.md` and `REPLAY_AND_PRIOR_ART.md`.
 
@@ -25,8 +25,20 @@ Result (B) is conditional on a hypothesis nobody knows how to check. Result (C) 
   the FC-family lemma of ADDENDA §3 and the local certificates of PROOF.md (`FranklLocal`);
   the LP-dual form of Corollary C1 (`FranklC1.hereditary_golden`);
   the `(3 − √5)/2` theorem for an arbitrary ground type (`FranklC1.union_closed_freq_any`).
+* **Formalized on 2026-11-28 ([F8](#f8-formalizations)):** PROOF.md Consequence 1 as an explicit,
+  unconditional construction with explicit `q`, `k` (`FranklA.counterexample_transfer`,
+  `counterexample_transfer_real`); the up-set clause of "for a fixed family …"
+  (`fc_upset_of_hereditary`, `fc_upset_of_weighted`, `fc_upset_of_kernel`); the first half of
+  Consequence 3 (`monotone_of_mean`, `monotone_of_geometric`, `weighted_of_mean`); the conclusion of
+  Lemma 3 as a standalone statement with explicit parameters (`lemma3_explicit`, `lemma3_approx`) and
+  the equidistribution step of the written Lemma 3 (`convPow_tendsto`, `expect_tendsto`); HW on at
+  most five points (`hwr_of_card_le_five`), the margin-0 property of block power sets
+  (`blockPower_imbalance_zero`, `blockPower_hw`), and the two exact statements of ADDENDA §5
+  (`matching_iff_dominates`, `cyc5Up_no_matching`).
 * **Hand proofs.** The proof of Theorem B in ADDENDA §2 is correct: the formal proof follows it.
-  No hand proof was found wrong.
+  The written Lemma 3 of PROOF.md was re-read for the F8 pass; it is correct (its error bookkeeping
+  assumes `ε ≤ 1`, as it says, and the case `ε > 1` follows from `ε = 1`). No hand proof was found
+  wrong.
 * **Errors found.** These are errors in the documentation, not in the mathematics:
   stale "not formalized" statements, dangling links to files that are not in this repository, a
   false header comment in `FranklE.lean`, and a false packaging statement in `notes/README.md`.
@@ -44,7 +56,8 @@ Result (B) is conditional on a hypothesis nobody knows how to check. Result (C) 
 "Faithful?" compares the Lean statement, with every definition it uses unfolded (listing in the
 [appendix](#appendix-a-definitions-as-printed-by-print)), against the claim in words. Every row has
 axioms `[propext, Classical.choice, Quot.sound]` (`lake env lean AuditV.lean`, output in
-[Appendix B](#appendix-b-check-output)).
+[Appendix B](#appendix-b-check-output); rows 11a and 6 (real form), 8–10 (any type): `AuditF2.lean`;
+rows 15–22: `AuditF8.lean`, output in [F8 formalizations](#f8-formalizations)).
 
 | # | Claim in words | Lean name | Faithful? |
 |---|---|---|---|
@@ -63,6 +76,14 @@ axioms `[propext, Classical.choice, Quot.sound]` (`lake env lean AuditV.lean`, o
 | 12 | PROOF.md Consequence 2: local certificates are hereditary; HW holds when `F` has a member of size 1 or 2 | `FranklA.upset_of_certified`, `FranklA.certified_small`, `FranklA.hwr_of_small_member` | Yes (real `w`). |
 | 13 | **Theorem B**: if the optimal constant `c*` is attained, then W(c*), and the weighted and unweighted optimal constants coincide | `FranklOpt.theorem_B`, `FranklOpt.theorem_B_optimal` | Yes. "`c*` attained by `H₀`" is formalized as two hypotheses: `FUNC c` (every nontrivial union-closed family has an element of frequency `≥ c`), and a nontrivial union-closed `H₀` all of whose elements have frequency `≤ c`. Together they force `c = c*`. The conclusion `WR c` uses real weights over all ground types. `theorem_B_optimal` adds that no larger constant works for `WR`. The hypotheses are consistent iff the optimum is attained. Nobody can check that today, which is why Theorem B is conditional. |
 | 14 | Cross-check: Theorem B at `c = 1/2`, `H₀ = {∅, {()}}` re-derives `Frankl → MWFR` | `AuditV.frankl_imp_mwfr_via_B` | Sanity check of `theorem_B`'s hypotheses. It is an independent second route to row 3's forward direction (base-`|H₀|` machinery, not `cube_extension`). |
+| 15 | PROOF.md Consequence 1: a violation of MWF gives an explicit counterexample to FC, with explicit `q`, `k` | `FranklA.counterexample_transfer`, `FranklA.transfer_pos`, `FranklA.not_frankl_of_violation`, `FranklA.counterexample_transfer_real`; cross-check `AuditF8.frankl_imp_mwf_via_transfer` | Yes, unconditionally (no `Frankl` hypothesis). For `ω : members → ℕ` monotone, positive on a nonempty member, with `2·Σ_{A∋x} ω < Σ ω` for every `x`, the family `transferFamily0 F ω` is union-closed, has a nonempty member, and every point of its ground type lies in strictly fewer than half of its members. It is the cube extension of the `(k+1)`-fold product of the support of `ω` by `⌊(a A₀+⋯+a A_k)/q⌋`, with `q = 2^(14s+1)` (`s = Σ ω`), `k = m q`, `m = 2(|F|·2^D)^q·2^(qD)`, `D = a(⋃F)`. For real weights the family is that of the rounded weight `⌊Nω⌋` (`N` large), which exists by `real_of_nat`. The `q` here is a power of 2 with the exponent made odd at the top member, not the prime `q` of the written Lemma 3. |
+| 16 | "For a fixed family, each [of MWF, HW, K] implies FC for that family and for each of its up-sets" | `FranklA.fc_upset_of_hereditary` (any ordered field), `FranklA.fc_upset_of_weighted` (real weights), `FranklA.fc_upset_of_kernel` | Yes, for nonempty up-sets `V`. Each such `V` is union-closed, contains the nonempty member `⋃F`, and has an element (of `⋃F` for HW and K) in at least half of its members. The empty up-set is excluded, as it must be: it has no nonempty member. |
+| 17 | PROOF.md Consequence 3, first half: a mean condition strictly above `min` forces monotonicity on the support | `FranklA.monotone_of_mean`, `FranklA.monotone_of_geometric`, `FranklA.weighted_of_mean`, `FranklA.weighted_of_mean_frankl` | Yes. `M` is any function with `min a b < M a b` for distinct positive `a, b`; the geometric mean is one. With `min ≤ M` as well, the support is union-closed and the weighted conclusion follows from `MWFR`, hence from Frankl. The second half (the `min` version is false for every constant) is Wang, arXiv:2609.25101, not formalized. |
+| 18 | PROOF.md Lemma 3, conclusion, with explicit parameters (natural-number weights) | `FranklA.lemma3_explicit`, `FranklA.lemma3_approx` | Yes for `ω : members → ℕ` positive and monotone on a union-closed `F` with at least two members, and `ε = 1/L`: `g = ⌊Σ a(Aᵢ)/q⌋` on `(k+1)`-tuples is monotone, symmetric, vanishes somewhere, and `|ω_g/C − ω| ≤ ω/L` for some `C > 0`. Proved by the contraction of `FranklB`, not by equidistribution. |
+| 19 | The equidistribution step of the written Lemma 3 (prime `q`, Fourier inversion on `ℤ/q`) | `FranklA.norm_dft_lt_one`, `FranklA.convPow_tendsto`, `FranklA.expect_tendsto`, `FranklA.dft_convPow`, `FranklA.convPow_eq_sum_tuples` | Yes, as written: if `q` is prime and the law `ν` of `a(B₁) mod q` charges two residues, then `|E e^{2πi t a(B₁)/q}| < 1` for `t ≠ 0`, `Pr[S_m ≡ r] → 1/q`, and `E[h(c + S_m)] → (1/q) Σ_r h(r)`. The other steps of the written proof (rounding, the identity for `ω_{g_k}`, the error bookkeeping) are not formalized; see [F8](#item-4-the-written-lemma-3). |
+| 20 | PROOF.md Consequence 4: HW for every union-closed family on at most 5 points | `FranklA.hwr_of_card_le_five`, `FranklA.upset_sum_cM_nonneg` | Yes, for `|⋃F| ≤ 5`, real `w`. A proof, not a computation: a member of size 1 or 2 gives Consequence 2; otherwise the uniform weight on a nonempty member of minimum size works. The 6-point case remains a computation. |
+| 21 | PROOF.md Consequence 4: block power sets have optimal hereditary margin 0 | `FranklA.blockPower_imbalance_zero`, `FranklA.blockPower_hw`, `FranklA.two_mul_card_filter_blockPower`, `FranklA.card_blockPower` | Yes. For pairwise disjoint nonempty blocks `𝔅`, every point of a block lies in exactly half of the `2^|𝔅|` members; every probability vector gives imbalance exactly 0 on `V = F`; HW holds with the uniform weight on one block. `{∅, S}` is `𝔅 = {S}`. |
+| 22 | ADDENDA §5: the matching `S ∪ φ(S) = U` ⇔ stochastic domination of complements; the up-set version fails | `FranklA.matching_iff_dominates`, `FranklA.cyc5Up_no_matching` (with `cyc5_unionClosed`, `cyc5_generated`, `cyc5Up_upset`) | Yes. The first is for any family of subsets of `U` (Hall's theorem). The second reads "the analogous matching restricted to up-sets is false" as: an up-set `V` of a vertex-transitive family need not have a bijection `φ : V → V` with `S ∪ φ(S) = U`. Example: on `ℤ/5`, the family generated by the translates of `{0,1}` and its up-set of members containing `{0,1}` (checked by `decide`). The observation itself (such `φ` exists for vertex-transitive families) is unproved. |
 
 **Trivial or vacuous?** No. Rows 1–6 are equivalences between nontrivial open statements. Their
 two sides do not hold trivially, and the hypotheses are satisfiable (`ω ≡ 1`; `F = 2^[n]`). Row 13's
@@ -79,7 +100,8 @@ the axiom lists.
 
 **Kernel replay.** `lake env leanchecker` was run on FranklA–F, FranklLP, FranklDual, FranklKernel,
 FranklStatement, FranklLocal, FranklOpt, FranklC1, FranklG, FranklH, EntIneq, FranklJ, Sharp1, FranklK
-and FranklI, with exit 0 for every module. Exact log:
+and FranklI, with exit 0 for every module. (2026-11-28: also FranklTransfer, FranklRemarks,
+FranklSmall and FranklEquidist, one per invocation, exit 0 each; see [F8](#f8-formalizations).) Exact log:
 * All 20 modules in one invocation (before the final `FranklE.lean` comment fix): exit 0, 65 s.
 * After the fix: batches A–F, LP/Dual/Kernel/Statement/Local and Opt/C1 exit 0.
 * The batch G/H/EntIneq/J/Sharp1/K/I was killed by SIGTERM (exit 143) after 28 s, as was a second
@@ -108,6 +130,9 @@ binary. The checker binaries ship with the toolchain, and their provenance was n
    ADDENDA §4–§5) **cannot be reproduced from this repository**, and it was not re-run.
    **Fixed:** the README now says so. Links that cannot be repaired are marked as pointing outside
    the repository.
+   (Superseded 2026-11-28: the n ≤ 6 scripts are now in [`checks/`](checks/) and were re-run, see the
+   [addendum](#addendum-2026-11-27-integration-pass); the n ≤ 5 case is now a theorem, row 20. The
+   other rows of ADDENDA §4 remain not reproducible from this repository.)
 3. **False packaging statement.** `notes/README.md` said the Lean files "are a standalone Lake
    package … not yet registered in the shared `lean/` package". They are registered in
    `lean/lakefile.toml`. **Fixed.**
@@ -137,13 +162,15 @@ binary. The checker binaries ship with the toolchain, and their provenance was n
 
 | Statement (source) | Status |
 |---|---|
-| Theorem A, FC ⇔ MWF ⇔ HW ⇔ K (PROOF.md) | Formalized (rows 2–6), with K in rational and in real form. The written Lemma 3 (equidistribution, prime `q`) is **not** the formal argument. The Lean proof uses a finitary contraction with `q = 2^(n+1)`, so the written Lemma 3 itself is unverified, but the theorem it serves is verified. |
-| "For a fixed family MWF, HW, K are equivalent" (PROOF.md) | Formalized (`weighted_iff_hereditary` with `c = 1/2`, `kernel_iff_hereditary`). The clause "each implies FC for that family and each of its up-sets" follows by taking `ω = 1_V`, but it is **not** stated as a separate Lean theorem. |
-| Consequence 1, counterexample transfer (PROOF.md) | Formal content: the contrapositive of `frankl_imp_mwf`. The explicit family (cube extension of a symmetric power) is built inside the proof of `FranklA.mwf_pos` but is **not exported** as a theorem with explicit `q, k`. |
+| Theorem A, FC ⇔ MWF ⇔ HW ⇔ K (PROOF.md) | Formalized (rows 2–6), with K in rational and in real form. The written Lemma 3 (equidistribution, prime `q`) is **not** the argument of the formal proof, which uses a finitary contraction with `q = 2^(n+1)`. Lemma 3's conclusion is a standalone theorem for natural-number weights (row 18), and the equidistribution step of the written proof is formalized as written (row 19). The written Lemma 3 as a whole (real weights, prime `q`) is not formalized; it is not needed (see [F8](#item-4-the-written-lemma-3)). |
+| "For a fixed family MWF, HW, K are equivalent" (PROOF.md) | Formalized (`weighted_iff_hereditary` with `c = 1/2`, `kernel_iff_hereditary`). The clause "each implies FC for that family and each of its up-sets" is formalized for nonempty up-sets (row 16). |
+| Consequence 1, counterexample transfer (PROOF.md) | Formalized as an explicit, unconditional construction with explicit `q`, `k` (row 15). |
 | Consequence 2, local certificates; sizes 1 and 2 (PROOF.md) | Formalized (row 12). |
 | Consequence 2, entropy bound (PROOF.md) | Formalized (rows 7–8). |
-| Consequence 3, a mean above `min` forces monotonicity (PROOF.md) | **Not formalized** (a one-line remark). Its second half (the min-version is false) is Wang, arXiv:2609.25101, an external result. Its abstract confirms the statement. |
-| Consequence 4, computational evidence (PROOF.md); ADDENDA §4, §5 | **Not formalized, not re-run.** The scripts are not in this repository (Finding 2). §5 is an unproved observation. |
+| Consequence 3, a mean above `min` forces monotonicity (PROOF.md) | First half formalized (row 17). Its second half (the min-version is false) is Wang, arXiv:2609.25101, an external result, not formalized. Its abstract confirms the statement. |
+| Consequence 4, computational evidence (PROOF.md) | The `n ≤ 5` check is now a theorem (row 20) and the margin-0 property of block power sets is formalized (row 21). The `n = 6` check is an exact computation in [`checks/`](checks/), re-run 2026-11-28 (see the [addendum](#addendum-2026-11-27-integration-pass)), not formalized. The statement "the margin-0 classes are exactly the block power sets" is floating-point and not formalized. The sampled and structured searches are evidence only. |
+| ADDENDA §4 (searches) | Not formalized. Row 1 (n ≤ 6) is the computation above; the other rows used scripts that are not in this repository and were not re-run. |
+| ADDENDA §5 (vertex-transitive families) | The parenthetical equivalence and the last sentence are formalized (row 22). The observation itself is unproved. |
 | Theorem C (ADDENDA §1) | Formalized (`FranklG.transfer`). |
 | Corollary C1 (ADDENDA §1) | Formalized, both forms (rows 8, 10), for finite and for arbitrary ground types. The Lean proof goes through Boppana's inequality and the Chase–Lovett-style induction (`FranklH`), not through Sawin's Theorem 2 as the note cites. The statement is the same. |
 | Corollary C2 (ADDENDA §1, conditional constants up to 0.38288525) | **Not formalized.** Obstacle: it needs the entropy inequalities of Yu, Cambie, Liu, Jiang and Costa–Sadhu (the last two computer-assisted, 2026 preprints) as statements `FranklG.E α c`. Given those, `FranklG.transfer` finishes the proof in one line. nuki019/union-closed-03830 claims a Lean proof of the unweighted 0.38288525. Whether its intermediate lemma has the form `E α c` (an arbitrary law with a self-coupling) was not checked. |
@@ -222,14 +249,23 @@ as unchecked for prior art.
 ## Still not formalized
 
 1. Corollary C2 (conditional constants beyond `(3 − √5)/2`). It needs the external entropy
-   inequalities stated as `FranklG.E α c`.
-2. PROOF.md Consequence 1 as an explicit construction with explicit `q, k`. Only the contrapositive
-   statement is formal.
-3. PROOF.md Consequence 3, and the up-set clause of "for a fixed family …" (both short remarks).
-4. The written Lemma 3 of PROOF.md (equidistribution argument). Its conclusion is formalized by a
-   different argument.
-5. All computational evidence: PROOF.md Consequence 4, ADDENDA §4. These are scripts outside this
-   repository, not re-run. ADDENDA §5 is an unproved observation.
+   inequalities stated as `FranklG.E α c`, and those rest on other authors' unverified 2026
+   computer-assisted proofs. It stays conditional.
+2. The written Lemma 3 of PROOF.md as a whole (real weights, prime `q`): only its equidistribution
+   step is formalized (row 19); its conclusion is formalized for natural-number weights by the
+   contraction argument (row 18). Theorem A does not need it (see [F8](#item-4-the-written-lemma-3)).
+3. The second half of Consequence 3 (the `min` version is false): Wang, arXiv:2609.25101, external.
+4. The computations: the `n = 6` exact check of Consequence 4 (scripts in [`checks/`](checks/)); the
+   floating-point classification of the margin-0 families; the sampled and structured searches of
+   Consequence 4 and ADDENDA §4. The `n ≤ 5` check and the margin-0 property of block power sets are
+   now theorems (rows 20, 21).
+5. ADDENDA §5: the observation that vertex-transitive families have the matching is unproved. Its
+   parenthetical equivalence and its last sentence are formalized (row 22).
+
+Formerly listed here and now formalized (2026-11-28, [F8 formalizations](#f8-formalizations)):
+Consequence 1 as an explicit construction with explicit `q, k`; the up-set clause of "for a fixed
+family …"; the first half of Consequence 3; the conclusion of Lemma 3 as a standalone statement and its
+equidistribution step; the parts of Consequence 4 and ADDENDA §5 listed above.
 
 Formerly listed here and now formalized (2026-11-28, [F2 formalizations](#f2-formalizations)):
 Poonen's characterization of FC-families (`FranklPoonen.poonen`, `FranklPoonen.weighted_of_fcFamily`),
@@ -254,6 +290,9 @@ lake env leanchecker FranklA FranklB FranklC FranklD FranklE FranklF FranklLP Fr
   Sharp1 FranklK FranklI           # kernel replay; run in smaller batches if it is interrupted
 lake build FranklKernelR FranklC1Any FranklPoonen   # F2 modules (also built by a plain `lake build`)
 lake env lean AuditF2.lean         # statements, definitions, axioms of the F2 modules
+lake build FranklTransfer FranklRemarks FranklSmall FranklEquidist   # F8 modules (default targets)
+lake env lean AuditF8.lean         # statements, definitions, axioms of the F8 modules
+lake env leanchecker FranklTransfer   # likewise FranklRemarks, FranklSmall, FranklEquidist
 ```
 
 On a machine shared with other jobs, I ran each step as one process under
@@ -648,4 +687,486 @@ FranklA.kf_iff_kfr : FranklA.KF ↔ FranklA.KFR
 'FranklA.kf_iff_kfr' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklC1.union_closed_weighted_any' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklC1.hereditary_golden_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## F8 formalizations
+
+Date: 2026-11-28. This section covers items 2–5 of the former list "Still not formalized" (item 1,
+Corollary C2, stays conditional). New Lean files, each a `[[lean_lib]]` in `lean/lakefile.toml` and in
+`defaultTargets` (Kazazi stays out): `lean/FranklTransfer.lean`, `lean/FranklRemarks.lean`,
+`lean/FranklSmall.lean`, `lean/FranklEquidist.lean`, and the audit file `lean/AuditF8.lean`. No
+existing Lean file was changed.
+
+Commands, run from `lean/` with the prefix
+`flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`:
+
+* `lake build`: `Build completed successfully (3548 jobs)`.
+* `lake env lean AuditF8.lean`: exit 0, with the output below. All 32 `#print axioms` lines read
+  `[propext, Classical.choice, Quot.sound]`.
+* `lake env leanchecker M` for `M` = `FranklTransfer`, `FranklRemarks`, `FranklSmall`,
+  `FranklEquidist`, one module per invocation: exit 0 each, no output.
+* `python3 -I scripts/lean_forbidden.py lean` (from the repository root): no output, exit 0. Among the four F8
+  modules, the only `decide` calls are in `FranklSmall` (the `cyc5` example); other modules
+  (e.g. `FranklPoonen`, `AuditV`) also use kernel `decide` on small finite facts. There is no `native_decide`.
+  F8 formalizes Lemma 3 for union-closed families; the written Lemma 3 allows any finite poset
+  with a greatest element, a generality Theorem A does not need (independent review: `review-4/`).
+
+### Item 2: Consequence 1, explicit counterexample transfer (`FranklTransfer`)
+
+`counterexample_transfer` is unconditional. Hypotheses: `F` union-closed, `ω : Finset α → ℕ`
+monotone on `F`, positive on a nonempty member, and `2 · Σ_{A ∈ F, x ∈ A} ω A < Σ_{A ∈ F} ω A` for
+every `x : α` (a violation of MWF). Conclusion: `transferFamily0 F ω` is union-closed, has a nonempty
+member, and every point `y` of its ground type has `2 · |{T : y ∈ T}| < |transferFamily0 F ω|`.
+
+The family is explicit. Let `F'` be the support of `ω`, `s = Σ ω`, `L = 2s`.
+
+* `q = qOf L = 2^(7L+1) = 2^(14s+1)`; `eight_le_qOf` gives `8 ≤ (1 + 1/L)^q`.
+* `a = aOf F' ω L = aExp ω ω_min q (⋃F')`, the exponent `⌊log₂((ω B/ω_min)^q)⌋` of `FranklD`, plus 1
+  at the top member when that value is even. `a(⋃F')` is odd, hence a unit modulo `q`.
+* `D = a(⋃F')`, `m = mOf = 2 · (|F'| · 2^D)^q · 2^(qD)`, `k = kOf = m · q`. The value of `m` comes from
+  `(1 − x)^m (1 + m x) ≤ 1` with `x = δ^q/2`, `δ = 1/(|F'| 2^D)`: it makes the window of
+  `exists_bound_pow` narrower than `1/2^(qD)`.
+* The family is `cubeExt (productFamily F' k) (floorExp a q k)`: the cube extension of the
+  `(k+1)`-fold product family `{A₀ × {0} ∪ ⋯ ∪ A_k × {k}}` by `G = ⌊(a A₀ + ⋯ + a A_k)/q⌋`, on the
+  ground type `(Σ _ : Fin (k+1), α) ⊕ ℕ`. `card_transferAux` and `card_filter_old` give its size and
+  the frequency of an old point, `Σ_B T_k(a B)` and `Σ_{B ∋ x} T_k(a B)`, and
+  `two_mul_card_filter_new` shows that every new point is in fewer than half of the members.
+  `explicit_pair` gives `T_k(a B) ω(B') ≤ (1 + 1/L) T_k(a B') ω(B)`, so an old point in at least half
+  of the members would give `s ≤ (1 + 1/(2s))² (s − 1)`, false.
+
+This differs from the wording of Consequence 1 in one point: `q` is a power of 2 with the exponent
+made odd at the top member, not the prime `q` and the `g_k` of the written Lemma 3. With the written
+`g_k` the statement is also true, by the written Lemma 3 (row 19 checks its new step).
+`counterexample_transfer_real` covers real weights: a real violation gives a violation by `⌊N ω⌋` for
+large `N`, and then the family above. `N` comes from `real_of_nat` and is not given in closed form.
+`AuditF8.frankl_imp_mwf_via_transfer` re-derives `Frankl → MWF` from the transfer.
+
+### Item 3: the up-set clause and Consequence 3 (`FranklRemarks`)
+
+* `fc_upset_of_hereditary` takes HW for one family `F` with a probability vector `w` over any ordered
+  field. `fc_upset_of_weighted` takes MWF for `F` with real weights, and `fc_upset_of_kernel` takes a
+  kernel for `(F, w)`. Each gives, for every nonempty up-set `V`: `V` is union-closed, `V` has a
+  nonempty member (`⋃F ∈ V`), and some `x` has `|V| ≤ 2 |V_x|`. With HW or K, `x ∈ ⋃F`. Without
+  "nonempty" the clause would be vacuous for `V = ∅`, which has no nonempty member, so the documents
+  now say "nonempty up-set".
+* `monotone_of_mean`: if `min a b < M a b` for distinct positive `a, b` and `μ(A ∪ B) ≥ M(μ A, μ B)`
+  whenever `μ A, μ B > 0`, then `μ A ≤ μ B` for `A ⊆ B` in the support. `monotone_of_geometric` is the
+  case `M = √(ab)` (Gowers' first condition, Edgington's remark). `weighted_of_mean` also assumes
+  `min ≤ M`. Then the support is union-closed, and the weighted conclusion follows from `MWFR` (from
+  Frankl in `weighted_of_mean_frankl`).
+
+### Item 4: the written Lemma 3
+
+**What the written argument proves.** Let `ω > 0` be a real monotone weight on a finite poset with a
+greatest element and at least two elements, and let `ε > 0`. Then there are `k`, a symmetric monotone
+`g : F^k → ℕ` with minimum 0, and `C > 0` with `|ω_g/C − ω| ≤ ε ω`. The argument uses a prime `q`
+with `2^(2/q) ≤ 1 + ε/3` and `g_k = ⌊Σ a(Aᵢ)/q⌋`. I re-read the argument and found it correct. The final
+bookkeeping is done for `ε ≤ 1`, as the text says, and the case `ε > 1` follows from `ε = 1`.
+
+**What is formalized.**
+* Its conclusion, for natural-number weights and `ε = 1/L`, with explicit `q, k` (`lemma3_explicit`
+  gives the pairwise form, `lemma3_approx` the form with `C`). The proof is the contraction of
+  `FranklB`, not equidistribution.
+* Its one step that the formal proof does not share, the equidistribution modulo a prime, as written
+  (`FranklEquidist`). `norm_dft_lt_one`: if `q` is prime and the law `ν` charges two residues, then
+  `|𝓕ν(t)| < 1` for `t ≠ 0`. The proof uses the strict triangle inequality in `ℂ` and the injectivity
+  of `ZMod.stdAddChar`. `dft_convPow` and Fourier inversion (`ZMod.dft`) give
+  `convPow_tendsto: Pr[S_m ≡ r] → 1/q`, and then `expect_tendsto: E[h(c + S_m)] → (1/q) Σ_r h(r)`.
+  The proof uses the latter with `h(s) = 2^{−(s mod q)/q}`. `convPow_eq_sum_tuples` checks that
+  `convPow` is the law of `S_m`.
+
+**Not formalized, and why it is not needed.** The other steps of the written proof (the rounding
+`a = ⌊q log₂(ω/ω_min)⌋` with real logarithms, the identity
+`ω_{g_k}(A) = ω'(A) Z^{k−1} E[h(a(A) + S_{k−1})]`, and the error bookkeeping) are not formalized, and
+neither is Lemma 3 for real weights. Theorem A does not need them. The real-weight form of Theorem A
+follows from the natural-number form by rounding (`real_of_nat`, `frankl_iff_mwfr`), and the
+natural-number form uses the contraction argument.
+
+### Item 5: computational claims (`FranklSmall`)
+
+* `hwr_of_card_le_five`: HW, with real `w`, for every union-closed family with a nonempty member and
+  `|⋃F| ≤ 5`. This is the `n ≤ 5` part of Consequence 4, now proved. If some member has size 1 or 2,
+  `hwr_of_small_member` applies. Otherwise let `M` be a nonempty member of minimum size and `w` uniform
+  on `M`. Put `c(A) = 2|A ∩ M| − |M|`.
+  * If `|M| ≥ 4`, then `c ≥ 0` on nonempty members.
+  * If `|M| = 3`, a nonempty member with `c < 0` has `|A ∩ M| = 1` and `A \ M = U \ M`. There are at
+    most 3 such members, each with `c = −1`.
+  * Hence the negative parts of the nonempty members sum to at least `−|M|`. The member `U` (and `M`,
+    when `∅ ∈ V` and `M ≠ U`) pays for them (`upset_sum_cM_nonneg`).
+  The proof matches the run: every class on ≤ 5 points was certified by the size-1/2 certificate or by
+  the uniform weight on a minimal member. The `n = 6` check (415,407 classes, 3 of them certified by an
+  LP vertex) stays a computation.
+* `blockPower_imbalance_zero`, `blockPower_hw`, `two_mul_card_filter_blockPower`, `card_blockPower`:
+  the block power set of pairwise disjoint nonempty blocks has `2^|𝔅|` members. Each point of a block
+  lies in exactly half of them, every probability vector has imbalance exactly 0 on `V = F`, and HW
+  holds with the uniform weight on one block. So the optimal hereditary margin is 0. The floating-point
+  statement that these are the only margin-0 classes in the checked range is not formalized.
+* `matching_iff_dominates` (ADDENDA §5, parenthetical) holds for any family `F` of subsets of `U`. A
+  bijection `φ : F → F` with `S ∪ φ(S) = U` exists iff every up-set `𝒰` of `2^U` has
+  `|{S ∈ F : U \ S ∈ 𝒰}| ≤ |F ∩ 𝒰|`. The proof uses Hall's theorem.
+* `cyc5Up_no_matching` (ADDENDA §5, last sentence). `cyc5` is the family on `ℤ/5` generated by the
+  translates of `{0,1}`: 16 members, union-closed, invariant under `x ↦ x + 1`, each member a union of
+  translates (`cyc5_generated`). Its up-set `cyc5Up` of the members containing `{0,1}` has 7 members.
+  Four of them miss `3` and three contain it, so no bijection `φ` of `cyc5Up` has `S ∪ φ(S) = ℤ/5`.
+  The finite facts are checked by `decide`. This is one reading of "the analogous matching restricted
+  to up-sets is false". The note does not define the statement.
+* Not formalized: the `n = 6` check, the margin classification, the searches of ADDENDA §4, and the
+  observation of ADDENDA §5 itself.
+
+### Definitions and statements (`#print`, `#check` output of `AuditF8.lean`)
+
+```
+def FranklA.wminOf : {α : Type} → Finset (Finset α) → (Finset α → ℕ) → ℕ :=
+fun {α} F ω => if h : F.Nonempty then F.inf' h ω else 0
+def FranklA.qOf : ℕ → ℕ :=
+fun L => 2 ^ (7 * L + 1)
+def FranklA.aOf : {α : Type} → [DecidableEq α] → Finset (Finset α) → (Finset α → ℕ) → ℕ → Finset α → ℕ :=
+fun {α} [DecidableEq α] F ω L => FranklA.aExp ω (FranklA.wminOf F ω) (FranklA.qOf L) (F.biUnion id)
+def FranklA.mOf : {α : Type} → [DecidableEq α] → Finset (Finset α) → (Finset α → ℕ) → ℕ → ℕ :=
+fun {α} [DecidableEq α] F ω L =>
+  2 * (F.card * 2 ^ FranklA.aOf F ω L (F.biUnion id)) ^ FranklA.qOf L *
+    2 ^ (FranklA.qOf L * FranklA.aOf F ω L (F.biUnion id))
+def FranklA.kOf : {α : Type} → [DecidableEq α] → Finset (Finset α) → (Finset α → ℕ) → ℕ → ℕ :=
+fun {α} [DecidableEq α] F ω L => FranklA.mOf F ω L * FranklA.qOf L
+def FranklA.productFamily : {α : Type} →
+  [DecidableEq α] → Finset (Finset α) → (k : ℕ) → Finset (Finset ((_ : Fin (k + 1)) × α)) :=
+fun {α} [DecidableEq α] F k => Finset.image FranklA.tupleSet (Fintype.piFinset fun x => F)
+def FranklA.floorExp : {α : Type} →
+  [DecidableEq α] → (Finset α → ℕ) → ℕ → (k : ℕ) → Finset ((_ : Fin (k + 1)) × α) → ℕ :=
+fun {α} [DecidableEq α] a q k T => (∑ i, a (FranklA.toTuple T i)) / q
+def FranklA.transferAux : {α : Type} →
+  [DecidableEq α] → Finset (Finset α) → (Finset α → ℕ) → ℕ → (k : ℕ) → Finset (Finset ((_ : Fin (k + 1)) × α ⊕ ℕ)) :=
+fun {α} [DecidableEq α] F a q k => FranklA.cubeExt (FranklA.productFamily F k) (FranklA.floorExp a q k)
+def FranklA.transferFamily : {α : Type} →
+  [inst : DecidableEq α] →
+    (F : Finset (Finset α)) →
+      (ω : Finset α → ℕ) → Finset (Finset ((_ : Fin (FranklA.kOf F ω (2 * ∑ A ∈ F, ω A) + 1)) × α ⊕ ℕ)) :=
+fun {α} [DecidableEq α] F ω =>
+  FranklA.transferAux F (FranklA.aOf F ω (2 * ∑ A ∈ F, ω A)) (FranklA.qOf (2 * ∑ A ∈ F, ω A))
+    (FranklA.kOf F ω (2 * ∑ A ∈ F, ω A))
+def FranklA.transferFamily0 : {α : Type} →
+  [inst : DecidableEq α] →
+    (F : Finset (Finset α)) →
+      (ω : Finset α → ℕ) →
+        Finset (Finset ((_ : Fin (FranklA.kOf ({A ∈ F | 0 < ω A}) ω (2 * ∑ A ∈ F with 0 < ω A, ω A) + 1)) × α ⊕ ℕ)) :=
+fun {α} [DecidableEq α] F ω => FranklA.transferFamily ({A ∈ F | 0 < ω A}) ω
+def FranklA.inducedWeight : {α : Type} → Finset (Finset α) → (k : ℕ) → ((Fin (k + 1) → Finset α) → ℕ) → Finset α → ℕ :=
+fun {α} F k g B => ∑ s ∈ Fintype.piFinset fun x => F, 2 ^ g (Fin.cons B s)
+def FranklA.cM : {β : Type} → [DecidableEq β] → Finset β → Finset β → ℤ :=
+fun {β} [DecidableEq β] M A => 2 * ↑(A ∩ M).card - ↑M.card
+def FranklA.blockPower : {β : Type} → [DecidableEq β] → Finset (Finset β) → Finset (Finset β) :=
+fun {β} [DecidableEq β] 𝔅 => Finset.image (fun I => I.sup id) 𝔅.powerset
+def FranklA.cyc5 : Finset (Finset (Fin 5)) :=
+{A | A.Nonempty ∧ ∀ x ∈ A, x + 1 ∈ A ∨ x - 1 ∈ A}
+def FranklA.cyc5Up : Finset (Finset (Fin 5)) :=
+{A ∈ FranklA.cyc5 | {0, 1} ⊆ A}
+def FranklA.convPow : {q : ℕ} → [NeZero q] → (ZMod q → ℝ) → ℕ → ZMod q → ℝ :=
+fun {q} [NeZero q] ν x => Nat.brecOn (motive := fun x => ZMod q → ℝ) x (FranklA.convPow._f ν)
+-- (structural recursion; source: `| 0 => fun r => if r = 0 then 1 else 0`,
+--  `| m + 1 => fun r => ∑ s, convPow ν m (r - s) * ν s`)
+@FranklA.counterexample_transfer : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)),
+  FranklA.UnionClosed F →
+    ∀ (ω : Finset α → ℕ),
+      (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+        (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) →
+          (∀ (x : α), 2 * ∑ A ∈ F with x ∈ A, ω A < ∑ A ∈ F, ω A) →
+            FranklA.UnionClosed (FranklA.transferFamily0 F ω) ∧
+              (∃ T ∈ FranklA.transferFamily0 F ω, T.Nonempty) ∧
+                ∀ (y : (_ : Fin (FranklA.kOf ({A ∈ F | 0 < ω A}) ω (2 * ∑ A ∈ F with 0 < ω A, ω A) + 1)) × α ⊕ ℕ),
+                  2 * {T ∈ FranklA.transferFamily0 F ω | y ∈ T}.card < (FranklA.transferFamily0 F ω).card
+@FranklA.transfer_pos : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)),
+  FranklA.UnionClosed F →
+    ∀ (ω : Finset α → ℕ),
+      (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+        (∀ A ∈ F, 0 < ω A) →
+          (∃ A ∈ F, A.Nonempty) →
+            (∀ (x : α), 2 * ∑ A ∈ F with x ∈ A, ω A < ∑ A ∈ F, ω A) →
+              FranklA.UnionClosed (FranklA.transferFamily F ω) ∧
+                (∃ T ∈ FranklA.transferFamily F ω, T.Nonempty) ∧
+                  ∀ (y : (_ : Fin (FranklA.kOf F ω (2 * ∑ A ∈ F, ω A) + 1)) × α ⊕ ℕ),
+                    2 * {T ∈ FranklA.transferFamily F ω | y ∈ T}.card < (FranklA.transferFamily F ω).card
+@FranklA.counterexample_transfer_real : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)),
+  FranklA.UnionClosed F →
+    ∀ (ω : Finset α → ℝ),
+      (∀ A ∈ F, 0 ≤ ω A) →
+        (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+          (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) →
+            (∀ (x : α), 2 * ∑ A ∈ F with x ∈ A, ω A < ∑ A ∈ F, ω A) →
+              ∃ ω',
+                (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω' A ≤ ω' B) ∧
+                  (∃ A ∈ F, A.Nonempty ∧ 0 < ω' A) ∧
+                    (∀ (x : α), 2 * ∑ A ∈ F with x ∈ A, ω' A < ∑ A ∈ F, ω' A) ∧
+                      FranklA.UnionClosed (FranklA.transferFamily0 F ω') ∧
+                        (∃ T ∈ FranklA.transferFamily0 F ω', T.Nonempty) ∧
+                          ∀
+                            (y :
+                              (_ : Fin (FranklA.kOf ({A ∈ F | 0 < ω' A}) ω' (2 * ∑ A ∈ F with 0 < ω' A, ω' A) + 1)) ×
+                                  α ⊕
+                                ℕ),
+                            2 * {T ∈ FranklA.transferFamily0 F ω' | y ∈ T}.card < (FranklA.transferFamily0 F ω').card
+@FranklA.not_frankl_of_violation : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)),
+  FranklA.UnionClosed F →
+    ∀ (ω : Finset α → ℕ),
+      (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+        (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → (∀ (x : α), 2 * ∑ A ∈ F with x ∈ A, ω A < ∑ A ∈ F, ω A) → ¬FranklA.Frankl
+@FranklA.explicit_pair : ∀ {α : Type} [inst : DecidableEq α] {F : Finset (Finset α)} {ω : Finset α → ℕ},
+  FranklA.UnionClosed F →
+    (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+      (∀ A ∈ F, 0 < ω A) →
+        (∃ A ∈ F, A.Nonempty) →
+          2 ≤ F.card →
+            ∀ {L : ℕ},
+              1 ≤ L →
+                ∀ B ∈ F,
+                  ∀ B' ∈ F,
+                    ↑(FranklA.T F (FranklA.aOf F ω L) (FranklA.qOf L) (FranklA.kOf F ω L) (FranklA.aOf F ω L B)) *
+                        ↑(ω B') ≤
+                      (1 + 1 / ↑L) *
+                        (↑(FranklA.T F (FranklA.aOf F ω L) (FranklA.qOf L) (FranklA.kOf F ω L) (FranklA.aOf F ω L B')) *
+                          ↑(ω B))
+@FranklA.card_transferAux : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)) (a : Finset α → ℕ) (q k : ℕ),
+  (FranklA.transferAux F a q k).card = ∑ B ∈ F, FranklA.T F a q k (a B)
+@FranklA.card_filter_old : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)) (a : Finset α → ℕ) (q k : ℕ)
+  (c : Fin (k + 1)) (x : α),
+  {T ∈ FranklA.transferAux F a q k | Sum.inl ⟨c, x⟩ ∈ T}.card = ∑ B ∈ F with x ∈ B, FranklA.T F a q k (a B)
+@FranklA.two_mul_card_filter_new : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)) (a : Finset α → ℕ)
+  (q k : ℕ),
+  (∃ B₀ ∈ F, a B₀ = 0) →
+    ∀ (i : ℕ), 2 * {T ∈ FranklA.transferAux F a q k | Sum.inr i ∈ T}.card < (FranklA.transferAux F a q k).card
+AuditF8.frankl_imp_mwf_via_transfer : FranklA.Frankl → FranklA.MWF
+@FranklA.fc_upset_of_hereditary : ∀ {β : Type} [inst : DecidableEq β] {𝕜 : Type u_1} [inst_1 : Field 𝕜]
+  [inst_2 : LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    (∃ A ∈ F, A.Nonempty) →
+      ∀ (w : β → 𝕜),
+        (∀ (x : β), 0 ≤ w x) →
+          ∑ x ∈ F.biUnion id, w x = 1 →
+            (∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, (2 * ∑ x ∈ A, w x - 1)) →
+              ∀ V ⊆ F,
+                (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) →
+                  V.Nonempty →
+                    FranklA.UnionClosed V ∧
+                      (∃ A ∈ V, A.Nonempty) ∧ ∃ x ∈ F.biUnion id, V.card ≤ 2 * {A ∈ V | x ∈ A}.card
+@FranklA.fc_upset_of_weighted : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    (∃ A ∈ F, A.Nonempty) →
+      (∀ (ω : Finset β → ℝ),
+          (∀ A ∈ F, 0 ≤ ω A) →
+            (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+              (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → ∃ x, ∑ A ∈ F, ω A ≤ 2 * ∑ A ∈ F with x ∈ A, ω A) →
+        ∀ V ⊆ F,
+          (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) →
+            V.Nonempty → FranklA.UnionClosed V ∧ (∃ A ∈ V, A.Nonempty) ∧ ∃ x, V.card ≤ 2 * {A ∈ V | x ∈ A}.card
+@FranklA.fc_upset_of_kernel : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    (∃ A ∈ F, A.Nonempty) →
+      ∀ (w : β → ℚ),
+        (∀ (x : β), 0 ≤ w x) →
+          ∑ x ∈ F.biUnion id, w x = 1 →
+            ∀ (K : Finset β → Finset β → ℚ),
+              FranklA.IsKernel F w K →
+                ∀ V ⊆ F,
+                  (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) →
+                    V.Nonempty →
+                      FranklA.UnionClosed V ∧
+                        (∃ A ∈ V, A.Nonempty) ∧ ∃ x ∈ F.biUnion id, V.card ≤ 2 * {A ∈ V | x ∈ A}.card
+@FranklA.monotone_of_mean : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)) (μ : Finset β → ℝ)
+  (M : ℝ → ℝ → ℝ),
+  (∀ (a b : ℝ), 0 < a → 0 < b → a ≠ b → min a b < M a b) →
+    (∀ A ∈ F, ∀ B ∈ F, 0 < μ A → 0 < μ B → M (μ A) (μ B) ≤ μ (A ∪ B)) →
+      ∀ A ∈ F, ∀ B ∈ F, 0 < μ A → 0 < μ B → A ⊆ B → μ A ≤ μ B
+@FranklA.monotone_of_geometric : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)) (μ : Finset β → ℝ),
+  (∀ A ∈ F, ∀ B ∈ F, 0 < μ A → 0 < μ B → √(μ A * μ B) ≤ μ (A ∪ B)) →
+    ∀ A ∈ F, ∀ B ∈ F, 0 < μ A → 0 < μ B → A ⊆ B → μ A ≤ μ B
+@FranklA.weighted_of_mean : ∀ {β : Type} [inst : DecidableEq β],
+  FranklA.MWFR →
+    ∀ (F : Finset (Finset β)),
+      FranklA.UnionClosed F →
+        ∀ (μ : Finset β → ℝ),
+          (∀ A ∈ F, 0 ≤ μ A) →
+            ∀ (M : ℝ → ℝ → ℝ),
+              (∀ (a b : ℝ), 0 < a → 0 < b → min a b ≤ M a b) →
+                (∀ (a b : ℝ), 0 < a → 0 < b → a ≠ b → min a b < M a b) →
+                  (∀ A ∈ F, ∀ B ∈ F, 0 < μ A → 0 < μ B → M (μ A) (μ B) ≤ μ (A ∪ B)) →
+                    (∃ A ∈ F, A.Nonempty ∧ 0 < μ A) → ∃ x, ∑ A ∈ F, μ A ≤ 2 * ∑ A ∈ F with x ∈ A, μ A
+@FranklA.weighted_of_mean_frankl : ∀ {β : Type} [inst : DecidableEq β],
+  FranklA.Frankl →
+    ∀ (F : Finset (Finset β)),
+      FranklA.UnionClosed F →
+        ∀ (μ : Finset β → ℝ),
+          (∀ A ∈ F, 0 ≤ μ A) →
+            ∀ (M : ℝ → ℝ → ℝ),
+              (∀ (a b : ℝ), 0 < a → 0 < b → min a b ≤ M a b) →
+                (∀ (a b : ℝ), 0 < a → 0 < b → a ≠ b → min a b < M a b) →
+                  (∀ A ∈ F, ∀ B ∈ F, 0 < μ A → 0 < μ B → M (μ A) (μ B) ≤ μ (A ∪ B)) →
+                    (∃ A ∈ F, A.Nonempty ∧ 0 < μ A) → ∃ x, ∑ A ∈ F, μ A ≤ 2 * ∑ A ∈ F with x ∈ A, μ A
+@FranklA.lemma3_explicit : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)),
+  FranklA.UnionClosed F →
+    ∀ (ω : Finset α → ℕ),
+      (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+        (∀ A ∈ F, 0 < ω A) →
+          (∃ A ∈ F, A.Nonempty) →
+            2 ≤ F.card →
+              ∀ {L : ℕ},
+                1 ≤ L →
+                  have q := FranklA.qOf L;
+                  have k := FranklA.kOf F ω L;
+                  have g := fun A => (∑ i, FranklA.aOf F ω L (A i)) / q;
+                  (∀ A ∈ Fintype.piFinset fun x => F,
+                      ∀ B ∈ Fintype.piFinset fun x => F, (∀ (i : Fin (k + 1)), A i ⊆ B i) → g A ≤ g B) ∧
+                    (∀ (σ : Equiv.Perm (Fin (k + 1))) (A : Fin (k + 1) → Finset α), g (A ∘ ⇑σ) = g A) ∧
+                      (∃ A ∈ Fintype.piFinset fun x => F, g A = 0) ∧
+                        ∀ B ∈ F,
+                          ∀ B' ∈ F,
+                            ↑(FranklA.inducedWeight F k g B) * ↑(ω B') ≤
+                              (1 + 1 / ↑L) * (↑(FranklA.inducedWeight F k g B') * ↑(ω B))
+@FranklA.lemma3_approx : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)),
+  FranklA.UnionClosed F →
+    ∀ (ω : Finset α → ℕ),
+      (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+        (∀ A ∈ F, 0 < ω A) →
+          (∃ A ∈ F, A.Nonempty) →
+            2 ≤ F.card →
+              ∀ {L : ℕ},
+                1 ≤ L →
+                  ∃ C,
+                    0 < C ∧
+                      ∀ B ∈ F,
+                        |↑(FranklA.inducedWeight F (FranklA.kOf F ω L)
+                                    (fun A => (∑ i, FranklA.aOf F ω L (A i)) / FranklA.qOf L) B) /
+                                C -
+                              ↑(ω B)| ≤
+                          1 / ↑L * ↑(ω B)
+@FranklA.convPow_eq_sum_tuples : ∀ {q : ℕ} [inst : NeZero q] (ν : ZMod q → ℝ) (m : ℕ) (r : ZMod q),
+  FranklA.convPow ν m r = ∑ x, if ∑ i, x i = r then ∏ i, ν (x i) else 0
+@FranklA.dft_convPow : ∀ {q : ℕ} [inst : NeZero q] (ν : ZMod q → ℝ) (m : ℕ) (t : ZMod q),
+  ZMod.dft (fun r => ↑(FranklA.convPow ν m r)) t = ZMod.dft (fun r => ↑(ν r)) t ^ m
+@FranklA.norm_dft_lt_one : ∀ {q : ℕ} [inst : NeZero q],
+  Nat.Prime q →
+    ∀ (ν : ZMod q → ℝ),
+      (∀ (r : ZMod q), 0 ≤ ν r) →
+        ∑ r, ν r = 1 →
+          ∀ {r₁ r₂ : ZMod q}, r₁ ≠ r₂ → 0 < ν r₁ → 0 < ν r₂ → ∀ {t : ZMod q}, t ≠ 0 → ‖ZMod.dft (fun r => ↑(ν r)) t‖ < 1
+@FranklA.convPow_tendsto : ∀ {q : ℕ} [inst : NeZero q],
+  Nat.Prime q →
+    ∀ (ν : ZMod q → ℝ),
+      (∀ (r : ZMod q), 0 ≤ ν r) →
+        ∑ r, ν r = 1 →
+          ∀ {r₁ r₂ : ZMod q},
+            r₁ ≠ r₂ →
+              0 < ν r₁ →
+                0 < ν r₂ → ∀ (r : ZMod q), Filter.Tendsto (fun m => FranklA.convPow ν m r) Filter.atTop (nhds (1 / ↑q))
+@FranklA.expect_tendsto : ∀ {q : ℕ} [inst : NeZero q],
+  Nat.Prime q →
+    ∀ (ν : ZMod q → ℝ),
+      (∀ (r : ZMod q), 0 ≤ ν r) →
+        ∑ r, ν r = 1 →
+          ∀ {r₁ r₂ : ZMod q},
+            r₁ ≠ r₂ →
+              0 < ν r₁ →
+                0 < ν r₂ →
+                  ∀ (h : ZMod q → ℝ) (c : ZMod q),
+                    Filter.Tendsto (fun m => ∑ s, FranklA.convPow ν m s * h (c + s)) Filter.atTop
+                      (nhds (1 / ↑q * ∑ s, h s))
+@FranklA.hwr_of_card_le_five : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    (∃ A ∈ F, A.Nonempty) →
+      (F.biUnion id).card ≤ 5 →
+        ∃ w,
+          (∀ (x : β), 0 ≤ w x) ∧
+            ∑ x ∈ F.biUnion id, w x = 1 ∧
+              ∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, (2 * ∑ x ∈ A, w x - 1)
+@FranklA.upset_sum_cM_nonneg : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    (∃ A ∈ F, A.Nonempty) →
+      (F.biUnion id).card ≤ 5 →
+        (∀ A ∈ F, A.Nonempty → 3 ≤ A.card) →
+          ∀ {M : Finset β},
+            M ∈ F →
+              M.Nonempty →
+                (∀ A ∈ F, A.Nonempty → M.card ≤ A.card) →
+                  ∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, FranklA.cM M A
+@FranklA.card_blockPower : ∀ {β : Type} [inst : DecidableEq β] {𝔅 : Finset (Finset β)},
+  (↑𝔅).PairwiseDisjoint id → (∀ B ∈ 𝔅, B.Nonempty) → (FranklA.blockPower 𝔅).card = 2 ^ 𝔅.card
+@FranklA.unionClosed_blockPower : ∀ {β : Type} [inst : DecidableEq β] {𝔅 : Finset (Finset β)},
+  FranklA.UnionClosed (FranklA.blockPower 𝔅)
+@FranklA.two_mul_card_filter_blockPower : ∀ {β : Type} [inst : DecidableEq β] {𝔅 : Finset (Finset β)},
+  (↑𝔅).PairwiseDisjoint id →
+    (∀ B ∈ 𝔅, B.Nonempty) →
+      ∀ {B : Finset β},
+        B ∈ 𝔅 → ∀ {x : β}, x ∈ B → 2 * {A ∈ FranklA.blockPower 𝔅 | x ∈ A}.card = (FranklA.blockPower 𝔅).card
+@FranklA.blockPower_imbalance_zero : ∀ {β : Type} [inst : DecidableEq β] {𝔅 : Finset (Finset β)},
+  (↑𝔅).PairwiseDisjoint id →
+    (∀ B ∈ 𝔅, B.Nonempty) →
+      ∀ (w : β → ℝ),
+        ∑ x ∈ (FranklA.blockPower 𝔅).biUnion id, w x = 1 → ∑ A ∈ FranklA.blockPower 𝔅, (2 * ∑ x ∈ A, w x - 1) = 0
+@FranklA.blockPower_hw : ∀ {β : Type} [inst : DecidableEq β] {𝔅 : Finset (Finset β)},
+  (↑𝔅).PairwiseDisjoint id →
+    (∀ B ∈ 𝔅, B.Nonempty) →
+      ∀ {B₁ : Finset β},
+        B₁ ∈ 𝔅 →
+          ∃ w,
+            (∀ (x : β), 0 ≤ w x) ∧
+              ∑ x ∈ (FranklA.blockPower 𝔅).biUnion id, w x = 1 ∧
+                ∀ V ⊆ FranklA.blockPower 𝔅,
+                  (∀ A ∈ V, ∀ B ∈ FranklA.blockPower 𝔅, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, (2 * ∑ x ∈ A, w x - 1)
+@FranklA.matching_iff_dominates : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)) (U : Finset β),
+  (∀ A ∈ F, A ⊆ U) →
+    ((∃ φ, ∀ (S : ↥F), ↑S ∪ ↑(φ S) = U) ↔
+      ∀ (𝒰 : Finset (Finset β)), (∀ A ∈ 𝒰, ∀ B ⊆ U, A ⊆ B → B ∈ 𝒰) → {S ∈ F | U \ S ∈ 𝒰}.card ≤ {T ∈ F | T ∈ 𝒰}.card)
+FranklA.cyc5_card : FranklA.cyc5.card = 16
+FranklA.cyc5_unionClosed : FranklA.UnionClosed FranklA.cyc5
+FranklA.cyc5_generated : (∀ (i : Fin 5), {i, i + 1} ∈ FranklA.cyc5) ∧
+  (∀ A ∈ FranklA.cyc5, A = {i | {i, i + 1} ⊆ A}.biUnion fun i => {i, i + 1}) ∧
+    ∀ A ∈ FranklA.cyc5, Finset.image (fun x => x + 1) A ∈ FranklA.cyc5
+FranklA.cyc5Up_upset : FranklA.cyc5Up ⊆ FranklA.cyc5 ∧
+  ∀ A ∈ FranklA.cyc5Up, ∀ B ∈ FranklA.cyc5, A ⊆ B → B ∈ FranklA.cyc5Up
+FranklA.cyc5Up_no_matching : ¬∃ φ, ∀ (S : ↥FranklA.cyc5Up), ↑S ∪ ↑(φ S) = Finset.univ
+```
+
+### Axioms
+
+```
+'FranklA.counterexample_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.transfer_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.counterexample_transfer_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.not_frankl_of_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.explicit_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditF8.frankl_imp_mwf_via_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.fc_upset_of_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.fc_upset_of_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.fc_upset_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.monotone_of_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.monotone_of_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.weighted_of_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.weighted_of_mean_frankl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.lemma3_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.lemma3_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.convPow_eq_sum_tuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.dft_convPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.norm_dft_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.convPow_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.expect_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.hwr_of_card_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.upset_sum_cM_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.card_blockPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.two_mul_card_filter_blockPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.blockPower_imbalance_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.blockPower_hw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.matching_iff_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.cyc5_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.cyc5_unionClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.cyc5_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.cyc5Up_upset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.cyc5Up_no_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+sha256 of the new files:
+
+```
+b83dbcb25cf609b16bf25f0c103d46a98800247ef9ebfdcd35183e12523837f2  FranklTransfer.lean
+0df69315378f596b711365f258c9cd59e9c8e3daa34280f67cbcb3c6e7bf713d  FranklRemarks.lean
+f4498eb05bdb011c2adf98cd9e0ed696252b0d7d73dc9248effa37ed9997aa90  FranklSmall.lean
+7d4f99d7a2ab68794299b2db140026140afe9e79a88f47e0449703eeb3a5760a  FranklEquidist.lean
+8ef392199797bf847556020b5973029000c8ed852728e25157b3ddd23b19fcd4  AuditF8.lean
 ```

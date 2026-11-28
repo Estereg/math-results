@@ -1,0 +1,2 @@
+'Review4.concl_iff_not_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review4.not_mwf_imp_not_frankl' depends on axioms: [propext, Classical.choice, Quot.sound]

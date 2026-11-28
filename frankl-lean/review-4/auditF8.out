@@ -1,0 +1,337 @@
+def FranklA.wminOf : {α : Type} → Finset (Finset α) → (Finset α → ℕ) → ℕ :=
+fun {α} F ω => if h : F.Nonempty then F.inf' h ω else 0
+def FranklA.qOf : ℕ → ℕ :=
+fun L => 2 ^ (7 * L + 1)
+def FranklA.aOf : {α : Type} → [DecidableEq α] → Finset (Finset α) → (Finset α → ℕ) → ℕ → Finset α → ℕ :=
+fun {α} [DecidableEq α] F ω L => FranklA.aExp ω (FranklA.wminOf F ω) (FranklA.qOf L) (F.biUnion id)
+def FranklA.mOf : {α : Type} → [DecidableEq α] → Finset (Finset α) → (Finset α → ℕ) → ℕ → ℕ :=
+fun {α} [DecidableEq α] F ω L =>
+  2 * (F.card * 2 ^ FranklA.aOf F ω L (F.biUnion id)) ^ FranklA.qOf L *
+    2 ^ (FranklA.qOf L * FranklA.aOf F ω L (F.biUnion id))
+def FranklA.kOf : {α : Type} → [DecidableEq α] → Finset (Finset α) → (Finset α → ℕ) → ℕ → ℕ :=
+fun {α} [DecidableEq α] F ω L => FranklA.mOf F ω L * FranklA.qOf L
+def FranklA.productFamily : {α : Type} →
+  [DecidableEq α] → Finset (Finset α) → (k : ℕ) → Finset (Finset ((_ : Fin (k + 1)) × α)) :=
+fun {α} [DecidableEq α] F k => Finset.image FranklA.tupleSet (Fintype.piFinset fun x => F)
+def FranklA.floorExp : {α : Type} →
+  [DecidableEq α] → (Finset α → ℕ) → ℕ → (k : ℕ) → Finset ((_ : Fin (k + 1)) × α) → ℕ :=
+fun {α} [DecidableEq α] a q k T => (∑ i, a (FranklA.toTuple T i)) / q
+def FranklA.transferAux : {α : Type} →
+  [DecidableEq α] → Finset (Finset α) → (Finset α → ℕ) → ℕ → (k : ℕ) → Finset (Finset ((_ : Fin (k + 1)) × α ⊕ ℕ)) :=
+fun {α} [DecidableEq α] F a q k => FranklA.cubeExt (FranklA.productFamily F k) (FranklA.floorExp a q k)
+def FranklA.transferFamily : {α : Type} →
+  [inst : DecidableEq α] →
+    (F : Finset (Finset α)) →
+      (ω : Finset α → ℕ) → Finset (Finset ((_ : Fin (FranklA.kOf F ω (2 * ∑ A ∈ F, ω A) + 1)) × α ⊕ ℕ)) :=
+fun {α} [DecidableEq α] F ω =>
+  FranklA.transferAux F (FranklA.aOf F ω (2 * ∑ A ∈ F, ω A)) (FranklA.qOf (2 * ∑ A ∈ F, ω A))
+    (FranklA.kOf F ω (2 * ∑ A ∈ F, ω A))
+def FranklA.transferFamily0 : {α : Type} →
+  [inst : DecidableEq α] →
+    (F : Finset (Finset α)) →
+      (ω : Finset α → ℕ) →
+        Finset (Finset ((_ : Fin (FranklA.kOf ({A ∈ F | 0 < ω A}) ω (2 * ∑ A ∈ F with 0 < ω A, ω A) + 1)) × α ⊕ ℕ)) :=
+fun {α} [DecidableEq α] F ω => FranklA.transferFamily ({A ∈ F | 0 < ω A}) ω
+def FranklA.inducedWeight : {α : Type} → Finset (Finset α) → (k : ℕ) → ((Fin (k + 1) → Finset α) → ℕ) → Finset α → ℕ :=
+fun {α} F k g B => ∑ s ∈ Fintype.piFinset fun x => F, 2 ^ g (Fin.cons B s)
+def FranklA.cM : {β : Type} → [DecidableEq β] → Finset β → Finset β → ℤ :=
+fun {β} [DecidableEq β] M A => 2 * ↑(A ∩ M).card - ↑M.card
+def FranklA.blockPower : {β : Type} → [DecidableEq β] → Finset (Finset β) → Finset (Finset β) :=
+fun {β} [DecidableEq β] 𝔅 => Finset.image (fun I => I.sup id) 𝔅.powerset
+def FranklA.cyc5 : Finset (Finset (Fin 5)) :=
+{A | A.Nonempty ∧ ∀ x ∈ A, x + 1 ∈ A ∨ x - 1 ∈ A}
+def FranklA.cyc5Up : Finset (Finset (Fin 5)) :=
+{A ∈ FranklA.cyc5 | {0, 1} ⊆ A}
+def FranklA.convPow : {q : ℕ} → [NeZero q] → (ZMod q → ℝ) → ℕ → ZMod q → ℝ :=
+fun {q} [NeZero q] ν x => Nat.brecOn (motive := fun x => ZMod q → ℝ) x (FranklA.convPow._f ν)
+@FranklA.counterexample_transfer : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)),
+  FranklA.UnionClosed F →
+    ∀ (ω : Finset α → ℕ),
+      (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+        (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) →
+          (∀ (x : α), 2 * ∑ A ∈ F with x ∈ A, ω A < ∑ A ∈ F, ω A) →
+            FranklA.UnionClosed (FranklA.transferFamily0 F ω) ∧
+              (∃ T ∈ FranklA.transferFamily0 F ω, T.Nonempty) ∧
+                ∀ (y : (_ : Fin (FranklA.kOf ({A ∈ F | 0 < ω A}) ω (2 * ∑ A ∈ F with 0 < ω A, ω A) + 1)) × α ⊕ ℕ),
+                  2 * {T ∈ FranklA.transferFamily0 F ω | y ∈ T}.card < (FranklA.transferFamily0 F ω).card
+@FranklA.transfer_pos : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)),
+  FranklA.UnionClosed F →
+    ∀ (ω : Finset α → ℕ),
+      (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+        (∀ A ∈ F, 0 < ω A) →
+          (∃ A ∈ F, A.Nonempty) →
+            (∀ (x : α), 2 * ∑ A ∈ F with x ∈ A, ω A < ∑ A ∈ F, ω A) →
+              FranklA.UnionClosed (FranklA.transferFamily F ω) ∧
+                (∃ T ∈ FranklA.transferFamily F ω, T.Nonempty) ∧
+                  ∀ (y : (_ : Fin (FranklA.kOf F ω (2 * ∑ A ∈ F, ω A) + 1)) × α ⊕ ℕ),
+                    2 * {T ∈ FranklA.transferFamily F ω | y ∈ T}.card < (FranklA.transferFamily F ω).card
+@FranklA.counterexample_transfer_real : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)),
+  FranklA.UnionClosed F →
+    ∀ (ω : Finset α → ℝ),
+      (∀ A ∈ F, 0 ≤ ω A) →
+        (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+          (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) →
+            (∀ (x : α), 2 * ∑ A ∈ F with x ∈ A, ω A < ∑ A ∈ F, ω A) →
+              ∃ ω',
+                (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω' A ≤ ω' B) ∧
+                  (∃ A ∈ F, A.Nonempty ∧ 0 < ω' A) ∧
+                    (∀ (x : α), 2 * ∑ A ∈ F with x ∈ A, ω' A < ∑ A ∈ F, ω' A) ∧
+                      FranklA.UnionClosed (FranklA.transferFamily0 F ω') ∧
+                        (∃ T ∈ FranklA.transferFamily0 F ω', T.Nonempty) ∧
+                          ∀
+                            (y :
+                              (_ : Fin (FranklA.kOf ({A ∈ F | 0 < ω' A}) ω' (2 * ∑ A ∈ F with 0 < ω' A, ω' A) + 1)) ×
+                                  α ⊕
+                                ℕ),
+                            2 * {T ∈ FranklA.transferFamily0 F ω' | y ∈ T}.card < (FranklA.transferFamily0 F ω').card
+@FranklA.not_frankl_of_violation : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)),
+  FranklA.UnionClosed F →
+    ∀ (ω : Finset α → ℕ),
+      (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+        (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → (∀ (x : α), 2 * ∑ A ∈ F with x ∈ A, ω A < ∑ A ∈ F, ω A) → ¬FranklA.Frankl
+@FranklA.explicit_pair : ∀ {α : Type} [inst : DecidableEq α] {F : Finset (Finset α)} {ω : Finset α → ℕ},
+  FranklA.UnionClosed F →
+    (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+      (∀ A ∈ F, 0 < ω A) →
+        (∃ A ∈ F, A.Nonempty) →
+          2 ≤ F.card →
+            ∀ {L : ℕ},
+              1 ≤ L →
+                ∀ B ∈ F,
+                  ∀ B' ∈ F,
+                    ↑(FranklA.T F (FranklA.aOf F ω L) (FranklA.qOf L) (FranklA.kOf F ω L) (FranklA.aOf F ω L B)) *
+                        ↑(ω B') ≤
+                      (1 + 1 / ↑L) *
+                        (↑(FranklA.T F (FranklA.aOf F ω L) (FranklA.qOf L) (FranklA.kOf F ω L) (FranklA.aOf F ω L B')) *
+                          ↑(ω B))
+@FranklA.card_transferAux : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)) (a : Finset α → ℕ) (q k : ℕ),
+  (FranklA.transferAux F a q k).card = ∑ B ∈ F, FranklA.T F a q k (a B)
+@FranklA.card_filter_old : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)) (a : Finset α → ℕ) (q k : ℕ)
+  (c : Fin (k + 1)) (x : α),
+  {T ∈ FranklA.transferAux F a q k | Sum.inl ⟨c, x⟩ ∈ T}.card = ∑ B ∈ F with x ∈ B, FranklA.T F a q k (a B)
+@FranklA.two_mul_card_filter_new : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)) (a : Finset α → ℕ)
+  (q k : ℕ),
+  (∃ B₀ ∈ F, a B₀ = 0) →
+    ∀ (i : ℕ), 2 * {T ∈ FranklA.transferAux F a q k | Sum.inr i ∈ T}.card < (FranklA.transferAux F a q k).card
+AuditF8.frankl_imp_mwf_via_transfer : FranklA.Frankl → FranklA.MWF
+@FranklA.fc_upset_of_hereditary : ∀ {β : Type} [inst : DecidableEq β] {𝕜 : Type u_1} [inst_1 : Field 𝕜]
+  [inst_2 : LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    (∃ A ∈ F, A.Nonempty) →
+      ∀ (w : β → 𝕜),
+        (∀ (x : β), 0 ≤ w x) →
+          ∑ x ∈ F.biUnion id, w x = 1 →
+            (∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, (2 * ∑ x ∈ A, w x - 1)) →
+              ∀ V ⊆ F,
+                (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) →
+                  V.Nonempty →
+                    FranklA.UnionClosed V ∧
+                      (∃ A ∈ V, A.Nonempty) ∧ ∃ x ∈ F.biUnion id, V.card ≤ 2 * {A ∈ V | x ∈ A}.card
+@FranklA.fc_upset_of_weighted : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    (∃ A ∈ F, A.Nonempty) →
+      (∀ (ω : Finset β → ℝ),
+          (∀ A ∈ F, 0 ≤ ω A) →
+            (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+              (∃ A ∈ F, A.Nonempty ∧ 0 < ω A) → ∃ x, ∑ A ∈ F, ω A ≤ 2 * ∑ A ∈ F with x ∈ A, ω A) →
+        ∀ V ⊆ F,
+          (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) →
+            V.Nonempty → FranklA.UnionClosed V ∧ (∃ A ∈ V, A.Nonempty) ∧ ∃ x, V.card ≤ 2 * {A ∈ V | x ∈ A}.card
+@FranklA.fc_upset_of_kernel : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    (∃ A ∈ F, A.Nonempty) →
+      ∀ (w : β → ℚ),
+        (∀ (x : β), 0 ≤ w x) →
+          ∑ x ∈ F.biUnion id, w x = 1 →
+            ∀ (K : Finset β → Finset β → ℚ),
+              FranklA.IsKernel F w K →
+                ∀ V ⊆ F,
+                  (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) →
+                    V.Nonempty →
+                      FranklA.UnionClosed V ∧
+                        (∃ A ∈ V, A.Nonempty) ∧ ∃ x ∈ F.biUnion id, V.card ≤ 2 * {A ∈ V | x ∈ A}.card
+@FranklA.monotone_of_mean : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)) (μ : Finset β → ℝ)
+  (M : ℝ → ℝ → ℝ),
+  (∀ (a b : ℝ), 0 < a → 0 < b → a ≠ b → min a b < M a b) →
+    (∀ A ∈ F, ∀ B ∈ F, 0 < μ A → 0 < μ B → M (μ A) (μ B) ≤ μ (A ∪ B)) →
+      ∀ A ∈ F, ∀ B ∈ F, 0 < μ A → 0 < μ B → A ⊆ B → μ A ≤ μ B
+@FranklA.monotone_of_geometric : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)) (μ : Finset β → ℝ),
+  (∀ A ∈ F, ∀ B ∈ F, 0 < μ A → 0 < μ B → √(μ A * μ B) ≤ μ (A ∪ B)) →
+    ∀ A ∈ F, ∀ B ∈ F, 0 < μ A → 0 < μ B → A ⊆ B → μ A ≤ μ B
+@FranklA.weighted_of_mean : ∀ {β : Type} [inst : DecidableEq β],
+  FranklA.MWFR →
+    ∀ (F : Finset (Finset β)),
+      FranklA.UnionClosed F →
+        ∀ (μ : Finset β → ℝ),
+          (∀ A ∈ F, 0 ≤ μ A) →
+            ∀ (M : ℝ → ℝ → ℝ),
+              (∀ (a b : ℝ), 0 < a → 0 < b → min a b ≤ M a b) →
+                (∀ (a b : ℝ), 0 < a → 0 < b → a ≠ b → min a b < M a b) →
+                  (∀ A ∈ F, ∀ B ∈ F, 0 < μ A → 0 < μ B → M (μ A) (μ B) ≤ μ (A ∪ B)) →
+                    (∃ A ∈ F, A.Nonempty ∧ 0 < μ A) → ∃ x, ∑ A ∈ F, μ A ≤ 2 * ∑ A ∈ F with x ∈ A, μ A
+@FranklA.weighted_of_mean_frankl : ∀ {β : Type} [inst : DecidableEq β],
+  FranklA.Frankl →
+    ∀ (F : Finset (Finset β)),
+      FranklA.UnionClosed F →
+        ∀ (μ : Finset β → ℝ),
+          (∀ A ∈ F, 0 ≤ μ A) →
+            ∀ (M : ℝ → ℝ → ℝ),
+              (∀ (a b : ℝ), 0 < a → 0 < b → min a b ≤ M a b) →
+                (∀ (a b : ℝ), 0 < a → 0 < b → a ≠ b → min a b < M a b) →
+                  (∀ A ∈ F, ∀ B ∈ F, 0 < μ A → 0 < μ B → M (μ A) (μ B) ≤ μ (A ∪ B)) →
+                    (∃ A ∈ F, A.Nonempty ∧ 0 < μ A) → ∃ x, ∑ A ∈ F, μ A ≤ 2 * ∑ A ∈ F with x ∈ A, μ A
+@FranklA.lemma3_explicit : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)),
+  FranklA.UnionClosed F →
+    ∀ (ω : Finset α → ℕ),
+      (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+        (∀ A ∈ F, 0 < ω A) →
+          (∃ A ∈ F, A.Nonempty) →
+            2 ≤ F.card →
+              ∀ {L : ℕ},
+                1 ≤ L →
+                  have q := FranklA.qOf L;
+                  have k := FranklA.kOf F ω L;
+                  have g := fun A => (∑ i, FranklA.aOf F ω L (A i)) / q;
+                  (∀ A ∈ Fintype.piFinset fun x => F,
+                      ∀ B ∈ Fintype.piFinset fun x => F, (∀ (i : Fin (k + 1)), A i ⊆ B i) → g A ≤ g B) ∧
+                    (∀ (σ : Equiv.Perm (Fin (k + 1))) (A : Fin (k + 1) → Finset α), g (A ∘ ⇑σ) = g A) ∧
+                      (∃ A ∈ Fintype.piFinset fun x => F, g A = 0) ∧
+                        ∀ B ∈ F,
+                          ∀ B' ∈ F,
+                            ↑(FranklA.inducedWeight F k g B) * ↑(ω B') ≤
+                              (1 + 1 / ↑L) * (↑(FranklA.inducedWeight F k g B') * ↑(ω B))
+@FranklA.lemma3_approx : ∀ {α : Type} [inst : DecidableEq α] (F : Finset (Finset α)),
+  FranklA.UnionClosed F →
+    ∀ (ω : Finset α → ℕ),
+      (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → ω A ≤ ω B) →
+        (∀ A ∈ F, 0 < ω A) →
+          (∃ A ∈ F, A.Nonempty) →
+            2 ≤ F.card →
+              ∀ {L : ℕ},
+                1 ≤ L →
+                  ∃ C,
+                    0 < C ∧
+                      ∀ B ∈ F,
+                        |↑(FranklA.inducedWeight F (FranklA.kOf F ω L)
+                                    (fun A => (∑ i, FranklA.aOf F ω L (A i)) / FranklA.qOf L) B) /
+                                C -
+                              ↑(ω B)| ≤
+                          1 / ↑L * ↑(ω B)
+@FranklA.convPow_eq_sum_tuples : ∀ {q : ℕ} [inst : NeZero q] (ν : ZMod q → ℝ) (m : ℕ) (r : ZMod q),
+  FranklA.convPow ν m r = ∑ x, if ∑ i, x i = r then ∏ i, ν (x i) else 0
+@FranklA.dft_convPow : ∀ {q : ℕ} [inst : NeZero q] (ν : ZMod q → ℝ) (m : ℕ) (t : ZMod q),
+  ZMod.dft (fun r => ↑(FranklA.convPow ν m r)) t = ZMod.dft (fun r => ↑(ν r)) t ^ m
+@FranklA.norm_dft_lt_one : ∀ {q : ℕ} [inst : NeZero q],
+  Nat.Prime q →
+    ∀ (ν : ZMod q → ℝ),
+      (∀ (r : ZMod q), 0 ≤ ν r) →
+        ∑ r, ν r = 1 →
+          ∀ {r₁ r₂ : ZMod q}, r₁ ≠ r₂ → 0 < ν r₁ → 0 < ν r₂ → ∀ {t : ZMod q}, t ≠ 0 → ‖ZMod.dft (fun r => ↑(ν r)) t‖ < 1
+@FranklA.convPow_tendsto : ∀ {q : ℕ} [inst : NeZero q],
+  Nat.Prime q →
+    ∀ (ν : ZMod q → ℝ),
+      (∀ (r : ZMod q), 0 ≤ ν r) →
+        ∑ r, ν r = 1 →
+          ∀ {r₁ r₂ : ZMod q},
+            r₁ ≠ r₂ →
+              0 < ν r₁ →
+                0 < ν r₂ → ∀ (r : ZMod q), Filter.Tendsto (fun m => FranklA.convPow ν m r) Filter.atTop (nhds (1 / ↑q))
+@FranklA.expect_tendsto : ∀ {q : ℕ} [inst : NeZero q],
+  Nat.Prime q →
+    ∀ (ν : ZMod q → ℝ),
+      (∀ (r : ZMod q), 0 ≤ ν r) →
+        ∑ r, ν r = 1 →
+          ∀ {r₁ r₂ : ZMod q},
+            r₁ ≠ r₂ →
+              0 < ν r₁ →
+                0 < ν r₂ →
+                  ∀ (h : ZMod q → ℝ) (c : ZMod q),
+                    Filter.Tendsto (fun m => ∑ s, FranklA.convPow ν m s * h (c + s)) Filter.atTop
+                      (nhds (1 / ↑q * ∑ s, h s))
+@FranklA.hwr_of_card_le_five : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    (∃ A ∈ F, A.Nonempty) →
+      (F.biUnion id).card ≤ 5 →
+        ∃ w,
+          (∀ (x : β), 0 ≤ w x) ∧
+            ∑ x ∈ F.biUnion id, w x = 1 ∧
+              ∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, (2 * ∑ x ∈ A, w x - 1)
+@FranklA.upset_sum_cM_nonneg : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)),
+  FranklA.UnionClosed F →
+    (∃ A ∈ F, A.Nonempty) →
+      (F.biUnion id).card ≤ 5 →
+        (∀ A ∈ F, A.Nonempty → 3 ≤ A.card) →
+          ∀ {M : Finset β},
+            M ∈ F →
+              M.Nonempty →
+                (∀ A ∈ F, A.Nonempty → M.card ≤ A.card) →
+                  ∀ V ⊆ F, (∀ A ∈ V, ∀ B ∈ F, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, FranklA.cM M A
+@FranklA.card_blockPower : ∀ {β : Type} [inst : DecidableEq β] {𝔅 : Finset (Finset β)},
+  (↑𝔅).PairwiseDisjoint id → (∀ B ∈ 𝔅, B.Nonempty) → (FranklA.blockPower 𝔅).card = 2 ^ 𝔅.card
+@FranklA.unionClosed_blockPower : ∀ {β : Type} [inst : DecidableEq β] {𝔅 : Finset (Finset β)},
+  FranklA.UnionClosed (FranklA.blockPower 𝔅)
+@FranklA.two_mul_card_filter_blockPower : ∀ {β : Type} [inst : DecidableEq β] {𝔅 : Finset (Finset β)},
+  (↑𝔅).PairwiseDisjoint id →
+    (∀ B ∈ 𝔅, B.Nonempty) →
+      ∀ {B : Finset β},
+        B ∈ 𝔅 → ∀ {x : β}, x ∈ B → 2 * {A ∈ FranklA.blockPower 𝔅 | x ∈ A}.card = (FranklA.blockPower 𝔅).card
+@FranklA.blockPower_imbalance_zero : ∀ {β : Type} [inst : DecidableEq β] {𝔅 : Finset (Finset β)},
+  (↑𝔅).PairwiseDisjoint id →
+    (∀ B ∈ 𝔅, B.Nonempty) →
+      ∀ (w : β → ℝ),
+        ∑ x ∈ (FranklA.blockPower 𝔅).biUnion id, w x = 1 → ∑ A ∈ FranklA.blockPower 𝔅, (2 * ∑ x ∈ A, w x - 1) = 0
+@FranklA.blockPower_hw : ∀ {β : Type} [inst : DecidableEq β] {𝔅 : Finset (Finset β)},
+  (↑𝔅).PairwiseDisjoint id →
+    (∀ B ∈ 𝔅, B.Nonempty) →
+      ∀ {B₁ : Finset β},
+        B₁ ∈ 𝔅 →
+          ∃ w,
+            (∀ (x : β), 0 ≤ w x) ∧
+              ∑ x ∈ (FranklA.blockPower 𝔅).biUnion id, w x = 1 ∧
+                ∀ V ⊆ FranklA.blockPower 𝔅,
+                  (∀ A ∈ V, ∀ B ∈ FranklA.blockPower 𝔅, A ⊆ B → B ∈ V) → 0 ≤ ∑ A ∈ V, (2 * ∑ x ∈ A, w x - 1)
+@FranklA.matching_iff_dominates : ∀ {β : Type} [inst : DecidableEq β] (F : Finset (Finset β)) (U : Finset β),
+  (∀ A ∈ F, A ⊆ U) →
+    ((∃ φ, ∀ (S : ↥F), ↑S ∪ ↑(φ S) = U) ↔
+      ∀ (𝒰 : Finset (Finset β)), (∀ A ∈ 𝒰, ∀ B ⊆ U, A ⊆ B → B ∈ 𝒰) → {S ∈ F | U \ S ∈ 𝒰}.card ≤ {T ∈ F | T ∈ 𝒰}.card)
+FranklA.cyc5_card : FranklA.cyc5.card = 16
+FranklA.cyc5_unionClosed : FranklA.UnionClosed FranklA.cyc5
+FranklA.cyc5_generated : (∀ (i : Fin 5), {i, i + 1} ∈ FranklA.cyc5) ∧
+  (∀ A ∈ FranklA.cyc5, A = {i | {i, i + 1} ⊆ A}.biUnion fun i => {i, i + 1}) ∧
+    ∀ A ∈ FranklA.cyc5, Finset.image (fun x => x + 1) A ∈ FranklA.cyc5
+FranklA.cyc5Up_upset : FranklA.cyc5Up ⊆ FranklA.cyc5 ∧
+  ∀ A ∈ FranklA.cyc5Up, ∀ B ∈ FranklA.cyc5, A ⊆ B → B ∈ FranklA.cyc5Up
+FranklA.cyc5Up_no_matching : ¬∃ φ, ∀ (S : ↥FranklA.cyc5Up), ↑S ∪ ↑(φ S) = Finset.univ
+'FranklA.counterexample_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.transfer_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.counterexample_transfer_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.not_frankl_of_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.explicit_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditF8.frankl_imp_mwf_via_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.fc_upset_of_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.fc_upset_of_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.fc_upset_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.monotone_of_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.monotone_of_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.weighted_of_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.weighted_of_mean_frankl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.lemma3_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.lemma3_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.convPow_eq_sum_tuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.dft_convPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.norm_dft_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.convPow_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.expect_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.hwr_of_card_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.upset_sum_cM_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.card_blockPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.two_mul_card_filter_blockPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.blockPower_imbalance_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.blockPower_hw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.matching_iff_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.cyc5_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.cyc5_unionClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.cyc5_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.cyc5Up_upset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklA.cyc5Up_no_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+audit exit 0

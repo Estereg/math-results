@@ -21,10 +21,16 @@ The package contains three groups of results:
 3. **FranklOpt, FranklLocal, FranklPoonen**: Theorem B (if the optimal constant of the conjecture is
    attained, the weighted form has the same optimal constant), the transfer of local (Poonen-type)
    certificates to monotone weights, and Poonen's characterization of FC-families.
+4. **FranklTransfer, FranklRemarks, FranklSmall, FranklEquidist**: the explicit counterexample
+   transfer, the short remarks of notes/PROOF.md, Lemma 3 (its conclusion with explicit parameters,
+   and the equidistribution step of the written proof), HW on at most five points, block power sets,
+   and the exact statements of ADDENDA §5. See [Result 4](#result-4-remarks-transfer-and-small-cases-frankltransfer-franklremarks-franklsmall-franklequidist).
 
 `FranklKernelR`, `FranklC1Any` and `FranklPoonen` were added on 2026-11-28. They are separate
 `[[lean_lib]]` targets, built by default with every other library except `Kazazi`, and are documented in
-[VERIFICATION.md, F2 formalizations](VERIFICATION.md#f2-formalizations).
+[VERIFICATION.md, F2 formalizations](VERIFICATION.md#f2-formalizations). `FranklTransfer`,
+`FranklRemarks`, `FranklSmall` and `FranklEquidist` were added later on 2026-11-28, in the same way, and
+are documented in [VERIFICATION.md, F8 formalizations](VERIFICATION.md#f8-formalizations).
 
 None of these proves Frankl's conjecture. Read [What this is not](#what-this-is-not) before you cite
 anything here. [VERIFICATION.md](VERIFICATION.md) has the audit of 2026-11-27. It lists every
@@ -87,7 +93,10 @@ The written proof of Lemma 3 ([notes/PROOF.md](notes/PROOF.md)) uses equidistrib
 
 ### Not formalized
 
-* The written Lemma 3 itself. Its conclusion is formalized by the different argument above.
+* The written Lemma 3 as a whole (real weights, prime `q`). Its conclusion is a standalone theorem
+  for natural-number weights, proved by the different argument above (`FranklA.lemma3_explicit`,
+  `FranklA.lemma3_approx`). Its equidistribution step is formalized as written
+  (`FranklA.convPow_tendsto`, in `FranklEquidist.lean`). Theorem A does not need the rest.
 * The remaining items are listed in [VERIFICATION.md](VERIFICATION.md#still-not-formalized).
 
 ## Result 2: the constant (3 − √5)/2, weighted and unweighted (FranklG–K)
@@ -202,6 +211,29 @@ unknown, so this is a conditional theorem.
 `FranklC1Any.lean` gives the weighted theorem and its dual form for any ground type in any universe:
 `FranklC1.union_closed_weighted_any` and `FranklC1.hereditary_golden_any`.
 
+## Result 4: remarks, transfer and small cases (FranklTransfer, FranklRemarks, FranklSmall, FranklEquidist)
+
+* `FranklA.counterexample_transfer` (notes/PROOF.md, Consequence 1). Unconditional. If a union-closed
+  `F` with a monotone weight `ω : members → ℕ`, positive on a nonempty member, has
+  `2 Σ_{A ∋ x} ω(A) < Σ ω` for every `x`, then the explicit family `transferFamily0 F ω` is union-closed,
+  has a nonempty member, and every point lies in fewer than half of its members. The family is a
+  cube extension of a `(k+1)`-fold product, with `q = 2^(14 s + 1)`, `s = Σ ω`, and explicit `k`.
+  `counterexample_transfer_real` covers real weights, through `⌊N ω⌋`.
+* `FranklA.fc_upset_of_hereditary`, `fc_upset_of_weighted`, `fc_upset_of_kernel`: for one family, HW,
+  MWF or K implies FC for every nonempty up-set.
+* `FranklA.monotone_of_mean`, `monotone_of_geometric`, `weighted_of_mean` (Consequence 3, first half):
+  a union condition with a mean strictly above `min` forces monotonicity on the support.
+* `FranklA.lemma3_explicit`, `lemma3_approx`: the conclusion of Lemma 3 for natural-number weights,
+  with explicit `q`, `k`. `FranklA.norm_dft_lt_one`, `convPow_tendsto`, `expect_tendsto`: the
+  equidistribution modulo a prime of the written Lemma 3, by Fourier inversion on `ZMod q`.
+* `FranklA.hwr_of_card_le_five`: HW for every union-closed family on at most five points. This is
+  proved, not computed. The six-point case stays a computation (`checks/`).
+* `FranklA.blockPower_imbalance_zero`, `blockPower_hw`: block power sets have optimal hereditary
+  margin 0.
+* `FranklA.matching_iff_dominates`, `cyc5Up_no_matching` (ADDENDA §5): the matching `S ∪ φ(S) = U` is
+  equivalent to stochastic domination of complements (Hall), and an explicit up-set of a
+  vertex-transitive family on `ℤ/5` has no such matching.
+
 ## What this is not
 
 * **It is not a proof of Frankl's conjecture.** The conjecture asks for the constant `1/2`. Result 2 gives
@@ -217,7 +249,8 @@ unknown, so this is a conditional theorem.
   (`leanchecker` on the six chain modules, and the external checker `nanoda` on the dependency cone of the
   two final theorems; see `REPLAY_AND_PRIOR_ART.md`), using checker binaries shipped with the toolchain,
   whose provenance was not verified. All of Mathlib was not replayed. `leanchecker` was not run on
-  `FranklKernelR`, `FranklC1Any` and `FranklPoonen`.
+  `FranklKernelR`, `FranklC1Any` and `FranklPoonen`. It was run on `FranklTransfer`, `FranklRemarks`,
+  `FranklSmall` and `FranklEquidist`, one module at a time, with exit 0.
 * **Scope of the formal statements.**
   * `FranklK` uses `α : Type` (universe 0) with `[Fintype α]`. `FranklC1.union_closed_freq_any`
     removes this restriction for the unweighted theorem, and `FranklC1.union_closed_weighted_any`
@@ -233,7 +266,8 @@ unknown, so this is a conditional theorem.
     [VERIFICATION.md](VERIFICATION.md#originality-bibliographic).
 * **Computation.** The n ≤ 6 checks of notes/PROOF.md (Consequence 4) and the first row of
   notes/ADDENDA.md §4 are in [`checks/`](checks/) and were re-run on 2026-11-27: no violation among
-  14,663 nontrivial classes on ≤ 5 points and 415,407 on 6 points. Since 2026-11-28 the HW verdict is exact:
+  14,663 nontrivial classes on ≤ 5 points and 415,407 on 6 points. The ≤ 5-point part is now also a
+  Lean theorem with a short proof (`FranklA.hwr_of_card_le_five`). Since 2026-11-28 the HW verdict is exact:
   `checks/exact_hw.py` gives every class a rational certificate w and verifies it by integer max-flow
   (logs in `checks/logs/`). This is a computation, not a formal proof; it depends on the enumeration, the
   orbit reduction and the max-flow code, not on Lean. The margin values in `checks/zero_margin.py` are still
@@ -252,9 +286,10 @@ unknown, so this is a conditional theorem.
 
     export PATH="$HOME/.elan/bin:$PATH"
     lake exe cache get      # once, ~6 GB
-    lake build                # default targets (FranklA–K, EntIneq, Sharp1)
+    lake build                # default targets: every library except Kazazi
     lake build FranklLP FranklDual FranklKernel FranklStatement FranklLocal FranklC1 FranklOpt
     lake build FranklKernelR FranklC1Any FranklPoonen
+    lake build FranklTransfer FranklRemarks FranklSmall FranklEquidist
 
     lake env lean Audit.lean       # FranklA–F: axioms and statements
     lake env lean AuditG.lean      # FranklG: transfer, E, W
@@ -264,6 +299,7 @@ unknown, so this is a conditional theorem.
     lake env lean Referee2.lean    # non-vacuity, concrete instances, limits of the method
     lake env lean AuditV.lean      # every headline theorem of all three groups (VERIFICATION.md)
     lake env lean AuditF2.lean     # FranklKernelR, FranklC1Any, FranklPoonen (VERIFICATION.md, F2)
+    lake env lean AuditF8.lean     # FranklTransfer, FranklRemarks, FranklSmall, FranklEquidist (F8)
 
 Expected output of `AuditK.lean` for the axioms:
 

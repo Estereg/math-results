@@ -1,0 +1,10 @@
+cyc5: 16 members = union-closure of translates, rotation-invariant; cyc5Up has 7 members, 4 miss 3; no bijection among 5040; cyc5 itself has the matching. 5 of 244 nonempty up-sets of cyc5 have no matching, 5 of them already because some point is in fewer than half of the up-set's members
+match: n=3, 400 random families: matching <-> domination agrees (148 with matching, 252 without)
+match: n=4, 150 random families: matching <-> domination agrees (20 with matching, 130 without)
+block: 200 random block power sets: |F| = 2^r, each point in half, imbalance 0 for arbitrary signed w summing to 1, HW with uniform weight on a block
+cube: 40 random tiny (F, a, q, k): cube extension of the product family is union-closed; |family| = sum_B T(a B); old-point frequency = sum_{B containing x} T(a B) at every coordinate; new points strictly below half
+five: 10070 UC families on 5 points with nonempty members of size >= 3 (with/without empty set); every minimal M works; max #negative members = 3
+five (control): the point mass at a point of M is rejected in 489 families
+five_lp: all 4958 labelled nontrivial UC families on 4 points have an HW certificate among (uniform on a member, point mass, two-point uniform)
+five_lp: 3000 random UC families on 5 points have such a certificate
+exit 0 (13s)

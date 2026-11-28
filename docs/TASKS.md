@@ -43,7 +43,8 @@ A result counts as **done** only when all of the following hold:
 | K6 | independent audit of the K3 results | Opus (fresh reviewer) | K3 | **done**: Theorems A and C and Corollary B verified with its own code; §2.3 formula fixed; interpolation idea refuted (8-vertex counterexample) |
 | K7 | add Theorem A, Corollary B and Theorem C to the Kazazi paper, with the K6 corrections | Opus (writer) | K6 | **done**: §10 and Appendix A; 22 pages; compiles cleanly |
 | K9 | build `KL.Classes` and `KL.ClassesOre` within 7 GB | Opus (implementer) | — | **done, no change needed**: alone they need 0.7–1.0 GB and 5 s; the out-of-memory came from lake building the 84 certificates in parallel. Fix: build certificates one at a time first (CI loop); measurements in LEAN_STATUS |
-| K8 | formalize Kazazi Theorems A and C and Corollary B in Lean (a third proof, through (L3)) | Opus (implementer) | K7 | started |
+| K8 | formalize Kazazi Theorems A and C and Corollary B in Lean (third proof via (L3)) | Opus (implementer) | K7 | **done**: `kazazi_conjecture_7_8_via_L3`, `kazazi_ore_via_L3`, `thmA`, `corB_dirac`, `corB_ore`; independent of the old certificates; 46 certificate modules, about 34 min, 3.4 GB; standard axioms |
+| K10 | independent audit of the L3 Lean proof, with a kernel replay | Opus (fresh reviewer) | K8 | **done**. Committed locally as abf7f9d. Clean worktree: all 46 certificates, the theorem, and the audit of 28 theorems pass. The only failure was build order (an Index built before its chunks runs out of memory); CI fixed |
 | K4 | commit and push Kazazi with CI | coordinator | K9 | **pushed** 1d8f442 (includes research-k3 and paper §10); clean-worktree partial check OK; full certificate build running in GitHub CI (run 46140774845) |
 | K5 | independent audit of the Ore formalization and of the Dirac files (Dirac statement unchanged) | Opus (fresh reviewer) | K2 | **done**: faithful; 84/84 Ore modules replayed, 0 failures; 5 negative controls rejected (`review-lean-ore/`) |
 | G1 | Astra cross-review of Opus's Lean and of the revised paper | GPT-6.2 Astra | — | **done**: no mathematical error; wording fixes applied in b42dd43 |
@@ -64,8 +65,13 @@ A result counts as **done** only when all of the following hold:
 | F7 | commit the Frankl work (paper moved to `frankl-lean/paper/`) | coordinator | F5, X1 | **pushed** as ef08bc8; clean worktree: build, hygiene (157 theorems), exact checks and paper all pass |
 | — | Corollary C2 | — | — | not formalizable without verifying others' computer-assisted 2026 proofs for arbitrary laws; stated as conditional |
 | A1 | audit `already-solved-by-others/` | Opus (reviewer) | — | **done**: the 4 proofs are correct and the OEIS statements match; the 344 variant is not the catalogue statement. Others were first on every result. The reports present them as new and credit no one: fix the docs (A2). None worth formalizing |
-| A2 | fix the documentation of `already-solved-by-others/` (not-first notices, credits, 344 variant notice) | Opus (writer) | A1 | started |
-| R1 | top-level README, papers index, release and Zenodo preparation | coordinator | all | README rewritten (uncommitted); Zenodo and DOI wait for the user (authorship name) |
+| A2 | fix the documentation of `already-solved-by-others/` | Opus (writer) | A1 | **done**; committed locally as e0ec785 |
+| G5 | formalize the Appendix A induction of Graffiti 343 | Opus (implementer) | — | **done**: `theorem_B_induction`, same type as `theorem_B`, its dependency closure does not contain the first proof; no error found in the written proof |
+| G6 | independent audit of G5 | Opus (fresh reviewer) | G5 | **done**: faithful and independent; fixes applied; committed as f946065, clean-worktree OK |
+| F8 | formalize the remaining small Frankl items | Opus (implementer) | — | **done**: 32 theorems (FranklTransfer, Remarks, Small, Equidist); 3 imprecise wordings fixed; open: C2 (conditional), the written Lemma 3 as a whole, Wang's theorem, computations |
+| F9 | independent audit of F8 | Opus (fresh reviewer) | F8 | **done**: 18/18 main theorems faithful; brute-force tests; M1–M3 and N1 fixed |
+| X2 | push e0ec785 and abf7f9d; CI run 46152425290 | coordinator | Kazazi CI 46140774845 (**success**, 8/8 jobs, including both Lean certificate families) | pushed; CI running |
+| R1 | top-level README, papers index, release and Zenodo preparation | coordinator | all | README committed locally (e0ec785), to be pushed after Kazazi CI run 46140774845; Zenodo/DOI wait for the user |
 
 ## Decisions
 
