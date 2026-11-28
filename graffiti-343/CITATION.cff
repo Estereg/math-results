@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: >-
+  If you use this work, please cite it as below. It was produced with AI
+  systems directed by the author; see README.md, section "Use of AI and
+  review status". It has not been peer reviewed.
+type: software
+title: >-
+  Total domination, the annihilation number of the complement, and
+  degree-two vertices in trees: a proof of Graffiti.pc Conjecture 343
+  (paper, Lean 4 formalization and computations)
+authors:
+  - name: Estereg
+version: 1.0.0
+date-released: 2026-11-27
+license: MIT
+repository-code: https://github.com/Estereg/math-results
+url: https://github.com/Estereg/math-results/tree/main/graffiti-343
+abstract: >-
+  A proof of Conjecture 343 of E. DeLaViña's Written on the Wall II
+  (Graffiti.pc): every tree T on n > 2 vertices with a vertex of degree two
+  satisfies gamma_t(T) <= A(complement of T) + ceil(c(<D2>)/2). The archive
+  contains a self-contained paper (LaTeX source and PDF), a Lean 4 + Mathlib
+  formalization whose main theorems depend only on the standard axioms,
+  exhaustive computational checks for all trees up to a stated order, and
+  independent AI referee reports. An independent Lean proof of the same
+  conjecture was published earlier by another party (levzzz5154,
+  open-problems-lean); no priority is claimed.
+keywords:
+  - total domination number
+  - annihilation number
+  - trees
+  - Graffiti.pc
+  - Written on the Wall II
+  - Lean 4
+  - Mathlib
+  - formal verification
+references:
+  - type: website
+    title: Written on the Wall II (conjectures of Graffiti.pc)
+    authors:
+      - family-names: DeLaViña
+        given-names: Ermelinda
+    url: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/
+  - type: software
+    title: open-problems-lean
+    authors:
+      - name: levzzz5154
+    url: https://github.com/levzzz5154/open-problems-lean

@@ -15,7 +15,7 @@ been peer reviewed by humans. Read each folder's report before relying on anythi
 | [`frankl-lean/`](frankl-lean/) | Frankl ⇔ monotone-weighted Frankl ⇔ hereditary form (Lean 4) | kernel-checked, audited, independent kernel replay | none for the equivalence (bounded search) | small |
 | [`frankl-lean/`](frankl-lean/) | Monotone-weighted union-closed bound with constant (3 − √5)/2 (Lean 4) | kernel-checked, audited, independent kernel replay | unweighted bound known since 2022; weighted form likely folklore; no other complete formalization found | small (verification) |
 | [`liu-psd-hypothesis/`](liu-psd-hypothesis/) | Proof of the positive-semidefiniteness hypothesis of J. Liu, arXiv:2306.08824, Section V-A | written proof + exact arithmetic (finite part in Lean), independent referee: CORRECT | none found | modest |
-| [`graffiti-343/`](graffiti-343/) | Proof of *Written on the Wall II* (Graffiti.pc) Conjecture 343 | written proof, independent referee: CORRECT | none found before 2026-11-28 | low |
+| [`graffiti-343/`](graffiti-343/) | Proof of *Written on the Wall II* (Graffiti.pc) Conjecture 343, with a paper | fully formalized in Lean 4 (343 with and without D₂ ≠ ∅, Theorem B, exact A(T̄), sharpness); exhaustive check n ≤ 28; AI referees (Claude, GPT): correct after one repaired gap | **not first:** levzzz5154/open-problems-lean published a Lean proof on 2026-11-27 14:24 UTC; no priority claimed | low |
 | [`kazazi-backbite-conjecture/`](kazazi-backbite-conjecture/) | Proof of Kazazi's Conjecture 7.8 (arXiv:2610.05068): δ(G) ≥ n/2 ⇒ backbite graph of Hamiltonian paths connected | computer-assisted (3304 certificates), independent AI referee: CORRECT; no human review, not formalised | only the asymptotic version δ ≥ (1/2+γ)n found elsewhere (2026-11-26); exact statement open as of 2026-11-27 | modest |
 | [`already-solved-by-others/`](already-solved-by-others/) | Independent proofs of OEIS A402341, A400778 (rows 2–6), A401159 and a misread variant of Graffiti.pc 344 | correct, but **not first** | A402341 and A400778 were proved publicly on 2026-11-26; Graffiti.pc 342/344 on 2026-11-25 | kept for reference only |
 
@@ -44,9 +44,18 @@ see [`liu-psd-hypothesis/referee/REFEREE.md`](liu-psd-hypothesis/referee/REFEREE
 Catalogue statement (E. DeLaViña, *Written on the Wall II*, entry 343, Feb. 18, 2009, status open):
 "If T is a tree on n > 2 vertices with degree 2 vertices, then γt ≤ A(T̄) + ⌈half of number of components
 of <D2>⌉, where D2 = {v | deg(v) = 2}", with A(T̄) the annihilation number of the complement of T.
-The proof uses a new elementary bound for trees, 2γt ≤ n + c(<D2>) except for the paths P_{4k+2}, plus
-A(G) ≥ ⌊n/2⌋. Verified on all trees with n ≤ 22 by two independent programs. A same-week unindexed proof
-by someone else cannot be excluded.
+
+The proof uses the bound 2γt ≤ n + c(<D2>), which holds except for the paths P_{4k+2}, together with
+A(G) ≥ ⌊n/2⌋. The paper gives two proofs of that bound.
+- The first uses a support-vertex bound. In substance it is the route of the earlier Lean proof by
+  levzzz5154.
+- The second is an independent induction along longest paths.
+
+The paper also determines A(T̄) exactly for every tree.
+
+All main statements are formalized in Lean 4 (`lean/Graffiti343/`) and depend only on the three
+standard axioms. The paper, reproduction instructions, computations and referee reports are in
+[`graffiti-343/`](graffiti-343/README.md).
 
 ### Already solved by others (`already-solved-by-others/`)
 Proofs written before we found that others had published first. They are correct (independent referee)

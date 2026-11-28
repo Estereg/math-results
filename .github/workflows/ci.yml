@@ -51,3 +51,26 @@ jobs:
           for f in papers/*/*.tex; do (cd "$(dirname "$f")" && tectonic "$(basename "$f")"); done
       - uses: actions/upload-artifact@v4
         with: { name: papers, path: papers/**/*.pdf }
+  graffiti-343:
+    name: Graffiti 343 - exhaustive check (all trees n <= 16) and paper
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Checker from the catalogue definitions
+        run: python3 -I graffiti-343/computations/check343.py 16 12
+      - name: Independent C++ checker (all trees n <= 22)
+        run: |
+          g++ -O2 -std=c++20 graffiti-343/review/astra/census.cpp -o census
+          ./census 22
+      - name: Install tectonic
+        run: |
+          curl -sSfL https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.15.0/tectonic-0.15.0-x86_64-unknown-linux-musl.tar.gz | tar xz
+          sudo mv tectonic /usr/local/bin/
+      - name: Compile the paper
+        working-directory: graffiti-343/paper
+        run: tectonic graffiti343.tex
+      - uses: actions/upload-artifact@v4
+        with: { name: graffiti343-paper, path: graffiti-343/paper/graffiti343.pdf }

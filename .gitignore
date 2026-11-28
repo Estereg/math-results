@@ -3,3 +3,12 @@ venv/
 .venv/
 __pycache__/
 *.olean
+
+# third-party downloads (fetched for review; not ours to redistribute)
+liu-psd-hypothesis/dl/
+liu-psd-hypothesis/dl-priorart/
+graffiti-343/dl/
+# LaTeX build by-products
+papers/**/*.aux
+papers/**/*.log
+papers/**/*.out

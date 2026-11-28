@@ -1,0 +1,36 @@
+@graffiti_343 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (T : SimpleGraph V)
+  [inst_2 : DecidableRel T.Adj],
+  T.IsTree →
+    2 < Fintype.card V →
+      (degTwo T).Nonempty → totalDominationNumber T ≤ annihilationNumber Tᶜ + ⌈↑(numCompDegTwo T) / 2⌉₊
+@graffiti_343_nat : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (T : SimpleGraph V)
+  [inst_2 : DecidableRel T.Adj],
+  T.IsTree →
+    2 < Fintype.card V →
+      (degTwo T).Nonempty → totalDominationNumber T ≤ annihilationNumber Tᶜ + (numCompDegTwo T + 1) / 2
+@totalDominationNumber_le_half_add : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (T : SimpleGraph V)
+  [inst_2 : DecidableRel T.Adj],
+  T.IsTree →
+    2 < Fintype.card V → (degTwo T).Nonempty → totalDominationNumber T ≤ Fintype.card V / 2 + (numCompDegTwo T + 1) / 2
+@support_bound : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {T : SimpleGraph V}
+  [inst_2 : DecidableRel T.Adj],
+  T.IsTree →
+    2 < Fintype.card V →
+      2 * totalDominationNumber T ≤ Fintype.card V + (supports T ∩ degTwo T).card ∨
+        (supports T ∩ degTwo T).card = 0 ∧ 2 * totalDominationNumber T ≤ Fintype.card V + 1
+@card_supports_degTwo_le : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {T : SimpleGraph V}
+  [inst_2 : DecidableRel T.Adj],
+  T.IsTree → (supports T ∩ degTwo T).card ≤ numCompDegTwo T ∨ (supports T ∩ degTwo T).card ≤ 2
+@half_card_le_annihilationNumber : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V)
+  [inst_1 : DecidableRel G.Adj], Fintype.card V / 2 ≤ annihilationNumber G
+'Graffiti343.graffiti_343' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.graffiti_343_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.totalDominationNumber_le_half_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.card_supports_degTwo_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.half_card_le_annihilationNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.natCeil_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+3
+3
+3
+[2, 2, 2, 3, 3]

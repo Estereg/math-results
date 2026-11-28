@@ -1,6 +1,6 @@
 name = "math_results"
 version = "0.1.0"
-defaultTargets = ["FranklA", "FranklB", "FranklC", "FranklD", "FranklE", "FranklF", "FranklG", "FranklH", "EntIneq", "FranklI", "FranklJ", "Sharp1", "FranklK"]
+defaultTargets = ["FranklA", "FranklB", "FranklC", "FranklD", "FranklE", "FranklF", "FranklG", "FranklH", "EntIneq", "FranklI", "FranklJ", "Sharp1", "FranklK", "Graffiti343"]
 
 [[require]]
 name = "mathlib"

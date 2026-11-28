@@ -1,0 +1,33 @@
+{
+  "title": "Total domination, the annihilation number of the complement, and degree-two vertices in trees: a proof of Graffiti.pc Conjecture 343",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>A proof of Conjecture 343 of E. DeLaViña's catalogue <em>Written on the Wall II</em> (conjectures of Graffiti.pc): every tree T on n &gt; 2 vertices with a vertex of degree two satisfies γ<sub>t</sub>(T) ≤ A(T̄) + ⌈c(⟨D<sub>2</sub>⟩)/2⌉, where A(T̄) is the annihilation number of the complement of T and c(⟨D<sub>2</sub>⟩) is the number of components of the subgraph induced by the degree-two vertices.</p><p>The archive contains a self-contained paper (LaTeX source and PDF), a Lean 4 + Mathlib formalization whose main theorems depend only on the standard axioms (propext, Classical.choice, Quot.sound), exhaustive computational checks, and automated (AI) referee reports. See README.md for the exact list of formalized statements.</p><p><strong>Use of AI.</strong> The mathematics, code and text were produced by AI systems (Anthropic Claude models and an OpenAI GPT model used as an independent referee), directed by the author. All reviews are automated. No human mathematician has reviewed the work, and it has not been peer reviewed.</p><p><strong>Priority.</strong> An independent Lean proof of the same conjecture was published by levzzz5154 (GitHub repository open-problems-lean, commit 5fac952e5e, 27 November 2026). No priority is claimed.</p>",
+  "creators": [
+    {"name": "Estereg"}
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "total domination number",
+    "annihilation number",
+    "trees",
+    "Graffiti.pc",
+    "Written on the Wall II",
+    "Lean 4",
+    "Mathlib",
+    "formal verification"
+  ],
+  "subjects": [
+    {"term": "05C69 Dominating sets, independent sets, cliques", "identifier": "05C69", "scheme": "msc"},
+    {"term": "05C05 Trees", "identifier": "05C05", "scheme": "msc"}
+  ],
+  "related_identifiers": [
+    {"relation": "isSupplementTo", "identifier": "https://github.com/Estereg/math-results", "resource_type": "software"},
+    {"relation": "references", "identifier": "https://github.com/levzzz5154/open-problems-lean", "resource_type": "software"},
+    {"relation": "references", "identifier": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/", "resource_type": "other"}
+  ],
+  "language": "eng",
+  "version": "1.0.0",
+  "notes": "Machine-checked parts: see README.md, section 'What is formalized'. AI-generated work; automated review only."
+}

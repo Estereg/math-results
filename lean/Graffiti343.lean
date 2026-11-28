@@ -1,1 +1,11 @@
--- root module of the Graffiti343 library (filled in by the formalization)
+import Graffiti343.Defs
+import Graffiti343.Annihilation
+import Graffiti343.Tree
+import Graffiti343.Domination
+import Graffiti343.Components
+import Graffiti343.Main
+import Graffiti343.Complement
+import Graffiti343.PathLower
+import Graffiti343.TheoremB
+import Graffiti343.CorollaryC
+import Graffiti343.Sharp

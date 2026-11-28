@@ -1,0 +1,15 @@
+⚠ [1231/1235] Replayed Graffiti343.Defs
+warning: Graffiti343/Defs.lean: imports `Mathlib.Combinatorics.SimpleGraph.Acyclic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Graffiti343/Defs.lean: imports `Mathlib.Combinatorics.SimpleGraph.DegreeSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Graffiti343/Defs.lean: imports `Mathlib.Data.Multiset.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1234/1235] Built Graffiti343.PathLower (1.7s)
+warning: Graffiti343/PathLower.lean: imports `Mathlib.Combinatorics.SimpleGraph.Hasse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1235/1235] Built Graffiti343.Complement (3.2s)
+Build completed successfully (1235 jobs).
+flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p  lak  6,29s user 1,39s system 7% cpu 1:48,65 total
+'Graffiti343.annihilationNumber_compl_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.half_le_compl_le_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.card_le_twice_totalDominationNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.path_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graffiti343.exceptional_path_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

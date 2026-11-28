@@ -1,0 +1,34 @@
+levzzz5154/open-problems-lean 2026-11-27T14:24:56Z currently private: False 5fac952e5ea3aebe76ece3fc5f32999e99a34d87 2026-11-27T14:24:54Z
+commit REPORT.md present: False
+CI [('success', 'https://github.com/levzzz5154/open-problems-lean/actions/runs/46015752077')]
+theorem graffiti343 (ht : T.IsTree) (hn : 2 < Fintype.card V) :
+    totalDominationNumber T ≤ annihilationNumber Tᶜ + (degreeTwoComponents T + 1)/2 :=
+sorry 0
+admit 0
+axiom 0
+native_decide 0
+Estereg/math-results 2026-11-27T04:45:39Z currently private: False ca64beb6f9a8c30628557dcc23070d83e41c2167 2026-11-27T04:45:32Z
+commit REPORT.md present: True
+public HEAD includes local Main.lean? False
+graffiti-342/Proof342.lean 3f9a1b5780b13882154c6ecc983ba63f431b3b36 2026-11-25T23:59:16Z theorem conjecture342 [DecidableRel Gᶜ.Adj] (ht : G.IsTree) (hn : 2 < Fintype.card V) :
+    totalDominationNumber G ≤ annihilationNumber Gᶜ + ((isoSupports G).card + 1) / 2 :=
+graffiti-344/Proof344.lean e0fb87e7a5748d36e2130fea8bf2a370ea25a5a8 2026-11-25T23:59:23Z theorem conjecture344 [DecidableRel Gᶜ.Adj] (ht : G.IsTree) (hn : 2 < Fintype.card V) :
+    totalDominationNumber G ≤ annihilationNumber Gᶜ - 1 + supportLeafComponents G :=
+https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json 332 same as local: True closed
+https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json 342 same as local: True open
+https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json 343 same as local: True open
+https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json 344 same as local: True open
+https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/definitions.json 31 same as local: True 
+https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/definitions.json 89 same as local: True 
+https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/definitions.json 94 same as local: True 
+https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/definitions.json 100 same as local: True 
+https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/definitions.json 117 same as local: True 
+https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/comments.json 343 same as local: True 
+zenodo "Graffiti.pc" AND "343" 0
+arxiv "Graffiti.pc" AND "343" ['0']
+zenodo "Graffiti.pc" AND "342" 0
+arxiv "Graffiti.pc" AND "342" ['0']
+zenodo "Graffiti.pc" AND "344" 0
+arxiv "Graffiti.pc" AND "344" ['0']
+zenodo "annihilation number" AND "complement of a tree" 0
+arxiv "annihilation number" AND "complement of a tree" ['0']

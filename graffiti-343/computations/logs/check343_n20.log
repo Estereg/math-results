@@ -1,0 +1,21 @@
+Pruefer cross-check of the generator: OK for n <= 8
+3 {'trees': 1, 'brute': 1, 'B_exc': 0, 'B_eq': 1, 'c343_eq': 0, 'c343_noD2': 0, 'Atbar_gt_floor': 1, 'alt_reading_viol': 0, 'alt_reading_applicable': 0, 'minslack': 1}
+4 {'trees': 2, 'brute': 2, 'B_exc': 0, 'B_eq': 1, 'c343_eq': 0, 'c343_noD2': 1, 'Atbar_gt_floor': 0, 'alt_reading_viol': 0, 'alt_reading_applicable': 2, 'minslack': 1}
+5 {'trees': 3, 'brute': 3, 'B_exc': 0, 'B_eq': 1, 'c343_eq': 0, 'c343_noD2': 1, 'Atbar_gt_floor': 3, 'alt_reading_viol': 0, 'alt_reading_applicable': 2, 'minslack': 1}
+6 {'trees': 6, 'brute': 6, 'B_exc': 1, 'B_eq': 0, 'c343_eq': 1, 'c343_noD2': 2, 'Atbar_gt_floor': 0, 'alt_reading_viol': 0, 'alt_reading_applicable': 3, 'minslack': 0}
+7 {'trees': 11, 'brute': 11, 'B_exc': 0, 'B_eq': 2, 'c343_eq': 1, 'c343_noD2': 2, 'Atbar_gt_floor': 10, 'alt_reading_viol': 0, 'alt_reading_applicable': 3, 'minslack': 0}
+8 {'trees': 23, 'brute': 23, 'B_exc': 0, 'B_eq': 1, 'c343_eq': 1, 'c343_noD2': 4, 'Atbar_gt_floor': 0, 'alt_reading_viol': 0, 'alt_reading_applicable': 3, 'minslack': 0}
+9 {'trees': 47, 'brute': 47, 'B_exc': 0, 'B_eq': 2, 'c343_eq': 3, 'c343_noD2': 5, 'Atbar_gt_floor': 41, 'alt_reading_viol': 0, 'alt_reading_applicable': 3, 'minslack': 0}
+10 {'trees': 106, 'brute': 106, 'B_exc': 1, 'B_eq': 3, 'c343_eq': 4, 'c343_noD2': 10, 'Atbar_gt_floor': 0, 'alt_reading_viol': 0, 'alt_reading_applicable': 3, 'minslack': 0}
+11 {'trees': 235, 'brute': 235, 'B_exc': 0, 'B_eq': 4, 'c343_eq': 13, 'c343_noD2': 14, 'Atbar_gt_floor': 190, 'alt_reading_viol': 0, 'alt_reading_applicable': 3, 'minslack': 0}
+12 {'trees': 551, 'brute': 551, 'B_exc': 0, 'B_eq': 5, 'c343_eq': 5, 'c343_noD2': 26, 'Atbar_gt_floor': 0, 'alt_reading_viol': 0, 'alt_reading_applicable': 3, 'minslack': 0}
+13 {'trees': 1301, 'brute': 1301, 'B_exc': 0, 'B_eq': 9, 'c343_eq': 36, 'c343_noD2': 42, 'Atbar_gt_floor': 991, 'alt_reading_viol': 0, 'alt_reading_applicable': 3, 'minslack': 0}
+14 {'trees': 3159, 'brute': 0, 'B_exc': 1, 'B_eq': 12, 'c343_eq': 13, 'c343_noD2': 78, 'Atbar_gt_floor': 0, 'alt_reading_viol': 0, 'alt_reading_applicable': 3, 'minslack': 0}
+15 {'trees': 7741, 'brute': 0, 'B_exc': 0, 'B_eq': 19, 'c343_eq': 121, 'c343_noD2': 132, 'Atbar_gt_floor': 5530, 'alt_reading_viol': 0, 'alt_reading_applicable': 3, 'minslack': 0}
+16 {'trees': 19320, 'brute': 0, 'B_exc': 0, 'B_eq': 33, 'c343_eq': 33, 'c343_noD2': 249, 'Atbar_gt_floor': 0, 'alt_reading_viol': 0, 'alt_reading_applicable': 3, 'minslack': 0}
+17 {'trees': 48629, 'brute': 0, 'B_exc': 0, 'B_eq': 52, 'c343_eq': 410, 'c343_noD2': 445, 'Atbar_gt_floor': 32725, 'alt_reading_viol': 0, 'alt_reading_applicable': 3, 'minslack': 0}
+18 {'trees': 123867, 'brute': 0, 'B_exc': 1, 'B_eq': 83, 'c343_eq': 84, 'c343_noD2': 842, 'Atbar_gt_floor': 0, 'alt_reading_viol': 0, 'alt_reading_applicable': 3, 'minslack': 0}
+19 {'trees': 317955, 'brute': 0, 'B_exc': 0, 'B_eq': 138, 'c343_eq': 1315, 'c343_noD2': 1561, 'Atbar_gt_floor': 201842, 'alt_reading_viol': 0, 'alt_reading_applicable': 3, 'minslack': 0}
+20 {'trees': 823065, 'brute': 0, 'B_exc': 0, 'B_eq': 235, 'c343_eq': 235, 'c343_noD2': 2988, 'Atbar_gt_floor': 0, 'alt_reading_viol': 0, 'alt_reading_applicable': 3, 'minslack': 0}
+FAILURES: 0
+python3 -I  20 13  311,57s user 1,52s system 98% cpu 5:17,03 total

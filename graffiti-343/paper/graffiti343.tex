@@ -1,0 +1,564 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[no-math]{fontspec}
+\setmonofont{DejaVuSansMono}[Path=fonts/, Extension=.ttf, UprightFont=*, BoldFont=*-Bold, ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique, Scale=0.82]
+\usepackage{fancyvrb}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{theoremB}{Theorem B}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\gt}{\gamma_t}
+\newcommand{\Tb}{\overline{T}}
+\newcommand{\cc}{c_2}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\Iv}[1]{[\,#1\,]}
+
+\title[Graffiti.pc Conjecture 343]{Total domination, the annihilation number of the complement, and degree-two vertices in trees: a proof of Graffiti.pc Conjecture 343}
+
+\author{Estereg (direction) and AI systems}
+\address{Repository \texttt{math-results}, directories \texttt{graffiti-343} and \nolinkurl{lean/Graffiti343}}
+\thanks{This work was produced by AI systems (Claude models, Anthropic) directed by the repository owner (Estereg). It has \emph{not} been peer reviewed. A complete Lean proof of the same conjecture was published earlier by another party; see Section~\ref{sec:prior}. See also Section~\ref{sec:limitations}.}
+
+\date{27 November 2026}
+
+\begin{document}
+
+\begin{abstract}
+Conjecture 343 of DeLaVi\~na's \emph{Written on the Wall II}, a catalogue of conjectures produced by the program Graffiti.pc, states that every tree $T$ on $n>2$ vertices with at least one vertex of degree two satisfies $\gt(T)\le A(\Tb)+\ce{c(\gen{D_2})/2}$. Here $\gt$ is the total domination number, $A(\Tb)$ is the annihilation number of the complement of $T$, and $c(\gen{D_2})$ is the number of components of the subgraph induced by the vertices of degree two. We prove the conjecture, also without the degree-two hypothesis.
+
+The main step is the bound $2\gt(T)\le n+c(\gen{D_2})$ for every tree with $n\ge3$ other than the paths $P_{4k+2}$, which satisfy it with $+1$ (Theorem~B). We give two proofs. The first combines a support bound $2\gt(T)\le n+s_2$, where $s_2$ is the number of support vertices of degree two, with $s_2\le c(\gen{D_2})$ for trees that are not paths; this route is, in substance, that of a Lean proof published earlier the same day by another party. The second is an independent induction along longest paths. The conjecture then follows from $A(G)\ge\fl{n/2}$.
+
+We also determine $A(\Tb)$ exactly for every tree on $n\ge3$ vertices: it equals $\fl{n/2}+1$ if $n$ is odd and $T$ has at least $(n-1)/2$ leaves, and $\fl{n/2}$ otherwise. In particular $A(\Tb)\le A(T)$. We discuss sharpness.
+
+The conjecture and every numbered theorem, proposition and corollary of the paper are formalized in Lean~4 with Mathlib (Theorem~B through its first proof); the formal proofs use only the standard axioms. The results were also checked exhaustively on all $3{,}222{,}181{,}086$ trees with $3\le n\le28$. This work was produced with AI systems and has been reviewed only by automated (AI) referees. We claim no priority.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\emph{Written on the Wall II} (WOWII) is DeLaVi\~na's online catalogue of conjectures produced by her program Graffiti.pc~\cite{WOWII,GraffitiPC}. Graffiti.pc derives from Fajtlowicz's program Graffiti~\cite{Faj}. Entries 342--344 form part of a batch titled ``Upper bounds on Total Domination number $\gt$ of a Tree''. They are dated 18 February 2009. In the live catalogue, fetched on 27 November 2026, all three still have status \texttt{open}. The catalogue's comment field for entry 343 holds only the date.
+
+\subsection{The statement}
+The catalogue stores each entry as JSON with an HTML statement. Entry 343 reads as follows (line breaks added, otherwise verbatim):
+\begin{Verbatim}[fontsize=\footnotesize]
+{"id": 343, "status": "open", "substatus": null, "statement": "<p><i>If T is
+a tree on n &gt; 2 vertices with degree 2 vertices,  then &gamma;<sub>t</sub>
+&le; A(<span style=\"text-decoration: overline\">T</span>)+ &lceil;half of
+number of components of &lt;D<sub>2</sub>&gt;&rceil;, where D<sub>2</sub>={v|
+deg(v) = 2}</i></p>", "comment": [], "counterexample-urls": [],
+"date-of-announcement": "Feb. 18, 2009", "heuristic": "dalmatian", "batch":
+"Upper bounds on Total Domination number γt of a Tree", "keywords": [],
+"definitions": [94, 31, 89, 117]}
+\end{Verbatim}
+Rendered:
+
+\begin{conjecture}[WOWII 343]\label{conj:343}
+\emph{If $T$ is a tree on $n>2$ vertices with degree $2$ vertices, then $\gt\le A(\Tb)+\ce{\text{half of number of components of }\gen{D_2}}$, where $D_2=\{v\mid \deg(v)=2\}$.}
+\end{conjecture}
+
+The overline on $T$ is an HTML \texttt{text-decoration} attribute. Plain-text conversion of the catalogue loses it, which yields the different statement with $A(T)$. Section~\ref{sec:prelim} shows that the two statements are closely related, because $A(\Tb)\le A(T)$ for every tree on at least three vertices. (For $T=K_2$ the complement is edgeless and $A(\Tb)=2>1=A(T)$.) Entry 343 lists catalogue definitions 94, 31, 89 and 117. We quote them from \texttt{definitions.json} with the HTML tags removed. Ellipses mark omitted parts.
+
+\begin{description}[leftmargin=1.5em]
+\item[94] ``Total domination number of G is denoted by $\gt$(G). A subset of the vertices, D$_t$, of the graph is called a total dominating set of the graph if for every vertex v of the graph is adjacent to a vertex of D$_t$. The total domination number of a graph is the size of a smallest total dominating set of the graph.''
+\item[31] ``The complement graph of a graph G is denoted by $\overline{G}$ or G$^c$. \dots\ the graph on the same vertex set such that u and v are adjacent in $\overline{G}$ if and only if they are not adjacent in G.''
+\item[89] ``Annihilation number is denoted by A(G) \dots\ let d$_1$, d$_2$, \dots, d$_n$ be the degree sequence of a graph G arranged in non-decreasing order. A(G) is the largest integer k such that the sum of the first k terms of the sequence is at most half the sum of the entire sequence (i.e.\ the size of G).''
+\item[117] ``A component of a graph is a maximal connected subgraph. We use c(G) to denote the number of components of G \dots''
+\end{description}
+The entry does not list definition 100, but it uses that definition's notation: ``Subgraph induced by S denoted by $\langle$S$\rangle$ or G[S] \dots''.
+
+\subsection{Reading}
+We read the statement as follows. $\gt=\gt(T)$. $A(\Tb)$ is the annihilation number of the complement $\Tb$. $D_2$ is the set of vertices of degree~$2$ \emph{in $T$}, since $T$ is the only graph in the hypothesis. $\gen{D_2}$ is the subgraph of $T$ induced by $D_2$. ``$\ce{\text{half of}\dots}$'' means $\ce{c(\gen{D_2})/2}$. Throughout we write
+\[
+  \cc(T)\coloneqq c(\gen{D_2(T)}).
+\]
+The hypothesis ``with degree $2$ vertices'' means $D_2\neq\emptyset$. Our second proof does not need it.
+
+\subsection{Results}
+\begin{theorem}\label{thm:main}
+Let $T$ be a tree on $n\ge 3$ vertices. Then
+\[
+  \gt(T)\;\le\;\fl{n/2}+\ce{\cc(T)/2}\;\le\;\min\{A(\Tb),A(T)\}+\ce{\cc(T)/2}.
+\]
+In particular Conjecture~\ref{conj:343} holds, with or without the hypothesis $D_2\neq\emptyset$.
+\end{theorem}
+
+Theorem~\ref{thm:main} follows from Theorem~B (Section~\ref{sec:route2}): $2\gt(T)\le n+\cc(T)$ for every tree with $n\ge3$ except the paths $P_{4k+2}$ ($k\ge1$), for which $2\gt=n+\cc+1$. The first proof of Theorem~B (Sections~\ref{sec:route1} and~\ref{sec:route2}) rests on a support bound $2\gt(T)\le n+s_2(T)$, where $s_2$ is the number of support vertices of degree~$2$, proved with a colouring by depth modulo~$4$. The second proof (Appendix~\ref{app:B}) is an induction along longest paths. The annihilation number enters only through the elementary bound $A(G)\ge\fl{n/2}$. Proposition~\ref{prop:Atbar} shows why this costs almost nothing: $A(\Tb)$ exceeds $\fl{n/2}$ by at most one.
+
+\subsection{Prior art and priority}\label{sec:prior}
+We state the timeline as far as we could establish it. All times are UTC and all dates are 27 November 2026.
+\begin{itemize}[leftmargin=1.5em]
+\item The GitHub repository \nolinkurl{levzzz5154/open-problems-lean}~\cite{levzzz} was created at 14:24:56. Its single commit \texttt{5fac952e5e} is dated 14:24:54. It contains \texttt{Graffiti343.lean}, with the theorem \texttt{Graffiti.graffiti343}, which states $\gt(T)\le A(T^{c})+\fl{(c(\gen{D_2})+1)/2}$ for trees with $n>2$, without the hypothesis $D_2\neq\emptyset$. The repository's continuous-integration run on that commit succeeded. We inspected the source and did not compile it. It contains no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or \texttt{axiom}. Its annihilation number is the largest $|D|$ over vertex sets $D$ with $\sum_{v\in D}\deg v\le|E|$, which is equivalent to Definition~89. It proves the support bound $2\gt\le n+s_2$ in full (lemma \texttt{degree\_two\_support\_budget}). Together with Lemma~\ref{lem:s2} and the known value of $\gt(P_n)$ this already implies Theorem~B; this is our deduction, not a statement made there.
+\item Our written proof of Theorem~B by induction (Appendix~\ref{app:B}) is in \nolinkurl{graffiti-343/notes/REPORT.md} of the repository \nolinkurl{Estereg/math-results}~\cite{ours}. The first commit \texttt{ca64beb} (04:45:32) already contains it, at the earlier path \nolinkurl{graffiti-343/REPORT.md}, and GitHub records the creation of the repository at 04:45:39. Our own session log records that the repository was created as public and the commit pushed at 04:45:47. That log is not independently time-stamped, and neither a commit date nor a creation time proves when content first became visible to others.
+\item Our Lean formalization of the support bound was written after its author had read the \texttt{levzzz5154} code. It is a separate implementation of the same idea, not an independent discovery.
+\end{itemize}
+We therefore claim no priority. We regard Conjecture~343 as first settled publicly, with a machine-checked proof, by~\cite{levzzz}, and the longest-path induction of Appendix~\ref{app:B} as an independent proof. Searches of GitHub, arXiv, Zenodo and the UHD pages on 27 and 28 November found no other proof of Conjecture~343. Some sources, such as Google Scholar (which refused automated queries), ResearchGate full texts and private repositories, could not be searched, and negative search results are not evidence of priority.
+
+\emph{Related published bounds.} Chellali and Haynes~\cite{CH} proved $\gt(T)\le(n+s)/2$ for every tree $T$ of order $n$ with $s$ support vertices; we take the statement and the bibliographic data from~\cite[Section~1 and reference~1]{DLPW10}, since we could not access~\cite{CH} itself. DeLaVi\~na, Larson, Pepper and Waller~\cite{DLPW10} proved $\gt(T)\le(n+|S^*|)/2$ for trees with $n\ge3$, where $S^*$ is the set of isolated vertices of the subgraph induced by the support vertices. This is catalogue entry 332, and it settles the sibling conjectures 342 and 344 in a few lines. Public Lean files for 342 and 344 exist~\cite{vjdad}. Desormeaux, Haynes and Henning~\cite{DHH} proved $\gt(T)\le A(T)+1$ for trees and characterized equality. Henning and Yeo~\cite{HY07} bound $\gt$ for graphs with minimum degree at least two in terms of paths of degree-$2$ vertices. That bound does not apply to trees. None of these results implies Theorem~\ref{thm:main} directly. The parameters $s_2$, $\cc$, $s$ and $|S^*|$ are pairwise different; for example, $K_{1,3}$ has $|S^*|=1$ and $\cc=0$, while $P_4$ has $|S^*|=0$ and $\cc=1$. The support bound (Theorem~\ref{thm:support}) strengthens the Chellali--Haynes bound; apart from~\cite{levzzz} we did not find it in the literature. The value of $\gt(P_n)$ (Lemma~\ref{lem:path}) is classical; see~\cite[Observation~3.1]{AHK}, which cites~\cite[Observation~2.9]{HYbook}. We did not find Theorem~B, or the formula of Proposition~\ref{prop:Atbar}, stated in the literature. Lemma~\ref{lem:fact1} is known: it is the lower bound of~\cite[Theorem~3.1]{PJL}, where it is shown to be attained by regular graphs; the same chapter bounds $A(G)+A(\overline G)$, but does not give Proposition~\ref{prop:Atbar}. Jiang~\cite{Jiang} resolves several of the conjectures on total domination of trees that were left open in~\cite{DLPW09}. The conjectures left open in~\cite{DLPW09} are Graffiti.pc \#347, \#349, \#350, \#367, \#370 and \#379 (\#368 is refuted there); Conjecture~343 is not among them, and the live catalogue still lists 343 as open. We read only the zbMATH summary of~\cite{Jiang}, not its full text. Our search was not exhaustive, and we did not read the monograph~\cite{HYbook}.
+
+\emph{Importance.} Conjecture~343 is a machine-generated inequality. By Proposition~\ref{prop:Atbar}, its content is essentially the inequality $\gt(T)\le\fl{n/2}+\ce{\cc/2}$. The arguments below are elementary.
+
+\section{Preliminaries}\label{sec:prelim}
+
+All graphs are finite and simple. For a graph $G$ we write $n=|V(G)|$, $\deg v=\deg_G v$, and $\gen{X}$ for the subgraph of $G$ induced by $X\subseteq V(G)$. A \emph{leaf} is a vertex of degree~$1$. A \emph{support vertex} is a vertex adjacent to a leaf. For a tree $T$ let $L(T)$ be its set of leaves, $\ell(T)=|L(T)|$, $S(T)$ its set of support vertices, $D_2(T)$ its set of vertices of degree~$2$, and
+\[
+  \cc(T)=c(\gen{D_2(T)}),\qquad s_2(T)=|S(T)\cap D_2(T)|.
+\]
+A set $D\subseteq V(G)$ is a \emph{total dominating set} (TDS) if every vertex of $G$, including every vertex of $D$, has a neighbour in $D$. A TDS exists if and only if $G$ has no isolated vertex. $\gt(G)$ is the minimum size of a TDS. $P_n$ is the path on $n$ vertices. The \emph{exceptional} trees are the paths $P_{4k+2}$ with $k\ge1$, and $\varepsilon(T)\in\{0,1\}$ is the indicator that $T$ is exceptional.
+
+\begin{lemma}\label{lem:basic}
+Let $T$ be a tree with $n\ge3$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item No support vertex is a leaf. Every support vertex lies in every TDS of $T$.
+\item Each component of $\gen{D_2(T)}$ is a path.
+\item If $T=P_n$ then $D_2=V\setminus L$ and $\cc(T)=1$.
+\item $\gt(P_n)\ge n/2$, and $\gt(P_{4k+2})\ge 2k+2$ for $k\ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If a support vertex $s$ adjacent to a leaf $l$ were itself a leaf, then $\{s,l\}$ would be a component of $T$, contradicting connectivity and $n\ge3$. A leaf has exactly one neighbour, so that neighbour must belong to every TDS.
+(b) $\gen{D_2}$ is an induced subgraph of a tree, hence acyclic, and each of its vertices has at most two neighbours in it. So it is an acyclic graph of maximum degree at most~$2$, and each of its components is a path (possibly a single vertex).
+(c) This is immediate.
+(d) Let $D$ be a TDS of $P_n=x_1\cdots x_n$. Every vertex of $P_n$ has a neighbour in $D$, and each vertex of $D$ has at most two neighbours, so $n\le 2|D|$. Now let $n=4k+2$. By the first part $|D|\ge2k+1$; suppose $|D|=2k+1$. Write $D$ as a disjoint union of $b$ maximal blocks of consecutive vertices, of sizes $m_1,\dots,m_b$. A vertex of $D$ has a neighbour in $D$, and that neighbour lies in the same block, so every $m_i\ge2$. Hence $2b\le|D|=2k+1$, that is, $b\le k$. The neighbours of a block $x_a\cdots x_{a+m-1}$ lie in $\{x_{a-1},\dots,x_{a+m}\}$, a set of at most $m+2$ vertices. Since every vertex is dominated, $n\le\sum_i(m_i+2)=|D|+2b\le 4k+1<n$, a contradiction.
+\end{proof}
+
+\subsection{The annihilation number}
+Let $\sigma_k(G)$ denote the sum of the $k$ smallest terms of the degree sequence of $G$. In Definition~89, the sum of the first $k$ terms of the non-decreasing sequence is $\sigma_k(G)$, and the order chosen among equal degrees does not matter. Half the degree sum is $|E(G)|$. Hence
+\[
+  A(G)=\max\{k\in\{0,\dots,n\}:\ \sigma_k(G)\le|E(G)|\}.
+\]
+Degrees are non-negative, so $\sigma_k$ is non-decreasing in $k$ and the set of admissible $k$ is $\{0,1,\dots,A(G)\}$.
+
+\begin{lemma}[Fact 1]\label{lem:fact1}
+For every graph $G$ on $n$ vertices, $A(G)\ge\fl{n/2}$~\cite[Theorem~3.1]{PJL}.
+\end{lemma}
+
+\begin{proof}
+Let $d_1\le\dots\le d_n$ and $k=\fl{n/2}$. For $i\le k$ we have $i<n+1-i$ and $d_i\le d_{n+1-i}$. The $2k$ indices involved are distinct. So $\sigma_k=\sum_{i\le k}d_i\le\sum_{i\le k}d_{n+1-i}\le\sum_{i>k}d_i$. Therefore $2\sigma_k\le\sum_i d_i=2|E(G)|$.
+\end{proof}
+
+No hypothesis on $G$ is used. In particular the lemma applies to $\Tb$, which is disconnected when $T$ is a star. The bound is attained. An exhaustive check of all labelled graphs with $n\le 7$ found no graph with $A(G)<\fl{n/2}$ (Section~\ref{sec:comp}).
+
+\begin{proposition}[exact value of $A(\Tb)$]\label{prop:Atbar}
+Let $T$ be a tree on $n\ge3$ vertices with $\ell$ leaves. Then
+\[
+  A(\Tb)=\fl{n/2}+\Iv{n\text{ is odd and }\ell\ge(n-1)/2},
+\]
+where $\Iv{\cdot}$ is $1$ if the condition holds and $0$ otherwise.
+\end{proposition}
+
+\begin{proof}
+The degrees of $\Tb$ are $n-1-\deg_T v$, and $|E(\Tb)|=\binom n2-(n-1)=(n-1)(n-2)/2$. The $k$ smallest degrees of $\Tb$ come from the $k$ largest degrees of $T$. The $k$ largest degrees of $T$ sum to $2(n-1)-\sigma_{n-k}(T)$. Therefore
+\[
+  \sigma_k(\Tb)=k(n-1)-2(n-1)+\sigma_{n-k}(T),
+\]
+and $\sigma_k(\Tb)\le|E(\Tb)|$ holds if and only if
+\begin{equation}\label{eq:Atb}
+  \sigma_{n-k}(T)\le \tfrac{n-1}{2}\,(n+2-2k).
+\end{equation}
+All degrees of $T$ are at least $1$, so $\sigma_j(T)\ge j$.
+
+\emph{$n=2m$ even} (so $m\ge2$). For $k=m+1$ the right side of~\eqref{eq:Atb} is $0$, while $\sigma_{m-1}(T)\ge m-1\ge1$. So $k=m+1$ is not admissible, and $A(\Tb)\le m$. Lemma~\ref{lem:fact1} gives $A(\Tb)=m$.
+
+\emph{$n=2m+1$ odd} ($m\ge1$). For $k=m+2$ the right side is negative. For $k=m+1$ it is $m$, so $k=m+1$ is admissible if and only if $\sigma_m(T)\le m$. That holds if and only if the $m$ smallest degrees all equal~$1$, that is, $\ell\ge m$. Together with Lemma~\ref{lem:fact1}, $A(\Tb)=m+\Iv{\ell\ge m}$.
+\end{proof}
+
+\begin{corollary}\label{cor:AtbAT}
+For every tree $T$ on $n\ge3$ vertices, $\fl{n/2}\le A(\Tb)\le A(T)$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:Atbar} and Lemma~\ref{lem:fact1}, it suffices to treat $n=2m+1$ with $\ell\ge m$ and to show $\sigma_{m+1}(T)\le|E(T)|=2m$. If $\ell\ge m+1$, then $\sigma_{m+1}(T)=m+1\le 2m$. If $\ell=m$, then $m\ge2$, because every tree with $n\ge2$ has at least two leaves. The $m+1$ non-leaves have degrees at least $2$ and degree sum $2(n-1)-m=3m<3(m+1)$, so the smallest of them has degree exactly~$2$. Hence $\sigma_{m+1}(T)=m+2\le 2m$.
+\end{proof}
+
+By Proposition~\ref{prop:Atbar}, Conjecture~\ref{conj:343} is equivalent to
+\[
+  \gt(T)\le\fl{n/2}+\Iv{n\text{ odd},\ \ell\ge(n-1)/2}+\ce{\cc(T)/2}.
+\]
+Except for odd $n$ with $\ell\ge(n-1)/2$, where the right side is larger by one, this is the bound $\gt\le\fl{n/2}+\ce{\cc/2}$. The source checker verified Proposition~\ref{prop:Atbar} and Corollary~\ref{cor:AtbAT} on every tree with $3\le n\le 20$ (Section~\ref{sec:comp}), but we do not rely on that check.
+
+\begin{lemma}[Fact 2]\label{lem:fact2}
+For integers $n,c\ge0$: $\fl{(n+c)/2}\le\fl{n/2}+\ce{c/2}$, and $\fl{(n+1)/2}\le\fl{n/2}+1$.
+\end{lemma}
+
+\begin{proof}
+Write $n=2a+r$ and $c=2b+t$ with $r,t\in\{0,1\}$. The left side is $a+b+\fl{(r+t)/2}$, the right side is $a+b+t$, and $\fl{(r+t)/2}\le t$. The second claim is the case $c=1$.
+\end{proof}
+
+\section{The support bound}\label{sec:route1}
+
+The argument of this section is, in substance, that of \texttt{levzzz5154}~\cite{levzzz}; see Section~\ref{sec:prior} and Remark~\ref{rem:support}.
+
+\begin{theorem}[support bound]\label{thm:support}
+Let $T$ be a tree on $n\ge3$ vertices. Then $2\gt(T)\le n+s_2(T)$.
+\end{theorem}
+
+\begin{proof}
+Let $S=S(T)$ and $H=\{s\in S:\deg s\ne2\}$, so $|S|-|H|=s_2$. By Lemma~\ref{lem:basic}(a) no vertex of $S$ is a leaf, so every $h\in H$ has $\deg h\ge3$. For each $s\in S$ choose a leaf $f(s)$ adjacent to $s$. A leaf has exactly one neighbour, so $f$ is injective. Put $R=f(H)$, so $|R|=|H|$, and $R\cap S=\emptyset$ because $R$ consists of leaves. Let $T^-=T-R$. Deleting leaves keeps a tree a tree, so $T^-$ is a tree; it contains $S\ne\emptyset$.
+
+\emph{Degrees in $T^-$.} A vertex $y\in V(T^-)$ adjacent to some $f(h)\in R$ is the unique neighbour of that leaf, so $y=h$. Hence $\deg_{T^-}h=\deg_Th-1\ge2$ for $h\in H$, and $\deg_{T^-}y=\deg_Ty$ for every other $y\in V(T^-)$.
+
+\emph{Root.} Fix $s_0\in S$. It has a neighbour $r$ in $T^-$: if $s_0\in H$, it keeps $\deg_Ts_0-1\ge2$ neighbours; if $s_0\notin H$, then $f(s_0)\notin R$ by injectivity. Root $T^-$ at $r$ and let $\delta(y)$ be the distance from $r$ to $y$ in $T^-$. Every $y\ne r$ of $T^-$ has a unique \emph{parent} in $T^-$, at depth $\delta(y)-1$, and its other neighbours in $T^-$ are its \emph{children}, at depth $\delta(y)+1$.
+
+\emph{Colouring.} Let $U=V\setminus(S\cup R)$, so $|U|=n-|S|-|R|$. Let $K=\{y:\delta(y)\bmod4\in\{0,1\}\}$, and put
+\[
+  D_A=S\cup(U\cap K),\qquad D_B=S\cup(U\setminus K).
+\]
+
+\emph{Claim: $D_A$ and $D_B$ are total dominating sets of $T$.} Let $x$ be a vertex. If $x$ has a neighbour in $S$, it is dominated by both sets. This covers every leaf of $T$ (in particular every vertex of $R$) and the root $r$, which is adjacent to $s_0$. Otherwise $x\in V(T^-)$, $x\ne r$, and $x$ is not a leaf of $T$, so $\deg_Tx\ge2$. By the degree computation, $\deg_{T^-}x\ge2$: either $x\in H$ and $\deg_{T^-}x\ge2$, or $\deg_{T^-}x=\deg_Tx\ge2$. So $x$ has a parent $a$ and at least one child $b$ in $T^-$. Neither lies in $S$, since $x$ has no neighbour in $S$, and neither lies in $R$, since both are in $T^-$. So $a,b\in U$. As $\delta(b)=\delta(a)+2$, exactly one of $a,b$ lies in $K$, and $x$ has a neighbour in $D_A$ and a neighbour in $D_B$. This proves the claim.
+
+Therefore
+\[
+  2\gt(T)\le|D_A|+|D_B|=2|S|+|U|=n+|S|-|R|=n+|S|-|H|=n+s_2.\qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:support}
+Since $s_2\le s$, Theorem~\ref{thm:support} strengthens the Chellali--Haynes bound $\gt(T)\le(n+s)/2$~\cite{CH}. The bound $2\gt\le n+s_2$, including the case $s_2=0$, is also proved in the Lean file of \texttt{levzzz5154}~\cite{levzzz} (lemma \texttt{degree\_two\_support\_budget}), where each component of $T-R$ is coloured separately. Our earlier draft rooted $T-R$ at a leaf and lost one unit when $s_2=0$. The present proof, which roots $T-R$ at a neighbour of a support vertex, was supplied by the AI referee whose report is \nolinkurl{graffiti-343/review/astra/REVIEW.md}.
+\end{remark}
+
+\begin{lemma}\label{lem:s2}
+Let $T$ be a tree with $n\ge3$. If $T$ is not a path, then $s_2(T)\le\cc(T)$. If $T$ is a path, then $s_2(T)\le2$ and $\cc(T)=1$.
+\end{lemma}
+
+\begin{proof}
+Suppose two distinct vertices $u,v\in S\cap D_2$ lie in the same component of $\gen{D_2}$. Let $P$ be the $u$--$v$ path in that component, so every vertex of $P$ has degree $2$ in $T$. Let $l_u,l_v$ be leaves adjacent to $u,v$. They are not on $P$, because vertices of $P$ have degree~$2$. Put $X=V(P)\cup\{l_u,l_v\}$. We claim $X$ is closed under adjacency. An interior vertex of $P$ has degree $2$, and both its neighbours are on $P$. The vertex $u$ has degree~$2$, and its neighbours are $l_u$ and its successor on $P$; these differ because the successor has degree~$2$. The vertex $v$ is symmetric. The only neighbour of $l_u$ is $u$, and likewise for $l_v$. Since $T$ is connected, $X=V(T)$, and $T$ is the path $l_u\,P\,l_v$.
+
+Hence, if $T$ is not a path, distinct vertices of $S\cap D_2$ lie in distinct components of $\gen{D_2}$, and $s_2\le\cc$. If $T=P_n$, only the two neighbours of the end vertices can be support vertices, so $s_2\le2$, and $\cc=1$ by Lemma~\ref{lem:basic}(c).
+\end{proof}
+
+The Lean version, \texttt{card\_supports\_degTwo\_le}, states the disjunction ``$s_2\le\cc$ or $s_2\le2$''. Its proof is the argument above.
+
+\begin{lemma}[paths]\label{lem:path}
+For $n\ge3$, $2\gt(P_n)\le n+1$ if $n\not\equiv2\pmod4$, and $2\gt(P_n)\le n+2$ if $n\equiv2\pmod4$. Together with Lemma~\ref{lem:basic}(d), $\gt(P_n)=\fl{n/2}+\ce{n/4}-\fl{n/4}$.
+\end{lemma}
+
+\begin{proof}
+Write $P_n=x_1\cdots x_n$ and $n=4q+r$ with $0\le r\le3$. The set $D_0=\{x_{4i+2},x_{4i+3}:0\le i<q\}$ has $2q$ elements and dominates $x_1,\dots,x_{4q}$: for each $i$, the vertices $x_{4i+1},x_{4i+3}$ are adjacent to $x_{4i+2}$, and $x_{4i+2},x_{4i+4}$ are adjacent to $x_{4i+3}$. Put $D=D_0$ if $r=0$; $D=D_0\cup\{x_{4q}\}$ if $r=1$ (then $q\ge1$); $D=D_0\cup\{x_{4q},x_{4q+1}\}$ if $r=2$ (then $q\ge1$); and $D=D_0\cup\{x_{4q+2},x_{4q+3}\}$ if $r=3$. In each case the added vertices dominate $x_{4q+1},\dots,x_n$ (for $r=2$: $x_{4q+1}$ by $x_{4q}$ and $x_{4q+2}$ by $x_{4q+1}$), so $D$ is a TDS. Its size is $2q$, $2q+1$, $2q+2$, $2q+2$, so $2|D|$ is $n$, $n+1$, $n+2$, $n+1$ respectively. The exact value follows by comparing with the lower bounds $\gt\ge n/2$ and $\gt(P_{4k+2})\ge2k+2$.
+\end{proof}
+
+\section{Theorem B and the proof of Conjecture 343}\label{sec:route2}
+
+\begin{theoremB}
+Let $T$ be a tree on $n\ge3$ vertices. Then
+\[
+  2\gt(T)\le n+\cc(T)+\varepsilon(T),
+\]
+where $\varepsilon(T)=1$ if $T=P_{4k+2}$ for some $k\ge1$, and $\varepsilon(T)=0$ otherwise. In particular, $2\gt(T)\le n+\cc(T)$ for every tree other than these paths.
+\end{theoremB}
+
+\begin{proof}[First proof]
+If $T$ is not a path, Theorem~\ref{thm:support} and Lemma~\ref{lem:s2} give $2\gt\le n+s_2\le n+\cc$. If $T=P_n$, then $\cc=1$ by Lemma~\ref{lem:basic}(c), and Lemma~\ref{lem:path} gives $2\gt\le n+1+\varepsilon(T)$.
+\end{proof}
+
+A second, independent proof, by induction along longest paths, is given in Appendix~\ref{app:B}. It was found before we saw~\cite{levzzz}. The exception is necessary: for $T=P_{4k+2}$, Lemma~\ref{lem:basic}(c),(d) give $\cc=1$ and $2\gt\ge4k+4=n+\cc+1$.
+
+\begin{corollary}[Corollary C]\label{cor:C}
+For every tree $T$ on $n\ge3$ vertices,
+\[
+  \gt(T)\le\fl{n/2}+\ce{\cc(T)/2}\le\min\{A(\Tb),A(T)\}+\ce{\cc(T)/2}.
+\]
+\end{corollary}
+
+\begin{proof}
+If $T$ is not exceptional, Theorem~B and Lemma~\ref{lem:fact2} give $\gt\le\fl{(n+\cc)/2}\le\fl{n/2}+\ce{\cc/2}$. If $T=P_{4k+2}$, then $\cc=1$ and Theorem~B gives $\gt\le 2k+2=n/2+1=\fl{n/2}+\ce{\cc/2}$. Finally apply Lemma~\ref{lem:fact1} to $\Tb$ and to $T$, or use Corollary~\ref{cor:AtbAT}.
+\end{proof}
+
+Corollary~\ref{cor:C} is Theorem~\ref{thm:main}. It proves Conjecture~\ref{conj:343} in the literal form with $A(\Tb)$, in the form with $A(T)$, and without the hypothesis $D_2\ne\emptyset$.
+
+\begin{remark}[the hypothesis $D_2\ne\emptyset$]\label{rem:compare}
+Neither proof uses the hypothesis $D_2\ne\emptyset$ of Conjecture~\ref{conj:343}. If $D_2=\emptyset$, then $\cc=0$, $T$ is not a path, and Theorem~B reads $\gt(T)\le n/2$.
+\end{remark}
+
+\section{Sharpness and equality}\label{sec:sharp}
+
+\begin{proposition}\label{prop:sharp}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $k\ge1$, $P_{4k+2}$ attains equality in Conjecture~\ref{conj:343}: $\gt=2k+2=A(\Tb)+\ce{\cc/2}$. It also attains $2\gt=n+\cc+1$ in Theorem~B.
+\item For every $m\ge3$, $P_{2m+1}$ attains equality in Conjecture~\ref{conj:343}: $\gt=m+1=A(\Tb)+\ce{\cc/2}$.
+\item The ceiling cannot be replaced by the floor: for $P_6$, $\gt=4>3=A(\Tb)+\fl{\cc/2}$.
+\item Let $n$ be even, $T\ne P_{4k+2}$ and $D_2\ne\emptyset$. Then equality holds in Conjecture~\ref{conj:343} if and only if $2\gt(T)=n+\cc(T)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By Proposition~\ref{prop:Atbar}, $A(\Tb)=2k+1$. Also $\cc=1$, and $\gt=2k+2$ as noted after Theorem~B.
+(b) We have $\ell=2<m$, so $A(\Tb)=m$ by Proposition~\ref{prop:Atbar}, and $\cc=1$. Lemma~\ref{lem:basic}(d) gives $\gt\ge\ce{(2m+1)/2}=m+1$, and Corollary~\ref{cor:C} gives $\gt\le m+1$.
+(c) This is (a) with $k=1$.
+(d) Here $A(\Tb)=n/2$. By Theorem~B, $\gt\le\fl{(n+\cc)/2}=n/2+\fl{\cc/2}$. Equality $\gt=n/2+\ce{\cc/2}$ therefore forces $\cc$ to be even and $2\gt=n+\cc$. Conversely, if $2\gt=n+\cc$ with $n$ even, then $\cc$ is even and $\gt=n/2+\cc/2$.
+\end{proof}
+
+Equality $2\gt=n+\cc$ in Theorem~B is common. A small example is the spider with legs of lengths $3,3,2$: here $n=9$, $\cc=3$, $\gt=6$, and $A(\Tb)=4$, so it also attains equality in Conjecture~\ref{conj:343}. We checked this example by exhaustive search. The counts in Table~\ref{tab:counts} agree with Proposition~\ref{prop:sharp}(d). For every even $n$ with $4\le n\le20$ (per-order values in the log), the number of equality cases in Conjecture~\ref{conj:343} equals the number of $P_{4k+2}$ plus the number of trees with $2\gt=n+\cc$. The only exception is $n=4$, where $K_{1,3}$ has $2\gt=n+\cc$ but $D_2=\emptyset$. We have not characterized equality in Theorem~B.
+
+\section{Computational verification}\label{sec:comp}
+
+None of the proofs above depends on computation. The checks below are consistency checks of the statements and proofs.
+
+\emph{Main check.} The checker \nolinkurl{graffiti-343/computations/check343.py} was written from the catalogue definitions alone and shares no code with the other scripts. It generates trees by leaf augmentation and keeps one tree per isomorphism class, using a centre-rooted canonical form of Aho--Hopcroft--Ullman type. The number of trees of each order matches OEIS A000055~\cite{OEIS}. For $n\le8$ the generated set equals the set of isomorphism classes of all labelled trees, obtained from Pr\"ufer sequences. The checker computes $\gt$ by a four-state tree dynamic program and compares it with exhaustive subset search for all $2{,}286$ trees with $n\le13$. It computes $\cc$ by union--find, and it computes $A(T)$ and $A(\Tb)$ from Definition~89 using an explicitly constructed complement. For every tree with $3\le n\le20$, $1{,}346{,}022$ in total, it checks the following, by assertions or, for Conjecture~\ref{conj:343}, by a failure counter that must end at zero:
+Lemma~\ref{lem:fact1} for $\Tb$; Proposition~\ref{prop:Atbar}; Corollary~\ref{cor:AtbAT}; $\cc=|D_2|-|E(\gen{D_2})|$; Theorem~B, with the violators of $2\gt\le n+\cc$ being exactly the paths $P_{4k+2}$, each with $2\gt=n+2$; Corollary~\ref{cor:C}; Conjecture~\ref{conj:343} with and without $D_2\ne\emptyset$; Theorem~\ref{thm:support} in the form $2\gt\le n+s_2$; and Lemma~\ref{lem:s2}. It found no failures. The run took 5~min~17~s; its log is \nolinkurl{computations/logs/check343_n20.log}.
+
+\emph{Second independent check, $n\le28$.} The C++ program \nolinkurl{graffiti-343/review/astra/census.cpp} was written by the AI referee of \nolinkurl{graffiti-343/review/astra/} without using the other programs. It generates each unlabelled tree once by centroid decomposition, as a multiset of rooted subtrees, and checks the count of every order against OEIS A000055. It computes $\gt$ by a leaf-to-root greedy rule (if a vertex is not yet dominated, select its parent), which is optimal by an exchange argument and is compared with exhaustive search for $n\le13$. It computes $A(\Tb)$ from the degree histogram and the edge count of $\Tb$. For every tree with $3\le n\le28$, $3{,}222{,}181{,}086$ in total, it checks Conjecture~\ref{conj:343} without the hypothesis $D_2\ne\emptyset$, Theorem~B with the violators of $2\gt\le n+\cc$ being exactly the paths $P_{4k+2}$, Proposition~\ref{prop:Atbar} and Corollary~\ref{cor:AtbAT}; it aborts on the first failure. It found none. The violators were the six paths of orders $6,10,\dots,26$. The run takes about 11 minutes on one core; its log is \nolinkurl{review/astra/census.log}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & trees & brute-forced & $P_{4k+2}$ & $2\gt=n+\cc$ & equality in 343 & $D_2=\emptyset$\\
+\midrule
+3--13 & 2{,}286 & 2{,}286 & 2 & 29 & 64 & 107\\
+14 & 3{,}159 & --- & 1 & 12 & 13 & 78\\
+15 & 7{,}741 & --- & 0 & 19 & 121 & 132\\
+16 & 19{,}320 & --- & 0 & 33 & 33 & 249\\
+17 & 48{,}629 & --- & 0 & 52 & 410 & 445\\
+18 & 123{,}867 & --- & 1 & 83 & 84 & 842\\
+19 & 317{,}955 & --- & 0 & 138 & 1{,}315 & 1{,}561\\
+20 & 823{,}065 & --- & 0 & 235 & 235 & 2{,}988\\
+\bottomrule
+\end{tabular}
+\caption{All trees with $3\le n\le20$. The column ``equality in 343'' counts trees with $D_2\ne\emptyset$ and $\gt=A(\Tb)+\ce{\cc/2}$. ``Brute-forced'' counts the trees whose $\gt$ was also computed by exhaustive search.}
+\label{tab:counts}
+\end{table}
+
+\emph{Earlier checks.} An earlier referee wrote independent C code (\nolinkurl{graffiti-343/review/referee-1/ref3.c}). It used Beyer--Hedetniemi level sequences, with rooted and free counts checked against OEIS A000081 and A000055, and its own tree dynamic program. It checked Theorem~B, Corollary~\ref{cor:C}, both forms of Conjecture~\ref{conj:343}, $\fl{n/2}\le A(\Tb)\le A(T)$, and $\fl{n/2}\le A(T)$ for every tree with $3\le n\le22$; at $n=22$ there are $5{,}623{,}756$ trees. It found no failures, and its equality counts agree with Table~\ref{tab:counts}. At $n=22$ it found $664$ trees with $2\gt=n+\cc$ and $665$ equality cases in Conjecture~\ref{conj:343}, consistent with Proposition~\ref{prop:sharp}(d). A separate script, \nolinkurl{graffiti-343/computations/check_proofB.py}, tests the numerical consequences of the case analysis of Appendix~\ref{app:B} on every tree with $3\le n\le17$. For the case it selects, it checks that some case applies, that $T'$ is a tree (with $n'\ge3$, except that $P_5$ and $P_6$ are handled directly), that $\gt(T)\le\gt(T')+k$, and the stated bound on the change in $\cc$. When $T'$ is exceptional it checks the resulting value of $\cc(T)$, not the asserted shape of $T$. It does not construct the lifted total dominating sets. In Case~3A it tries every longest path, but not every admissible choice of sibling. It found no failures. This is supporting evidence, not a verification of the written argument. Finally, Lemma~\ref{lem:fact1} was checked on all $2^{\binom n2}$ labelled graphs with $1\le n\le7$ (\nolinkurl{review/referee-1/annih_all_graphs.c}) with no failure.
+
+\section{Machine verification in Lean}\label{sec:lean}
+
+The directory \nolinkurl{lean/Graffiti343/} of~\cite{ours} contains a formalization in Lean~4 with Mathlib of the conjecture and of every numbered theorem, proposition and corollary of this paper, and of the lemmas they use, with the exceptions listed at the end of this section. Theorem~B is formalized through its first proof; the longest-path induction of Appendix~\ref{app:B} is not formalized. The project builds with Lean \texttt{v4.35.0} and Mathlib at tag \texttt{v4.35.0} (revision \texttt{56a00585}); the root module \texttt{Graffiti343.lean} imports every file except the four audit files. Outside comments, the sources contain no \texttt{sorry}, \texttt{admit}, \texttt{axiom} declaration, \texttt{native\_decide}, \texttt{implemented\_by}, \texttt{unsafe}, \texttt{opaque} or \texttt{@[extern]}; the script \nolinkurl{scripts/check_lean_hygiene.sh} checks this (through \nolinkurl{scripts/lean_forbidden.py}, which strips comments and strings) and then runs every audit file and rejects any axiom other than the three standard ones.
+
+\subsection*{Definitions}
+Each definition follows the catalogue (file \texttt{Defs.lean}).
+\begin{itemize}[leftmargin=1.5em]\raggedright
+\item \texttt{IsTotalDominating G D := ∀ v, ∃ w ∈ D, G.Adj v w} (Def.~94): every vertex, including every vertex of $D$, has a neighbour in $D$.
+\item \texttt{totalDominationNumber G := sInf \{k | ∃ D, IsTotalDominating G D ∧ D.card = k\}}. This is the size of a smallest TDS. The infimum is $0$ when no TDS exists, which never happens for trees with $n\ge2$; the value is then attained.
+\item \texttt{degreeSeq G} is the multiset of degrees sorted by \texttt{≤}, one entry per vertex. \texttt{annihilationNumber G} is \texttt{Nat.findGreatest (fun k => 2 * ((degreeSeq G).take k).sum ≤ (degreeSeq G).sum) n}, the largest $k\le n$ whose prefix sum is at most half the total. This is Definition~89 read literally. The lemma \texttt{sum\_degreeSeq} proves that the total equals $2|E|$.
+\item \texttt{degTwo G} is the set of vertices of degree~$2$ in \texttt{G}. \texttt{numCompDegTwo G} is the number of connected components of \texttt{G.induce (degTwo G)}, computed with \texttt{Nat.card} (Defs.~100 and~117); it is $0$ when $D_2=\emptyset$.
+\item The complement is Mathlib's \texttt{Tᶜ}, on the same vertex type. A tree is \texttt{T.IsTree} for a simple graph on a \texttt{Fintype} \texttt{V}, with $n$ equal to \texttt{Fintype.card V}.
+\item ``$T$ is a path'' is encoded as \texttt{∀ v, T.degree v ≤ 2}. The theorem \texttt{forall\_degree\_le\_two\_iff\_iso\_pathGraph} proves that, for a tree with $n\ge2$, this holds if and only if $T$ is isomorphic to Mathlib's \texttt{pathGraph n}. The exceptional indicator is \texttt{epsilon T := if n \% 4 = 2 ∧ ∀ v, T.degree v ≤ 2 then 1 else 0}.
+\end{itemize}
+
+\subsection*{The conjecture}
+The output of \texttt{\#check} is reproduced below, with line breaks adjusted.
+\begin{Verbatim}[fontsize=\footnotesize]
+@graffiti_343 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (T : SimpleGraph V) [inst_2 : DecidableRel T.Adj],
+  T.IsTree → 2 < Fintype.card V → (degTwo T).Nonempty →
+    totalDominationNumber T ≤ annihilationNumber Tᶜ + ⌈↑(numCompDegTwo T) / 2⌉₊
+@graffiti_343_general : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (T : SimpleGraph V) [inst_2 : DecidableRel T.Adj],
+  T.IsTree → 2 < Fintype.card V →
+    totalDominationNumber T ≤ annihilationNumber Tᶜ + ⌈↑(numCompDegTwo T) / 2⌉₊
+\end{Verbatim}
+The first is the literal catalogue statement; the second drops the hypothesis $D_2\ne\emptyset$. The ceiling is taken in $\mathbb Q$, and \texttt{natCeil\_half} proves $\ce{c/2}=\fl{(c+1)/2}$.
+
+\subsection*{Correspondence with the paper}
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Paper & Lean theorem (file)\\
+\midrule
+Lemma~\ref{lem:fact1} & \texttt{half\_card\_le\_annihilationNumber} (\texttt{Annihilation})\\
+Proposition~\ref{prop:Atbar} & \texttt{annihilationNumber\_compl\_tree} (\texttt{Complement})\\
+Corollary~\ref{cor:AtbAT} & \texttt{half\_le\_compl\_le\_tree} (\texttt{Complement})\\
+Lemma~\ref{lem:basic}(d) & \texttt{card\_le\_twice\_totalDominationNumber}, \texttt{path\_lower},\\
+ & \quad\texttt{exceptional\_path\_lower} (\texttt{PathLower})\\
+Theorem~\ref{thm:support} & \texttt{support\_bound\_sharp} (\texttt{TheoremB})\\
+Lemma~\ref{lem:s2} & \texttt{card\_supports\_degTwo\_le\_or\_path} (\texttt{TheoremB});\\ & \quad the clause $\cc(P_n)=1$ is in \texttt{Sharp}\\
+Lemma~\ref{lem:path}, upper bounds & \texttt{two\_mul\_totalDominationNumber\_le\_path} (\texttt{TheoremB})\\
+Theorem~B & \texttt{theorem\_B}, \texttt{theorem\_B\_of\_not\_exceptional} (\texttt{TheoremB})\\
+Corollary~\ref{cor:C}, Theorem~\ref{thm:main} & \texttt{corollary\_C}, \texttt{corollary\_C\_compl\_nat}, \texttt{corollary\_C\_self\_nat},\\
+ & \quad\texttt{graffiti\_343\_general}, \texttt{graffiti\_343\_general\_self} (\texttt{CorollaryC})\\
+Conjecture~\ref{conj:343} & \texttt{graffiti\_343} (\texttt{Main})\\
+Lemma~\ref{lem:basic}(c),(d), Lemma~\ref{lem:path} & \texttt{numCompDegTwo\_eq\_one\_of\_path}, \texttt{totalDominationNumber\_of\_path},\\
+ & \quad\texttt{two\_mul\_totalDominationNumber\_of\_exceptional} (\texttt{Sharp})\\
+Proposition~\ref{prop:sharp} & \texttt{sharp\_a}, \texttt{sharp\_b}, \texttt{sharp\_c}, \texttt{sharp\_d}, \texttt{sharp\_d'} (\texttt{Sharp})\\
+\bottomrule
+\end{tabular}
+\end{center}
+The main statements read, with implicit and instance binders omitted and $n=$\,\texttt{Fintype.card V}:
+\begin{Verbatim}[fontsize=\footnotesize]
+annihilationNumber_compl_tree : T.IsTree → 2 < n →
+  annihilationNumber Tᶜ = n / 2 + (if n % 2 = 1 ∧ (n - 1) / 2 ≤
+    (univ.filter fun v => T.degree v = 1).card then 1 else 0)
+half_le_compl_le_tree : T.IsTree → 2 < n →
+  n / 2 ≤ annihilationNumber Tᶜ ∧ annihilationNumber Tᶜ ≤ annihilationNumber T
+support_bound_sharp : T.IsTree → 2 < n →
+  2 * totalDominationNumber T ≤ n + (supports T ∩ degTwo T).card
+theorem_B : T.IsTree → 2 < n →
+  2 * totalDominationNumber T ≤ n + numCompDegTwo T + epsilon T
+corollary_C : T.IsTree → 2 < n →
+  totalDominationNumber T ≤ n / 2 + (numCompDegTwo T + 1) / 2
+\end{Verbatim}
+Here \texttt{supports T} is the set of vertices adjacent to a vertex of degree~$1$. The Lean proof of \texttt{support\_bound\_sharp} roots $T$ itself, rather than $T-R$, at a neighbour $r\ne f(s_0)$ of a support vertex $s_0$; since the vertices of $R$ are leaves other than $r$, the depths in $T$ and in $T-R$ agree on $T-R$, so this is the argument of Theorem~\ref{thm:support}. An earlier file, \texttt{Domination.lean}, proves the weaker bound with the extra $+1$ when $s_2=0$; it is kept because \texttt{graffiti\_343} (\texttt{Main.lean}) was formalized first through it.
+
+\subsection*{Axioms}
+{\raggedright The commands \nolinkurl{lake env lean Graffiti343/Audit.lean}, \texttt{AuditComplement.lean}, \texttt{AuditB.lean} and \texttt{AuditSharp.lean} print \texttt{\#print axioms} for every theorem in the table above. Each one reports\par}
+\begin{Verbatim}[fontsize=\footnotesize]
+'...' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{Verbatim}
+These are the three standard axioms of Lean's classical mathematics and of Mathlib. The audit files also contain sanity checks. $P_3$ satisfies the hypotheses of \texttt{graffiti\_343}, and the star $K_{1,3}$, which has $D_2=\emptyset$, satisfies those of \texttt{graffiti\_343\_general}, so neither theorem is vacuous. \texttt{\#eval} gives $A(P_5)=3$, $A(\overline{P_5})=3$, $A(\overline{P_6})=3$, $\varepsilon(P_6)=\varepsilon(P_{10})=1$ and $\varepsilon(P_8)=\varepsilon(K_{1,5})=0$, all matching hand computation.
+
+\subsection*{Not formalized}
+\begin{itemize}[leftmargin=1.5em]
+\item The induction of Appendix~\ref{app:B}, which is a second proof of a statement that is formalized.
+\item Lemma~\ref{lem:basic}(b), and the second sentence of Lemma~\ref{lem:basic}(a) (support vertices lie in every TDS), which no formal proof needs. The first sentence of~(a) is \texttt{degree\_ne\_one\_of\_adj\_leaf} (\texttt{Tree}).
+\item Lemma~\ref{lem:fact2}, which is used inside proofs and discharged there by \texttt{omega}.
+\end{itemize}
+
+\section{Use of AI, review status and limitations}\label{sec:limitations}
+
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Use of AI.} The mathematics, the Lean code, the programs and this text were produced by AI systems, directed by the repository owner (Estereg), who chose the problem, ran the systems and decided what to publish. The systems were Claude models (Anthropic), used for the original proof, the formalization and the writing, and a GPT model (OpenAI), used as an independent referee.
+\item \emph{Review status.} All review is automated. The reports are in \nolinkurl{graffiti-343/review/}:
+(i) \nolinkurl{referee-1/} (a Claude model) refereed the original report \nolinkurl{notes/REPORT.md};
+(ii) \nolinkurl{verification-1/} (a Claude model) re-derived that report, checked it exhaustively for $n\le20$, and produced the first formalization;
+(iii) \nolinkurl{astra/} (an OpenAI GPT model) refereed a draft of this paper and found the gap in the case $s_2=0$ of the support bound, repaired here (Remark~\ref{rem:support});
+(iv) \nolinkurl{opus-referee/} (a Claude model with no access to the earlier discussion) refereed the revised paper and the Lean statements; it found no mathematical error and several descriptive errors, which are corrected in this version.
+In addition, \nolinkurl{opus/} contains the formalization author's own audit of Appendix~\ref{app:B}; it is not an independent review. The models are recorded by the coordinating agent in \nolinkurl{graffiti-343/review/README.md}; the reports themselves do not identify them. No human mathematician has checked this work, and it has not been peer reviewed.
+\item \emph{What the formalization guarantees.} The Lean proofs remove the need to trust the written proofs of the formalized statements, provided the definitions of Section~\ref{sec:lean} encode the catalogue faithfully. We argued this in Section~\ref{sec:lean}, and an AI referee checked it independently, but this step cannot itself be machine-checked. The longest-path induction (Appendix~\ref{app:B}) is not formalized.
+\item \emph{Priority.} We claim none; see Section~\ref{sec:prior}.
+\item \emph{Reading of the statement.} We take $D_2$ to be the set of vertices of degree~$2$ in $T$. Under the unnatural alternative reading, with $D_2$ taken in $\Tb$, the hypothesis applies only to trees with a vertex of degree $n-3$: there are $0$, $2$ and $2$ of them for $n=3,4,5$, and $3$ for each $n\ge6$. (In that reading the checker takes $\gen{D_2}$ with the adjacency of $T$.) The checkers of Section~\ref{sec:comp} found no counterexample to that reading for $n\le20$. We did not prove it.
+\item \emph{Literature.} The search for earlier occurrences of Theorems~\ref{thm:support} and~B and of Proposition~\ref{prop:Atbar} was not exhaustive (Section~\ref{sec:prior}). Any of them may be known. We quote the Chellali--Haynes bound second-hand from~\cite{DLPW10}, because we could not access~\cite{CH}. The theorems of~\cite{DHH}, \cite{HY07} and~\cite{Jiang} are cited only as context, and nothing here depends on them.
+\end{itemize}
+
+\appendix
+
+\section{Proof of Theorem B}\label{app:B}
+
+We use induction on $n$. Throughout, ``$D$ is a TDS'' means that every vertex has a neighbour in $D$. Recall from Lemma~\ref{lem:basic}(a) that support vertices lie in every TDS. All trees $T'$ below arise from $T$ by deleting leaves or pendant paths, so they are trees, and $n'<n$. Let $d$ be the diameter of $T$. Since $n\ge3$ and $T$ is connected, $d\ge2$.
+
+\emph{$d=2$.} $T=K_{1,n-1}$ and $\gt=2$. If $n=3$, then $\cc=1$ and $4\le4$. If $n\ge4$, then $4\le n\le n+\cc$.
+
+\emph{$d=3$.} $T$ is a double star. Its two centres form a TDS, so $\gt=2$, and $2\gt=4\le n\le n+\cc$ because $n\ge4$.
+
+From now on $d\ge4$, so $n\ge5$. Each reduction below produces a tree $T'$ on $n'\ge3$ vertices (in Case~3A-i the cases $n'\le2$ are treated directly) and an integer $k$ with $\gt(T)\le\gt(T')+k$. Put $\cc'=\cc(T')$ and
+\[
+ \mathrm{gain}=(n+\cc(T))-(n'+\cc').
+\]
+By the induction hypothesis $2\gt(T')\le n'+\cc'+\varepsilon(T')$, hence
+\begin{equation}\label{eq:star}
+  2\gt(T)\le n+\cc(T)-\mathrm{gain}+2k+\varepsilon(T').\tag{$\ast$}
+\end{equation}
+If $T'$ is not exceptional, it therefore suffices to show $\mathrm{gain}\ge2k$. When $T'$ is exceptional, we write $T'=x_1x_2\cdots x_{4j+2}$ with $j\ge1$ and use the bound $\gt(T')\le 2j+2$ given by the induction hypothesis. We repeatedly use two facts: deleting a whole component of $\gen{D_2}$ lowers the component count by exactly one, and adding a vertex adjacent to a vertex already in $D_2$ does not raise it.
+
+\subsection*{Case 1: some vertex $s$ has two leaf neighbours $x,x'$}
+Since $d\ge4$, $\deg s\ge3$. Let $T'=T-x$, so $n'=n-1\ge4$. In $T'$, $s$ is still a support vertex (of $x'$), so $s$ lies in every TDS $D'$ of $T'$. Then $D'$ is also a TDS of $T$, since $x$ is dominated by $s$. So $k=0$. Only the degree of $s$ changes, to $\deg_T s-1\ge2$. Since $x\notin D_2$, we have $D_2(T')\in\{D_2(T),\,D_2(T)\cup\{s\}\}$, so $\cc'\le\cc(T)+1$ and $\mathrm{gain}\ge0=2k$.
+\emph{$T'$ exceptional.} Since $n'\ge4$, $j\ge1$. The vertex $s$ is a degree-$2$ vertex of $T'$ adjacent to the leaf $x'$, so we may label $s=x_2$. Then $T$ is $T'$ with an extra leaf at $x_2$. We get $D_2(T)=\{x_3,\dots,x_{4j+1}\}\neq\emptyset$, $\cc(T)=1$, $n=4j+3$, and $\gt(T)\le\gt(T')\le2j+2$. So $2\gt(T)\le4j+4=n+\cc(T)$.
+
+\medskip
+\emph{From now on every support vertex has exactly one leaf neighbour.} Take a longest path $v_0v_1\cdots v_d$ and root $T$ at $v_d$. The words \emph{child}, \emph{parent}, \emph{top of a pendant $P_2$} and \emph{top of a pendant $P_3$} below always refer to the rooting at the last vertex of the longest path under consideration. For a vertex $y$ with parent $p$, we call $y$ the \emph{top of a pendant $P_2$} if $\deg y=2$ and the child of $y$ is a leaf. We call $y$ the \emph{top of a pendant $P_3$} if $\deg y=2$ and the child of $y$ is the top of a pendant $P_2$. Because the path is longest, the subtree below $v_i$ has height exactly $i$ for $i<d$. Indeed, a vertex at depth greater than $i$ below $v_i$ would give a path longer than $d$. So all children of $v_1$ are leaves. There is exactly one, so $\deg v_1=2$. Every child of $v_2$ has a subtree of height at most $1$. It is therefore either a leaf, or a vertex all of whose children are leaves, in which case it has exactly one child and is the top of a pendant $P_2$. At most one child of $v_2$ is a leaf.
+
+\subsection*{Case 2: for some longest path, $v_2$ has two children that are tops of pendant $P_2$'s}
+The vertex $v_1$ is always one such child, since $\deg v_1=2$ and its child $v_0$ is a leaf. So $v_2$ has a second one, $u_1$, with leaf child $u_0$. Let $T'=T-\{u_0,u_1\}$, so $n'=n-2\ge5$. Let $D'$ be a minimum TDS of $T'$. Since $v_0$ is a leaf of $T'$, $v_1\in D'$. Suppose $v_2\notin D'$. The vertex $v_1$ needs a neighbour in $D'$, so $v_0\in D'$. Replace $v_0$ by $v_2$. The only vertex dominated by $v_0$ is $v_1$, which $v_2$ now dominates, and $v_2$ is dominated by $v_1$. So we may assume $v_2\in D'$. Then $D'\cup\{u_1\}$ is a TDS of $T$: $u_0$ is dominated by $u_1$, and $u_1$ by $v_2$. So $k=1$.
+The vertex $v_2$ has neighbours $v_1,u_1,v_3$, so $\deg_Tv_2\ge3$, and $\{u_1\}$ is a component of $\gen{D_2(T)}$. In $T'$ only the degree of $v_2$ changes. So $D_2(T')$ is $D_2(T)\setminus\{u_1\}$, with $v_2$ added if $\deg_Tv_2=3$. If $v_2$ is added, it is adjacent to $v_1\in D_2(T')$. Hence $\cc'\le\cc(T)-1$ and $\mathrm{gain}\ge3\ge2k+\varepsilon(T')$. Now~\eqref{eq:star} gives $2\gt(T)\le n+\cc(T)$, whether or not $T'$ is exceptional.
+
+\subsection*{Case 3B: Case 2 applies to no longest path, and for some longest path $v_2$ has a leaf child $w$}
+Fix that path. The children of $v_2$ are tops of pendant $P_2$'s or leaves. There is at most one leaf, $w$, and at most one top of a pendant $P_2$, namely $v_1$, since Case~2 does not apply. So the children are exactly $v_1$ and $w$, and $\deg v_2=3$. Let $T'=T-\{v_0,v_1\}$. It contains $w,v_2,v_3,v_4$, so $n'\ge4$. The vertex $v_2$ is a support vertex of $T'$ (of $w$), so it lies in every TDS $D'$ of $T'$, and $D'\cup\{v_1\}$ is a TDS of $T$. So $k=1$. The neighbours of $v_1$ in $T$ have degrees $1$ and $3$, so $\{v_1\}$ is a component of $\gen{D_2(T)}$. Also $\deg_{T'}v_2=2$, so $D_2(T')=(D_2(T)\setminus\{v_1\})\cup\{v_2\}$. Hence $\cc'\le\cc(T)$ and $\mathrm{gain}\ge2=2k$.
+\emph{$T'$ exceptional.} $T'$ contains $w,v_2,v_3,v_4$, so $j\ge1$. Since $w$ is a leaf of $T'$, we may label $w=x_1$ and $v_2=x_2$. Then $D_2(T)=\{v_1\}\cup\{x_3,\dots,x_{4j+1}\}$, so $\cc(T)=2$, $n=4j+4$ and $\gt(T)\le2j+3$. Hence $2\gt(T)\le4j+6=n+\cc(T)$.
+
+\subsection*{Case 3A: none of Cases 1, 2, 3B applies, for any longest path}
+For every longest path, $v_2$ has no leaf child and no second child that is the top of a pendant $P_2$. So $\deg v_1=\deg v_2=2$ for \emph{every} longest path. Fix one longest path. A child $c\ne v_2$ of $v_3$ has a subtree of height $h\le2$.
+\begin{itemize}[leftmargin=1.5em]
+\item If $h=0$, then $c$ is a leaf.
+\item If $h=1$, then $c$ has exactly one child, which is a leaf, so $c$ is the top of a pendant $P_2$.
+\item If $h=2$, take a leaf $c_0$ at depth $2$ below $c$, and let $c_1$ be its parent. Then $c_0c_1c\,v_3v_4\cdots v_d$ is a longest path. It ends at the same vertex $v_d$, so the rooting is unchanged, and applying the statement above to that path gives $\deg c_1=\deg c=2$. So $c$ is the top of a pendant $P_3$.
+\end{itemize}
+
+\subsubsection*{3A-i: $\deg v_3=2$}
+Let $T'=T-\{v_0,v_1,v_2,v_3\}$. It contains $v_4$, and $n'=n-4$.
+If $n'=1$, then $T=P_5$. The set $\{v_1,v_2,v_3\}$ is a TDS, so $2\gt\le6=5+1$.
+If $n'=2$, then $T'$ is connected, so $T'$ is an edge $v_4y$. The tree $T$ has $n=6$ vertices and contains the five edges $v_0v_1,v_1v_2,v_2v_3,v_3v_4,v_4y$, so these are all its edges and $T=P_6$, which is exceptional. The set $\{v_1,v_2,v_3,v_4\}$ is a TDS, so $2\gt\le8=6+1+1$.
+Now let $n'\ge3$. For any TDS $D'$ of $T'$, the set $D'\cup\{v_1,v_2\}$ is a TDS of $T$: $v_0$ and $v_2$ are dominated by $v_1$, and $v_1$ and $v_3$ by $v_2$. So $k=2$. Let $K$ be the component of $\gen{D_2(T)}$ that contains $v_1,v_2,v_3$. By Lemma~\ref{lem:basic}(b), $K$ is a path. Since $v_0\notin D_2$, the vertex $v_1$ is an end of $K$. We consider the degree of $v_4$. It is not $1$: then $v_4$ would be a leaf adjacent to $v_3$, so $n'=1$.
+\begin{itemize}[leftmargin=1.5em]
+\item $\deg_Tv_4=2$. Then $v_4\in K$, $v_4$ is a leaf of $T'$, and $D_2(T')=D_2(T)\setminus\{v_1,v_2,v_3,v_4\}$. What remains of $K$ is the part of the path $K$ beyond $v_4$, which is connected or empty. So $\cc'\le\cc(T)$.
+\item $\deg_Tv_4=3$. Then $K=\{v_1,v_2,v_3\}$ disappears and $v_4$ enters $D_2$, so $\cc'\le\cc(T)-1+1$.
+\item $\deg_Tv_4\ge4$. Then $\cc'=\cc(T)-1$.
+\end{itemize}
+In each sub-case $\mathrm{gain}\ge4=2k$.
+\emph{$T'$ exceptional.} Here $\gt(T)\le2j+4$ and $n=4j+6$. If $v_4$ is an end of $T'$, then $T=P_{4(j+1)+2}$ is exceptional and $2\gt(T)\le4j+8=n+\cc(T)+\varepsilon(T)$. Otherwise $v_4=x_i$ with $2\le i\le4j+1$ and $\deg_Tv_4=3$. The components of $\gen{D_2(T)}$ are $\{v_1,v_2,v_3\}$, $\{x_2,\dots,x_{i-1}\}$ (if $i\ge3$) and $\{x_{i+1},\dots,x_{4j+1}\}$ (if $i\le4j$). The last two cannot both be empty, because that would need $i=2$ and $i=4j+1$. So $\cc(T)\ge2$ and $2\gt(T)\le4j+8\le n+\cc(T)$.
+
+\subsubsection*{3A-ii: $\deg v_3\ge3$}
+Then $\{v_1,v_2\}$ is a component of $\gen{D_2(T)}$. The vertex $v_3$ has a child $c\ne v_2$, which by the classification above is a leaf ($\alpha$), the top of a pendant $P_3$ ($\beta$), or the top of a pendant $P_2$ ($\gamma$).
+
+($\alpha$) \emph{$c=w$ is a leaf.} Let $T'=T-\{v_0,w\}$. It contains $v_1,\dots,v_4$, so $n'\ge4$. In $T'$, $v_1$ is a leaf and $v_2$ is its support vertex, with $\deg_{T'}v_2=2$. Let $D'$ be a minimum TDS of $T'$, so $v_2\in D'$. Suppose $v_3\notin D'$. The vertex $v_2$ needs a neighbour in $D'$, so $v_1\in D'$. Replace $v_1$ by $v_3$. The only vertex dominated by $v_1$ is $v_2$, which $v_3$ now dominates, and $v_3$ is dominated by $v_2$. So we may assume $v_3\in D'$. Then $D'\cup\{v_1\}$ is a TDS of $T$: $v_0$ and $v_2$ are dominated by $v_1$, $v_1$ by $v_2$, and $w$ by $v_3$. So $k=1$. In $T'$ only the degrees of $v_1$ (now $1$) and $v_3$ (now $\deg_Tv_3-1\ge2$) change. So $D_2(T')$ is $D_2(T)\setminus\{v_1\}$, with $v_3$ added if $\deg_Tv_3=3$. The component $\{v_1,v_2\}$ shrinks to $\{v_2\}$, and $v_3$ is adjacent to $v_2$. Hence $\cc'\le\cc(T)$ and $\mathrm{gain}\ge2=2k$.
+\emph{$T'$ exceptional.} $T'$ contains $v_1,\dots,v_4$, so $j\ge1$. We may label $v_1=x_1$, $v_2=x_2$, $v_3=x_3$; then $\deg_{T'}v_3=2$, so $\deg_Tv_3=3$. The tree $T$ is the path $v_0x_1\cdots x_{4j+2}$ with the leaf $w$ attached at $x_3$. So $D_2(T)=\{x_1,x_2\}\cup\{x_4,\dots,x_{4j+1}\}$, $\cc(T)=2$, $n=4j+4$ and $\gt(T)\le2j+3$. Hence $2\gt(T)\le4j+6=n+\cc(T)$.
+
+($\beta$) \emph{$c=u_2$ is the top of a pendant $P_3$ $u_2u_1u_0$.} Let $T'=T-\{u_0,u_1,u_2\}$, so $n'\ge5$. For any TDS $D'$ of $T'$, the set $D'\cup\{u_1,u_2\}$ is a TDS of $T$, so $k=2$. The set $\{u_1,u_2\}$ is a component of $\gen{D_2(T)}$, because $\deg u_0=1$ and $\deg v_3\ge3$. So $D_2(T')$ is $D_2(T)\setminus\{u_1,u_2\}$, with $v_3$ added if $\deg_Tv_3=3$, and $v_3$ is adjacent to $v_2\in D_2(T')$. Hence $\cc'\le\cc(T)-1$ and $\mathrm{gain}\ge4=2k$.
+\emph{$T'$ exceptional.} We may label $v_0=x_1$, $v_1=x_2$, $v_2=x_3$, $v_3=x_4$; then $\deg_Tv_3=3$, and $j\ge1$. The components of $\gen{D_2(T)}$ are $\{u_1,u_2\}$, $\{x_2,x_3\}$ and $\{x_5,\dots,x_{4j+1}\}$, all non-empty. So $\cc(T)=3$, $n=4j+5$ and $\gt(T)\le2j+4$. Hence $2\gt(T)\le4j+8=n+\cc(T)$.
+
+($\gamma$) \emph{$c=u_1$ is the top of a pendant $P_2$ $u_1u_0$.} Let $T'=T-\{v_0,v_1,v_2\}$, so $n'\ge4$. For any TDS $D'$ of $T'$, the set $D'\cup\{v_1,v_2\}$ is a TDS of $T$, so $k=2$. The set $D_2(T')$ is $D_2(T)\setminus\{v_1,v_2\}$, with $v_3$ added if $\deg_Tv_3=3$, and $v_3$ is adjacent to $u_1\in D_2(T')$. Since $\{v_1,v_2\}$ was a whole component, $\cc'\le\cc(T)-1$ and $\mathrm{gain}\ge4=2k$.
+\emph{$T'$ exceptional.} We may label $u_0=x_1$, $u_1=x_2$, $v_3=x_3$; then $\deg_Tv_3=3$, and $j\ge1$. The components of $\gen{D_2(T)}$ are $\{v_1,v_2\}$, $\{x_2\}$ and $\{x_4,\dots,x_{4j+1}\}$, all non-empty. So $\cc(T)=3$, $n=4j+5$ and $\gt(T)\le2j+4$. Hence $2\gt(T)\le4j+8=n+\cc(T)$.
+
+\subsection*{Exhaustiveness}
+If Case~1 fails, then either some longest path satisfies the condition of Case~2, or some longest path satisfies the condition of Case~3B, or neither, which is Case~3A. Case~3A splits by $\deg v_3$, and Case~3A-ii by the type of $c$, which the classification shows is exhaustive. A path with $d\ge4$ always falls into Case~3A-i. In every case except 3A-i with $T=P_{4j+6}$ (or $T=P_6$), we proved $2\gt(T)\le n+\cc(T)$. In those exceptional cases we proved $2\gt(T)\le n+\cc(T)+1$. This completes the proof of Theorem~B. \qed
+
+\begin{thebibliography}{99}
+
+\bibitem{CH}
+M.~Chellali and T.~W.~Haynes, \emph{Total and paired-domination numbers of a tree}, AKCE Int. J. Graphs Comb. \textbf{1} (2004), no.~2, 69--75.
+
+\bibitem{DHH}
+W.~J.~Desormeaux, T.~W.~Haynes and M.~A.~Henning, \emph{Relating the annihilation number and the total domination number of a tree}, Discrete Appl. Math. \textbf{161} (2013), 349--354.
+
+\bibitem{GraffitiPC}
+E.~DeLaVi\~na, \emph{Graffiti.pc: a variant of Graffiti}, in: Graphs and Discovery, DIMACS Ser. Discrete Math. Theoret. Comput. Sci. \textbf{69}, Amer. Math. Soc., 2005, 71--79.
+
+\bibitem{WOWII}
+E.~DeLaVi\~na, \emph{Written on the Wall II (Conjectures of Graffiti.pc)}, online catalogue, \url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/}. Data files \nolinkurl{files/conjectures.json}, \texttt{definitions.json} and \texttt{comments.json} were fetched on 27 November 2026.
+
+\bibitem{DLPW10}
+E.~DeLaVi\~na, C.~E.~Larson, R.~Pepper and B.~Waller, \emph{On total domination and support vertices of a tree}, AKCE Int. J. Graphs Comb. \textbf{7} (2010), no.~1; zbMATH 1223.05219. Open version: \url{https://math1um.github.io/Research/r08.pdf}.
+
+\bibitem{Faj}
+S.~Fajtlowicz, \emph{On conjectures of Graffiti}, Discrete Math. \textbf{72} (1988), 113--118.
+
+\bibitem{HY07}
+M.~A.~Henning and A.~Yeo, \emph{A new upper bound on the total domination number of a graph}, Electron. J. Combin. \textbf{14} (2007), \#R65.
+
+\bibitem{HYbook}
+M.~A.~Henning and A.~Yeo, \emph{Total Domination in Graphs}, Springer Monographs in Mathematics, Springer, New York, 2013.
+
+\bibitem{AHK}
+S.~Alikhani, D.~Fatehi and C.~M.~Mynhardt, \emph{On $k$-total dominating graphs}, Australas. J. Combin. \textbf{73} (2019), no.~2, 313--333.
+
+\bibitem{Jiang}
+H.~Jiang, \emph{Some conjectures of Graffiti.pc on the total domination number of a tree}, Util. Math. \textbf{99} (2016), 33--42; zbMATH 1345.05072.
+
+\bibitem{DLPW09}
+E.~DeLaVi\~na, C.~E.~Larson, R.~Pepper and B.~Waller, \emph{Graffiti.pc on the total domination number of a tree}, Congr. Numer. \textbf{195} (2009), 5--18; zbMATH 1213.05136.
+
+\bibitem{PJL}
+G.~Porto, D.~A.~Jaume and M.~P.~Lartigue, \emph{Cotas do tipo Nordhaus--Gaddum para o n\'umero de aniquila\c{c}\~ao}, chapter~1 of \emph{Pesquisa como Princ\'ipio Educativo: O que podemos aprender com a Pesquisa em Matem\'atica?}, Atena Editora, 2021, doi:10.22533/at.ed.0772128041.
+
+\bibitem{levzzz}
+\texttt{levzzz5154}, \emph{open-problems-lean}, GitHub repository, file \texttt{Graffiti343.lean}, commit \texttt{5fac952e5e}, 27 November 2026, 14:24 UTC, \url{https://github.com/levzzz5154/open-problems-lean}.
+
+\bibitem{ours}
+Estereg (direction) and AI systems, \emph{math-results}, GitHub repository, directories \texttt{graffiti-343} and \nolinkurl{lean/Graffiti343}, \url{https://github.com/Estereg/math-results}.
+
+\bibitem{OEIS}
+OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, sequences A000055 and A000081, \url{https://oeis.org}.
+
+\bibitem{vjdad}
+\texttt{vjdad4m}, \emph{maths}, GitHub repository, files \nolinkurl{graffiti-342/Proof342.lean} and \nolinkurl{graffiti-344/Proof344.lean}, 25 November 2026, \url{https://github.com/vjdad4m/maths}.
+
+\end{thebibliography}
+
+\end{document}

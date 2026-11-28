@@ -1,0 +1,11 @@
+⚠ [1231/1333] Replayed Graffiti343.Defs
+warning: Graffiti343/Defs.lean: imports `Mathlib.Combinatorics.SimpleGraph.Acyclic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Graffiti343/Defs.lean: imports `Mathlib.Combinatorics.SimpleGraph.DegreeSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Graffiti343/Defs.lean: imports `Mathlib.Data.Multiset.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1327/1333] Replayed Graffiti343.Main
+warning: Graffiti343/Main.lean: imports `Mathlib.Data.Rat.Floor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1329/1333] Replayed Graffiti343.PathLower
+warning: Graffiti343/PathLower.lean: imports `Mathlib.Combinatorics.SimpleGraph.Hasse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1332/1333] Built Graffiti343 (842ms)
+Build completed successfully (1333 jobs).
+EXIT 0

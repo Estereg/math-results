@@ -3,23 +3,20 @@
 # depends on an axiom other than propext, Classical.choice, Quot.sound.
 set -euo pipefail
 cd "$(dirname "$0")/../lean"
-bad=$(grep -rnwE --include='*.lean' --exclude-dir=.lake \
-      'sorry|admit|native_decide|implemented_by|unsafe' . | grep -vE '^\./[^:]+:[0-9]+:\s*(--|/-)' || true)
-# the word may legitimately occur inside comments/docstrings; list and fail only on code lines
-if [ -n "$bad" ]; then
-  echo "Forbidden token candidates (inspect):"; echo "$bad"
-  code=$(echo "$bad" | grep -vE 'no `?sorry|No `?sorry|without|not use|NOT|forbid|never' || true)
-  if [ -n "$code" ]; then echo "FAIL: forbidden construct in Lean code"; exit 1; fi
-fi
-if grep -rnE --include='*.lean' --exclude-dir=.lake '^\s*axiom\s' .; then
-  echo "FAIL: axiom declaration"; exit 1; fi
+# forbidden constructs outside comments and strings (sorry, admit, native_decide,
+# implemented_by, unsafe, opaque, @[extern], axiom declarations)
+python3 -I ../scripts/lean_forbidden.py . || { echo "FAIL: forbidden construct in Lean code"; exit 1; }
 status=0
 for f in $(grep -rlE --include='*.lean' --exclude-dir=.lake '^#print axioms' . | sort); do
   out=$(lake env lean "$f" 2>&1) || { echo "$out"; echo "FAIL: $f does not compile"; status=1; continue; }
   if echo "$out" | grep -q 'sorryAx'; then echo "$out"; echo "FAIL: sorryAx in $f"; status=1; fi
-  extra=$(echo "$out" | grep 'depends on axioms' | sed 's/.*depends on axioms: \[//; s/\]//' | tr ',' '\n' \
-          | sed 's/ //g' | sort -u | grep -vE '^(propext|Classical\.choice|Quot\.sound)$' || true)
+  # Lean wraps long `#print axioms` lines, so join the output before parsing it
+  flat=$(echo "$out" | tr '\n' ' ' | tr -s ' ')
+  lists=$(echo "$flat" | grep -oE "depends on axioms: \[[^]]*\]" || true)
+  extra=$(echo "$lists" | sed 's/.*depends on axioms: \[//; s/\]//' | tr ',' '\n' \
+          | sed 's/ //g' | grep -v '^$' | sort -u | grep -vE '^(propext|Classical\.choice|Quot\.sound)$' || true)
   if [ -n "$extra" ]; then echo "FAIL: unexpected axioms in $f: $extra"; status=1; fi
-  echo "ok  $f ($(echo "$out" | grep -c 'depends on axioms\|does not depend on any axioms') theorems audited)"
+  n=$(echo "$flat" | grep -oE "depends on axioms: \[|does not depend on any axioms" | wc -l)
+  echo "ok  $f ($n theorems audited)"
 done
 exit $status
