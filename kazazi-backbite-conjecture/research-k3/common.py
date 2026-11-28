@@ -4,19 +4,17 @@ Certificates are read ONLY through proof/verify.py's restricted unpickler (refus
 World format (as in proof/verify.py): (kinds, Xp, E, NE); kinds[i] in {'v','s'} for the items of X in X order,
 Xp = tuple of (item, dir), E / NE = sets of pairs (i<j) of points.
 """
-import os, sys, gzip, glob
+import os, sys, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROOF = os.path.join(HERE, '..', 'proof')
 sys.path.insert(0, PROOF)
-import verify  # noqa: E402  (only for verify.Restricted; verify imports nothing from the prover)
+from verify import load_pickle  # noqa: E402  (verify imports nothing from the prover)
 
 
 def load_class(ci, ore=False):
     d = 'certs_ore' if ore else 'certs'
-    fn = os.path.join(PROOF, d, 'class_%02d.pkl.gz' % ci)
-    with gzip.open(fn, 'rb') as f:
-        cls, store = verify.Restricted(f).load()
+    cls, store = load_pickle(os.path.join(PROOF, d, 'class_%02d.pkl.gz' % ci))
     return cls, store
 
 

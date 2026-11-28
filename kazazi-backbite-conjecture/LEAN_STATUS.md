@@ -87,7 +87,7 @@ How this matches §3:
 | `KLCerts/K00 … K83.lean` (generated, 14 MB) | one file per class: 4071 kernel-checked theorems `v_i : Valid x_i` (3304 shape worlds and 767 split-off sub-derivations), and `ok : Valid (toWorld (gworld d))` via the naming tree | — |
 | `Theorem.lean` | `keyLemma : KeyLemma` and `kazazi_conjecture_7_8` | 43 |
 | `Audit.lean` | `#check` and `#print axioms` | — |
-| `tools/translate.py` | untrusted translator from the author's certificates to Lean terms | 620 |
+| `tools/translate.py` | untrusted translator from the author's certificates to Lean terms | 652 |
 
 About 4000 lines of hand-written Lean, plus 14 MB of generated certificate terms.
 
@@ -346,7 +346,7 @@ scripts/lean_forbidden.py lean` passes; it covers the new files.
 ### How to rebuild
 
 ```
-cd math-results/lean
+cd lean    # from the repository root
 export PATH=$HOME/.elan/bin:$PATH
 # (optional) regenerate the Ore certificate terms
 (cd ../kazazi-backbite-conjecture/referee && python3 -I convert_certs.py ../proof/certs_ore certs_json_ore)
@@ -359,7 +359,7 @@ lake env lean Kazazi/AuditOre.lean
 
 `Kazazi.lean` (the root of `lake build Kazazi`) does not import the Ore files, so the Dirac build
 does not need the Ore certificates. Build the Ore form with `lake build Kazazi.Ore.Theorem`.
-Every command above was run as `flock /tmp/mr-lake.lock systemd-run --user --scope -q -p
+Every command above was run as `flock <lockfile> systemd-run --user --scope -q -p
 MemoryMax=7G -p MemorySwapMax=0 <cmd>`.
 
 ### Sizes and build times
@@ -571,7 +571,7 @@ matched by at least one shape world.
 ### How to rebuild
 
 ```
-cd math-results/lean
+cd lean    # from the repository root
 export PATH=$HOME/.elan/bin:$PATH
 R=../kazazi-backbite-conjecture/research-k3
 python3 -I Kazazi/tools/translate_l3.py thmA $R/tables/KL_piece_chains.txt Kazazi/L3/ClassesA.lean
@@ -588,7 +588,7 @@ lake build Kazazi.L3.Theorem
 lake env lean Kazazi/AuditL3.lean
 ```
 
-Every Lean command was run as `flock /tmp/mr-lake.lock systemd-run --user --scope -q -p
+Every Lean command was run as `flock <lockfile> systemd-run --user --scope -q -p
 MemoryMax=7G -p MemorySwapMax=0 <cmd>`. `Kazazi.lean` (the root of `lake build Kazazi`) does not
 import the new files.
 
@@ -625,7 +625,7 @@ files changed, and all five were rebuilt.
 ## How to rebuild
 
 ```
-cd math-results/lean
+cd lean    # from the repository root
 export PATH=$HOME/.elan/bin:$PATH
 # (optional) regenerate the certificate terms; needs referee/certs_json (see above)
 python3 -I Kazazi/tools/translate.py --classes ../kazazi-backbite-conjecture/referee/certs_json Kazazi/KLCerts

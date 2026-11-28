@@ -1,8 +1,8 @@
 # Second hostile review of the computer-assisted proof of Kazazi's Conjecture 7.8
 
 Reviewed object: `../proof/PROOF.md` (sections 1–6, plus 9.2), `../proof/certs/` (Dirac certificates),
-`/home/estereg/Descargas/frankl-research/hunt/kazazi/agentA/certs_ore/` (Ore certificates; **not** in
-this repository), and the code behind the reduction (`../proof/gen_lemmas.py`, `prover.py`).
+`certs_ore/` in the author's working directory (Ore certificates; **not** in
+this repository when reviewed; since copied to `../proof/certs_ore/`), and the code behind the reduction (`../proof/gen_lemmas.py`, `prover.py`).
 I read `../referee/REPORT.md` only after I had done items (a)–(d) below.
 Date: 2026-11-27. Produced by an AI reviewer (Claude). No human has checked this review.
 
@@ -39,7 +39,7 @@ tectonic, 12 pages).
 | `checker_ore.py` | The first referee's `checker.py` with one change: the split rule is replaced by Lemma 1′ (Ore). | `certs_ore/`: **all nodes accepted**, 3304 roots, 2051 splits, 91 768 cases, 581 295 moves. These counts match `verify.py --ore` exactly. Negative control: it **rejects** the Dirac certificates, which use c = c′. |
 | `../referee/checker.py` re-run | The first referee's checker on the current `certs/`. | All 88 968 nodes accepted, as reported before. `verify.py --roots` also passes: 3304/3304. |
 | `transposition_test.py` | Replays, move by move, the human proof of the adjacent-transposition lemma (PROOF.md §6) on random Dirac graphs, 6 ≤ n ≤ 14. | 3 × 4000 trials, all five cases of the proof occur, every move is a legal backbite. |
-| sharpness runs (`../../../frankl-research/hunt/kazazi/bb -a`) | R(G) for all connected graphs with small minimum degree. | See Part 2. |
+| sharpness runs (`bb -a`, in the author's working directory, not published) | R(G) for all connected graphs with small minimum degree. | See Part 2. |
 
 ---
 
@@ -337,7 +337,7 @@ Theorem R together give the Key Lemma.
 
 ## 1d. Statement fidelity
 
-I read Kazazi's text (`frankl-research/hunt/kazazi/paper/p.txt`, arXiv:2610.05068v1, §1 and
+I read Kazazi's text (a text extraction in the author's working directory, not published; arXiv:2610.05068v1, §1 and
 Conjecture 7.8). A backbite on w₁⋯w_n "chooses an endpoint, say w₁, and an index k ≥ 3 with
 {w₁, w_k} ∈ E(G), adds the edge {w₁, w_k}, and deletes {w_{k−1}, w_k}". Also, "a Hamiltonian path
 and its reversal are the same vertex of R(G)". Conjecture 7.8: "minimum degree at least n/2 … R(G)
@@ -354,7 +354,7 @@ and the same hypothesis (δ ≥ n/2, i.e. δ ≥ ⌈n/2⌉). The rotation fact F
 
 1. **Missing Ore files.** `certs_ore/`, `prove_all_ore.py`, `ore_mode.py`, `ore_tests.py`,
    `directed_test.py`, `gen.py` and `oreprop.c` are cited in PROOF.md §7–§10 but exist only in
-   `frankl-research/hunt/kazazi/agentA/`. The Ore theorem and test T3's `directed_test.py` cannot
+   the author's working directory (not published; since copied into `../proof/`). The Ore theorem and test T3's `directed_test.py` cannot
    be reproduced from `math-results`. Recommendation: copy `certs_ore/` (and the scripts) into
    `proof/`.
 2. **Unsafe certificate format.** Certificates are pickles. `verify.py` unpickles them with the

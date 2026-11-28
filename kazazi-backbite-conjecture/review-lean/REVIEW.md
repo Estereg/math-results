@@ -258,7 +258,7 @@ and its computational part is checked with `decide +kernel`.
 
 ```
 cd math-results/lean && export PATH=$HOME/.elan/bin:$PATH
-L="flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0"
+L="flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0"
 $L lake env lean Kazazi/Audit.lean
 $L lake env lean ../kazazi-backbite-conjecture/review-lean/Restate.lean
 $L lake build Kazazi --no-build

@@ -6,11 +6,27 @@ No `sorry`, no custom axioms; every theorem named below depends only on `propext
 **Frankl's conjecture is not proved here.** It remains open. The results below are equivalences between
 open statements, conditional statements, and a weighted bound with constant (3 − √5)/2 < 1/2.
 
-Paper: [`paper/weighted-union-closed.pdf`](paper/weighted-union-closed.pdf) (LaTeX source alongside).
-Independent reviews: [`review-2/`](review-2/REVIEW.md) (all results), [`review-3/`](review-3/REVIEW.md)
-(Poonen, real kernel, any ground type).
+> **Use of AI and review status (note added 2026-11-28).**
+> - **Who produced the work.** The mathematics, the Lean code and the text were produced by AI systems
+>   (Claude models, Anthropic), directed by the repository owner.
+> - **Review.** Every result was refereed by at least one AI agent that did not produce it (the list
+>   below). No human mathematician has checked any of it, and nothing here has been peer reviewed.
+> - **What Lean does and does not guarantee.** Lean's kernel has checked the proofs. Whether the Lean
+>   statements say what the paper says was checked by AI referees only.
 
-The package contains three groups of results:
+Paper: [`paper/weighted-union-closed.pdf`](paper/weighted-union-closed.pdf) (LaTeX source alongside).
+Independent AI reviews:
+- [`REFEREE.md`](REFEREE.md) (2026-11-26): Result 2, the (3 − √5)/2 bound;
+- [`review-2/`](review-2/REVIEW.md) (2026-11-28, Claude Opus): all results, the Lean fidelity and the paper;
+- [`review-3/`](review-3/REVIEW.md) (2026-11-28, Claude Opus): the F2 formalizations (Poonen, real
+  kernel, any ground type) and the paper;
+- [`review-4/`](review-4/REVIEW.md) (2026-11-28, Claude Opus): the F8 formalizations (group 4 below) and
+  the paper;
+- a read of the written proof in `notes/` by a fresh Claude Fable agent (`notes/README.md`).
+
+Reviews dated before 28 November 2026 cite the paper at `papers/frankl/`; it is now at `paper/`.
+
+The package contains four groups of results:
 
 1. **FranklA–F, FranklLP, FranklDual, FranklKernel, FranklKernelR, FranklStatement**: Frankl's
    conjecture is equivalent to its monotone-weighted form (natural-number and real weights), to a
@@ -284,6 +300,7 @@ unknown, so this is a conditional theorem.
 
 ## Build and audit
 
+    cd lean                 # from the repository root
     export PATH="$HOME/.elan/bin:$PATH"
     lake exe cache get      # once, ~6 GB
     lake build                # default targets: every library except Kazazi
@@ -297,7 +314,7 @@ unknown, so this is a conditional theorem.
     lake env lean AuditK.lean      # FranklK: axioms and statements of the two final theorems
     lake env lean Referee1.lean    # axioms of the final and intermediate theorems, definitions
     lake env lean Referee2.lean    # non-vacuity, concrete instances, limits of the method
-    lake env lean AuditV.lean      # every headline theorem of all three groups (VERIFICATION.md)
+    lake env lean AuditV.lean      # every headline theorem of groups 1–3 (VERIFICATION.md)
     lake env lean AuditF2.lean     # FranklKernelR, FranklC1Any, FranklPoonen (VERIFICATION.md, F2)
     lake env lean AuditF8.lean     # FranklTransfer, FranklRemarks, FranklSmall, FranklEquidist (F8)
 

@@ -2,6 +2,8 @@
 
 Date: 2026-11-27. Object: `REPORT.md`, Part A (Theorems 1 and 2 and the Corollary), which claims a proof of the positive-semidefiniteness (PSD) hypothesis in J. Liu, *Improving the Lower Bound for the Union-closed Sets Conjecture via Conditionally IID Coupling*, arXiv:2306.08824v1, Section V-A.
 
+> **Use of AI and review status (note added 2026-11-28).** This verification report was produced by an AI system (a Claude model, Anthropic), directed by the repository owner, like everything in this folder. The work has been reviewed only by AI referee agents (`referee/`, `review-2/`). No human mathematician has checked it, and it has not been peer reviewed. See [`README.md`](README.md).
+
 ## Verdict
 
 1. **The PSD hypothesis is true. It is now proved in Lean 4 + Mathlib with no `sorry`, no `native_decide` and no added axioms.** `Liu.psd_hypothesis : Liu.PSDHypothesis` depends only on `propext`, `Classical.choice` and `Quot.sound`. The Lean statement `Liu.PSDHypothesis` covers finitely supported signed measures (details in Section 4). **Since 2026-11-28 the statement for arbitrary finite signed Borel measures on `[0,1]` is also proved in Lean:** `Liu.psd_hypothesis_measure : Liu.PSDHypothesisMeasure`, with the same three axioms (Section 7). **Also since 2026-11-28, REPORT.md's Theorem 1 (the paper's Theorem A) is proved in Lean in full for finite signed Borel measures:** the coercivity constant 49/100, strict positivity, and the exact zero set (Section 8). **REPORT.md's Theorem 2 (every finite section of Liu's `[O_mn]_{m,n≥3}` is positive definite, printed as Theorem C in the paper) and the paper's divergence proposition are also proved in Lean,** with `O_mn` defined as the Taylor coefficients of the integrand of (78) and `t₀` as the real root of `t³ − t² + t + 1` (Section 9).
@@ -157,9 +159,9 @@ All files are in `lean/`, library `Liu`, Lean v4.35.0, Mathlib v4.35.0, about 14
 | `Liu/Defs.lean` | the statement (Section 1.4) |
 | `Liu/Series.lean` | `G(t) = Σ t^{k+2}/((k+2)(k+1))` on `[0,1]` (including `t = 1`); the expansion `φ((1−a)(1−b)) = α(b) − a(1−b)log(2−b) + Σ_k A_k(b) a^{k+2}` |
 | `Liu/Coeff.lean` | the recursion `tc` for the coefficients of `(1−b)^{k+1}(2−b)^{−k}`; the weighted-ℓ² inequalities `‖(2−b)s‖ ≥ (2−r)‖s‖` and `‖(1−b)s‖ ≤ κ‖(2−b)s‖` (`ρ = r² = 49/25`, `κ = 12/17`), proved on finite sections by completing squares; the decay `|tc k n| ≤ 9κᵏ(5/7)ⁿ`; `HasSum` identities; `|W_{m+2,n+2}| ≤ 2κᵐ(5/7)ⁿ`. No complex analysis. |
-| `Liu/HeadData.lean` | kernel-checked (`decide +kernel`, Boolean checkers): `LiuHead.Nmn` satisfies the recurrence of `2^{m+n−1}t⁽ᵐ⁾_n` on `m ≤ 39`, `n ≤ 39` |
+| `Liu/HeadData.lean` | kernel-checked (`decide +kernel`, Boolean checkers): `Nmn` (root namespace, module `LiuHead`) satisfies the recurrence of `2^{m+n−1}t⁽ᵐ⁾_n` on `m ≤ 39`, `n ≤ 39` |
 | `Liu/Head.lean` | `schur` (Schur complement); **`elim_psd`**: success of LiuHead's fraction-free elimination on a square symmetric integer matrix implies its quadratic form is ≥ 0 |
-| `Liu/HeadPSD.lean` | `Nmn_eq_tc`; `B_eq` (LiuHead's integer matrix entries are `c_m c_n((1/2)D_m δ + W_mn)`); **`head_psd`**, from `LiuHead.head_pd` and `head_symm` |
+| `Liu/HeadPSD.lean` | `Nmn_eq_tc`; `B_eq` (LiuHead's integer matrix entries are `c_m c_n((1/2)D_m δ + W_mn)`); **`head_psd`**, from `head_pd` and `head_symm` (root namespace, module `LiuHead`) |
 | `Liu/Tail.lean` | **`section_psd`**: every section `N ≥ 38` of `(D_m δ_mn + W_mn)_{m,n≥2}` is PSD (head plus row/column absorption); **`inf_form_nonneg`**: the infinite form is ≥ 0 for every bounded `v` (limit of sections) |
 | `Liu/Main.lean` | `kernel_identity`, `negForm_split`, `gram_ge`, `phi_part`, `R_shift`, `psd_x`, **`negForm_nonneg`**, **`psd_hypothesis`**, `Phi_segment`, **`lemma11_l1`** |
 | `Liu/Audit.lean` | `#print` and `#check` of the statement, `#print axioms`, and the head-matrix hash |
@@ -232,11 +234,11 @@ A grep of `lean/Liu/`, `lean/Liu.lean` and `lean/LiuHead.lean` finds no `sorry`,
 
 ### 4.5 Build note (deviation from the task's resource instruction)
 
-*Superseded on 2026-11-28.* `verify/build_lean.sh` now runs every Lean process as `flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 lake env lean …`. That caps resident memory, not address space, so the `ulimit -v`, `-j1` and `--tstack` workarounds below are no longer used. The original note follows.
+*Superseded on 2026-11-28.* `verify/build_lean.sh` then ran every Lean process as `lake env lean …` under a global lock (`flock`) and `systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`. (This wrapper is now optional, through `LEAN_WRAP`; see `README.md`.) That caps resident memory, not address space, so the `ulimit -v`, `-j1` and `--tstack` workarounds below are no longer used. The original note follows.
 
 - **The 7 GB cap is too low.** Under `ulimit -v 7000000`, Lean fails with "failed to read file …/Mathlib/…/ToInt.ir", because Mathlib's `.olean`/`.ir` files cannot be mapped in 7 GB of virtual address space. I therefore used `ulimit -v 8000000`. This is virtual address space; resident memory stays far lower.
 - **Thread stack:** `--tstack=262144` was needed, because the default stack reservation fails under the cap.
-- **No `lake build`:** it cannot create threads under the cap, and the shared lakefile (not mine to edit) passes no `-j1`. So `verify/build_lean.sh` runs the same per-module `lean -o` compile that lake runs, one process at a time under `flock /tmp/mr-lake.lock`. A clean rebuild of `LiuHead` plus all `Liu` modules plus the audit takes about 100 s.
+- **No `lake build`:** it cannot create threads under the cap, and the shared lakefile (not mine to edit) passes no `-j1`. So `verify/build_lean.sh` runs the same per-module `lean -o` compile that lake runs, one process at a time under a global lock (`flock`). A clean rebuild of `LiuHead` plus all `Liu` modules plus the audit takes about 100 s.
 
 ## 5. The two issues the earlier referee raised about Liu's paper
 
@@ -267,7 +269,7 @@ cd liu-psd-hypothesis/verify
 python3 -I exact_checks.py                       # ~2 s, stdlib only      -> exact_checks.out
 PY=/path/to/python-with-mpmath
 $PY -I numeric_checks.py                          # ~10 min, mpmath 1.3    -> numeric_checks.out
-./build_lean.sh                                   # minutes (shared lock)  -> lean_audit.out, lean_audit_measure.out,
+OUT=. ./build_lean.sh                             # minutes                -> lean_audit.out, lean_audit_measure.out,
                                                   #   lean_audit_coercive.out, lean_audit_theoremB.out,
                                                   #   lean_audit_repair.out (added 2026-11-28)
 python3 -I check_frankl7.py                       # <1 s, stdlib only      -> check_frankl7.out (added 2026-11-28)
@@ -448,7 +450,7 @@ fun P Q u => (1 - u).toNNReal • P + u.toNNReal • Q
 
 - The items in Section 4.4 other than items 1 and 2 were open when this section was written. *Updated 2026-11-28:* REPORT.md Theorem 2 (the paper's Theorem C) is formalized in Section 9, and the paper's repair proposition, in corrected form, in Section 10. Liu's Theorems 12 and 13 remain open. (Item 2, the constant 49/100 and strictness, is Section 8.)
 - Lean has no lemma saying that `negFormM μp μm` depends only on the signed measure `μp − μm`. The theorem does not need it, because it quantifies over every pair.
-- `liu-psd-hypothesis/paper/liu-psd.tex` was updated on 2026-11-28 (Section 8). The top-level `README.md` still says that the general-measure case is not formalized; it was not edited.
+- `liu-psd-hypothesis/paper/liu-psd.tex` was updated on 2026-11-28 (Section 8). The top-level `README.md` still says that the general-measure case is not formalized; it was not edited. *Superseded: the top-level `README.md` now states that the general-measure case is formalized.*
 - *Updated 2026-11-28:* the working-tree `lakefile.toml` now lists `LiuHead` and `Liu` among its default targets, so a plain `lake build` builds both. (When this section was first written, the default targets omitted `Liu`.) `verify/build_lean.sh` builds the library module by module.
 
 ## 8. Coercivity in Lean (added 2026-11-28)
@@ -457,7 +459,7 @@ This section formalizes REPORT.md's Theorem 1, which is the paper's Theorem A, f
 
 ### 8.1 Which theorem, and is it true as stated
 
-- **Numbering.** The 49/100 coercivity bound is **Theorem 1** in REPORT.md and **Theorem A** (`thm:main`) in `liu-psd-hypothesis/paper/liu-psd.tex`. REPORT.md's **Theorem 2** and the paper's **Theorem B** are the different statement that every finite section of Liu's `[O_mn]_{m,n≥3}` is positive definite. A brief that calls the coercivity bound "Theorem 2" has the numbering wrong. This section formalizes the coercivity bound. Theorem 2 / Theorem B is still not formalized.
+- **Numbering.** The 49/100 coercivity bound is **Theorem 1** in REPORT.md and **Theorem A** (`thm:main`) in `liu-psd-hypothesis/paper/liu-psd.tex`. REPORT.md's **Theorem 2** and the paper's **Theorem C** (label `thm:O`, Lean `theoremB`) are the different statement that every finite section of Liu's `[O_mn]_{m,n≥3}` is positive definite. A brief that calls the coercivity bound "Theorem 2" has the numbering wrong. This section formalizes the coercivity bound. Theorem 2 / Theorem C is still not formalized. *Superseded, see §9: it is now formalized.*
 - **REPORT.md and the paper agree.** Both state: for every finite signed Borel measure `μ` on `[0,1]` with `M_1 = M_2 = 0`, `−∫∫ h(I(x,y)) dμ(x)dμ(y) ≥ (49/100) Σ_{k≥3} M_k²/(k(k−1))`, where `M_k = ∫ x^k dμ` and `I(x,y) = xy(1 + x̄ȳ)`. If moreover `M_0 = 0` and `μ ≠ 0`, the left side is `> 0`. Both are in the variable `x`, which is `s̄` in Liu's notation. They differ in no hypothesis, norm or constant.
 - **The statement is true as written.** It is proved in Lean with exactly these hypotheses, in this variable, with this norm. Nothing was weakened.
 - **Where the form vanishes.** On `{M_1 = M_2 = 0}` the form vanishes exactly at `μ = M_0 δ_0`, the multiples of the point mass at `x = 0` (Liu's `s = 1`). The paper's strictness proof shows "only if". "If" holds because `I(0,0) = 0` and `h(0) = 0`. Both directions are now in Lean (`zeroSet`), and the paper's Theorem A now states the zero set.
@@ -491,7 +493,7 @@ This section formalizes REPORT.md's Theorem 1, which is the paper's Theorem A, f
 | `Liu/AuditCoercive.lean` | new: `#print`, `#check` and `#print axioms` |
 | `Liu.lean`, `verify/build_lean.sh` | import and build `Liu.Coercive`, and run the new audit into `verify/lean_audit_coercive.out` |
 
-The whole library was rebuilt from `LiuHead` up, under `flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`, with no errors. The only warnings are linter notices that `if_pos` and `if_neg` are deprecated, the same kind `Tail.lean` already produced. `Audit.lean` and `AuditMeasure.lean` were re-run, and their outputs show the same statements and axioms as Sections 4.2 and 7.4.
+The whole library was rebuilt from `LiuHead` up, under a global lock (`flock`) and `systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`, with no errors. The only warnings are linter notices that `if_pos` and `if_neg` are deprecated, the same kind `Tail.lean` already produced. `Audit.lean` and `AuditMeasure.lean` were re-run, and their outputs show the same statements and axioms as Sections 4.2 and 7.4.
 
 ### 8.5 Exact `#print`, `#check` and `#print axioms` output (`verify/lean_audit_coercive.out`)
 
@@ -597,13 +599,13 @@ absorb : ∀ (N i : ℕ), rowS N i + colS N i ≤ if i < 38 then Dz i / 50 else 
 
 ### 8.6 Still open
 
-- REPORT.md Theorem 2 (the paper's Theorem B, on sections of `[O_mn]`) and Proposition `prop:diverge`. *Both formalized on 2026-11-28, Section 9.*
+- REPORT.md Theorem 2 (the paper's Theorem C, label `thm:O`, on sections of `[O_mn]`) and Proposition `prop:diverge`. *Both formalized on 2026-11-28, Section 9.*
 - REPORT.md's Hilbert–Schmidt tail estimate (paper, Lemma `lem:tail`). Lean reaches the same constant through the row-sum test instead, so this does not affect any formalized statement.
 - Liu's Theorems 12 and 13, and the repair proposition of the paper. *The repair proposition was formalized on 2026-11-28, in corrected form (Section 10).*
 
 ## 9. Theorem B and the divergence proposition in Lean (added 2026-11-28)
 
-This section formalizes the paper's Theorem B (REPORT.md's Theorem 2) and the paper's Proposition `prop:diverge`. Before this change both were listed as not formalized (Sections 4.4 and 8.6).
+This section formalizes the paper's Theorem C (label `thm:O`, Lean `theoremB`; REPORT.md's Theorem 2) and the paper's Proposition `prop:diverge`. Before this change both were listed as not formalized (Sections 4.4 and 8.6).
 
 ### 9.1 The statements, and which version is right
 
@@ -660,7 +662,7 @@ No existing file other than `Liu.lean` and `verify/build_lean.sh` was changed. E
 
 ### 9.6 Build and hygiene
 
-- `verify/build_lean.sh` rebuilt the whole library from `LiuHead` up, one module at a time under `flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`, and ran all four audits. Exit status 0, no errors. It took 10 min 23 s of wall time, mostly waiting for the shared lock, which another agent's Kazazi replay was using; the script's own CPU time was 121 s.
+- `verify/build_lean.sh` rebuilt the whole library from `LiuHead` up, one module at a time under a global lock (`flock`) and `systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`, and ran all four audits. Exit status 0, no errors. It took 10 min 23 s of wall time, mostly waiting for the shared lock, which another agent's Kazazi replay was using; the script's own CPU time was 121 s.
 - Warnings in the new files are only the deprecation notices for `if_pos`/`if_neg`, the same kind that `Tail.lean` already produces, and one unused `push_cast`.
 - `python3 -I scripts/lean_forbidden.py lean` printed nothing and exited 0. The new files contain no `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe` or `opaque`.
 - `verify/lean_audit.out`, `verify/lean_audit_measure.out` and `verify/lean_audit_coercive.out` were regenerated by the same run. Their axiom lines are unchanged, and `lean_audit.out` still ends with the head-matrix hash `1786655807363868939`.
@@ -835,7 +837,7 @@ No existing Lean statement or proof was changed. `lean/LiuHead.lean` changed in 
 
 ### 10.4 Build and hygiene
 
-All Lean commands ran from `lean/` under `flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`, with `PATH=$HOME/.elan/bin:$PATH`.
+All Lean commands ran from `lean/` under a global lock (`flock`) and `systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`, with `PATH=$HOME/.elan/bin:$PATH`.
 
 - `lake env lean -o .lake/build/lib/lean/Liu/Repair.olean -i … Liu/Repair.lean`: exit 0, no errors and no warnings.
 - `lake env lean -o .lake/build/lib/lean/Liu.olean -i … Liu.lean`: exit 0.

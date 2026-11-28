@@ -2,13 +2,14 @@
 # Negative controls on copies of KLCertsOre/K04 (scratch namespaces, deleted afterwards).
 set -u
 export PATH=$HOME/.elan/bin:$PATH
+# LEAN_WRAP: optional command prefix for every Lean process (a lock, a memory cap)
 HERE=$(cd "$(dirname "$0")" && pwd); cd "$HERE/../../lean"
 SRC=Kazazi/KLCertsOre/K04.lean
 mk() { # name sed-expr
   sed -e "s/Kazazi\.KLCertsOre\.K04/KazaziOreReviewNeg.$1/g" -e "$2" "$SRC" > "$HERE/Neg_$1.lean"
   if cmp -s <(sed "s/Kazazi\.KLCertsOre\.K04/KazaziOreReviewNeg.$1/g" "$SRC") "$HERE/Neg_$1.lean"; then echo "$1: (unmodified copy)"; else echo "$1: diff:"; diff <(sed "s/Kazazi\.KLCertsOre\.K04/KazaziOreReviewNeg.$1/g" "$SRC") "$HERE/Neg_$1.lean" | cut -c1-200 | head -4; fi
   t0=$(date +%s)
-  out=$(flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 lake env lean "$HERE/Neg_$1.lean" 2>&1); rc=$?
+  out=$(${LEAN_WRAP:-} lake env lean "$HERE/Neg_$1.lean" 2>&1); rc=$?
   echo "$1: exit $rc ($(( $(date +%s)-t0 ))s)"; echo "$out" | grep -A2 "error" | cut -c1-220 | head -8
   rm -f "$HERE/Neg_$1.lean"
 }

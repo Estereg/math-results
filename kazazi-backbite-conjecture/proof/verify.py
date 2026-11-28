@@ -194,6 +194,11 @@ class Restricted(pickle.Unpickler):
             return getattr(__import__('builtins'), name)
         raise pickle.UnpicklingError('forbidden global %s.%s' % (module, name))
 
+def load_pickle(fn):
+    # every committed pickle (certs*/, research-k3/out_*.pkl) is read through this
+    with (gzip.open if fn.endswith('.gz') else open)(fn, 'rb') as f:
+        return Restricted(f).load()
+
 def verify(t, seen, stats, onpath=None):
     # seen: nodes fully verified; onpath: ancestors of t (a repeat there is a circular derivation)
     if onpath is None: onpath = set()

@@ -4,7 +4,8 @@ set -u
 export PATH=$HOME/.elan/bin:$PATH
 OUT=$(cd "$(dirname "$0")" && pwd)
 cd "$OUT/../../lean"
-P=(flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0)
+# optional wrapper for every Lean process, e.g. LEAN_WRAP='flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G'
+read -r -a P <<< "${LEAN_WRAP:-}"
 { time "${P[@]}" lake build Liu LiuHead; echo "exit=$?"; } > "$OUT/build.out" 2>&1
 for f in Audit AuditMeasure AuditCoercive AuditTheoremB; do
   { time "${P[@]}" lake env lean Liu/$f.lean; echo "exit=$?"; } > "$OUT/$f.out" 2>&1

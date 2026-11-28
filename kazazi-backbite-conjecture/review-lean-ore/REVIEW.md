@@ -237,7 +237,7 @@ argument is the one the paper describes, and that nothing is assumed.
 
 `lake env leanchecker <module>` re-checks every declaration of the module in the kernel from its
 `.olean`, including the `decide +kernel` evaluations. Each module ran on its own, under
-`flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`.
+`flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`.
 
 **Hand-written modules** (`leanchecker_handwritten.log`). These are every module whose `.olean` is
 newer than the Dirac review, except the 84 `KLCertsOre` files, plus `Defs` and `Lemma1`. All have
@@ -340,7 +340,7 @@ certificates only.
 
 ```
 cd math-results/lean && export PATH=$HOME/.elan/bin:$PATH
-L="flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0"
+L="flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0"
 R=../kazazi-backbite-conjecture/review-lean-ore
 $L lake build Kazazi.Ore.Theorem --no-build
 $L lake env lean Kazazi/AuditOre.lean

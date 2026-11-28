@@ -22,16 +22,18 @@ A result counts as **done** only when all of the following hold:
 10. it can be reproduced from a clean checkout;
 11. its documentation is accurate.
 
-## Status per result (2026-11-28)
+## Status per result (2026-11-28, evening)
 
-| Result | Proof | Lean | Independent audit | Paper | Published | Open items |
-|---|---|---|---|---|---|---|
-| Kazazi 7.8 (Dirac) | complete (computer-assisted) | **complete**: `Kazazi.kazazi_conjecture_7_8`, standard axioms | proof: 2 AI referees; Lean statement: 1 AI referee (`review-lean/`) | `kazazi-backbite-conjecture/paper/` | old version only (157cb1f) | full kernel replay (K1); Ore case in Lean (K2); search for a shorter proof (K3) |
-| Kazazi, Ore form | complete (computer-assisted) | **complete**: `Kazazi.kazazi_ore` | 2 Python checkers; Lean audit K5 running | in the same paper | no | K5, K4 |
-| Graffiti.pc 343 | complete, two proofs | **complete** except the Appendix A induction (a second proof) | GPT draft review, fresh Opus referee | `graffiti-343/paper/` | local commit 500894b, not pushed | Astra cross-review (G1); push (G2) |
-| Liu PSD hypothesis | complete | **complete**: general measures, Theorem A (49/100), zero set, Theorem B, divergence; not formalized: Lemma 5.1 (alternative route), repair proposition, remarks on Liu's paper | earlier referee + verification; L2 running | `papers/liu/` | old version only | L2, commit |
-| Frankl: equivalences, Theorem B, (3−√5)/2 weighted bound | complete | mostly complete; Poonen's theorem and Corollary C2 not formalized | referee + replay + verification | `papers/frankl/` | old version only | audit and gap list (F1); missing formalizations (F2) |
-| already-solved-by-others | correct, **not first** | partial | referee | none planned | yes | audit (A1) |
+| Result | Proof | Lean | Independent AI audits | Paper | Published |
+|---|---|---|---|---|---|
+| Kazazi 7.8, Dirac | complete (computer-assisted) | complete, three routes: `kazazi_conjecture_7_8`, via Ore, `kazazi_conjecture_7_8_via_L3` | proof: `referee/`, `review2/`; Lean: `review-lean/`, `review-lean-ore/`, `review-lean-l3/`; literature: `review-lit/` | `kazazi-backbite-conjecture/paper/` | yes; CI green, including both certificate families |
+| Kazazi, Ore form | complete (computer-assisted) | complete, two routes: `kazazi_ore`, `kazazi_ore_via_L3` | as above | same paper | yes |
+| Liu PSD hypothesis | complete | complete: general measures, Theorems A–C, divergence, repair (the repair was false as printed and is now corrected) | `referee/`, `review-2/`, `review-lit/` | `liu-psd-hypothesis/paper/` | yes |
+| Graffiti.pc 343 | complete, two proofs | complete, both proofs | `review/` (5 reports), `review-lit/` | `graffiti-343/paper/` | yes |
+| Union-closed (Frankl) | complete for the stated results | complete except Corollary C2 (conditional) and the computations | `REFEREE.md`, `review-2/`, `review-3/`, `review-4/`, `review-lit/` | `frankl-lean/paper/` | yes |
+| already-solved-by-others | correct, not first | not formalized (already formalized elsewhere) | `review/` | none | yes |
+
+Genuine open problems are listed at the end of this file.
 
 ## Tasks
 

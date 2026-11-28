@@ -1,4 +1,7 @@
-"""Transcription of Liu's frankl7.m (exact rationals) vs the true Taylor matrix O of the integrand of (78)."""
+"""Transcription of Liu's frankl7.m (exact rationals) vs the true Taylor matrix O of the integrand of (78).
+
+Source: J. Liu's posted Matlab code https://jingbol.web.illinois.edu/frankl7.m, cited in arXiv:2306.08824.
+Only the formulas needed for this check are transcribed; Liu's code itself is not redistributed here."""
 from math import comb
 from fractions import Fraction as Fr
 Dim = 27

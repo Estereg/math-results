@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Prints a stored certificate in readable form.  usage: show_cert.py CLASSINDEX [STATE like FSL.FS.X] (default: list the variants)"""
-import sys, pickle, gzip
+import sys
 from prover import show
+from verify import load_pickle
 def nm(kinds, i): return ('v%d' if kinds[i] == 'v' else 'S%d') % i
 def pstr(kinds, p): return '(' + ' '.join(('-' if d < 0 else '') + nm(kinds, i) for i, d in p) + ')'
 def dump(t, ind=0, seen=None, out=sys.stdout):
@@ -21,7 +22,7 @@ def dump(t, ind=0, seen=None, out=sys.stdout):
         out.write(pad + '   case ' + d + ':\n'); dump(sub, ind + 3, seen, out)
 if __name__ == '__main__':
     ci = int(sys.argv[1])
-    cls, store = pickle.load(gzip.open('certs/class_%02d.pkl.gz' % ci, 'rb'))
+    cls, store = load_pickle('certs/class_%02d.pkl.gz' % ci)
     print('class', ci, '(k, e, cw, c1, c2) =', cls)
     if len(sys.argv) < 3:
         for st, t in store.items(): print('  ', '.'.join(st), ' root:', show(t[1]))

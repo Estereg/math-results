@@ -1,5 +1,7 @@
 # Referee report 2: claimed proof of Liu's positive-semidefiniteness hypothesis
 
+> **Notes added 2026-11-28.** (1) This report was written by an AI referee agent (a Claude model, Anthropic) that did not produce the work it reviews. No human mathematician has checked the work, and it has not been peer reviewed. (2) Paths refer to the author's working directory before the consolidation into this repository: `../uc/REPORT.md` is now `../REPORT.md`, `../uc/liu/*.py` is `../liu/`, and `../uc/lean/LiuHead.lean` is `lean/LiuHead.lean` at the repository root.
+
 Date: 2026-11-27. Object: `../uc/REPORT.md`, Part A (Theorems 1, 2 and the Corollary), with `../uc/liu/*.py` and `../uc/lean/LiuHead.lean`.
 All referee code is in this directory and imports nothing from the files under review.
 

@@ -2,7 +2,7 @@
 """Kernel replay (lake env leanchecker) of every module of Kazazi/L3 and Kazazi/L3Cert, one at a
 time, under the repo's memory rules. Writes replay.tsv next to this script.
 Usage: python3 -I replay.py [module ...]"""
-import os, sys, time, subprocess, glob
+import os, sys, time, subprocess, glob, shlex
 here = os.path.dirname(os.path.abspath(__file__))
 lean = os.path.normpath(os.path.join(here, '..', '..', 'lean'))
 os.environ['PATH'] = os.path.expanduser('~/.elan/bin') + ':' + os.environ['PATH']
@@ -13,8 +13,8 @@ out = os.path.join(here, 'replay.tsv')
 with open(out, 'w') as f:
     f.write('module\tseconds\tmaxrss_MB\texit\toutput\n')
     for m in mods:
-        cmd = ['flock', '/tmp/mr-lake.lock', 'systemd-run', '--user', '--scope', '-q',
-               '-p', 'MemoryMax=7G', '-p', 'MemorySwapMax=0', 'lake', 'env', 'leanchecker', m]
+        # LEAN_WRAP: optional command prefix, e.g. 'flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G'
+        cmd = shlex.split(os.environ.get('LEAN_WRAP', '')) + ['lake', 'env', 'leanchecker', m]
         t0 = time.time()
         p = subprocess.Popen(cmd, cwd=lean, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         outb = p.stdout.read()

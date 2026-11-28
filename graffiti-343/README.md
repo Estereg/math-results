@@ -106,7 +106,9 @@ graffiti-343/
 only that the numerical case checks passed (see the script's header).
 
 `notes/REPORT.md`, `review/referee-1/` and `review/verification-1/` predate the reorganization of 27–28 November 2026. Paths
-inside them refer to the old flat layout.
+inside them refer to the old flat layout, and their status lines are old too: where `notes/REPORT.md` says
+"not formalized", the result has since been formalized in Lean (`lean/Graffiti343/`, 27–28 November 2026).
+Reviews dated before 28 November 2026 cite the paper at `papers/graffiti343/`; it is now at `paper/`.
 
 ## Reproduce
 
@@ -121,7 +123,7 @@ lake env lean Graffiti343/AuditComplement.lean  # exact A(T̄), A(T̄) ≤ A(T),
 lake env lean Graffiti343/AuditB.lean           # Theorem B, Corollary C, 343 without D₂ ≠ ∅
 lake env lean Graffiti343/AuditSharp.lean       # paths, necessity of the exception, sharpness
 lake env lean Graffiti343/AuditInduction.lean   # second proof of Theorem B (Appendix A induction)
-cd .. && scripts/check_lean_hygiene.sh          # forbidden tokens + axiom audit of every audit file
+cd .. && HYGIENE_ONLY='^\./Graffiti343/' scripts/check_lean_hygiene.sh   # forbidden tokens + axiom audit of the Graffiti audit files
 ```
 
 Each `#print axioms` line must read `[propext, Classical.choice, Quot.sound]`.
@@ -137,7 +139,8 @@ pip install networkx && python3 graffiti-343/computations/check_proofB.py 17
 Paper: `cd graffiti-343/paper && tectonic graffiti343.tex`.
 
 CI (`.github/workflows/ci.yml`) builds the Lean library, runs the hygiene and axiom audit, runs
-`check343.py` up to n = 16, and compiles the paper.
+`check343.py` up to n = 16 and `census` up to n = 22, and compiles the paper. The runs to n = 20 and
+n = 28 and `check_proofB.py` are manual only.
 
 ## Licence
 

@@ -25,3 +25,5 @@ liu-psd-hypothesis/review-2/dl-*/
 # third-party downloads made by literature reviewers
 **/review-lit/dl-*/
 **/review-lit/dl*/
+# chunked graph lists written by kazazi-backbite-conjecture/research-k3/run_tests.sh
+kazazi-backbite-conjecture/research-k3/chunks/

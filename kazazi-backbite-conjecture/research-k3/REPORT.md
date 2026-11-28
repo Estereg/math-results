@@ -4,6 +4,11 @@ Date: 2026-11-28. Produced by an AI research agent (Claude). No human has checke
 Scope: `../proof/PROOF.md` §2–§6, `../review2/REVIEW.md` (Theorem R, remark (L4)), `../paper/kazazi-backbite.tex`,
 `../LEAN_STATUS.md`. Nothing outside `research-k3/` was changed. Nothing was committed. Lean was not used.
 
+> **Status update (2026-11-28).** Theorems A and C of this report are now formalized and kernel-checked in
+> Lean (`lean/Kazazi/L3/`, `lean/Kazazi/L3Cert/`; see `../LEAN_STATUS.md` and `../review-lean-l3/REVIEW.md`).
+> Statements below that Lean was not run on them (§10) describe the state when this report was written.
+> The committed pickles are read only through `proof/verify.py`'s restricted unpickler (`load_pickle`).
+>
 > **Corrections after review (2026-11-28).** An independent AI referee checked this report in
 > [`review/REVIEW.md`](review/REVIEW.md). It verified Theorem A, Corollary B and Theorem C, and it found
 > two errors. The original text below is kept unchanged. Each error is marked where it occurs.

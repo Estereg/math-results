@@ -1,7 +1,7 @@
 # mutation test of verify.py: for stored certificates, (a) drop each child of each (GO) node, (b) delete one step of a chain,
 # (c) remove one known edge from a goal world, (d) swap c and c'.  Count how many mutations are rejected.
-import pickle, gzip, glob, random
-from verify import verify, Bad
+import glob, random
+from verify import verify, Bad, load_pickle
 rng = random.Random(3)
 res = {'drop-child': [0, 0], 'skip-step': [0, 0], 'remove-edge': [0, 0], 'swap-cc': [0, 0]}
 uncaught = []
@@ -19,7 +19,7 @@ def ok(t):
         verify(t, set(), {'certificates': 0, 'go': 0, 'goal': 0, 'cases': 0, 'contradictory': 0, 'steps': 0}); return True
     except Bad: return False
 for fn in sorted(glob.glob('certs/class_*.pkl.gz'))[:12]:
-    cls, store = pickle.load(gzip.open(fn, 'rb'))
+    cls, store = load_pickle(fn)
     for st, t in list(store.items())[:6]:
         acc = []; nodes(t, acc, set())
         gos = [x for x in acc if x[0] == 'go']; goals = [x for x in acc if x[0] == 'goal']

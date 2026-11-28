@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Readable dumps: tables/L2_derivations.txt, tables/L3_split_derivations.txt, tables/KL_piece_chains.txt"""
-import pickle, sys
-from common import show, pstr
+import sys
+from common import show, pstr, load_pickle
 from piece_level import piece_test, fmt
 from piece_refine import solve
 from gen_lemmas import classes
@@ -22,7 +22,7 @@ def dump(t, out, ind=0, seen=None):
         out.write(pad + '   case ' + d + ':\n'); dump(sub, out, ind + 3, seen)
 
 for k, fn in ((2, 'tables/L2_derivations.txt'), (3, 'tables/L3_split_derivations.txt')):
-    res = pickle.load(open('out_pure_L%d.pkl' % k, 'rb'))
+    res = load_pickle('out_pure_L%d.pkl' % k)
     with open(fn, 'w') as out:
         out.write('Pure (L%d) worlds that need Lemma 1; leaves are chains of (L%d)-steps (junction distance <= %d).\n' % (k, k - 1, k - 1))
         out.write("Notation: vN point, SN segment, -SN reversed segment; E = known adjacencies of points.\n\n")

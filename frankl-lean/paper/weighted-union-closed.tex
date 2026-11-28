@@ -46,9 +46,9 @@
 
 \author{Estereg (direction) and AI systems}
 \address{Repository \texttt{math-results}, directories \texttt{frankl-lean} and \texttt{lean}}
-\thanks{This work was produced by AI systems (Claude models, Anthropic) directed by the repository owner (Estereg). It has \emph{not} been peer reviewed. See Section~\ref{sec:limitations}.}
+\thanks{This work was produced by AI systems (Claude models, Anthropic) directed by the repository owner (Estereg). It has \emph{not} been peer reviewed. See Section~\ref{sec:limitations}. This text is licensed under CC BY 4.0, and the accompanying code under the MIT licence.}
 
-\date{27 November 2026}
+\date{27 November 2026; revised 28 November 2026}
 
 \begin{document}
 
@@ -103,7 +103,7 @@ All families below are finite families of finite sets. Precise definitions are i
 A bounded search that finds nothing is not proof of novelty, and this paper has not been refereed.
 
 \subsection*{Machine verification}
-The statements listed in Section~\ref{sec:lean} are proved in Lean~4 (toolchain and Mathlib v4.35.0) with axioms \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound} only. The modules of the main development were also replayed by Lean's kernel checker; the three later modules \lean{FranklPoonen}, \lean{FranklKernelR} and \lean{FranklC1Any} were compiled but not replayed (Section~\ref{sec:lean}). The Lean proof of FC $\Rightarrow$ weighted FUNC follows the argument of Section~\ref{sec:A}. An earlier written version of the approximation step, which used equidistribution modulo a prime, is \emph{not} the one formalised, and we do not use it here. Its equidistribution step alone is formalised as a check (\lean{FranklEquidist}).
+The statements listed in Section~\ref{sec:lean} are proved in Lean~4~\cite{Lean4} (toolchain and Mathlib~\cite{Mathlib} v4.35.0) with axioms \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound} only. The modules of the main development were also replayed by Lean's kernel checker; the three later modules \lean{FranklPoonen}, \lean{FranklKernelR} and \lean{FranklC1Any} were compiled but not replayed (Section~\ref{sec:lean}). The Lean proof of FC $\Rightarrow$ weighted FUNC follows the argument of Section~\ref{sec:A}. An earlier written version of the approximation step, which used equidistribution modulo a prime, is \emph{not} the one formalised, and we do not use it here. Its equidistribution step alone is formalised as a check (\lean{FranklEquidist}).
 
 \section{Definitions and statements}\label{sec:defs}
 
@@ -612,7 +612,7 @@ The formal proof of FC $\Rightarrow$ weighted FUNC is finitary and rational. It 
 \item Novelty is judged from a bounded literature search (Section~\ref{sec:prior}). Theorem B was not searched for separately.
 \item The six-point computation of Section~\ref{sec:evidence} uses exact rational arithmetic, but it is a program run, not a formal proof. It depends on the enumeration code, the orbit reduction and the max-flow code.
 \item The Lean development is trusted modulo Mathlib, the Lean kernel and the checker binaries. The informal proofs in this paper were written to match the formal ones but are not machine-checked as text.
-\item This work, including the Lean proofs and this text, was produced by AI systems (Claude models by Anthropic), directed by the repository owner Estereg. Independent AI referee agents read the earlier written notes on which this paper is based and reported no mathematical error; this text itself has not been refereed. It has \emph{not} been peer reviewed, and no human mathematician has checked it.
+\item This work, including the Lean proofs and this text, was produced by AI systems (Claude models by Anthropic), directed by the repository owner Estereg. Independent AI referee agents read the earlier written notes on which this paper is based and reported no mathematical error, and further independent AI referees reviewed this text (\nolinkurl{review-2/} to \nolinkurl{review-4/} in the repository). It has \emph{not} been peer reviewed, and no human mathematician has checked it.
 \end{itemize}
 
 \begin{thebibliography}{99}
@@ -678,11 +678,17 @@ Y.~Jiang, \emph{Entropy bounds and global couplings for union-closed families}, 
 \bibitem{AFP}
 A.~Koutsoukou-Argyraki and L.~C.~Paulson, \emph{Transitive Union-Closed Families}, Archive of Formal Proofs, January 2025.
 
+\bibitem{Lean4}
+L.~de Moura and S.~Ullrich, \emph{The Lean~4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ \textbf{12699}, Springer, 2021, pp.~625--635.
+
 \bibitem{Liu23}
 J.~Liu, \emph{Improving the lower bound for the union-closed sets conjecture via conditionally IID coupling}, in: 2024 58th Annual Conference on Information Sciences and Systems (CISS), IEEE, 2024, pp.~1--6, doi:10.1109/CISS59072.2024.10480167; arXiv:2306.08824.
 
 \bibitem{MZV12}
 F.~Mari\'c, M.~\v{Z}ivkovi\'c and B.~Vu\v{c}kovi\'c, \emph{Formalizing Frankl's conjecture: FC-families}, in: Intelligent Computer Mathematics (CICM 2012), Lecture Notes in Comput.\ Sci.\ \textbf{7362}, Springer, 2012, pp.~248--263, doi:10.1007/978-3-642-31374-5\_17; arXiv:1207.3604.
+
+\bibitem{Mathlib}
+The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, pp.~367--381.
 
 \bibitem{Nuki}
 \texttt{nuki019}, \emph{union-closed-03830}, GitHub repository, created 26 November 2026 (claims not verified by us).

@@ -3,7 +3,7 @@
 (positive control) and a corrupted copy under scratch names in ./neg/, elaborates both with
 `lake env lean`, records the outcome in neg.tsv, and deletes ./neg/ afterwards.
 Usage: python3 -I neg.py [case ...]   (with cases: append those rows to neg.tsv)"""
-import os, re, shutil, subprocess, time
+import os, re, shutil, subprocess, time, shlex
 here = os.path.dirname(os.path.abspath(__file__))
 lean = os.path.normpath(os.path.join(here, '..', '..', 'lean'))
 os.environ['PATH'] = os.path.expanduser('~/.elan/bin') + ':' + os.environ['PATH']
@@ -63,8 +63,8 @@ cases.append(('Step3D-cover', 'NegC3', s, b, 'Step3D certList entry 220 (last t=
 
 def run(path):
     t0 = time.time()
-    p = subprocess.run(['flock', '/tmp/mr-lake.lock', 'systemd-run', '--user', '--scope', '-q',
-                        '-p', 'MemoryMax=7G', '-p', 'MemorySwapMax=0', 'lake', 'env', 'lean', path],
+    # LEAN_WRAP: optional command prefix, e.g. 'flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G'
+    p = subprocess.run(shlex.split(os.environ.get('LEAN_WRAP', '')) + ['lake', 'env', 'lean', path],
                        cwd=lean, capture_output=True, text=True)
     out = (p.stdout + p.stderr)
     errs = [l for l in out.split('\n') if ': error' in l]

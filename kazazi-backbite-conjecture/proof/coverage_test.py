@@ -10,10 +10,11 @@ Checks: (a) every such P has an exit; exits are Hamiltonian paths of F;
         (d) if the certificate of that variant is available (certs/), it is replayed on the concrete instance:
             this produces an explicit sequence of backbites of F from E1 to E2.
 usage: coverage_test.py [ninstances] [seed] [nmin] [nmax]"""
-import sys, random, pickle, gzip, os
+import sys, random, os
 from itertools import combinations
 from gen_lemmas import classes, build, Impossible
 from cert import match_models, replay, ReplayError, is_path
+from verify import load_pickle
 
 def exits_canonical(adj, P, u, v):
     """definition in the text: orientation with u before v"""
@@ -52,7 +53,7 @@ CERTDIR = 'certs'
 def cert_for(ci):
     if ci not in CERT:
         fn = CERTDIR + '/class_%02d.pkl.gz' % ci
-        CERT[ci] = pickle.load(gzip.open(fn, 'rb'))[1] if os.path.exists(fn) else None
+        CERT[ci] = load_pickle(fn)[1] if os.path.exists(fn) else None
     return CERT[ci]
 
 def main(ninst, seed, nmin=5, nmax=13):

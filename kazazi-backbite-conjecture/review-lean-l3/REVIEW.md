@@ -8,7 +8,7 @@ paper's abstract, §1, §8, §9, §10, limitations and Appendix A. I edited noth
 directory and committed nothing.
 
 All commands were run from `lean/` with `export PATH=$HOME/.elan/bin:$PATH`, each Lean or lake call
-prefixed by `flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`.
+prefixed by `flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`.
 One Lean process ran at a time. `lake build Kazazi.L3.Theorem --no-build` reported
 `All targets up-to-date (1084 jobs)` before I started.
 

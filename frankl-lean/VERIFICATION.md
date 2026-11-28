@@ -137,7 +137,7 @@ binary. The checker binaries ship with the toolchain, and their provenance was n
    package … not yet registered in the shared `lean/` package". They are registered in
    `lean/lakefile.toml`. **Fixed.**
 4. **False comment in Lean.** The header of `FranklE.lean` said "The converse MWF → HW … is not
-   formalized", but it is `FranklF.mwf_imp_hw`. **Fixed** (comment only; all dependants rebuilt).
+   formalized", but it is `FranklA.mwf_imp_hw` (in `FranklF.lean`). **Fixed** (comment only; all dependants rebuilt).
 5. **Scope (no defect, now documented).** `FranklA.Frankl` quantifies over `β : Type` (universe 0),
    while formal-conjectures uses `Type*` and `A ≠ {∅}`. The two are proved equivalent
    (`frankl_iff_formalConjectures`, via an encoding of the finite ground set into `Option (Fin k)`).
@@ -515,7 +515,7 @@ files: `lean/FranklPoonen.lean`, `lean/FranklKernelR.lean`, `lean/FranklC1Any.le
 `lean/AuditF2.lean`.
 
 Commands, run from `lean/` with the prefix
-`flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`:
+`flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`:
 
 * `lake build FranklKernelR FranklC1Any FranklPoonen`: `Build completed successfully (2429 jobs)`.
   The three new modules were compiled, and the old modules were replayed from cache.
@@ -698,7 +698,7 @@ Corollary C2, stays conditional). New Lean files, each a `[[lean_lib]]` in `lean
 existing Lean file was changed.
 
 Commands, run from `lean/` with the prefix
-`flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`:
+`flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`:
 
 * `lake build`: `Build completed successfully (3548 jobs)`.
 * `lake env lean AuditF8.lean`: exit 0, with the output below. All 32 `#print axioms` lines read

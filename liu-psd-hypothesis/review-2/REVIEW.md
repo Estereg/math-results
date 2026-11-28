@@ -1,5 +1,7 @@
 # Second referee report: our work on Liu, arXiv:2306.08824v1
 
+> **Note added 2026-11-28.** The paper and `check_paper_numbers.py`, cited below at `papers/liu/`, are now in `liu-psd-hypothesis/paper/`.
+
 Date: 2026-11-28. Referee: an independent review agent (Claude). Scope: `papers/liu/liu-psd.tex` (the paper), `liu-psd-hypothesis/REPORT.md`, `VERIFICATION.md` §§1–9, `verify/`, `papers/liu/check_paper_numbers.py`, `lean/Liu/*.lean`, `lean/LiuHead.lean`.
 
 I did not trust any earlier conclusion. Everything below that is marked as checked was rechecked from Liu's source, by my own scripts, or by my own Lean runs. I edited nothing outside this directory and committed nothing.
@@ -151,7 +153,7 @@ I re-derived each step by hand.
 
 ## 3. Lean
 
-All commands were run from `lean/` with `flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`. The script is `run_lean.sh` and the outputs are in this directory.
+All commands were run from `lean/` under a global lock (`flock`) and `systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`. The script is `run_lean.sh` and the outputs are in this directory.
 
 | Command | Result |
 |---|---|

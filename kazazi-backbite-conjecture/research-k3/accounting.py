@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """How many pure L2 / L3 worlds are covered by a shape-independent block-level chain; the rest need
 item-level (split-free) chains or Lemma-1 splits."""
-import pickle, collections, itertools
+import collections, itertools
 from pure import pure_worlds
 from block_level import test
-from common import canon_pair
+from common import canon_pair, load_pickle
 for k in (2, 3):
     t = k + 1
-    res = {r[0]: r for r in pickle.load(open('out_pure_L%d.pkl' % k, 'rb'))}
+    res = {r[0]: r for r in load_pickle('out_pure_L%d.pkl' % k)}
     memo = {}
     def block_ok(seq):
         key = canon_pair([(b, 1) for b in range(t)], list(seq))

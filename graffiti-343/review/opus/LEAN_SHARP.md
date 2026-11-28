@@ -229,7 +229,7 @@ The `{v | T.degree v = 1}.card` that `#check` prints is `(univ.filter fun v => T
 Command (serialized, memory-capped):
 
 ```
-cd lean && flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 lake build Graffiti343.Sharp
+cd lean && flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 lake build Graffiti343.Sharp
 ```
 
 Output. The first build compiled `Sharp.lean` from scratch with no errors. The run below is the
@@ -252,7 +252,7 @@ had no warnings in `Sharp.lean`. An earlier revision raised deprecation warnings
 Command:
 
 ```
-cd lean && flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 lake env lean Graffiti343/AuditSharp.lean
+cd lean && flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 lake env lean Graffiti343/AuditSharp.lean
 ```
 
 The command exited with status 0, with no errors or warnings. The sanity `example`s for γt(P3..P6) = 2, 2, 3, 4 and

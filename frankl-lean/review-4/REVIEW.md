@@ -15,7 +15,7 @@ Lemma 3, and three nits.
 ## 1. Build and audit (rerun by me)
 
 The commands are in `run_checks.sh`. Each one ran from `lean/` with
-`flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`.
+`flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0`.
 
 | Command | Result | Log |
 |---|---|---|

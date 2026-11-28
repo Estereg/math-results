@@ -171,7 +171,7 @@ python3 -I graffiti-343/verify/check343.py 20 13
 
 # Lean (from lean/)
 export PATH=$HOME/.elan/bin:$PATH
-flock /tmp/mr-lake.lock lake build Graffiti343
+flock <lockfile> lake build Graffiti343
 lake env lean Graffiti343/Audit.lean
 ```
 

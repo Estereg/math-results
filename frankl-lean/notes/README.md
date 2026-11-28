@@ -1,6 +1,6 @@
 # Frankl's conjecture implies weighted FUNC
 
-**Partial research; the union-closed sets conjecture itself remains open.** This note addresses a question left open in Polymath11: *does weighted FUNC follow from FUNC?* It does, so the two statements are equivalent. We did not find this answered elsewhere in a bounded search (see [../VERIFICATION.md](../VERIFICATION.md#originality-bibliographic)). The result is not refereed.
+**Partial research; the union-closed sets conjecture itself remains open.** This note addresses a question left open in Polymath11: *does weighted FUNC follow from FUNC?* It does, so the two statements are equivalent. We did not find this answered elsewhere in a bounded search (see [../VERIFICATION.md](../VERIFICATION.md#originality-bibliographic)). The result has been reviewed only by AI referees; no human has checked it.
 
 **Weighted FUNC** (Gowers, [FUNC4](https://gowers.wordpress.com/2016/02/22/func4-further-variants/), 2016): for every finite union-closed family with a nonempty member and every nonnegative weight on its members that is monotone under inclusion and positive on a nonempty member, some element lies in members carrying at least half of the total weight. T. Fritz wrote there on 18 March 2016 that he did not know whether it follows from FUNC; only weights that are powers of 2 were derived, and from Poonen's strong form.
 
@@ -12,6 +12,6 @@
 * [Addenda](ADDENDA.md): entropy constants transfer to monotone weights (weighted FUNC holds with (3−√5)/2), FC-families transfer, optimal constants, searches for a weighted counterexample (none found).
 * Research log (not included in this repository): refuted strengthenings with explicit witnesses, dead ends, literature state.
 
-**Verification status.** Lean: as above. Independent review: one adversarial read of the written proof by a fresh Claude Fable 5.2 agent found no error. A GPT-6.2 Astra review was started four times and never completed (provider usage limit). Not refereed. The prior-art search was bounded (FUNC1–FUNC4 posts and comments, two literature searches; the Polymath wiki could not be fetched then; its Wayback snapshot of 2025-08-25 was read on 2026-11-27 and lists FUNC ⇒ weighted FUNC as not shown).
+**Verification status.** Lean: as above. Independent review: one adversarial read of the written proof by a fresh Claude Fable 5.2 agent found no error. A GPT-6.2 Astra review was started four times and never completed (provider usage limit). *Updated 2026-11-28:* independent AI referees later reviewed the results and the paper (`../review-2/` to `../review-4/`). No human has checked them, and nothing has been peer reviewed. The prior-art search was bounded (FUNC1–FUNC4 posts and comments, two literature searches; the Polymath wiki could not be fetched then; its Wayback snapshot of 2025-08-25 was read on 2026-11-27 and lists FUNC ⇒ weighted FUNC as not shown).
 
 **Scope.** This is an equivalence between two open statements. It gives no bound on frequencies and does not prove or disprove Frankl's conjecture.

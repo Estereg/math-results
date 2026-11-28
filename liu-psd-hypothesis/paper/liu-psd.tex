@@ -66,9 +66,9 @@
 
 \author{Estereg (direction) and AI systems}
 \address{Repository \texttt{math-results}, directory \texttt{liu-psd-hypothesis}}
-\thanks{This work was produced by AI systems (Claude models, Anthropic) directed by the repository owner (Estereg). It has \emph{not} been peer reviewed. See Section~\ref{sec:limitations}.}
+\thanks{This work was produced by AI systems (Claude models, Anthropic) directed by the repository owner (Estereg). It has \emph{not} been peer reviewed. See Section~\ref{sec:limitations}. This text is licensed under CC BY 4.0, and the accompanying code under the MIT licence.}
 
-\date{27 November 2026}
+\date{27 November 2026; revised 28 November 2026}
 
 \begin{document}
 
@@ -813,11 +813,13 @@ Exact-arithmetic scripts in the repository recompute $W$ in three independent wa
 \subsection{How to reproduce}
 From the repository root:
 \begin{Verbatim}[fontsize=\small]
-python3 -I liu-psd-hypothesis/verify/exact_checks.py   # stdlib only, ~2 s
-python3 -I liu-psd-hypothesis/paper/check_paper_numbers.py           # stdlib only, <1 s
-liu-psd-hypothesis/verify/build_lean.sh                # Lean + Mathlib, a few minutes
+python3 -I liu-psd-hypothesis/verify/exact_checks.py         # stdlib only, ~2 s
+python3 -I liu-psd-hypothesis/paper/check_paper_numbers.py    # stdlib only, <1 s
+cd lean && lake exe cache get && lake build Liu               # Lean + Mathlib, minutes
+lake env lean Liu/Audit.lean          # likewise AuditMeasure, AuditCoercive,
+                                      # AuditTheoremB, AuditRepair
 \end{Verbatim}
-The last command compiles \texttt{LiuHead} and the \texttt{Liu} modules one at a time and runs \fn{Liu/Audit.lean}, \fn{Liu/AuditMeasure.lean}, \fn{Liu/AuditCoercive.lean}, \fn{Liu/AuditTheoremB.lean} and \fn{Liu/AuditRepair.lean}. It assumes a built Mathlib in \fn{lean/.lake}. The script \fn{liu-psd-hypothesis/verify/numeric_checks.py} (mpmath, about ten minutes) runs the adversarial floating-point tests.
+The Lean commands build \texttt{LiuHead} and the \texttt{Liu} modules and run \fn{Liu/Audit.lean}, \fn{Liu/AuditMeasure.lean}, \fn{Liu/AuditCoercive.lean}, \fn{Liu/AuditTheoremB.lean} and \fn{Liu/AuditRepair.lean}. The script \fn{liu-psd-hypothesis/verify/build_lean.sh} does the same one module at a time, optionally under a memory cap, and writes the audit outputs to a temporary directory (see \fn{liu-psd-hypothesis/README.md}). The script \fn{liu-psd-hypothesis/verify/numeric_checks.py} (mpmath, about ten minutes) runs the adversarial floating-point tests.
 
 \section{Limitations and provenance}\label{sec:limitations}
 \begin{itemize}[leftmargin=1.5em]
@@ -876,6 +878,7 @@ arXiv:2609.08291, 2026.
 J.~Liu,
 \emph{Improving the lower bound for the union-closed sets conjecture via conditionally IID coupling},
 arXiv:2306.08824v1, 2023.
+Also in: 2024 58th Annual Conference on Information Sciences and Systems (CISS), IEEE, 2024, doi:10.1109/CISS59072.2024.10480167 (not consulted).
 
 \bibitem{Lean4}
 L.~de Moura and S.~Ullrich,

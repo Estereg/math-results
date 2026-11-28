@@ -128,7 +128,7 @@ bijection onto `{0,…,n−1}`. A leaf other than `r` has depth `n − 1`, so `|
 and `γt ≤ ⌊(n + c₂ + 1)/2⌋ = n/2 + ⌈c₂/2⌉`. Then Fact 1 for `T̄` and for `T`.
 
 **Hand and numerical check before formalizing.** The script
-`/tmp/claude-1000/-home-estereg-Descargas/047e0455-1656-48b7-856a-f65f04e81a9a/scratchpad/g343b/chk.py`
+`<scratch>/g343b/chk.py`
 is in a scratchpad and is not part of the repo. It ran on all labelled trees with `3 ≤ n ≤ 8`
 (Prüfer sequences) and on 3000 random trees for each `n = 9,…,12` and 800 for each `n = 13, 14`,
 293,991 trees in all. It checked:
@@ -144,7 +144,7 @@ is in a scratchpad and is not part of the repo. It ran on all labelled trees wit
 Command (serialized, memory-capped, from `lean/`):
 
 ```
-flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 \
+flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 \
   lake build Graffiti343.TheoremB Graffiti343.CorollaryC
 ```
 
@@ -164,7 +164,7 @@ The only warnings come from pre-existing files (`Defs.lean`, `Main.lean`). The n
 with no warnings.
 
 ```
-flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 \
+flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 \
   lake env lean Graffiti343/AuditB.lean
 ```
 

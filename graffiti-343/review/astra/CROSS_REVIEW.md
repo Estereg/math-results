@@ -49,9 +49,9 @@ From the detached checkout's `lean/` directory, with only `.lake/packages` linke
 
 ```sh
 export PATH="$HOME/.elan/bin:$PATH"
-flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 lake build Graffiti343
-flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 lake env lean Graffiti343/AuditB.lean
-flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 lake env lean Graffiti343/AuditSharp.lean
+flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 lake build Graffiti343
+flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 lake env lean Graffiti343/AuditB.lean
+flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 lake env lean Graffiti343/AuditSharp.lean
 ```
 
 | Check | Exit | Observed result |

@@ -3,6 +3,11 @@
 This folder holds correct proofs of results that other people published first. We keep them for reference
 only. **We claim no priority for anything here.**
 
+> **Use of AI and review status (note added 2026-11-28).** The proofs, the scripts and the reports here
+> were produced by AI systems (Claude models, Anthropic), directed by the repository owner. They have been
+> reviewed only by AI referee agents that did not produce them (`referee/`, `review/`). No human
+> mathematician has checked them, and nothing here has been peer reviewed.
+
 Status as of 2026-11-28. All facts in this file come from the independent audit
 [`review/REVIEW.md`](review/REVIEW.md), which checked the prior art through the GitHub API, OEIS history and
 DataCite. None of these results is formalized in Lean in this repository.

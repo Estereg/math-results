@@ -11,7 +11,7 @@ Leaves are checked by the code below, written separately from arr.py:
 
 Usage:  check_macro.py [--ore]     checks out_pure_L2*.pkl (k=1), out_pure_L3*.pkl (k=2), out_roots.pkl (k=3)
 """
-import sys, pickle
+import sys
 import common                       # sets sys.path for proof/
 import verify
 
@@ -140,7 +140,7 @@ def check_tree(t, k, stats, memo):
 
 def run(fn, k, root_check=None):
     stats = {'roots': 0, 'splits': 0, 'cases': 0, 'leaves': 0, 'steps': 0, 'maxstep': 0}
-    data = pickle.load(open(fn, 'rb'))
+    data = common.load_pickle(fn)
     if isinstance(data, dict):           # roots: {(class, shape): (world, chain)}
         for key, (w, ch) in data.items():
             check_leaf(w, ch, k, stats)
@@ -166,7 +166,7 @@ if __name__ == '__main__':
         return f
     # the list of pure worlds must be exactly the list that pure.py generates (completeness is tested separately)
     for k in (2, 3):
-        data = pickle.load(open('out_pure_L%d%s.pkl' % (k, sfx), 'rb'))
+        data = common.load_pickle('out_pure_L%d%s.pkl' % (k, sfx))
         got = {common.canon_world(r[3][1]) for r in data}
         want = set(pure.pure_worlds(k))
         if got != want:
@@ -175,7 +175,7 @@ if __name__ == '__main__':
     if not ORE:
         run('out_roots.pkl', 3)
         # the root worlds are exactly those of the stored certificates (which verify.py --roots ties to gen_lemmas)
-        roots = pickle.load(open('out_roots.pkl', 'rb'))
+        roots = common.load_pickle('out_roots.pkl')
         n = 0
         for ci, cls, store in common.all_classes():
             for st, t in store.items():

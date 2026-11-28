@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Which pure L2 / L3 worlds need Lemma 1, and what kind of split is used."""
-import pickle, collections, sys
-from common import pattern, pstr, show
+import collections, sys
+from common import pattern, pstr, show, load_pickle
 def walk(t, out, seen):
     if id(t) in seen: return
     seen.add(id(t))
@@ -19,7 +19,7 @@ def walk(t, out, seen):
     for _, s in ch: walk(s, out, seen)
 for k in (2, 3):
     for sfx in ('', '_ore'):
-        res = pickle.load(open('out_pure_L%d%s.pkl' % (k, sfx), 'rb'))
+        res = load_pickle('out_pure_L%d%s.pkl' % (k, sfx))
         pats = collections.Counter(); kinds = collections.Counter(); ws = 0
         for (cw, d, size, cert, seq, shapes) in res:
             if d:

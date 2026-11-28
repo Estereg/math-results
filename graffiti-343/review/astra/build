@@ -2,4 +2,5 @@
 set -eu
 cd "$(dirname "$0")/../../../lean"
 export PATH=$HOME/.elan/bin:$PATH
-exec flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 lake "$@"
+# LEAN_WRAP: optional command prefix, e.g. 'flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G'
+exec ${LEAN_WRAP:-} lake "$@"

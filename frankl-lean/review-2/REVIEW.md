@@ -188,7 +188,7 @@ points, among families with all nonempty members of size ≥ 3".
 ### 2.1 Build and runs
 
 All commands were run from `lean/` with the prescribed prefix
-(`flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 lake …`).
+(`flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 lake …`).
 
 * `lake build FranklA … FranklK FranklLP FranklDual FranklKernel FranklStatement FranklLocal FranklC1 FranklOpt`:
   `Build completed successfully (2442 jobs)`, mostly replayed from cache. That is not a fresh
@@ -440,7 +440,7 @@ No personal data was sent.
 ```sh
 cd lean
 export PATH=$HOME/.elan/bin:$PATH
-P='flock /tmp/mr-lake.lock systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0'
+P='flock <lockfile> systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0'
 $P lake build FranklA FranklB FranklC FranklD FranklE FranklF FranklG FranklH EntIneq FranklI FranklJ Sharp1 FranklK \
   FranklLP FranklDual FranklKernel FranklStatement FranklLocal FranklC1 FranklOpt
 for f in Audit AuditG AuditI AuditK AuditV Referee1 Referee2 Sanity; do $P lake env lean $f.lean; done

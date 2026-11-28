@@ -212,7 +212,8 @@ which is open, PM is a conjecture and not a result.
   n = 9, so the evidence should be weighted accordingly.
 * **Caveat on novelty.** The R1 priority check covers the Polymath11 posts, the wiki, the 2022–2026
   arXiv record and a handful of searches. It does not cover MathOverflow, unpublished notes, or
-  Poonen's original text. Before any public claim, ask Fritz or Gowers directly.
+  Poonen's original text. Before any public claim, ask Fritz or Gowers directly. *(Note added 2026-11-28: this
+  has not been done. The repository and the paper state the result only as one that "may be new".)*
 
 ---
 

@@ -3,7 +3,7 @@
 Every review here is automated, written by an AI system. No human mathematician has reviewed this work.
 The coordinating agent (Claude Opus 5.5) records the model, snapshot and scope of each report here.
 Some reports also name their model in their header (`opus/LEAN_B.md`, `opus-referee/REVIEW.md`,
-`astra/CROSS_REVIEW.md`); the others do not.
+`astra/CROSS_REVIEW.md`, `induction-review/REVIEW.md`); the others do not.
 
 A reviewer who contributed a fix or a module is not the independent reviewer of that fix or module.
 
@@ -15,6 +15,7 @@ A reviewer who contributed a fix or a module is not the independent reviewer of 
 | `opus/` | Claude Opus 5.5 (Anthropic) | its own Lean formalization: Theorem B and Corollary C (`LEAN_B.md`, with an audit of Appendix A), and `Sharp.lean` (`LEAN_SHARP.md`) | **no**: author's self-audit |
 | `opus-referee/` | Claude Opus 5.5 (Anthropic), fresh context; names its model in its header | the revised paper (snapshot SHA-256 `66d256b1…`), every proof, the Lean statements of the files then finished, and every factual claim; own checker `ref_check.py`, which constructs the lifted sets of Appendix A for every minimum TDS, 3 ≤ n ≤ 14. It did **not** audit `Sharp.lean`, which was unfinished at the time (its F2 and Appendix 1) | yes for the material it reviewed: fresh context, did not write any of it. Same provider as the authors |
 | `astra/CROSS_REVIEW.md` | GPT-6.2 "Astra" (OpenAI), run through Codex, 2026-11-28; names its model in its header | the finished paper and Lean files at commit `500894b`, including `Sharp.lean`: statement fidelity, fresh build, the audits `AuditB.lean` and `AuditSharp.lean`, a fresh census run to n = 22 | yes for Opus's modules (`TheoremB`, `CorollaryC`, `Sharp`) and the paper; **no** for its own support-bound repair, `Complement.lean`, `PathLower.lean` and census |
+| `induction-review/` | Claude Opus 5.5 (Anthropic), fresh context, 2026-11-28; names its model in its header | the Lean formalization of the second proof of Theorem B (`InductionTools.lean`, `TheoremBInduction.lean`, `AuditInduction.lean`) against paper Appendix A, its independence from the support bound, and the paper text that describes it; fresh build, audit and `leanchecker` replay | yes: fresh context, did not write any of it. Same provider as the authors |
 
 The findings of `astra/REVIEW.md`, `opus-referee/` and `astra/CROSS_REVIEW.md` were applied to the paper. In particular:
 

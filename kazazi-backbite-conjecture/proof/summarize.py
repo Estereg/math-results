@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Summary of the stored certificates (certs/class_XX.pkl.gz)."""
-import pickle, gzip, glob, collections
+import glob, collections
 from gen_lemmas import classes
 from cert import tree_stats
+from verify import load_pickle
 cl = classes()
 nv = 0; dh = collections.Counter(); nodes = 0; go = 0; goal = 0; maxn = 0; segs = collections.Counter(); pairs = collections.Counter(); maxitems = 0; chainlen = collections.Counter()
 missing = []
 for ci, cls in enumerate(cl):
-    try: c, store = pickle.load(gzip.open('certs/class_%02d.pkl.gz' % ci, 'rb'))
+    try: c, store = load_pickle('certs/class_%02d.pkl.gz' % ci)
     except FileNotFoundError: missing.append(ci); continue
     assert c == cls
     for st, t in store.items():

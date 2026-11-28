@@ -18,7 +18,7 @@ Modes:
            is concretised and every L3/L2/L1 step replayed as above.
 usage: replay.py pairs|kl R [--ore] < graphs.g6
 """
-import sys, pickle, random, itertools
+import sys, random, itertools
 import common
 from common import canon_world
 import pure
@@ -110,7 +110,7 @@ def l1_walk(adj, p, q):
 # ------------------------------------------------------------------ pure-world certificates
 CERTS = {}
 for k in (2, 3):
-    for (cw, d, size, cert, seq, shapes) in pickle.load(open('out_pure_L%d%s.pkl' % (k, SFX), 'rb')):
+    for (cw, d, size, cert, seq, shapes) in common.load_pickle('out_pure_L%d%s.pkl' % (k, SFX)):
         CERTS[cw] = cert
 
 
@@ -290,7 +290,7 @@ def kl_mode(R, rng):
     """configurations as in proof/exhaustive_small.py; the class/shape of a configuration is computed from its
     positions with gen_lemmas (only to find WHICH root world it belongs to; the model is then checked concretely)."""
     from gen_lemmas import classes, build as gbuild
-    roots = pickle.load(open('out_roots.pkl', 'rb'))
+    roots = common.load_pickle('out_roots.pkl')
     cl = classes(); clidx = {c: i for i, c in enumerate(cl)}
     usedports = {}; byworld = {}
     for key, (w, ch) in roots.items():
