@@ -1,0 +1,164 @@
+2026-11-28T16:08:24.850645Z	zb	ti:"total domination" & ti:tree	ok	total=14	raw=dl-api/zb-ba883b1ae7.txt
+2026-11-28T16:08:32.174259Z	url	https://api.openalex.org/works/doi:10.1080/09728600.2004.12088782	ERR HTTP Error 404: Not Found	total=0	raw=dl-api/url-f721afd41f.txt
+2026-11-28T16:08:33.145380Z	oa	Total and paired-domination numbers of a tree	ok	total=19271	raw=dl-api/oa-9dfc5ca1d8.txt
+2026-11-28T16:08:33.970355Z	oa	On total domination and support vertices of a tree	ok	total=5428	raw=dl-api/oa-47f1978e39.txt
+2026-11-28T16:08:34.787525Z	oa	Graffiti.pc on the total domination number of a tree	ok	total=49	raw=dl-api/oa-3eff477ae3.txt
+2026-11-28T16:08:35.614681Z	oa	Some conjectures of Graffiti.pc on the total domination number of a tree	ok	total=44	raw=dl-api/oa-b15c8f9418.txt
+2026-11-28T16:08:36.341263Z	oa	Relating the annihilation number and the total domination number of a tree	ok	total=6025	raw=dl-api/oa-a00875774d.txt
+2026-11-28T16:08:43.146232Z	url	https://api.openalex.org/works/W7221476847	ok	total=7110	raw=dl-api/url-b8a15eeacb.txt
+2026-11-28T16:08:51.770974+00:00	openalex-work	W7221476847	ok
+2026-11-28T16:08:57.411311Z	url	https://api.datacite.org/dois/10.13140/rg.2.2.21929.97124	ok	total=2728	raw=dl-api/url-e54b443a77.txt
+2026-11-28T16:09:03.340413Z	url	https://www.researchgate.net/doi/10.13140/RG.2.2.21929.97124	ERR HTTP Error 403: Forbidden	total=0	raw=dl-api/url-c047c70b53.txt
+2026-11-28T16:09:03.997054Z	ax	au:Gebendorfer	ok	total=['1']	raw=dl-api/ax-872cfb3d0b.txt
+2026-11-28T16:09:04.276080Z	ax	ti:"isolated support" AND ti:"total domination"	ERR HTTP Error 429: Unknown Error	total=[]	raw=dl-api/ax-16dce0b90f.txt
+2026-11-28T16:09:05.907535Z	zen	Gebendorfer	ok	total=257	raw=dl-api/zen-dd617ff27d.txt
+2026-11-28T16:09:07.239145Z	oa	Gebendorfer	ok	total=231	raw=dl-api/oa-d691297658.txt
+2026-11-28T16:09:08.026932Z	ss	Isolated support vertices and degree-two edges in total domination of trees	ERR HTTP Error 429: 	total=parse-error Expecting value: line 1 column 1 (char 0)	raw=dl-api/ss-d5d9503516.txt
+2026-11-28T16:09:14.434153Z	zen	"Written on the Wall"	ERR HTTP Error 400: BAD REQUEST	total=parse-error Expecting value: line 1 column 1 (char 0)	raw=dl-api/zen-49a78d2240.txt
+2026-11-28T16:09:21.790190Z	zen	"Written on the Wall"	ok	total=29	raw=dl-api/zen-342ab5e62a.txt
+2026-11-28T16:09:25.318879Z	zen	WOWII	ok	total=10	raw=dl-api/zen-e850feed5b.txt
+2026-11-28T16:09:29.853609Z	zen	Graffiti.pc total domination	ok	total=233115	raw=dl-api/zen-2d71959f31.txt
+2026-11-28T16:09:34.398579Z	zen	"total domination" tree	ok	total=103697	raw=dl-api/zen-66acda1eb3.txt
+2026-11-28T16:09:38.203761Z	zen	"annihilation number" complement	ok	total=18341	raw=dl-api/zen-ea062e94c1.txt
+2026-11-28T16:09:41.992448Z	zen	Graffiti.pc 343	ok	total=24995	raw=dl-api/zen-417bbf6ebb.txt
+2026-11-28T16:09:47.813596Z	zen	degree two vertices total domination tree	ok	total=1059871	raw=dl-api/zen-bdc774dcde.txt
+2026-11-28T16:10:26.062435+00:00	zenodo	"Written on the Wall" (page 1)	ok	total=29
+2026-11-28T16:10:28.640764+00:00	zenodo	"Written on the Wall" (page 2)	ok	total=29
+2026-11-28T16:10:32.903746+00:00	zenodo	WOWII (page 1)	ok	total=10
+2026-11-28T16:10:37.469209+00:00	zenodo	"Graffiti.pc" (page 1)	ok	total=31
+2026-11-28T16:10:40.948519+00:00	zenodo	"Graffiti.pc" (page 2)	ok	total=31
+2026-11-28T16:10:51.064604+00:00	zenodo	creators.name:Gebendorfer (page 1)	ok	total=255
+2026-11-28T16:10:54.266232+00:00	zenodo	creators.name:Gebendorfer (page 2)	ok	total=255
+2026-11-28T16:10:57.525391+00:00	zenodo	creators.name:Gebendorfer (page 3)	ok	total=255
+2026-11-28T16:11:12.514178+00:00	zenodo	"isolated support" (page 1)	ok	total=4
+2026-11-28T16:11:16.339413+00:00	zenodo	"degree-two" "total domination" (page 1)	ok	total=197
+2026-11-28T16:11:20.872833+00:00	zenodo	"degree-two" "total domination" (page 2)	ok	total=197
+2026-11-28T16:11:31.288592+00:00	zenodo	"degree-two" "total domination" (page 3)	ok	total=197
+2026-11-28T16:11:34.851760+00:00	zenodo	"degree-two" "total domination" (page 4)	ok	total=197
+2026-11-28T16:11:39.466580+00:00	zenodo	"annihilation number" (page 1)	ok	total=2
+2026-11-28T16:11:43.809345+00:00	zenodo	title:annihilation (page 1)	ok	total=370
+2026-11-28T16:11:47.344272+00:00	zenodo	title:annihilation (page 2)	ok	total=370
+2026-11-28T16:11:50.624248+00:00	zenodo	title:annihilation (page 3)	ok	total=370
+2026-11-28T16:11:54.720242+00:00	zenodo	title:annihilation (page 4)	ok	total=370
+2026-11-28T16:12:08.361510+00:00	zenodo-record	23288722	ok
+2026-11-28T16:12:09.170605+00:00	zenodo-record	24616144	ok
+2026-11-28T16:12:10.132680+00:00	zenodo-record	22262558	ok
+2026-11-28T16:12:11.042236+00:00	zenodo-record	24427699	ok
+2026-11-28T16:12:11.853483+00:00	zenodo-record	23734014	ok
+2026-11-28T16:12:17 gh-api contents FormalConjectures/WrittenOnTheWallII
+2026-11-28T16:12:25 gh search prs/issues formal-conjectures: 343
+2026-11-28T16:12:27 gh search prs/issues formal-conjectures: 342
+2026-11-28T16:12:30 gh search prs/issues formal-conjectures: 344
+2026-11-28T16:12:31 gh search prs/issues formal-conjectures: Graffiti 343
+2026-11-28T16:12:33 gh search prs/issues formal-conjectures: WrittenOnTheWallII 343
+2026-11-28T16:12:35 gh search prs/issues formal-conjectures: total domination tree
+2026-11-28T16:12:37 gh search prs/issues formal-conjectures: annihilation
+2026-11-28T16:12:48 gh search prs formal-conjectures WrittenOnTheWallII/WOWII/Graffiti (all)
+2026-11-28T16:13:27 gh issue view formal-conjectures 7238; gh pr view 8304
+2026-11-28T16:13:34 gh search code/repos: graffiti343
+2026-11-28T16:13:38 gh search code/repos: conjecture343
+2026-11-28T16:13:42 gh search code/repos: GraphConjecture343
+2026-11-28T16:13:46 gh search code/repos: degreeTwoComponents
+2026-11-28T16:13:50 gh search code/repos: wowii343
+2026-11-28T16:13:54 gh search code/repos: wowii-343
+2026-11-28T16:13:58 gh search code/repos: graffiti-343
+2026-11-28T16:14:02 gh search code/repos: Conjecture 343 total domination
+2026-11-28T16:14:15 gh search issues/commits (all GitHub): "Graffiti.pc" 343
+2026-11-28T16:14:21 gh search issues/commits (all GitHub): "WOWII 343"
+2026-11-28T16:14:27 gh search issues/commits (all GitHub): "Conjecture 343" graffiti
+2026-11-28T16:14:32 gh search issues/commits (all GitHub): WrittenOnTheWallII 343
+2026-11-28T16:14:37 gh search issues/commits (all GitHub): "343" "total domination" annihilation
+2026-11-28T16:14:43 gh api levzzz5154 repos+commits
+2026-11-28T16:14:53 palomar-registry.org fetch
+2026-11-28T16:14:58 palomar llms.txt, recent.json
+2026-11-28T16:15:06 palomar api q=Graffiti 343
+2026-11-28T16:15:06 palomar api q=total domination annihilation
+2026-11-28T16:15:06 palomar api q=Written Wall 343
+2026-11-28T16:15:07 palomar api q=degree two components
+2026-11-28T16:15:07 palomar api q=total domination tree
+2026-11-28T16:15:07 palomar repositories levzzz5154/open-problems-lean
+2026-11-28T16:15:07 palomar repositories estereg/math-results
+2026-11-28T16:15:18.014774+00:00	palomar	Written Wall	ok	n=0
+2026-11-28T16:15:18.330333+00:00	palomar	Graffiti	ok	n=0
+2026-11-28T16:15:22.524668+00:00	palomar	Written Wall	ok	n=0
+2026-11-28T16:15:26.656955+00:00	palomar	Written Wall	ok	n=19
+2026-11-28T16:15:26.961642+00:00	palomar	Graffiti	ok	n=23
+2026-11-28T16:15:27.253113+00:00	palomar	annihilation	ok	n=2
+2026-11-28T16:15:27.527395+00:00	palomar	total domination	ok	n=11
+2026-11-28T16:15:51.752942Z	zb	ti:annihilation & ti:number	ok	total=24	raw=dl-api/zb-03a844c5e1.txt
+2026-11-28T16:15:57.436885Z	zb	ab:"annihilation number"	ok	total=29	raw=dl-api/zb-7d5ddb7742.txt
+2026-11-28T16:16:10.142224+00:00	arxiv	abs:"annihilation number"	ok	total=['15']
+2026-11-28T16:16:19.154019Z	oa	"annihilation number" Nordhaus-Gaddum	ok	total=3	raw=dl-api/oa-3ca665ab61.txt
+2026-11-28T16:16:19.824859Z	url	https://api.openalex.org/works?filter=fulltext.search:%22annihilation%20number%22&per-page=100&select=id,title,publication_year,doi	ok	total=21108	raw=dl-api/url-ee6046d4f6.txt
+2026-11-28T16:16:30.974937+00:00	get	https://api.openalex.org/works?filter=fulltext.search:%22annihilation%20number%22&per-page=100&select=id,title,publication_year,doi	ok
+2026-11-28T16:16:40.901110+00:00	openalex-work	W80852289	ok
+2026-11-28T16:16:41.322568+00:00	openalex-work	W2319008849	ok
+2026-11-28T16:16:49 fetch wseas Pepper 2009 pdf
+2026-11-28T16:17:02 fetch EJC Larson-Pepper 2011 (doi 10.37236/667)
+2026-11-28T16:17:29 fetch PJL (uel.br pdf; doi 10.34117/bjdv7n3-561; crossref both DOIs)
+2026-11-28T16:17:56.336303Z	oa	upper bound total domination number tree support vertices	ok	total=3432	raw=dl-api/oa-8bc63c8e8b.txt
+2026-11-28T16:17:58.099016Z	oa	total domination number tree degree two vertices upper bound	ok	total=3998	raw=dl-api/oa-943fa03d24.txt
+2026-11-28T16:17:59.368670Z	oa	trees attaining upper bound total domination number	ok	total=9016	raw=dl-api/oa-60a4d3aa3d.txt
+2026-11-28T16:18:05.916512Z	oa	Jiang Graffiti.pc total domination number tree Utilitas	ok	total=0	raw=dl-api/oa-275a88269c.txt
+2026-11-28T16:18:06.623340Z	oa	DeLaVina Larson Pepper Waller Graffiti.pc total domination tree Congressus	ok	total=2	raw=dl-api/oa-a206cc37c3.txt
+2026-11-28T16:18:07.036390+00:00	openalex-work	W2287644565	ok
+2026-11-28T16:18:15 fetch Krzywkowski 2015 BIMS pdf
+2026-11-28T16:19:21.629701Z	zb	"total domination" & tree & "support vertices"	ok	total=18	raw=dl-api/zb-ce99164bc4.txt
+2026-11-28T16:19:26.853281Z	zb	"total domination" & tree & "degree two"	ok	total=3	raw=dl-api/zb-96dee8168e.txt
+2026-11-28T16:19:32.332700Z	zb	"total domination" & tree & "degree 2"	ERR HTTP Error 404: Not Found	total=parse-error Expecting value: line 1 column 1 (char 0)	raw=dl-api/zb-265fdd51e0.txt
+2026-11-28T16:19:43 try Henning 2009 survey DM 309 open archive (doi 10.1016/j.disc.2007.12.044)
+2026-11-28T16:19:55 try CH 2004 T&F pdf doi 10.1080/09728600.2004.12088782
+2026-11-28T16:20:05.294495Z	cr	Total and paired-domination numbers of a tree Chellali Haynes	ok	total=908456	raw=dl-api/cr-21ab8b3f13.txt
+2026-11-28T16:20:05.970552Z	cr	On total domination and support vertices of a tree DeLaVina	ok	total=1432283	raw=dl-api/cr-7f599817ab.txt
+2026-11-28T16:20:06.547348Z	cr	Some conjectures of Graffiti.pc on the total domination number of a tree Jiang	ERR HTTP Error 429: Too Many Requests	total=parse-error Expecting value: line 1 column 1 (char 0)	raw=dl-api/cr-3c5155818a.txt
+2026-11-28T16:20:07.171717Z	cr	Graffiti.pc on the total domination number of a tree	ok	total=1141555	raw=dl-api/cr-897422aefb.txt
+2026-11-28T16:20:07.736601Z	cr	Relating the annihilation number and the total domination number of a tree	ERR HTTP Error 429: Too Many Requests	total=parse-error Expecting value: line 1 column 1 (char 0)	raw=dl-api/cr-dfe6883838.txt
+2026-11-28T16:20:08.256222Z	cr	A new upper bound on the total domination number of a graph Henning Yeo	ERR HTTP Error 429: Too Many Requests	total=parse-error Expecting value: line 1 column 1 (char 0)	raw=dl-api/cr-1190104142.txt
+2026-11-28T16:20:10.148443Z	cr	On k-total dominating graphs Alikhani Fatehi Mynhardt	ok	total=631091	raw=dl-api/cr-7bcace869b.txt
+2026-11-28T16:20:10.756277Z	cr	Graffiti.pc: a variant of Graffiti DeLaVina	ok	total=161206	raw=dl-api/cr-1a3efcf729.txt
+2026-11-28T16:20:11.318359Z	cr	On conjectures of Graffiti Fajtlowicz	ERR HTTP Error 429: Too Many Requests	total=parse-error Expecting value: line 1 column 1 (char 0)	raw=dl-api/cr-44415855c8.txt
+2026-11-28T16:20:26.892464+00:00	zbmath-doc	ti:"Total and paired-domination numbers of a tree"	ok
+2026-11-28T16:20:28.947974+00:00	zbmath-doc	an:1066.05101	ok
+2026-11-28T16:20:30.943259+00:00	zbmath-doc	an:1345.05072	ok
+2026-11-28T16:20:33.107886+00:00	zbmath-doc	an:1213.05136	ok
+2026-11-28T16:20:35.120966+00:00	zbmath-doc	an:1223.05219	ok
+2026-11-28T16:20:38.525351+00:00	zbmath-doc	an:1255.05134	ok
+2026-11-28T16:20:41.356588+00:00	zbmath-doc	ti:"A new upper bound on the total domination number of a graph"	ok
+2026-11-28T16:20:47.156699+00:00	zbmath-doc	ti:"Total domination in graphs" & py:2013 & au:Henning	ok
+2026-11-28T16:20:52.522387+00:00	zbmath-doc	ti:"On k-total dominating graphs"	ok
+2026-11-28T16:20:54.722939+00:00	zbmath-doc	ti:"Graffiti.pc: a variant of Graffiti"	ok
+2026-11-28T16:20:56.752696+00:00	zbmath-doc	ti:"On conjectures of Graffiti" & py:1988	ok
+2026-11-28T16:20:58.828643+00:00	zbmath-doc	ti:"Graphs with equal independence and annihilation numbers"	ok
+2026-11-28T16:21:10 fetch math1um r08.pdf (DLPW10) r05.pdf (DLPW09)
+2026-11-28T16:21:23.143869+00:00	get	https://api.zbmath.org/v1/document/_search?search_string=an%3A1345.05072&page=0&results_per_page=1	ok
+2026-11-28T16:21:32 fetch EJC v14i1r65 (Henning-Yeo 2007)
+2026-11-28T16:21:53.242535+00:00	openalex-citers	W2187675617 (CH2004)	ok	n=25
+2026-11-28T16:21:53.685455+00:00	openalex-citers	W2346376904 (DLPW10)	ok	n=5
+2026-11-28T16:21:59.356468+00:00	openalex-citers	W1485999481 (HY07)	ok	n=25
+2026-11-28T16:21:59.956406+00:00	openalex-citers	W2089651662 (DHH13)	ok	n=32
+2026-11-28T16:22:08 fetch Springer chapter pages HY book ch4 (10.1007/978-1-4614-6525-6_4), ch2
+2026-11-28T16:22:29 fetch math1um.github.io/Research index
+2026-11-28T16:22:37 stackexchange mathoverflow search: total domination tree support vertices
+2026-11-28T16:22:38 stackexchange mathoverflow search: annihilation number complement
+2026-11-28T16:22:40 stackexchange mathoverflow search: total domination number tree degree 2
+2026-11-28T16:22:41 stackexchange mathoverflow search: Graffiti.pc conjecture
+2026-11-28T16:22:42 stackexchange math search: total domination tree support vertices
+2026-11-28T16:22:44 stackexchange math search: annihilation number complement
+2026-11-28T16:22:45 stackexchange math search: total domination number tree degree 2
+2026-11-28T16:22:47 stackexchange math search: Graffiti.pc conjecture
+2026-11-28T16:22:55.762781+00:00	arxiv	abs:"total domination" AND abs:tree	ok	total=['39']
+2026-11-28T16:37:15 fetch Kuberwastaken/c5-k4 data/wowii-conjectures.json (343 entry)
+2026-11-28T16:37:25 gh search prs/issues formal-conjectures author:levzzz5154; involves Estereg; open-problems-lean issues
+2026-11-28T16:37:45 doi.org resolve 10.1080/09728600.2004.12088782; crossref title search AKCE 2004
+2026-11-28T16:38:08.063679+00:00	openalex-work	W2089651662	ok
+2026-11-28T16:38:08.490165+00:00	openalex-work	W2025711606	ok
+2026-11-28T16:38:16.085590+00:00	get	https://api.zbmath.org/v1/document/_search?search_string=an%3A1255.05134&page=0&results_per_page=1	ok
+2026-11-28T16:38:24.869654+00:00	get	https://api.openalex.org/works?filter=fulltext.search:%22annihilation%20number%20of%20the%20complement%22&per-page=50&select=id,title,publication_year,doi	ok
+2026-11-28T16:38:26.874421+00:00	get	https://api.openalex.org/works?filter=fulltext.search:%22support%20vertices%20of%20degree%20two%22%20%22total%20domination%22&per-page=50&select=id,title,publication_year,doi	ok
+2026-11-28T16:38:28.700706+00:00	get	https://api.openalex.org/works?filter=fulltext.search:%22support%20vertices%20of%20degree%202%22%20%22total%20domination%22&per-page=50&select=id,title,publication_year,doi	ok
+2026-11-28T16:38:30.415596+00:00	get	https://api.openalex.org/works?filter=fulltext.search:%22weak%20support%22%20%22total%20domination%22%20tree%20%22degree%202%22&per-page=50&select=id,title,publication_year,doi	ok
+2026-11-28T16:38:40 download Gebendorfer_365_Intake zip (formal-conjectures#7238 attachment)
+2026-11-28T16:39:01 gh api formal-conjectures CONTRIBUTING.md, WrittenOnTheWallII/README.md
+2026-11-28T16:39:21 fetch levzzz5154 Graffiti/DegreeTwoEnds.lean, Graffiti343.lean at 5fac952e5e
+2026-11-28T16:40:20 gh api vjdad4m/maths contents graffiti-342, graffiti-344
+2026-11-28T16:40:54 fetch live WOWII conjectures.json + comments.json (343 status)

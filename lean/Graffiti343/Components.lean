@@ -8,6 +8,13 @@ same component of `<D₂>`, the `u`–`v` path `P` inside `D₂` together with t
 and `v` is closed under adjacency, hence is the whole tree; an interior vertex of `P` has both
 neighbours on `P`, so it is not a support vertex, and the support vertices of degree two are
 exactly `u` and `v`.
+
+This is paper Lemma s2. It is due to levzzz5154: lemma `two_support_ends` in
+`Graffiti/DegreeTwoEnds.lean` of `levzzz5154/open-problems-lean`, commit `5fac952e5e`
+(2026-11-27), states `s₂ ≤ c(<D₂>) ∨ (c(<D₂>) = 1 ∧ s₂ ≤ 2)` and is proved by the same idea.
+The theorem `card_supports_degTwo_le` below states the weaker disjunction. It was written after
+its author had read that file (`graffiti-343/review/verification-1/VERIFICATION.md`); it is a
+separate implementation, not an independent discovery.
 -/
 
 namespace Graffiti343

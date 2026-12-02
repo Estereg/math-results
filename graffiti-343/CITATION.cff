@@ -24,10 +24,16 @@ abstract: >-
   formalization whose main theorems depend only on the standard axioms,
   exhaustive computational checks for all trees up to stated orders, and
   automated (AI) referee reports. levzzz5154 has a public machine-checked
-  proof of the same conjecture (open-problems-lean, commit 5fac952e5e); our
-  support proof follows that route, and the longest-path induction is
-  separate. We do not know the order of first public disclosure, and no
-  priority is claimed. The code is MIT-licensed and the paper and documents are CC BY 4.0; the DejaVu fonts in
+  proof of the same conjecture (open-problems-lean, commit 5fac952e5e). It
+  contains the support bound 2 gamma_t <= n + s2 (degree_two_support_budget),
+  the lemma s2 <= c(<D2>) or (c(<D2>) = 1 and s2 <= 2) (two_support_ends) and
+  gamma_t <= floor(n/2) + ceil(c(<D2>)/2) (half_order_component_bound). Our
+  first proof follows that route and adds only the classical value of
+  gamma_t(P_n); the longest-path induction is separate. The bound
+  A(G) >= floor(n/2) is due to R. Pepper (2004). As of 2026-11-28 the
+  catalogue lists 343 as open and formal-conjectures has no entry for it. We
+  do not know the order of first public disclosure, and no priority is
+  claimed. The code is MIT-licensed and the paper and documents are CC BY 4.0; the DejaVu fonts in
   paper/fonts keep their own licence (paper/fonts/LICENSE-DejaVu).
 keywords:
   - total domination number
@@ -50,3 +56,55 @@ references:
     authors:
       - name: levzzz5154
     url: https://github.com/levzzz5154/open-problems-lean
+    commit: 5fac952e5ea3aebe76ece3fc5f32999e99a34d87
+    date-released: 2026-11-27
+  - type: article
+    title: Graphs with equal independence and annihilation numbers
+    authors:
+      - family-names: Larson
+        given-names: C. E.
+      - family-names: Pepper
+        given-names: R.
+    journal: The Electronic Journal of Combinatorics
+    volume: 18
+    issue: "1"
+    start: P180
+    year: 2011
+    doi: 10.37236/667
+  - type: thesis
+    title: Binding Independence
+    authors:
+      - family-names: Pepper
+        given-names: R.
+    thesis-type: Ph.D. dissertation
+    institution:
+      name: University of Houston
+    year: 2004
+  - type: article
+    title: On total domination and support vertices of a tree
+    authors:
+      - family-names: DeLaViña
+        given-names: Ermelinda
+      - family-names: Larson
+        given-names: Craig E.
+      - family-names: Pepper
+        given-names: Ryan
+      - family-names: Waller
+        given-names: Bill
+    journal: AKCE International Journal of Graphs and Combinatorics
+    volume: 7
+    issue: "1"
+    start: 85
+    end: 95
+    year: 2010
+  - type: article
+    title: A new upper bound on the total domination number of a graph
+    authors:
+      - family-names: Henning
+        given-names: Michael A.
+      - family-names: Yeo
+        given-names: Anders
+    journal: The Electronic Journal of Combinatorics
+    volume: 14
+    start: R65
+    year: 2007

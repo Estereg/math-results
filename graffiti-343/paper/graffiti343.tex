@@ -35,14 +35,14 @@
 \address{Repository \texttt{math-results}, directories \texttt{graffiti-343} and \nolinkurl{lean/Graffiti343}}
 \thanks{This work was produced by AI systems directed by the repository owner (Estereg): Claude models (Anthropic) and a GPT model (OpenAI). The GPT model refereed the work and also contributed to it: it supplied the repaired proof of the support bound, the census program and two Lean files. It has \emph{not} been peer reviewed. The \texttt{levzzz5154} repository has a public machine-checked proof of the same conjecture; see Section~\ref{sec:prior}. See also Section~\ref{sec:limitations}. This text is licensed under CC BY 4.0, and the accompanying code under the MIT licence.}
 
-\date{27 November 2026; revised 28 November 2026}
+\date{27 November 2026; revised 2 December 2026}
 
 \begin{document}
 
 \begin{abstract}
 Conjecture 343 of DeLaVi\~na's \emph{Written on the Wall II}, a catalogue of conjectures produced by the program Graffiti.pc, states that every tree $T$ on $n>2$ vertices with at least one vertex of degree two satisfies $\gt(T)\le A(\Tb)+\ce{c(\gen{D_2})/2}$. Here $\gt$ is the total domination number, $A(\Tb)$ is the annihilation number of the complement of $T$, and $c(\gen{D_2})$ is the number of components of the subgraph induced by the vertices of degree two. We prove the conjecture, also without the degree-two hypothesis.
 
-The main step is the bound $2\gt(T)\le n+c(\gen{D_2})$ for every tree with $n\ge3$ other than the paths $P_{4k+2}$, which satisfy it with $+1$ (Theorem~B). We give two proofs. The first combines a support bound $2\gt(T)\le n+s_2$, where $s_2$ is the number of support vertices of degree two, with $s_2\le c(\gen{D_2})$ for trees that are not paths; this is the route of a public machine-checked proof of the conjecture by \texttt{levzzz5154}, which our first proof follows. The second, an induction along longest paths, is separate. The conjecture then follows from $A(G)\ge\fl{n/2}$.
+The main step is the bound $2\gt(T)\le n+c(\gen{D_2})$ for every tree with $n\ge3$ other than the paths $P_{4k+2}$, which satisfy it with $+1$ (Theorem~B). We give two proofs. The first combines a support bound $2\gt(T)\le n+s_2$, where $s_2$ is the number of support vertices of degree two, with $s_2\le c(\gen{D_2})$ for trees that are not paths. Both steps, and the bound $\gt(T)\le\fl{n/2}+\ce{c(\gen{D_2})/2}$ that they give, are already in a public machine-checked proof of the conjecture by \texttt{levzzz5154}. Our first proof follows it and adds only the classical value of $\gt(P_n)$, which identifies the exceptional paths. The second proof, an induction along longest paths, is separate. The conjecture then follows from Pepper's bound $A(G)\ge\fl{n/2}$.
 
 We also determine $A(\Tb)$ exactly for every tree on $n\ge3$ vertices: it equals $\fl{n/2}+1$ if $n$ is odd and $T$ has at least $(n-1)/2$ leaves, and $\fl{n/2}$ otherwise. In particular $A(\Tb)\le A(T)$. We discuss sharpness.
 
@@ -53,7 +53,7 @@ The conjecture and every numbered theorem, proposition and corollary of the pape
 
 \section{Introduction}\label{sec:intro}
 
-\emph{Written on the Wall II} (WOWII) is DeLaVi\~na's online catalogue of conjectures produced by her program Graffiti.pc~\cite{WOWII,GraffitiPC}. Graffiti.pc derives from Fajtlowicz's program Graffiti~\cite{Faj}. Entries 342--344 form part of a batch titled ``Upper bounds on Total Domination number $\gt$ of a Tree''. They are dated 18 February 2009. In the live catalogue, fetched on 27 November 2026, all three still have status \texttt{open}. The catalogue's comment field for entry 343 holds only the date.
+\emph{Written on the Wall II} (WOWII) is DeLaVi\~na's online catalogue of conjectures produced by her program Graffiti.pc~\cite{WOWII,GraffitiPC}. Graffiti.pc derives from Fajtlowicz's program Graffiti~\cite{Faj}. Entries 342--344 form part of a batch titled ``Upper bounds on Total Domination number $\gt$ of a Tree''. They are dated 18 February 2009. In the live catalogue, fetched on 27 November 2026, all three still have status \texttt{open}. The catalogue's comment field for entry 343 holds only the date. On 28 November 2026 entry 343 was still \texttt{open}, and the repository \texttt{formal-conjectures}~\cite{FC} had no entry for it.
 
 \subsection{The statement}
 The catalogue stores each entry as JSON with an HTML statement. Entry 343 reads as follows (line breaks added, otherwise verbatim):
@@ -104,13 +104,26 @@ Theorem~\ref{thm:main} follows from Theorem~B (Section~\ref{sec:route2}): $2\gt(
 \subsection{Prior art and priority}\label{sec:prior}
 We state the timeline as far as we could establish it. All times are UTC and all dates are 27 November 2026.
 \begin{itemize}[leftmargin=1.5em]
-\item The GitHub repository \nolinkurl{levzzz5154/open-problems-lean}~\cite{levzzz} was created at 14:24:56. Its single commit \texttt{5fac952e5e} is dated 14:24:54. It contains \texttt{Graffiti343.lean}, with the theorem \texttt{Graffiti.graffiti343}, which states $\gt(T)\le A(T^{c})+\fl{(c(\gen{D_2})+1)/2}$ for trees with $n>2$, without the hypothesis $D_2\neq\emptyset$. The repository's continuous-integration run on that commit succeeded. We inspected the source and did not compile it. It contains no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or \texttt{axiom}. Its annihilation number is the largest $|D|$ over vertex sets $D$ with $\sum_{v\in D}\deg v\le|E|$, which is equivalent to Definition~89. It proves the support bound $2\gt\le n+s_2$ in full (lemma \texttt{degree\_two\_support\_budget}). Together with Lemma~\ref{lem:s2} and the known value of $\gt(P_n)$ this already implies Theorem~B; this is our deduction, not a statement made there.
+\item The GitHub repository \nolinkurl{levzzz5154/open-problems-lean}~\cite{levzzz} was created at 14:24:56. Its single commit \texttt{5fac952e5e} is dated 14:24:54. It contains \texttt{Graffiti343.lean}, with the theorem \texttt{Graffiti.graffiti343}, which states $\gt(T)\le A(T^{c})+\fl{(c(\gen{D_2})+1)/2}$ for trees with $n>2$, without the hypothesis $D_2\neq\emptyset$. The repository's continuous-integration run on that commit succeeded. We inspected the source and did not compile it. It contains no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or \texttt{axiom}. Its annihilation number is the largest $|D|$ over vertex sets $D$ with $\sum_{v\in D}\deg v\le|E|$, which is equivalent to Definition~89. It proves the support bound $2\gt\le n+s_2$ in full (lemma \texttt{degree\_two\_support\_budget}). Its file \nolinkurl{Graffiti/DegreeTwoEnds.lean} proves the disjunction ``$s_2\le\cc$, or $\cc=1$ and $s_2\le2$'' (lemma \texttt{two\_support\_ends}). This is our Lemma~\ref{lem:s2}, proved by the same idea. From these two lemmas \texttt{Graffiti343.lean} derives $\gt\le\fl{n/2}+\fl{(\cc+1)/2}=\fl{n/2}+\ce{\cc/2}$ (lemma \texttt{half\_order\_component\_bound}). This is the first inequality of Theorem~\ref{thm:main} and of Corollary~\ref{cor:C}. With the classical value of $\gt(P_n)$ these lemmas give Theorem~B. That last step is not stated there; it is ours.
 \item Our written proof of Theorem~B by induction (Appendix~\ref{app:B}) is in \nolinkurl{graffiti-343/notes/REPORT.md} of the repository \nolinkurl{Estereg/math-results}~\cite{ours}. The first commit \texttt{ca64beb} (04:45:32) already contains it, at the earlier path \nolinkurl{graffiti-343/REPORT.md}, and GitHub records the creation of the repository at 04:45:39. Our own session log records that the repository was created as public and the commit pushed at 04:45:47. That log is not independently time-stamped, and neither a commit date nor a creation time proves when content first became visible to others.
-\item Our Lean formalization of the support bound was written after its author had read the \texttt{levzzz5154} code. It is a separate implementation of the same idea, not an independent discovery.
+\item Our Lean formalizations of the support bound and of Lemma~\ref{lem:s2}, the latter as \texttt{card\_supports\_degTwo\_le}, were written after their author had read the \texttt{levzzz5154} code; the author's report \nolinkurl{graffiti-343/review/verification-1/VERIFICATION.md} records this. They are separate implementations of the same ideas, not independent discoveries.
 \end{itemize}
-We therefore claim no priority. \texttt{levzzz5154} has a public machine-checked proof of Conjecture~343 at commit \texttt{5fac952e5e}~\cite{levzzz}. Our support proof follows that route; the longest-path induction of Appendix~\ref{app:B} is separate. We do not know the order of first public disclosure. Searches of GitHub, arXiv, Zenodo and the UHD pages on 27 and 28 November found no other proof of Conjecture~343. Some sources, such as Google Scholar (which refused automated queries), ResearchGate full texts and private repositories, could not be searched, and negative search results are not evidence of priority.
+We therefore claim no priority. \texttt{levzzz5154} has a public machine-checked proof of Conjecture~343 at commit \texttt{5fac952e5e}~\cite{levzzz}. Our first proof (the support bound, Lemma~\ref{lem:s2} and their combination) follows that route; the longest-path induction of Appendix~\ref{app:B} is separate. We do not know the order of first public disclosure. Searches of GitHub, arXiv, Zenodo, \texttt{formal-conjectures}, the Palomar registry and the UHD pages on 27 and 28 November found no other proof of Conjecture~343. Some sources, such as Google Scholar (which refused automated queries), ResearchGate full texts and private repositories, could not be searched, and negative search results are not evidence of priority.
 
-\emph{Related published bounds.} Chellali and Haynes~\cite{CH} proved $\gt(T)\le(n+s)/2$ for every tree $T$ of order $n\ge3$ with $s$ support vertices; we take the statement and the bibliographic data from~\cite[Section~1 and reference~1]{DLPW10}, since we could not access~\cite{CH} itself. DeLaVi\~na, Larson, Pepper and Waller~\cite{DLPW10} proved $\gt(T)\le(n+|S^*|)/2$ for trees with $n\ge3$, where $S^*$ is the set of isolated vertices of the subgraph induced by the support vertices. This is catalogue entry 332, and it settles the sibling conjectures 342 and 344 in a few lines. Public Lean files for 342 and 344 exist~\cite{vjdad}. Desormeaux, Haynes and Henning~\cite{DHH} proved $\gt(T)\le A(T)+1$ for trees and characterized equality. Henning and Yeo~\cite{HY07} bound $\gt$ for graphs with minimum degree at least two in terms of paths of degree-$2$ vertices. That bound does not apply to trees. None of these results implies Theorem~\ref{thm:main} directly. The parameters $s_2$, $\cc$, $s$ and $|S^*|$ are pairwise different; for example, $K_{1,3}$ has $|S^*|=1$ and $\cc=0$, while $P_4$ has $|S^*|=0$ and $\cc=1$. The support bound (Theorem~\ref{thm:support}) strengthens the Chellali--Haynes bound; apart from~\cite{levzzz} we did not find it in the literature. The value of $\gt(P_n)$ (Lemma~\ref{lem:path}) is classical; see~\cite[Observation~3.1]{AFM}, which cites~\cite[Observation~2.9]{HYbook}. We did not find Theorem~B, or the formula of Proposition~\ref{prop:Atbar}, stated in the literature. Lemma~\ref{lem:fact1} is known: it is the lower bound of~\cite[Theorem~3.1]{PJL}, where it is shown to be attained by regular graphs; the same chapter bounds $A(G)+A(\overline G)$, but does not give Proposition~\ref{prop:Atbar}. Jiang~\cite{Jiang} resolves several of the conjectures on total domination of trees that were left open in~\cite{DLPW09}. The conjectures left open in~\cite{DLPW09} are Graffiti.pc \#347, \#349, \#350, \#367, \#370 and \#379 (\#368 is refuted there); Conjecture~343 is not among them, and the live catalogue still lists 343 as open. We read only the zbMATH summary of~\cite{Jiang}, not its full text. Our search was not exhaustive, and we did not read the monograph~\cite{HYbook}.
+\emph{Related published bounds.} Chellali and Haynes~\cite{CH} proved $\gt(T)\le(n+s)/2$ for every tree $T$ of order $n\ge3$ with $s$ support vertices. We take the statement and the bibliographic data from~\cite[Section~1 and reference~1]{DLPW10} and~\cite[Section~2 and reference~2]{Krz}, since we could not access~\cite{CH} itself. Krzywkowski~\cite{Krz} characterized the trees with $\gt(T)=(n+s)/2$. DeLaVi\~na, Larson, Pepper and Waller~\cite[Theorem~4]{DLPW10} proved $\gt(T)\le(n+|S^*|)/2$ for trees with $n\ge3$, where $S^*$ is the set of isolated vertices of the subgraph induced by the support vertices. This is catalogue entry 332, and it settles the sibling conjectures 342 and 344 in a few lines. Public Lean files for 342 and 344 exist~\cite{vjdad}. Theorem~1 of~\cite{DLPW10} gives $2\gt(T)\le n+|S^*|-(\ell-s)$ for trees that are not stars, where $\ell$ is the number of leaves. That bound and the support bound (Theorem~\ref{thm:support}) are incomparable. Among the $93$ trees with $3\le n\le9$, Theorem~1 of~\cite{DLPW10} is the stronger for $61$; for $P_4$ it gives $2\gt\le4$, against $n+s_2=6$. The support bound is the stronger for $3$; for the spider with legs of lengths $1,3,3$ ($n=8$) it gives $2\gt\le10$, against $11$. Desormeaux, Haynes and Henning~\cite{DHH} proved $\gt(T)\le A(T)+1$ for trees and characterized equality. Henning and Yeo~\cite[Theorem~2]{HY07} proved, for connected graphs with minimum degree at least two and maximum degree at least three, that $2\gt\le n+p_0+p_1+p_3$, where $p_0$, $p_1$ and $p_3$ count certain components of $\gen{D_2}$, classified by their order modulo~$4$ and by their attachments; in particular $2\gt\le n+c(\gen{D_2})$ for such graphs. This generalizes a result of Lam and Wei~\cite{LW07}. Theorem~B is an analogue for trees, where the minimum degree is one, with an exceptional family that is also governed by residues modulo~$4$; it does not follow from~\cite{HY07}. None of these results implies Theorem~\ref{thm:main} directly. The parameters $s_2$, $\cc$, $s$ and $|S^*|$ are pairwise different; for example, $K_{1,3}$ has $|S^*|=1$ and $\cc=0$, while $P_4$ has $|S^*|=0$ and $\cc=1$.
+
+\emph{What is known and what is ours.} The literature audit \nolinkurl{graffiti-343/review-lit/REVIEW.md} lists every query and gives the following verdicts, which we adopt.
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Conjecture~\ref{conj:343}.} Prior art found: \texttt{levzzz5154}, theorem \texttt{Graffiti.graffiti343}, commit \texttt{5fac952e5e}~\cite{levzzz}, public and machine-checked.
+\item \emph{Theorem~B.} Implied by known results: lemmas \texttt{degree\_two\_support\_budget} and \texttt{two\_support\_ends} of~\cite{levzzz}, together with the classical value of $\gt(P_n)$ (Lemma~\ref{lem:path}; see~\cite[Observation~3.1]{AFM}, which cites~\cite[Observation~2.9]{HYbook}). For the statement with exactly the paths $P_{4k+2}$ as exceptions, and for the longest-path induction of Appendix~\ref{app:B}, no prior art was found in the sources searched.
+\item \emph{The support bound} (Theorem~\ref{thm:support}), which strengthens the Chellali--Haynes bound. Prior art found: lemma \texttt{degree\_two\_support\_budget} of~\cite{levzzz}. In the published literature, no prior art was found in the sources searched. The question is undetermined for~\cite{CH}, Chapter~4 of~\cite{HYbook} and Henning's survey~\cite{Hen09}, which we could not consult and which are the most likely places for it.
+\item \emph{Lemma~\ref{lem:s2} and the first inequality of Corollary~\ref{cor:C}.} Prior art found: lemmas \texttt{two\_support\_ends} and \texttt{half\_order\_component\_bound} of~\cite{levzzz}.
+\item \emph{The formula of Proposition~\ref{prop:Atbar}.} No prior art found in the sources searched: the papers on the annihilation number indexed by zbMATH, arXiv and OpenAlex (full text), among them~\cite{Pep09}, \cite{LP11} and~\cite{PJL}. Undetermined for Pepper's thesis~\cite{Pep04}, which we could not consult, and for the exact Nordhaus--Gaddum expressions of~\cite[Theorem~3.2]{PJL}, whose formulas did not survive text extraction.
+\item \emph{The inequality $A(\Tb)\le A(T)$} (Corollary~\ref{cor:AtbAT}). No prior art found in the sources searched.
+\item \emph{Lemma~\ref{lem:fact1}.} Prior art found: it is due to Pepper~\cite{Pep04}; see~\cite[Observation~1.3]{LP11}. A second proof is~\cite[Theorem~3.1]{PJL}, where the bound is shown to be attained by regular graphs. The same paper bounds $A(G)+A(\overline G)$; its text does not state Proposition~\ref{prop:Atbar}, but we could not read the formulas of its Theorem~3.2.
+\item \emph{Sharpness} (Proposition~\ref{prop:sharp}). No prior art found in the sources searched. Its parts are routine consequences of the classical value of $\gt(P_n)$ and of Theorem~B.
+\end{itemize}
+Jiang~\cite{Jiang} resolves several of the conjectures on total domination of trees that were left open in~\cite{DLPW09}. The conjectures left open in~\cite{DLPW09} are Graffiti.pc \#347, \#349, \#350, \#367, \#370 and \#379 (\#368 is refuted there); Conjecture~343 is not among them. We read only the zbMATH summary of~\cite{Jiang}, not its full text. Our search was not exhaustive, and we did not read the monograph~\cite{HYbook}.
 
 \emph{Importance.} Conjecture~343 is a machine-generated inequality. By Proposition~\ref{prop:Atbar}, $A(\Tb)$ is within one unit of $\fl{n/2}$, so within one unit its content is the inequality $\gt(T)\le\fl{n/2}+\ce{\cc/2}$. The arguments below are elementary.
 
@@ -146,9 +159,11 @@ Let $\sigma_k(G)$ denote the sum of the $k$ smallest terms of the degree sequenc
 \]
 Degrees are non-negative, so $\sigma_k$ is non-decreasing in $k$ and the set of admissible $k$ is $\{0,1,\dots,A(G)\}$.
 
-\begin{lemma}[Fact 1]\label{lem:fact1}
-For every graph $G$ on $n$ vertices, $A(G)\ge\fl{n/2}$~\cite[Theorem~3.1]{PJL}.
+\begin{lemma}[Fact 1; Pepper~\cite{Pep04}]\label{lem:fact1}
+For every graph $G$ on $n$ vertices, $A(G)\ge\fl{n/2}$.
 \end{lemma}
+
+This is due to Pepper~\cite{Pep04}; see~\cite[Observation~1.3]{LP11}. A second proof is~\cite[Theorem~3.1]{PJL}. We include a short proof.
 
 \begin{proof}
 Let $d_1\le\dots\le d_n$ and $k=\fl{n/2}$. For $i\le k$ we have $i<n+1-i$ and $d_i\le d_{n+1-i}$. The $2k$ indices involved are distinct. So $\sigma_k=\sum_{i\le k}d_i\le\sum_{i\le k}d_{n+1-i}\le\sum_{i>k}d_i$. Therefore $2\sigma_k\le\sum_i d_i=2|E(G)|$.
@@ -204,7 +219,7 @@ Write $n=2a+r$ and $c=2b+t$ with $r,t\in\{0,1\}$. The left side is $a+b+\fl{(r+t
 
 \section{The support bound}\label{sec:route1}
 
-The argument of this section is, in substance, that of \texttt{levzzz5154}~\cite{levzzz}; see Section~\ref{sec:prior} and Remark~\ref{rem:support}.
+The support bound (Theorem~\ref{thm:support}) and Lemma~\ref{lem:s2} are lemmas \texttt{degree\_two\_support\_budget} and \texttt{two\_support\_ends} of \texttt{levzzz5154}~\cite{levzzz}, and the arguments of this section are, in substance, theirs; see Section~\ref{sec:prior}, Remark~\ref{rem:support} and the comment after Lemma~\ref{lem:s2}.
 
 \begin{theorem}[support bound]\label{thm:support}
 Let $T$ be a tree on $n\ge3$ vertices. Then $2\gt(T)\le n+s_2(T)$.
@@ -231,7 +246,7 @@ Therefore
 \end{proof}
 
 \begin{remark}\label{rem:support}
-Since $s_2\le s$, Theorem~\ref{thm:support} strengthens the Chellali--Haynes bound $\gt(T)\le(n+s)/2$~\cite{CH}. The bound $2\gt\le n+s_2$, including the case $s_2=0$, is also proved in the Lean file of \texttt{levzzz5154}~\cite{levzzz} (lemma \texttt{degree\_two\_support\_budget}), where each component of $T-R$ is coloured separately. Our earlier draft rooted $T-R$ at a leaf and lost one unit when $s_2=0$. The present proof, which roots $T-R$ at a neighbour of a support vertex, was supplied by the AI referee whose report is \nolinkurl{graffiti-343/review/astra/REVIEW.md}.
+Since $s_2\le s$, Theorem~\ref{thm:support} strengthens the Chellali--Haynes bound $\gt(T)\le(n+s)/2$~\cite{CH}. In particular, every tree with $\gt(T)=(n+s)/2$ (these trees are characterized in~\cite{Krz}) has all its support vertices of degree~$2$. The bound $2\gt\le n+s_2$, including the case $s_2=0$, is lemma \texttt{degree\_two\_support\_budget} of \texttt{levzzz5154}~\cite{levzzz}, where each component of $T-R$ is coloured separately; our proof follows that route. Our earlier draft rooted $T-R$ at a leaf and lost one unit when $s_2=0$. The present proof, which roots $T-R$ at a neighbour of a support vertex, was supplied by the AI referee whose report is \nolinkurl{graffiti-343/review/astra/REVIEW.md}.
 \end{remark}
 
 \begin{lemma}\label{lem:s2}
@@ -244,7 +259,7 @@ Suppose two distinct vertices $u,v\in S\cap D_2$ lie in the same component of $\
 Hence, if $T$ is not a path, distinct vertices of $S\cap D_2$ lie in distinct components of $\gen{D_2}$, and $s_2\le\cc$. If $T=P_n$, only the two neighbours of the end vertices can be support vertices, so $s_2\le2$, and $\cc=1$ by Lemma~\ref{lem:basic}(c).
 \end{proof}
 
-The Lean version, \texttt{card\_supports\_degTwo\_le}, states the disjunction ``$s_2\le\cc$ or $s_2\le2$''. Its proof is the argument above.
+Lemma~\ref{lem:s2} is lemma \texttt{two\_support\_ends} of~\cite{levzzz}, which states ``$s_2\le\cc$, or $\cc=1$ and $s_2\le2$'' and is proved by the same idea: distinct support vertices of degree~$2$ in one component of $\gen{D_2}$ span, with their leaves, a path from leaf to leaf, and by connectedness no vertex lies outside it. Our Lean version, \texttt{card\_supports\_degTwo\_le}, states the weaker disjunction ``$s_2\le\cc$ or $s_2\le2$'' and was written after reading that file. Its proof is the argument above.
 
 \begin{lemma}[paths]\label{lem:path}
 For $n\ge3$, $2\gt(P_n)\le n+1$ if $n\not\equiv2\pmod4$, and $2\gt(P_n)\le n+2$ if $n\equiv2\pmod4$. Together with Lemma~\ref{lem:basic}(d), $\gt(P_n)=\fl{n/2}+\ce{n/4}-\fl{n/4}$.
@@ -280,6 +295,8 @@ For every tree $T$ on $n\ge3$ vertices,
 \begin{proof}
 If $T$ is not exceptional, Theorem~B and Lemma~\ref{lem:fact2} give $\gt\le\fl{(n+\cc)/2}\le\fl{n/2}+\ce{\cc/2}$. If $T=P_{4k+2}$, then $\cc=1$ and Theorem~B gives $\gt\le 2k+2=n/2+1=\fl{n/2}+\ce{\cc/2}$. Finally apply Lemma~\ref{lem:fact1} to $\Tb$ and to $T$, or use Corollary~\ref{cor:AtbAT}.
 \end{proof}
+
+Lemma \texttt{half\_order\_component\_bound} of \texttt{levzzz5154}~\cite{levzzz} is the first inequality of Corollary~\ref{cor:C}. It is stated there as $\gt\le\fl{n/2}+\fl{(\cc+1)/2}$ and derived from \texttt{degree\_two\_support\_budget} and \texttt{two\_support\_ends}. Their derivation does not go through Theorem~B: in the second case of the disjunction it uses $\cc=1$ and $s_2\le2$ directly.
 
 Corollary~\ref{cor:C} is Theorem~\ref{thm:main}. It proves Conjecture~\ref{conj:343} in the literal form with $A(\Tb)$, in the form with $A(T)$, and without the hypothesis $D_2\ne\emptyset$.
 
@@ -436,12 +453,12 @@ These are the three standard axioms of Lean's classical mathematics and of Mathl
 (ii) \nolinkurl{verification-1/} (a Claude model) re-derived that report, checked it exhaustively for $n\le20$, and produced the first formalization;
 (iii) \nolinkurl{astra/REVIEW.md} (GPT-6.2 Astra) refereed a draft of this paper, found the gap in the case $s_2=0$ of the support bound, and supplied the repair used here (Remark~\ref{rem:support});
 (iv) \nolinkurl{opus-referee/} (Claude Opus 5.5, with no access to the earlier discussion) refereed the revised paper and the Lean files then finished; it did not audit \texttt{Sharp.lean}, which was unfinished at the time; it found no mathematical error and several descriptive errors, which are corrected in this version;
-(v) \nolinkurl{astra/CROSS_REVIEW.md} (GPT-6.2 Astra, 28 November 2026) checked the finished paper and Lean files, including \texttt{Sharp.lean}, at commit \texttt{500894b}, rebuilt the library and reran the audits; (vi) \nolinkurl{induction-review/} (a Claude model, fresh context) checked the Lean formalization of Appendix~\ref{app:B} against the appendix and its independence from the first proof.
+(v) \nolinkurl{astra/CROSS_REVIEW.md} (GPT-6.2 Astra, 28 November 2026) checked the finished paper and Lean files, including \texttt{Sharp.lean}, at commit \texttt{500894b}, rebuilt the library and reran the audits; (vi) \nolinkurl{induction-review/} (a Claude model, fresh context) checked the Lean formalization of Appendix~\ref{app:B} against the appendix and its independence from the first proof; (vii) \nolinkurl{graffiti-343/review-lit/REVIEW.md} (Claude Opus 5.5, fresh context, 28 November 2026) audited the literature, the credits and the citations; its findings are applied in this version.
 In addition, \nolinkurl{opus/} contains the formalization author's own audits of Appendix~\ref{app:B} and of \texttt{Sharp.lean}; they are not independent reviews. A reviewer who contributed a fix or a module is not the independent reviewer of that fix or module: in particular, \nolinkurl{astra/} is not an independent check of the support-bound repair, of \nolinkurl{census.cpp}, or of \texttt{Complement.lean} and \texttt{PathLower.lean}. The coordinating agent records the model behind each report, with its snapshot and scope, in \nolinkurl{graffiti-343/review/README.md}; some reports also name their model. No human mathematician has checked this work, and it has not been peer reviewed.
 \item \emph{What the formalization guarantees.} The Lean proofs remove the need to trust the written proofs of the formalized statements, provided the definitions of Section~\ref{sec:lean} encode the catalogue faithfully. We argued this in Section~\ref{sec:lean}, and an AI referee checked it independently, but this step cannot itself be machine-checked. Both proofs of Theorem~B are formalized.
 \item \emph{Priority.} We claim none; see Section~\ref{sec:prior}.
 \item \emph{Reading of the statement.} We take $D_2$ to be the set of vertices of degree~$2$ in $T$. Under the unnatural alternative reading, with $D_2$ taken in $\Tb$, the hypothesis applies only to trees with a vertex of degree $n-3$: there are $0$, $2$ and $2$ of them for $n=3,4,5$, and $3$ for each $n\ge6$. (In that reading the checker takes $\gen{D_2}$ with the adjacency of $T$.) The checkers of Section~\ref{sec:comp} found no counterexample to that reading for $n\le20$. We did not prove it.
-\item \emph{Literature.} The search for earlier occurrences of Theorems~\ref{thm:support} and~B and of Proposition~\ref{prop:Atbar} was not exhaustive (Section~\ref{sec:prior}). Any of them may be known. We quote the Chellali--Haynes bound second-hand from~\cite{DLPW10}, because we could not access~\cite{CH}. The theorems of~\cite{DHH}, \cite{HY07} and~\cite{Jiang} are cited only as context, and nothing here depends on them.
+\item \emph{Literature.} The support bound, Lemma~\ref{lem:s2} and the first inequality of Corollary~\ref{cor:C} are in~\cite{levzzz}. The search of the published literature for Theorems~\ref{thm:support} and~B and for Proposition~\ref{prop:Atbar} was not exhaustive (Section~\ref{sec:prior}). Any of them may be known. We quote the Chellali--Haynes bound second-hand from~\cite{DLPW10} and~\cite{Krz}, because we could not access~\cite{CH}. We cite~\cite{Pep04} after~\cite{LP11} and~\cite{LW07} after~\cite{HY07}, without having read them, and we did not read~\cite{Hen09}. The theorems of~\cite{DHH}, \cite{HY07}, \cite{LW07}, \cite{Krz}, \cite{Jiang} and Theorem~1 of~\cite{DLPW10} are cited only as context, and nothing here depends on them.
 \end{itemize}
 
 \appendix
@@ -524,7 +541,7 @@ S.~Alikhani, D.~Fatehi and C.~M.~Mynhardt, \emph{On $k$-total dominating graphs}
 M.~Chellali and T.~W.~Haynes, \emph{Total and paired-domination numbers of a tree}, AKCE Int. J. Graphs Comb. \textbf{1} (2004), no.~2, 69--75.
 
 \bibitem{GraffitiPC}
-E.~DeLaVi\~na, \emph{Graffiti.pc: a variant of Graffiti}, in: Graphs and Discovery, DIMACS Ser. Discrete Math. Theoret. Comput. Sci. \textbf{69}, Amer. Math. Soc., 2005, 71--79.
+E.~DeLaVi\~na, \emph{Graffiti.pc: a variant of Graffiti}, in: Graphs and Discovery, DIMACS Ser. Discrete Math. Theoret. Comput. Sci. \textbf{69}, Amer. Math. Soc., 2005, 71--79, doi:10.1090/dimacs/069/05.
 
 \bibitem{WOWII}
 E.~DeLaVi\~na, \emph{Written on the Wall II (Conjectures of Graffiti.pc)}, online catalogue, \url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/}. Data files \nolinkurl{files/conjectures.json}, \texttt{definitions.json} and \texttt{comments.json} were fetched on 27 November 2026.
@@ -533,16 +550,22 @@ E.~DeLaVi\~na, \emph{Written on the Wall II (Conjectures of Graffiti.pc)}, onlin
 E.~DeLaVi\~na, C.~E.~Larson, R.~Pepper and B.~Waller, \emph{Graffiti.pc on the total domination number of a tree}, Congr. Numer. \textbf{195} (2009), 5--18; zbMATH 1213.05136.
 
 \bibitem{DLPW10}
-E.~DeLaVi\~na, C.~E.~Larson, R.~Pepper and B.~Waller, \emph{On total domination and support vertices of a tree}, AKCE Int. J. Graphs Comb. \textbf{7} (2010), no.~1; zbMATH 1223.05219. Open version: \url{https://math1um.github.io/Research/r08.pdf}.
+E.~DeLaVi\~na, C.~E.~Larson, R.~Pepper and B.~Waller, \emph{On total domination and support vertices of a tree}, AKCE Int. J. Graphs Comb. \textbf{7} (2010), no.~1, 85--95; zbMATH 1223.05219. Open version: \url{https://math1um.github.io/Research/r08.pdf}.
 
 \bibitem{DHH}
-W.~J.~Desormeaux, T.~W.~Haynes and M.~A.~Henning, \emph{Relating the annihilation number and the total domination number of a tree}, Discrete Appl. Math. \textbf{161} (2013), 349--354.
+W.~J.~Desormeaux, T.~W.~Haynes and M.~A.~Henning, \emph{Relating the annihilation number and the total domination number of a tree}, Discrete Appl. Math. \textbf{161} (2013), no.~3, 349--354, doi:10.1016/j.dam.2012.09.006.
 
 \bibitem{Faj}
-S.~Fajtlowicz, \emph{On conjectures of Graffiti}, Discrete Math. \textbf{72} (1988), 113--118.
+S.~Fajtlowicz, \emph{On conjectures of Graffiti}, Discrete Math. \textbf{72} (1988), 113--118, doi:10.1016/0012-365X(88)90199-9.
+
+\bibitem{FC}
+Google DeepMind, \emph{formal-conjectures}, GitHub repository, directory \nolinkurl{FormalConjectures/WrittenOnTheWallII}, consulted 28 November 2026, \url{https://github.com/google-deepmind/formal-conjectures}.
 
 \bibitem{HY07}
 M.~A.~Henning and A.~Yeo, \emph{A new upper bound on the total domination number of a graph}, Electron. J. Combin. \textbf{14} (2007), \#R65.
+
+\bibitem{Hen09}
+M.~A.~Henning, \emph{A survey of selected recent results on total domination in graphs}, Discrete Math. \textbf{309} (2009), no.~1, 32--63, doi:10.1016/j.disc.2007.12.044. Not read.
 
 \bibitem{HYbook}
 M.~A.~Henning and A.~Yeo, \emph{Total Domination in Graphs}, Springer Monographs in Mathematics, Springer, New York, 2013.
@@ -550,17 +573,32 @@ M.~A.~Henning and A.~Yeo, \emph{Total Domination in Graphs}, Springer Monographs
 \bibitem{Jiang}
 H.~Jiang, \emph{Some conjectures of Graffiti.pc on the total domination number of a tree}, Util. Math. \textbf{99} (2016), 33--42; zbMATH 1345.05072.
 
+\bibitem{Krz}
+M.~Krzywkowski, \emph{On trees attaining an upper bound on the total domination number}, Bull. Iranian Math. Soc. \textbf{41} (2015), no.~6, 1339--1344; zbMATH 1373.05143.
+
+\bibitem{LW07}
+P.~C.~B.~Lam and B.~Wei, \emph{On the total domination number of graphs}, Util. Math. \textbf{72} (2007), 223--240; zbMATH 1120.05065. Cited after~\cite{HY07}; not read.
+
+\bibitem{LP11}
+C.~E.~Larson and R.~Pepper, \emph{Graphs with equal independence and annihilation numbers}, Electron. J. Combin. \textbf{18}(1) (2011), \#P180, doi:10.37236/667; zbMATH 1238.05198.
+
 \bibitem{Lean4}
 L.~de Moura and S.~Ullrich, \emph{The Lean~4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635.
 
 \bibitem{Mathlib}
 The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, 367--381.
 
+\bibitem{Pep04}
+R.~Pepper, \emph{Binding Independence}, Ph.D. dissertation, University of Houston, 2004. Cited after~\cite{LP11}; not read.
+
+\bibitem{Pep09}
+R.~Pepper, \emph{On the annihilation number of a graph}, in: Recent Advances in Applied Mathematics and Computational and Information Sciences, Vol.~I (Proceedings of the 15th American Conference on Applied Mathematics), WSEAS Press, 2009, 217--220.
+
 \bibitem{PJL}
-G.~Porto, D.~A.~Jaume and M.~P.~Lartigue, \emph{Cotas do tipo Nordhaus--Gaddum para o n\'umero de aniquila\c{c}\~ao}, chapter~1 of \emph{Pesquisa como Princ\'ipio Educativo: O que podemos aprender com a Pesquisa em Matem\'atica?}, Atena Editora, 2021, doi:10.22533/at.ed.0772128041.
+G.~Porto, D.~A.~Jaume and M.~P.~Lartigue, \emph{Cotas do tipo Nordhaus--Gaddum para o n\'umero de aniquila\c{c}\~ao}, Braz. J. Develop. \textbf{7} (2021), no.~3, 29011--29020, doi:10.34117/bjdv7n3-561. Also chapter~1 of \emph{Pesquisa como Princ\'ipio Educativo: O que podemos aprender com a Pesquisa em Matem\'atica?}, Atena Editora, 2021, 1--8, doi:10.22533/at.ed.0772128041.
 
 \bibitem{levzzz}
-\texttt{levzzz5154}, \emph{open-problems-lean}, GitHub repository, file \texttt{Graffiti343.lean}, commit \texttt{5fac952e5e}, 27 November 2026, 14:24 UTC, \url{https://github.com/levzzz5154/open-problems-lean}.
+\texttt{levzzz5154}, \emph{open-problems-lean}, GitHub repository, files \texttt{Graffiti343.lean} and \nolinkurl{Graffiti/DegreeTwoEnds.lean}, commit \texttt{5fac952e5e}, 27 November 2026, 14:24 UTC, \url{https://github.com/levzzz5154/open-problems-lean}.
 
 \bibitem{ours}
 Estereg (direction) and AI systems, \emph{math-results}, GitHub repository, directories \texttt{graffiti-343} and \nolinkurl{lean/Graffiti343}, \url{https://github.com/Estereg/math-results}.
