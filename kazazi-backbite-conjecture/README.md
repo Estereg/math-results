@@ -137,11 +137,32 @@ terminology and unpublished work limit it. The following records overlap with pa
   at commit `61cc337`. It proves δ ≥ (1/2+γ)n for n ≥ n_0(γ) and each fixed γ > 0; γ = 0 is not allowed.
   It verifies n ≤ 12 by computer. Its Fact A is the endpoint crossing count, and it derives from it that
   under Ore's condition every path is one backbite from a path with adjacent ends. Its Fact B reverses
-  an interval of a Hamiltonian cycle. It also proposes the fixed-end conjecture and gives counterexamples
+  an interval of a Hamiltonian cycle. It also proposes the fixed-endpoint conjecture, which its author
+  now calls the **anchored backbite conjecture** (see the next item), and gives counterexamples
   to a closure version, with degree-sum threshold n at order 7 and threshold n+1 at order 9. The paper
-  credits each of these where it uses them. That work leaves the exact case open. Çam directed the work;
+  credits each of these where it uses them. That version leaves the exact case open. Çam directed the work;
   according to the manuscript, an OpenAI model proposed the proof, and Claude ran the computations and
   wrote the text.
+* **Efe Çam, later versions of the same repository** (v1.2 to v1.11, 29–30 November 2026, read at commit
+  [`57096f4`](https://github.com/the-arma-of-owl/kazazi-backbite-asymptotic/tree/57096f4); all of it is
+  later than our proof, and none of it is used here).
+  * Its Theorem 1 (the asymptotic statement) is reported as fully formalized in Lean 4 with Mathlib,
+    standard axioms only (`theorem1`, `theorem1_connected` in `lean/KazaziLean/Thm1/`). We have not built it.
+  * The **anchored backbite conjecture**: if δ(G) ≥ n/2, then for every vertex b the Hamiltonian paths
+    ending at b are connected by backbites at the other end alone. It was first stated in that repository
+    on 26 November 2026, it implies Conjecture 7.8, and it is open. That repository reports it for
+    n ≤ 13 and for δ ≥ (2/3+γ)n with n large, and reduces it to even n.
+  * **Theorem KD and Theorem KD-Ore** (30 November 2026) go below our threshold: R(G) is connected if
+    δ(G) ≥ (n−1)/2 with n odd, and more generally if d(u) + d(v) ≥ n−1 for all non-adjacent u, v. The
+    second statement contains our Ore theorem. The proofs are computer-assisted (4486 certified
+    "worlds") and, by their own account, build on the method of this folder (edge deletion, exits, the
+    crossing lemma, the world calculus), re-implemented from our text, with a new anchored setting.
+    This answers the question "does δ ≥ (n−1)/2 suffice?" that our paper lists as open, if their
+    proof is correct. On 3 December 2026 we re-ran their checker and coverage script on the KD
+    certificates (`VERIFIED roots=4486`, `covered 4486 missing 0`). We have **not** checked their
+    written reduction, their world generator or the Ore certificates, so we do not vouch for it.
+  * It also derives, granting our theorem, that any two Hamiltonian cycles of a graph with δ ≥ n/2 are
+    joined by switches of size at most 4 (a question of Kleer–Patel–Stroh).
 * **Alpar Garib**, *Backbite connectivity above the Dirac threshold*, result 2 of
   [`Repla09/solved-conjectures`](https://github.com/Repla09/solved-conjectures/tree/dd680f435556c50fff5f8797b1d3ab5552adb676/results/backbite-dirac)
   at commit `dd680f4` (27 November 2026). It proves the asymptotic theorem for every fixed positive surplus.
